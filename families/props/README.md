@@ -1,0 +1,67 @@
+# Props: notes for placing them
+
+Every prop is one GLB in `export/props/`, listed in `export/kit.json` with `family: props`. Each is built by hand in `build.py` from boxes, prisms and the turned and hulled solids in `parts.py`.
+
+## Frame and origin
+
+- **Origin:** bottom centre, standing at y = 0. Nothing goes below the ground.
+- **Facing:** loose props have no front, so turn them freely (any angle, not only 45° steps).
+- **Props with a front:** carts, the barrow and the stall have `front: true`. Their front (the cart's side with its wheel, the stall's counter) faces −Z like a wall, so turn them like a wall piece.
+- **Long axis:** lying barrels and sacks, carts and the barrow run along X.
+
+## Metadata per piece
+
+| Field | Meaning |
+|---|---|
+| `slot` | Always `prop_ground` |
+| `size` | [width along X, height], measured from the mesh at build time |
+| `footprint` | [X extent, Z extent] on the ground, also measured. Use it for spacing |
+| `prop`, `state` | The prop (`barrel`) and this piece's state (`open`, `lying` ...) |
+| `states` | On the first piece of each prop: every piece of that prop |
+| `variant_of` | On the others: the first piece |
+| `attach` | Where it may go: `wall_base`, `beside_door`, `street`, `yard`, `stall` |
+| `cluster` | Groups it belongs to: `cellar`, `market`, `yard`, `well` |
+| `top` | Height of a flat top another prop may stand on, 5 mm below the real top so stacked faces never meet |
+| `stack.on` | The pieces this one may stand on, at their `top` |
+| `fits` | For the parts of a set: the piece it goes on, at the same origin and turn |
+| `set`, `note` | On the base piece of a set: which pieces go together |
+
+## Sets (several pieces at one origin and turn)
+
+- **Cart:** `cart_a`, plus at most one load: `cart_load_sacks_a` or `cart_load_hay_a`.
+- **Stall:** `stall_frame_a`, plus one top (`stall_cloth_red_a` or `stall_cloth_blue_a`), plus at most one goods piece (`stall_goods_produce_a` or `stall_goods_pots_a`). The frame is one bay wide (2.44). The counter is at 1.0. The cloth overhangs 0.34 in front of the front posts.
+- **Well:** `well_base_a`, plus either `well_frame_a` + `well_bucket_a` (an open well) or `well_cover_a` (a covered well). The winch runs along X.
+
+## Clusters that work
+
+- **Variety:** mix states of one prop: two closed barrels, a small keg in front, a lying barrel to the side.
+- **Stacks:** stack crates two high, with a small crate or a shallow crate of produce on top.
+- **Market:** shallow produce crates, baskets and pots around a stall, with an open sack of grain.
+- **Yard:** a broken barrel or a broken pot, an empty bucket, a lying sack.
+
+Give each prop a random turn and a jitter of up to 0.1, so a row doesn't look placed by grid.
+
+## Street furniture
+
+| Field | Meaning |
+|---|---|
+| `place` | Where it suits: `square_centre`, `street_edge`, `junction` |
+| `lights` | Lamp posts and the forge: point lights in the glTF frame. A renderer adds them for every placed prop (kit 0.7.2+) |
+| `street` | Lamp posts: how to line a street. Posts go on both sides, `spacing` apart along each side, with the far side offset by `stagger`. Each stands `setback` out from the house wall face, or `kerb_inset` in from the kerb, and keeps `clear_of` doors and corners. `lamppost_a` suits streets, `_b` lanes (turn its arm over the street), `_c` the corners of squares |
+| `arms` | Signposts: unit directions of the arms, top first. Turn the post so they point down the roads that meet there |
+| `hook` | Poles: the bunting and laundry anchor, 3.2 up on the pole's −Z face. Place a `bunting_*` or `laundry_line_*` (attachments) at the hook, turned toward the other pole or wall, `span` away |
+
+Pieces with `front: true` (notice boards, pumps, the small fountain and the hitching rails) face −Z like a wall.
+
+## Farmyard, smithy, workshop and stall themes
+
+| Field | Meaning |
+|---|---|
+| `place` | Where in a town: `farm_yard`, `near_fields`, `smithy`, `workshop` |
+| `trade` | Which trade the yard belongs to: `farm`, `smith`, `wheelwright`, `carpenter`. Theme a house's yard by picking the pieces of one trade |
+| `theme` | On `stall_goods_*`: `produce`, `pottery`, `fish`, `cloth`, `bread`. All stand on `stall_frame_a`'s counter, at the same origin and turn |
+
+**Suggested yards:**
+- **Farm:** a haystack, a coop with hens, a beehive, a woodshed against the house, and a scarecrow out in the field.
+- **Smithy:** the forge against a wall, the anvil and quench tub in front of it, the tool rack and grindstone to one side.
+- **Wheelwright or carpenter:** spare wheels, sawhorses, a woodshed.

@@ -1,0 +1,712 @@
+{
+ "about": "Colourways (CONVENTIONS.md \"Colourways\"): named remaps of a piece's materials onto other ramps, applied by the rig at load (one GLB, no new drawings). Each group: \"pieces\" (names or fnmatch globs within this family) and \"colourways\" (the first is the piece as built, with no ramps). make index merges them into each piece in export/kit.json.",
+ "groups": [
+  {
+   "pieces": [
+    "awning_cloth_a"
+   ],
+   "colourways": [
+    {
+     "name": "green",
+     "ramps": {}
+    },
+    {
+     "name": "red",
+     "ramps": {
+      "cloth": "red"
+     }
+    },
+    {
+     "name": "blue",
+     "ramps": {
+      "cloth": "blue"
+     }
+    },
+    {
+     "name": "gold",
+     "ramps": {
+      "cloth": "gold"
+     }
+    },
+    {
+     "name": "purple",
+     "ramps": {
+      "cloth": "purple"
+     }
+    },
+    {
+     "name": "plain",
+     "ramps": {
+      "cloth": "bone"
+     }
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "awning_cloth_b",
+    "awning_span_a",
+    "sign_trade_cloth_a"
+   ],
+   "colourways": [
+    {
+     "name": "red",
+     "ramps": {}
+    },
+    {
+     "name": "blue",
+     "ramps": {
+      "red.401": "blue"
+     }
+    },
+    {
+     "name": "green",
+     "ramps": {
+      "red.401": "cloth"
+     }
+    },
+    {
+     "name": "gold",
+     "ramps": {
+      "red.401": "gold"
+     }
+    },
+    {
+     "name": "purple",
+     "ramps": {
+      "red.401": "purple"
+     }
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "awning_cloth_c"
+   ],
+   "colourways": [
+    {
+     "name": "blue",
+     "ramps": {}
+    },
+    {
+     "name": "red",
+     "ramps": {
+      "blue.401": "red"
+     }
+    },
+    {
+     "name": "green",
+     "ramps": {
+      "blue.401": "cloth"
+     }
+    },
+    {
+     "name": "gold",
+     "ramps": {
+      "blue.401": "gold"
+     }
+    },
+    {
+     "name": "purple",
+     "ramps": {
+      "blue.401": "purple"
+     }
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "awning_plank_a",
+    "bench_a",
+    "ladder_*"
+   ],
+   "colourways": [
+    {
+     "name": "oak",
+     "ramps": {}
+    },
+    {
+     "name": "weathered",
+     "ramps": {
+      "wood": "dirt"
+     }
+    },
+    {
+     "name": "silvered",
+     "ramps": {
+      "wood": "stone"
+     }
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "laundry_line_*"
+   ],
+   "colourways": [
+    {
+     "name": "as hung",
+     "ramps": {}
+    },
+    {
+     "name": "work",
+     "ramps": {
+      "red.401": "dirt",
+      "blue.401": "steel",
+      "cloth": "stone"
+     },
+     "note": "undyed and grey work clothes"
+    },
+    {
+     "name": "dyed",
+     "ramps": {
+      "red.401": "purple",
+      "blue.401": "gold",
+      "cloth": "autumn"
+     }
+    },
+    {
+     "name": "whites",
+     "ramps": {
+      "red.401": "bone",
+      "blue.401": "bone",
+      "cloth": "bone"
+     }
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "bunting_*"
+   ],
+   "colourways": [
+    {
+     "name": "red and blue",
+     "ramps": {}
+    },
+    {
+     "name": "green and gold",
+     "ramps": {
+      "red.401": "cloth",
+      "blue.401": "gold"
+     }
+    },
+    {
+     "name": "red and white",
+     "ramps": {
+      "blue.401": "bone"
+     }
+    },
+    {
+     "name": "purple and gold",
+     "ramps": {
+      "red.401": "purple",
+      "blue.401": "gold"
+     }
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "sign_board_a"
+   ],
+   "colourways": [
+    {
+     "name": "oak",
+     "ramps": {}
+    },
+    {
+     "name": "weathered",
+     "ramps": {
+      "wood": "dirt"
+     }
+    },
+    {
+     "name": "green",
+     "ramps": {
+      "wood": "cloth"
+     }
+    },
+    {
+     "name": "blue",
+     "ramps": {
+      "wood": "blue"
+     }
+    },
+    {
+     "name": "red",
+     "ramps": {
+      "wood": "red"
+     }
+    },
+    {
+     "name": "black",
+     "ramps": {
+      "wood": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "sign_hanging_a"
+   ],
+   "colourways": [
+    {
+     "name": "oak",
+     "ramps": {}
+    },
+    {
+     "name": "weathered",
+     "ramps": {
+      "wood": "dirt"
+     }
+    },
+    {
+     "name": "green",
+     "ramps": {
+      "wood": "cloth"
+     }
+    },
+    {
+     "name": "blue",
+     "ramps": {
+      "wood": "blue"
+     }
+    },
+    {
+     "name": "red",
+     "ramps": {
+      "wood": "red"
+     }
+    },
+    {
+     "name": "black",
+     "ramps": {
+      "wood": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "sign_hanging_b"
+   ],
+   "colourways": [
+    {
+     "name": "red",
+     "ramps": {}
+    },
+    {
+     "name": "green",
+     "ramps": {
+      "red": "cloth"
+     }
+    },
+    {
+     "name": "blue",
+     "ramps": {
+      "red": "blue"
+     }
+    },
+    {
+     "name": "black",
+     "ramps": {
+      "red": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "sign_hanging_c"
+   ],
+   "colourways": [
+    {
+     "name": "oak",
+     "ramps": {}
+    },
+    {
+     "name": "weathered",
+     "ramps": {
+      "wood.401": "dirt"
+     }
+    },
+    {
+     "name": "green",
+     "ramps": {
+      "wood.401": "cloth"
+     }
+    },
+    {
+     "name": "blue",
+     "ramps": {
+      "wood.401": "blue"
+     }
+    },
+    {
+     "name": "red",
+     "ramps": {
+      "wood.401": "red"
+     }
+    },
+    {
+     "name": "black",
+     "ramps": {
+      "wood.401": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "window_box_flowers_a",
+    "pot_plant_b",
+    "doorstep_cluster_a"
+   ],
+   "colourways": [
+    {
+     "name": "red",
+     "ramps": {}
+    },
+    {
+     "name": "purple",
+     "ramps": {
+      "red.001": "purple"
+     }
+    },
+    {
+     "name": "white",
+     "ramps": {
+      "red.001": "bone"
+     }
+    },
+    {
+     "name": "yellow",
+     "ramps": {
+      "red.001": "gold"
+     }
+    },
+    {
+     "name": "blue",
+     "ramps": {
+      "red.001": "blue"
+     }
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "climber_rose_a"
+   ],
+   "colourways": [
+    {
+     "name": "red",
+     "ramps": {}
+    },
+    {
+     "name": "white",
+     "ramps": {
+      "red.402": "bone"
+     }
+    },
+    {
+     "name": "yellow",
+     "ramps": {
+      "red.402": "gold"
+     }
+    },
+    {
+     "name": "pink",
+     "ramps": {
+      "red.402": "skin"
+     }
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "climber_wisteria_a"
+   ],
+   "colourways": [
+    {
+     "name": "purple",
+     "ramps": {}
+    },
+    {
+     "name": "white",
+     "ramps": {
+      "purple.401": "bone"
+     }
+    },
+    {
+     "name": "blue",
+     "ramps": {
+      "purple.401": "blue"
+     }
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "basket_hanging_a"
+   ],
+   "colourways": [
+    {
+     "name": "as planted",
+     "ramps": {}
+    },
+    {
+     "name": "warm",
+     "ramps": {
+      "red.402": "gold",
+      "purple.401": "red"
+     }
+    },
+    {
+     "name": "cool",
+     "ramps": {
+      "red.402": "purple",
+      "purple.401": "blue"
+     }
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "planter_barrel_a"
+   ],
+   "colourways": [
+    {
+     "name": "as planted",
+     "ramps": {}
+    },
+    {
+     "name": "warm",
+     "ramps": {
+      "red.402": "gold",
+      "blue.401": "red"
+     }
+    },
+    {
+     "name": "cool",
+     "ramps": {
+      "red.402": "purple",
+      "blue.401": "bone"
+     }
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "guild_banner_*"
+   ],
+   "colourways": [
+    {
+     "name": "red",
+     "ramps": {}
+    },
+    {
+     "name": "blue",
+     "ramps": {
+      "red.001": "blue"
+     }
+    },
+    {
+     "name": "purple",
+     "ramps": {
+      "red.001": "purple"
+     }
+    },
+    {
+     "name": "pine",
+     "ramps": {
+      "red.001": "pine"
+     }
+    },
+    {
+     "name": "gold",
+     "ramps": {
+      "red.001": "gold",
+      "gold": "red"
+     },
+     "note": "gold cloth, red trim"
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "flag_bracket_a"
+   ],
+   "colourways": [
+    {
+     "name": "red",
+     "ramps": {}
+    },
+    {
+     "name": "blue",
+     "ramps": {
+      "red.401": "blue"
+     }
+    },
+    {
+     "name": "gold",
+     "ramps": {
+      "red.401": "gold"
+     }
+    },
+    {
+     "name": "green",
+     "ramps": {
+      "red.401": "cloth"
+     }
+    },
+    {
+     "name": "purple",
+     "ramps": {
+      "red.401": "purple"
+     }
+    },
+    {
+     "name": "white",
+     "ramps": {
+      "red.401": "bone",
+      "bone.401": "gold"
+     },
+     "note": "white and gold"
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "flag_bracket_b",
+    "flag_bracket_pennant_a"
+   ],
+   "colourways": [
+    {
+     "name": "red",
+     "ramps": {}
+    },
+    {
+     "name": "blue",
+     "ramps": {
+      "red.401": "blue"
+     }
+    },
+    {
+     "name": "green",
+     "ramps": {
+      "red.401": "cloth"
+     }
+    },
+    {
+     "name": "purple",
+     "ramps": {
+      "red.401": "purple"
+     }
+    },
+    {
+     "name": "gold",
+     "ramps": {
+      "red.401": "gold",
+      "gold": "red"
+     }
+    },
+    {
+     "name": "white",
+     "ramps": {
+      "red.401": "bone"
+     }
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "lantern_string_*"
+   ],
+   "colourways": [
+    {
+     "name": "red and gold",
+     "ramps": {}
+    },
+    {
+     "name": "blue and white",
+     "ramps": {
+      "red.401": "blue",
+      "gold": "bone"
+     }
+    },
+    {
+     "name": "green and gold",
+     "ramps": {
+      "red.401": "cloth"
+     }
+    },
+    {
+     "name": "purple and gold",
+     "ramps": {
+      "red.401": "purple"
+     }
+    },
+    {
+     "name": "white",
+     "ramps": {
+      "red.401": "bone",
+      "gold": "bone"
+     }
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "laundry_poles_*"
+   ],
+   "colourways": [
+    {
+     "name": "whites",
+     "ramps": {}
+    },
+    {
+     "name": "work",
+     "ramps": {
+      "bone.401": "stone",
+      "bone.402": "dirt"
+     },
+     "note": "grey and undyed work clothes"
+    },
+    {
+     "name": "dyed",
+     "ramps": {
+      "bone.402": "woad"
+     },
+     "note": "woad-blue cloths among the white"
+    },
+    {
+     "name": "mixed",
+     "ramps": {
+      "bone.402": "red"
+     },
+     "note": "a red shirt or cloth here and there"
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "rope_mooring_*"
+   ],
+   "colourways": [
+    {
+     "name": "rope",
+     "ramps": {}
+    },
+    {
+     "name": "chain",
+     "ramps": {
+      "wood": "steel"
+     },
+     "note": "An iron chain instead of the hawser: the line, eye and tail in iron."
+    }
+   ]
+  }
+ ]
+}

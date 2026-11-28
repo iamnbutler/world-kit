@@ -1,0 +1,119 @@
+{
+ "about": "Colourways (CONVENTIONS.md \"Colourways\"): named remaps of a piece's materials onto other ramps, applied by the rig at load (one GLB, no new drawings). Each group: \"pieces\" (names or fnmatch globs within this family) and \"colourways\" (the first is the piece as built, with no ramps). make index merges them into each piece in export/kit.json.",
+ "groups": [
+  {
+   "pieces": [
+    "door_plank_l",
+    "door_plank_m",
+    "door_plank_r",
+    "door_upper_a"
+   ],
+   "colourways": [
+    {
+     "name": "oak",
+     "ramps": {}
+    },
+    {
+     "name": "weathered",
+     "ramps": {
+      "wood.001": "dirt"
+     }
+    },
+    {
+     "name": "green",
+     "ramps": {
+      "wood.001": "cloth"
+     }
+    },
+    {
+     "name": "blue",
+     "ramps": {
+      "wood.001": "blue"
+     }
+    },
+    {
+     "name": "red",
+     "ramps": {
+      "wood.001": "red"
+     }
+    },
+    {
+     "name": "black",
+     "ramps": {
+      "wood.001": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "shutters_open_plank_a"
+   ],
+   "colourways": [
+    {
+     "name": "blue",
+     "ramps": {}
+    },
+    {
+     "name": "red",
+     "ramps": {
+      "blue": "red"
+     }
+    },
+    {
+     "name": "green",
+     "ramps": {
+      "blue": "cloth"
+     }
+    },
+    {
+     "name": "oak",
+     "ramps": {
+      "blue": "wood"
+     }
+    },
+    {
+     "name": "grey",
+     "ramps": {
+      "blue": "steel"
+     }
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "shutters_closed_plank_b"
+   ],
+   "colourways": [
+    {
+     "name": "red",
+     "ramps": {}
+    },
+    {
+     "name": "blue",
+     "ramps": {
+      "red": "blue"
+     }
+    },
+    {
+     "name": "green",
+     "ramps": {
+      "red": "cloth"
+     }
+    },
+    {
+     "name": "oak",
+     "ramps": {
+      "red": "wood"
+     }
+    },
+    {
+     "name": "grey",
+     "ramps": {
+      "red": "steel"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2548 @@
+{
+ "pieces": {
+  "bush_round_a": {
+   "attach": [
+    "street",
+    "yard",
+    "wall_base"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    1.65,
+    1.13
+   ],
+   "footprint": [
+    1.65,
+    1.45
+   ],
+   "layer": "ground"
+  },
+  "bush_hedge_a": {
+   "attach": [
+    "street",
+    "yard",
+    "wall_base"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "note": "A clipped clump 2.4 long along X.",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    2.46,
+    1.18
+   ],
+   "footprint": [
+    2.46,
+    1.1
+   ],
+   "layer": "ground"
+  },
+  "rock_a": {
+   "attach": [
+    "yard",
+    "street"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "note": "A boulder with a moss cap and a smaller stone beside it.",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    1.85,
+    0.7
+   ],
+   "footprint": [
+    1.85,
+    1.3
+   ],
+   "layer": "ground"
+  },
+  "tuft_grass_a": {
+   "attach": [
+    "street",
+    "yard",
+    "wall_base"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    0.42,
+    0.44
+   ],
+   "footprint": [
+    0.42,
+    0.48
+   ],
+   "layer": "ground"
+  },
+  "heap_sacks_a": {
+   "attach": [
+    "street",
+    "yard",
+    "wall_base"
+   ],
+   "cluster": [
+    "cellar",
+    "market",
+    "yard"
+   ],
+   "note": "Five sacks, three below and two across them.",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    1.52,
+    0.42
+   ],
+   "footprint": [
+    1.52,
+    0.77
+   ],
+   "layer": "ground"
+  },
+  "heap_hay_a": {
+   "attach": [
+    "street",
+    "yard",
+    "wall_base"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "note": "Three bales, two below and one across.",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    1.84,
+    0.85
+   ],
+   "footprint": [
+    1.84,
+    0.9
+   ],
+   "layer": "ground"
+  },
+  "heap_logs_a": {
+   "attach": [
+    "street",
+    "yard",
+    "wall_base"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "note": "Logs along X in a 4-3-2 pile on two chocks.",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    1.62,
+    0.87
+   ],
+   "footprint": [
+    1.62,
+    1.4
+   ],
+   "layer": "ground"
+  },
+  "lily_pad_a": {
+   "attach": [
+    "water"
+   ],
+   "cluster": [
+    "water"
+   ],
+   "origin": "bottom centre",
+   "place": [
+    "pond_mid",
+    "pond_deep",
+    "river_slow"
+   ],
+   "variants": [
+    "lily_pad_a",
+    "lily_pad_b",
+    "lily_pad_c"
+   ],
+   "loop": [
+    {
+     "kind": "bob",
+     "pivot": [
+      0.0,
+      -0.3,
+      -0.0
+     ],
+     "amp": 1,
+     "freq": 0.1,
+     "box": [
+      -0.27,
+      -0.35,
+      -0.27,
+      0.27,
+      -0.09999999999999998,
+      0.27
+     ]
+    },
+    {
+     "kind": "bob",
+     "pivot": [
+      0.42,
+      -0.3,
+      -0.18
+     ],
+     "amp": 1,
+     "freq": 0.125,
+     "box": [
+      0.19999999999999996,
+      -0.35,
+      -0.39999999999999997,
+      0.64,
+      -0.09999999999999998,
+      0.04000000000000002
+     ]
+    },
+    {
+     "kind": "bob",
+     "pivot": [
+      -0.38,
+      -0.3,
+      -0.22
+     ],
+     "amp": 1,
+     "freq": 0.15000000000000002,
+     "box": [
+      -0.5800000000000001,
+      -0.35,
+      -0.42,
+      -0.18,
+      -0.09999999999999998,
+      -0.020000000000000004
+     ]
+    },
+    {
+     "kind": "bob",
+     "pivot": [
+      0.15,
+      -0.3,
+      0.34
+     ],
+     "amp": 1,
+     "freq": 0.17500000000000002,
+     "box": [
+      -0.030000000000000013,
+      -0.35,
+      0.16000000000000003,
+      0.33,
+      -0.09999999999999998,
+      0.52
+     ]
+    },
+    {
+     "kind": "bob",
+     "pivot": [
+      -0.3,
+      -0.3,
+      0.25
+     ],
+     "amp": 1,
+     "freq": 0.2,
+     "box": [
+      -0.45,
+      -0.35,
+      0.09999999999999999,
+      -0.14999999999999997,
+      -0.09999999999999998,
+      0.39999999999999997
+     ]
+    }
+   ],
+   "note": "Five floating pads 0.2-0.45 across, flat on the surface, each with its notch and a darker rim. More than 0.6 from the shore; never on fast rivers.",
+   "slot": "prop_ground",
+   "size": [
+    1.18,
+    0.04
+   ],
+   "footprint": [
+    1.18,
+    0.9
+   ],
+   "layer": "ground"
+  },
+  "lily_pad_b": {
+   "attach": [
+    "water"
+   ],
+   "cluster": [
+    "water"
+   ],
+   "origin": "bottom centre",
+   "place": [
+    "pond_mid",
+    "pond_deep",
+    "river_slow"
+   ],
+   "variant_of": "lily_pad_a",
+   "loop": [
+    {
+     "kind": "bob",
+     "pivot": [
+      0.0,
+      -0.3,
+      -0.0
+     ],
+     "amp": 1,
+     "freq": 0.1,
+     "box": [
+      -0.27,
+      -0.35,
+      -0.27,
+      0.27,
+      -0.09999999999999998,
+      0.27
+     ]
+    },
+    {
+     "kind": "bob",
+     "pivot": [
+      0.42,
+      -0.3,
+      -0.18
+     ],
+     "amp": 1,
+     "freq": 0.125,
+     "box": [
+      0.19999999999999996,
+      -0.35,
+      -0.39999999999999997,
+      0.64,
+      -0.09999999999999998,
+      0.04000000000000002
+     ]
+    },
+    {
+     "kind": "bob",
+     "pivot": [
+      -0.38,
+      -0.3,
+      -0.22
+     ],
+     "amp": 1,
+     "freq": 0.15000000000000002,
+     "box": [
+      -0.5800000000000001,
+      -0.35,
+      -0.42,
+      -0.18,
+      -0.09999999999999998,
+      -0.020000000000000004
+     ]
+    },
+    {
+     "kind": "bob",
+     "pivot": [
+      0.15,
+      -0.3,
+      0.34
+     ],
+     "amp": 1,
+     "freq": 0.17500000000000002,
+     "box": [
+      -0.030000000000000013,
+      -0.35,
+      0.16000000000000003,
+      0.33,
+      -0.09999999999999998,
+      0.52
+     ]
+    },
+    {
+     "kind": "bob",
+     "pivot": [
+      -0.3,
+      -0.3,
+      0.25
+     ],
+     "amp": 1,
+     "freq": 0.2,
+     "box": [
+      -0.45,
+      -0.35,
+      0.09999999999999999,
+      -0.14999999999999997,
+      -0.09999999999999998,
+      0.39999999999999997
+     ]
+    }
+   ],
+   "note": "As lily_pad_a with a pink-white water lily.",
+   "slot": "prop_ground",
+   "size": [
+    1.18,
+    0.15
+   ],
+   "footprint": [
+    1.18,
+    0.9
+   ],
+   "layer": "ground"
+  },
+  "lily_pad_c": {
+   "attach": [
+    "water"
+   ],
+   "cluster": [
+    "water"
+   ],
+   "origin": "bottom centre",
+   "place": [
+    "pond_mid",
+    "pond_deep",
+    "river_slow"
+   ],
+   "variant_of": "lily_pad_a",
+   "loop": [
+    {
+     "kind": "bob",
+     "pivot": [
+      0.0,
+      -0.3,
+      -0.0
+     ],
+     "amp": 1,
+     "freq": 0.1,
+     "box": [
+      -0.37,
+      -0.35,
+      -0.37,
+      0.37,
+      -0.09999999999999998,
+      0.37
+     ]
+    }
+   ],
+   "note": "A single big pad, 0.7 across.",
+   "slot": "prop_ground",
+   "size": [
+    0.69,
+    0.04
+   ],
+   "footprint": [
+    0.69,
+    0.69
+   ],
+   "layer": "ground"
+  },
+  "reeds_water_a": {
+   "attach": [
+    "water"
+   ],
+   "cluster": [
+    "water"
+   ],
+   "origin": "bottom centre",
+   "place": [
+    "pond_edge",
+    "river_edge",
+    "shallows"
+   ],
+   "variants": [
+    "reeds_water_a",
+    "reeds_water_b"
+   ],
+   "sway": {
+    "kind": "sway",
+    "pivot": [
+     0,
+     -0.3,
+     0
+    ],
+    "axis": "wind",
+    "amp": 3,
+    "freq": 0.35
+   },
+   "note": "Reeds and bulrushes standing in shallow water off the bank, rooted on the bed and rising 1.0-1.5. Scatter a few along a bank so the shoreline is not a straight fringe.",
+   "slot": "prop_ground",
+   "size": [
+    0.89,
+    2.14
+   ],
+   "footprint": [
+    0.89,
+    0.69
+   ],
+   "layer": "ground"
+  },
+  "reeds_water_b": {
+   "attach": [
+    "water"
+   ],
+   "cluster": [
+    "water"
+   ],
+   "origin": "bottom centre",
+   "place": [
+    "pond_edge",
+    "river_edge",
+    "shallows"
+   ],
+   "variant_of": "reeds_water_a",
+   "sway": {
+    "kind": "sway",
+    "pivot": [
+     0,
+     -0.3,
+     0
+    ],
+    "axis": "wind",
+    "amp": 3,
+    "freq": 0.35
+   },
+   "note": "A smaller clump, about 0.6 across and 0.9 tall.",
+   "slot": "prop_ground",
+   "size": [
+    0.51,
+    1.57
+   ],
+   "footprint": [
+    0.51,
+    0.51
+   ],
+   "layer": "ground"
+  },
+  "reeds_water_a_winter": {
+   "attach": [
+    "water"
+   ],
+   "cluster": [
+    "water"
+   ],
+   "origin": "bottom centre",
+   "place": [
+    "pond_edge",
+    "river_edge",
+    "shallows"
+   ],
+   "variant_of": "reeds_water_a",
+   "season": "winter",
+   "sway": {
+    "kind": "sway",
+    "pivot": [
+     0,
+     -0.3,
+     0
+    ],
+    "axis": "wind",
+    "amp": 3,
+    "freq": 0.35
+   },
+   "note": "Dry, bleached reeds with their brown heads.",
+   "slot": "prop_ground",
+   "size": [
+    0.89,
+    2.14
+   ],
+   "footprint": [
+    0.89,
+    0.69
+   ],
+   "layer": "ground"
+  },
+  "tree_tub_clipped_a": {
+   "attach": [
+    "beside_door",
+    "street",
+    "yard"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "inn_door",
+    "hall_door",
+    "terrace"
+   ],
+   "variants": [
+    "tree_tub_clipped_a",
+    "tree_tub_clipped_b"
+   ],
+   "note": "A clipped column (a slim cypress-like cone) to 2.6 in a square timber tub 0.7 with corner finials. Set in pairs either side of an inn or hall door, or along a terrace. Thin, so not an occluder; solid, as clipped shapes stay (docs/design/trees.md).",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    0.63,
+    2.6
+   ],
+   "footprint": [
+    0.63,
+    0.63
+   ],
+   "layer": "ground"
+  },
+  "tree_tub_clipped_b": {
+   "attach": [
+    "beside_door",
+    "street",
+    "yard"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "inn_door",
+    "hall_door",
+    "terrace"
+   ],
+   "variant_of": "tree_tub_clipped_a",
+   "note": "A lollipop: a clipped ball 0.85 across on a clear stem, to 2.25, in the same tub.",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    0.81,
+    2.24
+   ],
+   "footprint": [
+    0.81,
+    0.81
+   ],
+   "layer": "ground"
+  },
+  "thrift_a": {
+   "attach": [
+    "street",
+    "yard",
+    "wall_base"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "cliff_top",
+    "rock_crevice",
+    "machair"
+   ],
+   "variants": [
+    "thrift_a",
+    "thrift_b"
+   ],
+   "note": "Sea pinks: a cushion of grass-like leaves 0.5 across and 0.25 high with pink pom-pom flowers. For cliff tops, rock crevices and the machair.",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    0.46,
+    0.37
+   ],
+   "footprint": [
+    0.46,
+    0.47
+   ],
+   "layer": "ground"
+  },
+  "thrift_b": {
+   "attach": [
+    "street",
+    "yard",
+    "wall_base"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "cliff_top",
+    "machair"
+   ],
+   "variant_of": "thrift_a",
+   "note": "A drift of three cushions, about 1.1 across.",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    0.97,
+    0.36
+   ],
+   "footprint": [
+    0.97,
+    0.82
+   ],
+   "layer": "ground"
+  },
+  "bush_round_b": {
+   "attach": [
+    "street",
+    "yard",
+    "wall_base"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "forest",
+    "hedgerow",
+    "yard"
+   ],
+   "variant_of": "bush_round_a",
+   "note": "A leggy woodland shrub (hazel coppice, elder), 1.8 x 1.4 and 1.5 high: thin stems bare below an uneven, lopsided crown.",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    2.18,
+    1.67
+   ],
+   "footprint": [
+    2.18,
+    1.69
+   ],
+   "layer": "ground"
+  },
+  "bush_round_c": {
+   "attach": [
+    "street",
+    "yard",
+    "wall_base"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "forest",
+    "yard",
+    "path_edge"
+   ],
+   "variant_of": "bush_round_a",
+   "note": "A low, spreading shrub, 2.0 x 1.5 and 0.7 high.",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    2.22,
+    0.53
+   ],
+   "footprint": [
+    2.22,
+    1.92
+   ],
+   "layer": "ground"
+  },
+  "mushrooms_a": {
+   "attach": [
+    "yard",
+    "wall_base"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "forest",
+    "tree_foot",
+    "log"
+   ],
+   "variants": [
+    "mushrooms_a",
+    "mushrooms_b"
+   ],
+   "note": "A cluster of fly agarics, 0.5 across and 0.3 high: red caps with white flecks. Small detail at tree feet and beside fallen logs.",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    0.54,
+    0.35
+   ],
+   "footprint": [
+    0.54,
+    0.41
+   ],
+   "layer": "ground"
+  },
+  "mushrooms_b": {
+   "attach": [
+    "yard",
+    "wall_base"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "forest",
+    "tree_foot"
+   ],
+   "variant_of": "mushrooms_a",
+   "note": "Bracket fungus in tiers on a short sawn stump, 0.5 across and 0.4 high.",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    0.58,
+    0.4
+   ],
+   "footprint": [
+    0.58,
+    0.49
+   ],
+   "layer": "ground"
+  },
+  "rock_water_a": {
+   "attach": [
+    "water"
+   ],
+   "cluster": [
+    "water"
+   ],
+   "place": [
+    "pond_mid",
+    "river_edge"
+   ],
+   "origin": "bottom centre",
+   "variants": [
+    "rock_water_a",
+    "rock_water_b",
+    "rock_water_c"
+   ],
+   "note": "A mossy boulder half in fresh water, 1.4 x 1.1, 0.5 above the surface: a wet dark band and weed at the waterline, moss over its top.",
+   "slot": "prop_ground",
+   "size": [
+    1.42,
+    0.76
+   ],
+   "footprint": [
+    1.42,
+    1.25
+   ],
+   "layer": "ground"
+  },
+  "rock_water_b": {
+   "attach": [
+    "water"
+   ],
+   "cluster": [
+    "water"
+   ],
+   "place": [
+    "pond_mid",
+    "river_edge"
+   ],
+   "origin": "bottom centre",
+   "variant_of": "rock_water_a",
+   "note": "A flat stepping-sized rock, 0.8 x 0.6, 0.15 above the water.",
+   "slot": "prop_ground",
+   "size": [
+    0.81,
+    0.44
+   ],
+   "footprint": [
+    0.81,
+    0.67
+   ],
+   "layer": "ground"
+  },
+  "rock_water_c": {
+   "attach": [
+    "water"
+   ],
+   "cluster": [
+    "water"
+   ],
+   "place": [
+    "pond_mid",
+    "river_edge"
+   ],
+   "origin": "bottom centre",
+   "variant_of": "rock_water_a",
+   "note": "Three small rocks together.",
+   "slot": "prop_ground",
+   "size": [
+    1.13,
+    0.58
+   ],
+   "footprint": [
+    1.13,
+    0.85
+   ],
+   "layer": "ground"
+  },
+  "bracken_coastal_a": {
+   "attach": [
+    "yard",
+    "field",
+    "wall_base"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "heath",
+    "old_field",
+    "ruin"
+   ],
+   "sway": {
+    "kind": "sway",
+    "pivot": [
+     0,
+     0.1,
+     0
+    ],
+    "axis": "wind",
+    "amp": 2,
+    "freq": 0.3
+   },
+   "variants": [
+    "bracken_coastal_a",
+    "bracken_coastal_b"
+   ],
+   "note": "Bracken on a coastal heath: a spreading patch about 2.0 across, knee high, near-flat fronds held out on upright stalks, green with rust-brown tips. Swallows old fields and ruin walls. The woodland fern is fern_a.",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    2.61,
+    0.67
+   ],
+   "footprint": [
+    2.61,
+    2.67
+   ],
+   "layer": "ground"
+  },
+  "bracken_coastal_b": {
+   "attach": [
+    "yard",
+    "field",
+    "wall_base"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "heath",
+    "old_field",
+    "ruin"
+   ],
+   "sway": {
+    "kind": "sway",
+    "pivot": [
+     0,
+     0.1,
+     0
+    ],
+    "axis": "wind",
+    "amp": 2,
+    "freq": 0.3
+   },
+   "variant_of": "bracken_coastal_a",
+   "note": "A single clump, about 1.0 across.",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    1.59,
+    0.73
+   ],
+   "footprint": [
+    1.59,
+    1.63
+   ],
+   "layer": "ground"
+  },
+  "larkspur_a": {
+   "attach": [
+    "yard",
+    "field",
+    "wall_base"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "cliff_ledge",
+    "machair",
+    "churchyard"
+   ],
+   "sway": {
+    "kind": "sway",
+    "pivot": [
+     0,
+     0.1,
+     0
+    ],
+    "axis": "wind",
+    "amp": 3,
+    "freq": 0.32
+   },
+   "variants": [
+    "larkspur_a",
+    "larkspur_b",
+    "larkspur_c"
+   ],
+   "note": "Blue larkspur in flower, 0.9 across and 1.1 high: tall spikes of deep and pale blue florets, two gone to seed. For cliff ledges, the machair behind the beaches and the churchyard.",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    0.78,
+    1.09
+   ],
+   "footprint": [
+    0.78,
+    0.93
+   ],
+   "layer": "ground"
+  },
+  "larkspur_b": {
+   "attach": [
+    "yard",
+    "field",
+    "wall_base"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "cliff_ledge",
+    "machair",
+    "churchyard"
+   ],
+   "sway": {
+    "kind": "sway",
+    "pivot": [
+     0,
+     0.1,
+     0
+    ],
+    "axis": "wind",
+    "amp": 3,
+    "freq": 0.32
+   },
+   "variant_of": "larkspur_a",
+   "note": "A smaller clump, six spikes.",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    0.55,
+    0.62
+   ],
+   "footprint": [
+    0.55,
+    0.47
+   ],
+   "layer": "ground"
+  },
+  "larkspur_c": {
+   "attach": [
+    "yard",
+    "field",
+    "wall_base"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "cliff_ledge",
+    "machair",
+    "churchyard"
+   ],
+   "sway": {
+    "kind": "sway",
+    "pivot": [
+     0,
+     0.1,
+     0
+    ],
+    "axis": "wind",
+    "amp": 3,
+    "freq": 0.32
+   },
+   "variant_of": "larkspur_a",
+   "note": "A sparse ledge clump: three short spikes.",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    0.53,
+    0.61
+   ],
+   "footprint": [
+    0.53,
+    0.56
+   ],
+   "layer": "ground"
+  },
+  "bramble_a": {
+   "attach": [
+    "yard",
+    "field",
+    "wall_base"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "forest",
+    "ruin",
+    "hedgerow"
+   ],
+   "variants": [
+    "bramble_a",
+    "bramble_b"
+   ],
+   "note": "A low, irregular bramble thicket about 2.2 x 1.6 and 1.0 high: arching canes, dark leaves, blackberries. Undergrowth that blocks walking.",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    2.72,
+    0.92
+   ],
+   "footprint": [
+    2.72,
+    2.24
+   ],
+   "layer": "ground"
+  },
+  "bramble_b": {
+   "attach": [
+    "yard",
+    "field",
+    "wall_base"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "forest",
+    "ruin",
+    "hedgerow"
+   ],
+   "variant_of": "bramble_a",
+   "note": "A smaller clump, for a ruin's corners and wall feet.",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    1.73,
+    0.62
+   ],
+   "footprint": [
+    1.73,
+    1.16
+   ],
+   "layer": "ground"
+  },
+  "fern_a": {
+   "attach": [
+    "yard",
+    "field",
+    "wall_base"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "forest",
+    "tree_foot",
+    "path_edge"
+   ],
+   "variants": [
+    "fern_a",
+    "fern_b",
+    "fern_c",
+    "fern_d"
+   ],
+   "sway": {
+    "kind": "sway",
+    "pivot": [
+     0,
+     0.05,
+     0
+    ],
+    "axis": "wind",
+    "amp": 3,
+    "freq": 0.3
+   },
+   "note": "A clump of woodland fern, 1.0 across and 0.7 high: fronds arching out and over from one crown. Forest ground cover at tree feet and path edges.",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    0.93,
+    0.62
+   ],
+   "footprint": [
+    0.93,
+    1.04
+   ],
+   "layer": "ground"
+  },
+  "fern_b": {
+   "attach": [
+    "yard",
+    "field",
+    "wall_base"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "forest",
+    "tree_foot",
+    "path_edge"
+   ],
+   "variant_of": "fern_a",
+   "sway": {
+    "kind": "sway",
+    "pivot": [
+     0,
+     0.05,
+     0
+    ],
+    "axis": "wind",
+    "amp": 3,
+    "freq": 0.3
+   },
+   "note": "Small, about 0.6 across.",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    0.66,
+    0.39
+   ],
+   "footprint": [
+    0.66,
+    0.6
+   ],
+   "layer": "ground"
+  },
+  "fern_c": {
+   "attach": [
+    "yard",
+    "field",
+    "wall_base"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "forest",
+    "tree_foot",
+    "path_edge"
+   ],
+   "variant_of": "fern_a",
+   "sway": {
+    "kind": "sway",
+    "pivot": [
+     0,
+     0.05,
+     0
+    ],
+    "axis": "wind",
+    "amp": 3,
+    "freq": 0.3
+   },
+   "note": "Tall, about 1.4 across and 1.0 high.",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    1.46,
+    0.88
+   ],
+   "footprint": [
+    1.46,
+    1.48
+   ],
+   "layer": "ground"
+  },
+  "fern_d": {
+   "attach": [
+    "yard",
+    "field",
+    "wall_base"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "forest",
+    "tree_foot",
+    "path_edge"
+   ],
+   "variant_of": "fern_a",
+   "sway": {
+    "kind": "sway",
+    "pivot": [
+     0,
+     0.05,
+     0
+    ],
+    "axis": "wind",
+    "amp": 3,
+    "freq": 0.3
+   },
+   "note": "Unfurling in spring: four of its fronds still curled into fiddleheads.",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    0.84,
+    0.6
+   ],
+   "footprint": [
+    0.84,
+    0.8
+   ],
+   "layer": "ground"
+  },
+  "log_fallen_a": {
+   "attach": [
+    "yard",
+    "field"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "forest",
+    "clearing"
+   ],
+   "variants": [
+    "log_fallen_a",
+    "log_fallen_b"
+   ],
+   "note": "A fallen trunk 4.5 along X, 0.75 thick, its root plate standing up at -X and a broken end at +X; moss along its top. Solid along its length: block its footprint. Sit on it in a clearing.",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    5.13,
+    1.46
+   ],
+   "footprint": [
+    5.13,
+    1.81
+   ],
+   "layer": "ground"
+  },
+  "log_fallen_b": {
+   "attach": [
+    "yard",
+    "field"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "forest",
+    "clearing"
+   ],
+   "variant_of": "log_fallen_a",
+   "note": "A short length (2.5 along X), hollow at its sawn -X end, broken at +X.",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    2.85,
+    0.75
+   ],
+   "footprint": [
+    2.85,
+    0.79
+   ],
+   "layer": "ground"
+  },
+  "grass_tall_a": {
+   "attach": [
+    "street",
+    "yard",
+    "wall_base"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "wall_foot",
+    "verge",
+    "ruin"
+   ],
+   "note": "Long seeding grass and weeds (cow parsley, a dock), 0.9 across and high: overgrowth along wall feet, in a roofless nave and on road verges.",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    0.94,
+    1.0
+   ],
+   "footprint": [
+    0.94,
+    1.04
+   ],
+   "layer": "ground"
+  },
+  "rock_b": {
+   "attach": [
+    "yard",
+    "street"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "forest",
+    "clearing",
+    "path_edge"
+   ],
+   "note": "A flat mossy slab, 1.6 x 1.2 and 0.5 high. Low enough to sit on.",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    1.72,
+    0.42
+   ],
+   "footprint": [
+    1.72,
+    1.18
+   ],
+   "layer": "ground"
+  },
+  "rock_c": {
+   "attach": [
+    "yard",
+    "street"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "forest",
+    "clearing"
+   ],
+   "note": "A tall boulder split in two, 1.4 high, the crack along Y.",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    1.5,
+    1.4
+   ],
+   "footprint": [
+    1.5,
+    1.13
+   ],
+   "layer": "ground"
+  },
+  "rock_d": {
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "clearing",
+    "heath"
+   ],
+   "note": "A big landmark boulder, about 3.0 x 2.5 and 1.8 high, for a clearing.",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    3.03,
+    1.66
+   ],
+   "footprint": [
+    3.03,
+    2.2
+   ],
+   "layer": "ground"
+  },
+  "rock_shore_a": {
+   "attach": [
+    "water_edge"
+   ],
+   "in_water": true,
+   "cluster": [
+    "shore"
+   ],
+   "place": [
+    "shore",
+    "sea_edge"
+   ],
+   "origin": "bottom centre",
+   "variants": [
+    "rock_shore_a",
+    "rock_shore_b",
+    "rock_shore_c"
+   ],
+   "note": "Wet coastal rocks half in the sea: low granite slabs and skerries, weed at the waterline, barnacle-pale tops. A cluster 3.0 x 2.0.",
+   "slot": "prop_ground",
+   "size": [
+    2.89,
+    0.83
+   ],
+   "footprint": [
+    2.89,
+    1.96
+   ],
+   "layer": "ground"
+  },
+  "rock_shore_b": {
+   "attach": [
+    "water_edge"
+   ],
+   "in_water": true,
+   "cluster": [
+    "shore"
+   ],
+   "place": [
+    "shore",
+    "sea_edge"
+   ],
+   "origin": "bottom centre",
+   "variant_of": "rock_shore_a",
+   "note": "A single shore boulder with a skerry beside it.",
+   "slot": "prop_ground",
+   "size": [
+    1.78,
+    0.94
+   ],
+   "footprint": [
+    1.78,
+    1.21
+   ],
+   "layer": "ground"
+  },
+  "rock_shore_c": {
+   "attach": [
+    "water_edge"
+   ],
+   "in_water": true,
+   "cluster": [
+    "shore"
+   ],
+   "place": [
+    "shore",
+    "sea_edge"
+   ],
+   "origin": "bottom centre",
+   "variant_of": "rock_shore_a",
+   "note": "A long, low slab, about 3.0 along X, barely above the water.",
+   "slot": "prop_ground",
+   "size": [
+    3.3,
+    0.71
+   ],
+   "footprint": [
+    3.3,
+    1.33
+   ],
+   "layer": "ground"
+  },
+  "rock_tor_a": {
+   "attach": [
+    "yard",
+    "field"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "heath",
+    "path_edge",
+    "cliff_top"
+   ],
+   "variants": [
+    "rock_tor_a",
+    "rock_tor_b",
+    "rock_tor_c"
+   ],
+   "note": "A granite tor, about 4 x 3 and 1.8 high: rounded, jointed pale-grey blocks stacked one or two high, lichen on their tops, sunk into turf with a turf lip round the foot, and gorse and heather growing out of the cracks (quiet by default; colourway bloom puts both in flower, for a few patches). Breaks the heath and lines paths. Solid: block its footprint. Keep the tall ones off the camera side of a path.",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    4.26,
+    1.68
+   ],
+   "footprint": [
+    4.26,
+    3.06
+   ],
+   "layer": "ground"
+  },
+  "rock_tor_b": {
+   "attach": [
+    "yard",
+    "field"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "heath",
+    "path_edge",
+    "cliff_top"
+   ],
+   "variant_of": "rock_tor_a",
+   "note": "A long, low tor, about 5 x 2 and 1.0 high, a row of blocks with one on top.",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    5.32,
+    1.04
+   ],
+   "footprint": [
+    5.32,
+    1.82
+   ],
+   "layer": "ground"
+  },
+  "rock_tor_c": {
+   "attach": [
+    "yard",
+    "field"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "heath",
+    "path_edge",
+    "cliff_top"
+   ],
+   "variant_of": "rock_tor_a",
+   "note": "A tall stack, about 2.5 across and 2.5 high: three blocks piled on a broad base.",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    2.63,
+    2.36
+   ],
+   "footprint": [
+    2.63,
+    2.22
+   ],
+   "layer": "ground"
+  },
+  "rock_halfburied_a": {
+   "attach": [
+    "yard",
+    "field",
+    "street"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "tor_foot",
+    "path_edge",
+    "quay_end",
+    "heath"
+   ],
+   "variants": [
+    "rock_halfburied_a",
+    "rock_halfburied_b",
+    "rock_halfburied_c"
+   ],
+   "note": "Rock-to-turf transition, about 2.5 x 1.5 and 0.4 high: four granite boulders sunk to half their height, a turf lip over every edge, sea pinks, small flowers and grass in the gaps (quiet by default; colourway bloom for a few patches). Set where a tor meets grass, along path sides and at the quay wall's landward end, so rocks never look dropped on the ground. Low: walk round, not over.",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    2.94,
+    0.79
+   ],
+   "footprint": [
+    2.94,
+    1.74
+   ],
+   "layer": "ground"
+  },
+  "rock_halfburied_b": {
+   "attach": [
+    "yard",
+    "field",
+    "street"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "tor_foot",
+    "path_edge",
+    "quay_end",
+    "heath"
+   ],
+   "variant_of": "rock_halfburied_a",
+   "note": "A single flat slab almost flush with the turf, about 1.9 x 1.2 and 0.1 proud. Walkable over.",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    2.21,
+    0.59
+   ],
+   "footprint": [
+    2.21,
+    1.62
+   ],
+   "layer": "ground"
+  },
+  "rock_halfburied_c": {
+   "attach": [
+    "yard",
+    "field",
+    "street"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "tor_foot",
+    "path_edge",
+    "quay_end",
+    "heath"
+   ],
+   "variant_of": "rock_halfburied_a",
+   "note": "Clitter: a scatter of a dozen fist-to-knee stones sunk in turf, about 2.2 x 1.4.",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    2.68,
+    0.46
+   ],
+   "footprint": [
+    2.68,
+    1.92
+   ],
+   "layer": "ground"
+  },
+  "rock_reef_a": {
+   "attach": [
+    "water"
+   ],
+   "cluster": [
+    "shore"
+   ],
+   "place": [
+    "reef",
+    "offshore",
+    "sea"
+   ],
+   "variants": [
+    "rock_reef_a",
+    "rock_reef_b",
+    "rock_reef_c"
+   ],
+   "note": "The offshore reef, about 8 x 4: a long low ridge of dark wet granite rocks along X standing out of deep water, the highest 1.15 above the origin, with skerries and awash ledges beside it; a collar of brown weed at the waterline, a wet band above it, pale barnacled tops. Harbour frame: y 0 is ground level, the sea surface -0.30; the rocks go down to -2.2, so set it in deep water. With ship_wreck_reef_a: run it along the wreck's X and centre it about +7..8 along that X from the wreck's origin, so the ridge runs out ahead of the bow with the forefoot on its spine. Foam rings come from the water renderer. Not walkable.",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    8.01,
+    3.21
+   ],
+   "footprint": [
+    8.01,
+    3.6
+   ],
+   "layer": "ground"
+  },
+  "rock_reef_b": {
+   "attach": [
+    "water"
+   ],
+   "cluster": [
+    "shore"
+   ],
+   "place": [
+    "reef",
+    "offshore",
+    "sea"
+   ],
+   "variant_of": "rock_reef_a",
+   "note": "A smaller reef cluster, about 4 x 2.5, the highest rock 0.7 above the origin.",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    3.84,
+    2.77
+   ],
+   "footprint": [
+    3.84,
+    2.26
+   ],
+   "layer": "ground"
+  },
+  "rock_reef_c": {
+   "attach": [
+    "water"
+   ],
+   "cluster": [
+    "shore"
+   ],
+   "place": [
+    "reef",
+    "offshore",
+    "sea"
+   ],
+   "variant_of": "rock_reef_a",
+   "note": "A single sea stack, about 2 across, standing 2.5 out of the water, a skerry and a ledge at its foot.",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    2.15,
+    4.13
+   ],
+   "footprint": [
+    2.15,
+    1.86
+   ],
+   "layer": "ground"
+  },
+  "tuft_verge_heath_a": {
+   "attach": [
+    "yard",
+    "field",
+    "street"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "path_edge",
+    "verge",
+    "heath"
+   ],
+   "variants": [
+    "tuft_verge_heath_a",
+    "tuft_verge_heath_b",
+    "tuft_verge_heath_short_a",
+    "tuft_verge_heath_clump_a"
+   ],
+   "note": "Path-edge planting, a strip 2.5 along X, 0.8 deep and 0.4 high: low heather, gorse sprigs and tussock grass at the back (+Y), sea pinks and small yellow and white flowers at the front (-Y, the path side), so a path's edge is plants, not a line. Lay along path_foot_* on the turf either side (turn 180 for the far side). Quiet by default (rule 9); colourway bloom for a few patches. Walkable over.",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    2.53,
+    0.39
+   ],
+   "footprint": [
+    2.53,
+    0.88
+   ],
+   "layer": "ground"
+  },
+  "tuft_verge_heath_b": {
+   "attach": [
+    "yard",
+    "field",
+    "street"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "path_edge",
+    "verge",
+    "heath"
+   ],
+   "variant_of": "tuft_verge_heath_a",
+   "note": "A sparser strip, 2.5 long: half the plants, more grass.",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    2.51,
+    0.32
+   ],
+   "footprint": [
+    2.51,
+    0.83
+   ],
+   "layer": "ground"
+  },
+  "tuft_verge_heath_short_a": {
+   "attach": [
+    "yard",
+    "field",
+    "street"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "path_edge",
+    "verge",
+    "heath"
+   ],
+   "variant_of": "tuft_verge_heath_a",
+   "note": "A short strip, 1.25 long, for path_foot_short_a and to break a run.",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    1.34,
+    0.39
+   ],
+   "footprint": [
+    1.34,
+    0.78
+   ],
+   "layer": "ground"
+  },
+  "tuft_verge_heath_clump_a": {
+   "attach": [
+    "yard",
+    "field",
+    "street"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "path_edge",
+    "verge",
+    "heath"
+   ],
+   "variant_of": "tuft_verge_heath_a",
+   "note": "A round clump about 0.9 across for a path's inner bend (path_foot_bend_a) or a fork's crotch.",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    0.89,
+    0.36
+   ],
+   "footprint": [
+    0.89,
+    0.79
+   ],
+   "layer": "ground"
+  },
+  "tuft_squill_a": {
+   "attach": [
+    "street",
+    "yard",
+    "wall_base"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "heath",
+    "turf",
+    "path_edge",
+    "churchyard"
+   ],
+   "variants": [
+    "tuft_squill_a",
+    "tuft_squill_b"
+   ],
+   "note": "A loose patch of small blue-violet wildflowers (spring squill, wild thyme), about 1.5 across and 0.15 high, low in short turf: the heath's third colour between the gorse and the heather. Quiet by default (rule 9, woad); colourways bloom (blue) and thyme (purple) for patches. Walkable over.",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    1.3,
+    0.15
+   ],
+   "footprint": [
+    1.3,
+    1.45
+   ],
+   "layer": "ground"
+  },
+  "tuft_squill_b": {
+   "attach": [
+    "street",
+    "yard",
+    "wall_base"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "heath",
+    "turf",
+    "path_edge",
+    "churchyard"
+   ],
+   "variant_of": "tuft_squill_a",
+   "note": "A sparser patch: eight sprigs round two centres.",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    1.45,
+    0.15
+   ],
+   "footprint": [
+    1.45,
+    1.27
+   ],
+   "layer": "ground"
+  },
+  "heather_a": {
+   "attach": [
+    "yard",
+    "field",
+    "street"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "heath",
+    "coast"
+   ],
+   "variants": [
+    "heather_a",
+    "heather_b"
+   ],
+   "note": "A low mat of heather, dull brown-purple with sparse bloom flecks, about 2.0 across and 0.3 high: ground cover on the coastal heath. Colourway bloom (in flower, purple) for patches only. Walkable over.",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    2.06,
+    0.31
+   ],
+   "footprint": [
+    2.06,
+    2.02
+   ],
+   "layer": "ground"
+  },
+  "heather_drift_a": {
+   "attach": [
+    "yard",
+    "field",
+    "street"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "heath",
+    "rock_foot",
+    "bank"
+   ],
+   "variants": [
+    "heather_drift_a",
+    "heather_drift_b"
+   ],
+   "note": "A drift of heather in soft mounds, about 3 x 2.5 and 0.45 high, flowing between rocks and over low banks: bigger and softer than heather_a. Quiet by default (rule 9: the dull brown-purple heath mat); colourways pink (rose) and lilac (purple) in flower for patches, a group of 3-8 together at most about one placement in five; out (brown) out of flower. Walkable over.",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    3.29,
+    0.5
+   ],
+   "footprint": [
+    3.29,
+    2.67
+   ],
+   "layer": "ground"
+  },
+  "heather_drift_b": {
+   "attach": [
+    "yard",
+    "field",
+    "street"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "bank",
+    "terrace_edge"
+   ],
+   "variant_of": "heather_drift_a",
+   "note": "A strip of heather, about 3 long, draping over a 0.6 bank edge. Its origin is the top of the edge: level ground behind (+Y), the 0.6 face dropping in front (-Y) over 0.45.",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    3.32,
+    1.02
+   ],
+   "footprint": [
+    3.32,
+    2.0
+   ],
+   "layer": "ground"
+  },
+  "heather_b": {
+   "attach": [
+    "yard",
+    "field",
+    "street"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "heath",
+    "coast"
+   ],
+   "variant_of": "heather_a",
+   "note": "A smaller patch, about 1.3 across.",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    1.33,
+    0.2
+   ],
+   "footprint": [
+    1.33,
+    1.34
+   ],
+   "layer": "ground"
+  },
+  "gorse_a": {
+   "attach": [
+    "yard",
+    "field",
+    "street"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "heath",
+    "coast",
+    "path_edge"
+   ],
+   "variants": [
+    "gorse_a",
+    "gorse_b"
+   ],
+   "note": "Gorse in flower: dark spiny green dotted with yellow, knee to waist high. Clumps of it on the coastal heath and along paths.",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    1.81,
+    1.06
+   ],
+   "footprint": [
+    1.81,
+    1.54
+   ],
+   "layer": "ground"
+  },
+  "gorse_drift_a": {
+   "attach": [
+    "yard",
+    "field"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "heath",
+    "rock_foot",
+    "path_edge"
+   ],
+   "variants": [
+    "gorse_drift_a",
+    "gorse_drift_b"
+   ],
+   "note": "A drift of gorse, about 3 x 2 and 1.1 high: several bushes grown into one mound, dark spiny green under clusters of flowers. Quiet by default (rule 9: dull olive flowers); colourway bloom (gold, step 3) is the heath's main mass of colour, for patches round rocks and along paths, a few per view; out (no flowers) for other seasons and islands. Blocks walking.",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    2.89,
+    1.06
+   ],
+   "footprint": [
+    2.89,
+    2.0
+   ],
+   "layer": "ground"
+  },
+  "gorse_drift_b": {
+   "attach": [
+    "yard",
+    "field"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "heath",
+    "rock_foot",
+    "path_edge"
+   ],
+   "variant_of": "gorse_drift_a",
+   "note": "A long, low drift, about 4 x 1.2 and 0.7 high, curved to hug a rock's foot (the rock on its concave, +Y side).",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    3.87,
+    0.72
+   ],
+   "footprint": [
+    3.87,
+    1.16
+   ],
+   "layer": "ground"
+  },
+  "gorse_b": {
+   "attach": [
+    "yard",
+    "field",
+    "street"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "heath",
+    "coast",
+    "path_edge"
+   ],
+   "variant_of": "gorse_a",
+   "note": "A smaller, younger gorse with fewer flowers.",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    1.25,
+    0.76
+   ],
+   "footprint": [
+    1.25,
+    1.12
+   ],
+   "layer": "ground"
+  },
+  "tree_pine_scots_tall_a": {
+   "attach": [
+    "yard",
+    "field"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "skyline",
+    "heath",
+    "coast",
+    "wood_edge"
+   ],
+   "variants": [
+    "tree_pine_scots_tall_a",
+    "tree_pine_scots_tall_b",
+    "tree_pine_scots_tall_c"
+   ],
+   "note": "The tall Scots pine that sets the island's scale, about 5 across and 10 high (twice a chapel ridge): a bare trunk, grey-brown at the foot and red-brown above, with one kink, branching only in its top third into flat, tiered cloud-like pads. Alone or in pairs on the skyline and the island's edges: 10 tall hides about 16 units of ground behind it, so keep it off the camera side of paths. Built to docs/design/trees.md (interim rules): the pads are flat masses on their own materials (pine.507, lit tops grass.508) for the leaf-card step to replace. Crown masses (centre x, y, z in Blender frame; radius): (-1.25, 1.2, 7.18) r 0.97; (-1.71, 1.54, 7.08) r 0.8; (-1.5, 0.81, 7.07) r 0.82; (-0.72, 1.37, 7.1) r 0.8; (1.2, -1.2, 8.03) r 0.94; (0.85, -0.92, 7.91) r 0.75; (0.99, -1.59, 7.95) r 0.7; (1.76, -1.0, 7.94) r 0.8; (-0.15, 0.25, 9.28) r 0.86; (-0.61, 0.36, 9.2) r 0.69; (-0.07, -0.22, 9.15) r 0.67; (0.25, 0.53, 9.14) r 0.64; (0.7, 1.45, 6.43) r 0.52; (0.46, 1.54, 6.35) r 0.42; (0.56, 1.22, 6.29) r 0.42.",
+   "sway": {
+    "kind": "lean",
+    "pivot": [
+     0,
+     5.8,
+     0
+    ],
+    "amp": 2,
+    "freq": 0.18,
+    "box": [
+     -4,
+     5.8,
+     -4,
+     4,
+     12,
+     4
+    ]
+   },
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    5.29,
+    9.54
+   ],
+   "footprint": [
+    5.29,
+    4.88
+   ],
+   "fade_box": [
+    -4,
+    5.8,
+    -4,
+    4,
+    12,
+    4
+   ],
+   "layer": "whole"
+  },
+  "tree_pine_scots_tall_b": {
+   "attach": [
+    "yard",
+    "field"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "wood",
+    "heath",
+    "wood_edge"
+   ],
+   "variant_of": "tree_pine_scots_tall_a",
+   "note": "A younger Scots pine, about 6.5 high, its rounder crown lower on the trunk: the NW wood's mass. Built to docs/design/trees.md (interim rules): the pads are flat masses on their own materials (pine.507, lit tops grass.508) for the leaf-card step to replace. Crown masses (centre x, y, z in Blender frame; radius): (-0.85, 0.55, 3.68) r 0.83; (-1.33, 0.68, 3.58) r 0.66; (-0.84, 0.14, 3.59) r 0.71; (-0.43, 0.65, 3.57) r 0.69; (0.9, -0.45, 4.28) r 0.79; (0.48, -0.25, 4.18) r 0.61; (0.82, -0.85, 4.19) r 0.68; (1.32, -0.32, 4.17) r 0.63; (0.0, 0.2, 5.78) r 0.83; (-0.37, 0.39, 5.66) r 0.65; (0.1, -0.25, 5.64) r 0.7; (0.35, 0.48, 5.65) r 0.61; (0.3, -1.1, 3.08) r 0.58; (0.06, -0.93, 3.0) r 0.49; (0.36, -1.41, 2.97) r 0.45.",
+   "sway": {
+    "kind": "lean",
+    "pivot": [
+     0,
+     2.6,
+     0
+    ],
+    "amp": 1,
+    "freq": 0.22,
+    "box": [
+     -4,
+     2.6,
+     -4,
+     4,
+     12,
+     4
+    ]
+   },
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    3.98,
+    6.13
+   ],
+   "footprint": [
+    3.98,
+    3.35
+   ],
+   "fade_box": [
+    -4,
+    2.6,
+    -4,
+    4,
+    12,
+    4
+   ],
+   "layer": "whole"
+  },
+  "tree_pine_scots_tall_c": {
+   "attach": [
+    "yard",
+    "field"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "skyline",
+    "heath",
+    "coast",
+    "wood_edge"
+   ],
+   "variant_of": "tree_pine_scots_tall_a",
+   "note": "A pair of Scots pines from one spot, leaning apart (about 9 and 7 high), for the skyline. Built to docs/design/trees.md (interim rules): the pads are flat masses on their own materials (pine.507, lit tops grass.508) for the leaf-card step to replace. Crown masses (centre x, y, z in Blender frame; radius): (-2.22, 1.08, 6.47) r 0.88; (-2.52, 1.48, 6.37) r 0.71; (-2.24, 0.63, 6.34) r 0.73; (-1.76, 1.25, 6.33) r 0.69; (-0.07, -1.08, 7.24) r 0.84; (-0.48, -0.91, 7.15) r 0.67; (-0.25, -1.52, 7.13) r 0.66; (0.25, -0.82, 7.11) r 0.73; (-1.36, 0.23, 8.36) r 0.78; (-1.77, 0.37, 8.26) r 0.66; (-1.45, -0.18, 8.26) r 0.67; (-0.89, 0.24, 8.24) r 0.59; (0.16, 0.55, 4.58) r 0.83; (-0.26, 0.8, 4.48) r 0.65; (0.0, 0.11, 4.47) r 0.7; (0.57, 0.67, 4.47) r 0.66; (2.07, -0.45, 5.33) r 0.79; (1.79, -0.07, 5.2) r 0.61; (2.03, -0.82, 5.22) r 0.61; (2.43, -0.18, 5.25) r 0.64; (1.29, 0.2, 7.21) r 0.83; (0.94, 0.44, 7.07) r 0.69; (1.24, -0.23, 7.1) r 0.65; (1.76, 0.23, 7.09) r 0.62.",
+   "sway": {
+    "kind": "lean",
+    "pivot": [
+     0,
+     3.8,
+     0
+    ],
+    "amp": 2,
+    "freq": 0.2,
+    "box": [
+     -5,
+     3.8,
+     -4,
+     5,
+     12,
+     4
+    ]
+   },
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    6.33,
+    8.65
+   ],
+   "footprint": [
+    6.33,
+    4.48
+   ],
+   "fade_box": [
+    -5,
+    3.8,
+    -4,
+    5,
+    12,
+    4
+   ],
+   "layer": "whole"
+  },
+  "heap_stooks_a": {
+   "attach": [
+    "field",
+    "yard"
+   ],
+   "cluster": [
+    "field"
+   ],
+   "place": [
+    "field_autumn"
+   ],
+   "season": "autumn",
+   "note": "A stook of eight sheaves: scatter in rows on autumn stubble (gen/fields.ts).",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "size": [
+    0.77,
+    0.95
+   ],
+   "footprint": [
+    0.77,
+    0.52
+   ],
+   "layer": "ground"
+  },
+  "bush_round_a_autumn": {
+   "attach": [
+    "street",
+    "yard",
+    "wall_base"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "season": "autumn",
+   "variant_of": "bush_round_a",
+   "size": [
+    1.65,
+    1.13
+   ],
+   "footprint": [
+    1.65,
+    1.45
+   ],
+   "layer": "ground"
+  },
+  "bush_round_a_winter": {
+   "attach": [
+    "street",
+    "yard",
+    "wall_base"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "season": "winter",
+   "variant_of": "bush_round_a",
+   "size": [
+    1.46,
+    0.94
+   ],
+   "footprint": [
+    1.46,
+    0.87
+   ],
+   "layer": "ground"
+  },
+  "bush_round_a_spring": {
+   "attach": [
+    "street",
+    "yard",
+    "wall_base"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "season": "spring",
+   "variant_of": "bush_round_a",
+   "size": [
+    1.65,
+    1.13
+   ],
+   "footprint": [
+    1.65,
+    1.45
+   ],
+   "layer": "ground"
+  },
+  "bush_hedge_a_autumn": {
+   "attach": [
+    "street",
+    "yard",
+    "wall_base"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "note": "A clipped clump 2.4 long along X.",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "season": "autumn",
+   "variant_of": "bush_hedge_a",
+   "size": [
+    2.46,
+    1.18
+   ],
+   "footprint": [
+    2.46,
+    1.1
+   ],
+   "layer": "ground"
+  },
+  "bush_hedge_a_winter": {
+   "attach": [
+    "street",
+    "yard",
+    "wall_base"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "note": "A clipped clump 2.4 long along X.",
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "season": "winter",
+   "variant_of": "bush_hedge_a",
+   "size": [
+    2.3,
+    1.02
+   ],
+   "footprint": [
+    2.3,
+    0.97
+   ],
+   "layer": "ground"
+  },
+  "tuft_grass_a_autumn": {
+   "attach": [
+    "street",
+    "yard",
+    "wall_base"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "season": "autumn",
+   "variant_of": "tuft_grass_a",
+   "size": [
+    0.42,
+    0.44
+   ],
+   "footprint": [
+    0.42,
+    0.48
+   ],
+   "layer": "ground"
+  },
+  "tuft_grass_a_winter": {
+   "attach": [
+    "street",
+    "yard",
+    "wall_base"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "season": "winter",
+   "variant_of": "tuft_grass_a",
+   "size": [
+    0.54,
+    0.24
+   ],
+   "footprint": [
+    0.54,
+    0.6
+   ],
+   "layer": "ground"
+  }
+ },
+ "family": "vegetation"
+}

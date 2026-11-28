@@ -1,0 +1,212 @@
+# ground: notes for placing them
+
+Surfaces, kerbs, edges, a terrace edge, steps and doorstep aprons. Every piece's numbers are in `export/kit.json` (`slot`, `size`, `surface`, `walkable`, `open`, plus `legs`/`outward` on corners, `rise` on terrace edges, `risers`/`riser`/`going` on steps, `fits` on aprons).
+
+The `ground-street` scene in `families/ground/scenes.ts` places everything, worked by hand. The scenes set `groundY: -0.08`, so the procedural ground shows only as the lawn round the tiles.
+
+## Tiles
+
+| Pieces | Surface |
+|---|---|
+| `cobble_tile_a/b/c` | `cobble` |
+| `path_tile_a/b/c` | `path` |
+| `ground_flag_tile_a` | `flag` |
+| `path_track_a/b` | `path`: a farm track with wheel ruts along X. Lay tiles in a row along X |
+| `ground_cobble_path_a/b` | transition: cobble on its −Z half, path on its +Z half; the boundary is at local z = −0.10 |
+
+- **Size:** 2.5 × 2.5, top face at y = 0, 0.06 thick.
+- **Origin:** the centre of the top face. Place tiles on the 2.5 grid.
+- **Don't rotate tiles.** Their drawings are 80 texels, one per tile, and repeat seamlessly only edge to edge at rotation 0. The transition tile is the exception: turn it so its cobble half faces the road.
+- **Variants** `_b` and `_c` have the same border as `_a`, so any variant meets any other. Mix them in, with `_a` the most common.
+- **Edges onto grass:** where tiles stop at grass, drop the procedural ground (`groundY: -0.08`). The tile's 6 cm edge then reads as a lip, and an edge piece breaks it up.
+
+**Puddle:** `path_puddle_a` is a decal, 1.3 across, that lies 4–7 mm over a path, track or yard tile. Turn it freely.
+
+## Edges
+
+Edges run along X, 2.5 long (some have a 1.25 short version).
+
+- **Origin:** the middle of the tile edge they sit on, at ground. The surface they border is on their **+Z** side; −Z is "outside".
+- **Placing them:** put the piece on the edge line and turn it so +Z points into the surface (into the road for a kerb, onto the terrace for a retaining edge).
+
+| Piece | Use |
+|---|---|
+| `kerb_a/b`, `kerb_short_a` | Dressed kerb stones straddling the edge, tops 4.5–6 cm |
+| `kerb_corner_a` | One square corner stone, for either turn |
+| `edge_cobble_grass_a/b/c/d` | Setts meeting the lawn on a wandering line: each follows its own profile up to 0.3 either side of the tile line, back to it at both ends. Setts run out onto the lawn in places (with a stray sett or two), turf laps over the tile in others. Mirror with scale x −1 |
+| `edge_cobble_grass_earth_a` | The same with a strip of bare earth 0.3–0.6 wide between setts and grass, thinning out at both ends |
+| `edge_path_grass_a/b/c/d` | A path's edge on the same four wandering profiles |
+| `edge_path_grass_corner_out_a`, `edge_path_grass_corner_in_a`, `edge_cobble_grass_corner_out_a`, `edge_cobble_grass_corner_in_a` | Corners for the grass edges. **Outer:** only one of the four cells round the point is road. **Inner:** only one is lawn, for example where two lanes meet. The turns differ, so each has its own piece |
+| `edge_cobble_path_a/b`, `edge_cobble_path_short_a` | Seam where a lane meets a square side-on without the transition tile: flush setts along the edge, strays onto the path. Cobbles on −Z, path on +Z |
+| `edge_verge_a/b/c`, `edge_verge_short_a`, `edge_verge_corner_a` | Turf over any paving edge: lobes reach up to 0.7 onto the paving, and the strip slopes under the lawn shader about 0.3 out. Use it where paving meets lawn, to break the straight line |
+| `edge_retain_a`, `edge_retain_short_a` | The rubble face of a terrace 0.45 up (three risers), coping 2 cm over the terrace tiles |
+| `edge_retain_corner_a` | Its corner block, for either turn |
+
+**Corners:** the origin is the corner of the two edge lines, with outward faces +X and −Z, as in `families/lines/README.md`.
+- One piece serves both turns. Its metadata has `turns: ['out', 'in']` and `legs` for each.
+- `out`: the surface is inside the turn; the legs leave along −X and +Z.
+- `in`: the outside is inside the turn (for example where a side street opens off a road); the legs leave along +X and −Z.
+- Until 0.6.0 these were separate `_corner_out_a` / `_corner_in_a` copies.
+
+**Terraces:** place the terrace's tiles at y = 0.45. Put `edge_retain_a` along every edge that drops to the ground.
+
+**Picking corners from a cell map:** at each grid point, look at the four cells round it.
+- **One road cell:** place the outer corner. Turn it so the surface quadrant (local −X, +Z) points at that cell. For the road cell's quadrant (x, z) relative to the point, the turn is (−1,+1) 0°, (+1,+1) 90°, (+1,−1) 180°, (−1,−1) −90°.
+- **One lawn cell:** place the inner corner. Turn it so the lawn quadrant (local +X, −Z) points at that cell. For the lawn cell's quadrant, the turn is (+1,−1) 0°, (−1,−1) 90°, (−1,+1) 180°, (+1,+1) −90°.
+
+`lanes()` in `families/ground/scenes.ts` does exactly this; see the `lanes` scene.
+
+**Gatehouse floor:** `ground_passage_cobble_a` and `ground_passage_path_a` take `gate_townwall_a`'s origin and turn. They're 6 mm proud, so lane tiles can run under them.
+
+## Lane tiles
+
+Lane tiles run along their local X; lay them turned along the lane, and give ends and junctions a plain tile of the same surface.
+- **Cart ruts:** `path_track_a/b`.
+- **Earth with a run of setts and a drain line:** `path_lane_setts_a/b` (b has a grate).
+- **Flags with dressed edges:** `path_lane_flags_a`.
+
+The `lane-districts` scene shows them side by side.
+
+## Wear
+
+Decals lie a few mm over any tile, built from overlapping lobes with tops a millimetre apart so they never z-fight. Turn them freely.
+- `ground_wear_dirt_a/b`: worn earth at doors and gateways.
+- `ground_wear_smooth_a`: one 2.5 length of a wheel rut or door path along X: whole setts of the cobble drawing a step lighter (setts step 3, joints step 2), most near the axis. Ends join; lay it on a cell centre with no turn so its setts sit over the tile's. Only in tracks of four or more.
+- `ground_joint_grass_a/b`: grass in the joints, a row along X at a wall's foot.
+- `ground_mud_a`, `ground_straw_a`.
+- `path_puddle_a/b/c`.
+
+Keep wear in big soft masses with most cells left plain: worn earth beyond doors and at gateways, wheel ruts in tracks of four or more lengths, the odd puddle, joint grass where paving meets a wall with no door near.
+
+`ground_gutter_a` and `ground_drain_a` are in the kit. A gutter down a street's centre line reads as a road marking head-on, so if a street has one, run it along a kerb.
+
+## Terrain
+
+- **Rises:** `ground_rise_top_a` (turf top at 0.60) and `ground_slope_a/b`/`_short_a`. Use the edge frame: the rise on +Z, the slope running 1.25 down onto the lower side. `ground_slope_corner_out_a` is a stepped cone; `_corner_in_a` dresses the valley.
+- **Low cliffs:** `edge_cliff_a/b`/`_short_a` (1.20, rock in an earth face, a turf lip), with `ground_rise_top_h12_a` on top and `edge_cliff_corner_out_a`/`_in_a`.
+- **Features:** `ground_outcrop_a/b/c` and `ground_waystone_a`.
+- **`path_holloway_a/b`:** a lane sunk between banks 0.9 high, along X.
+- **`path_ford_a`:** a road along X dipping through a stream 2.5 wide; give the stream its water region.
+
+## Squares
+
+Square paving: a centre piece, a border band and banded setts. The `squares` scene lays it on a 4 × 4 and a 6 × 6 square.
+- **`ground_square_centre_large_a`:** 10 × 10 (4 × 4 cells), origin at its centre (a grid point). A flagged disc of radius 3.0 in a dressed ring, then radial setts to a dressed border. It fits a fountain up to about 5.6 across. For squares at least 4 × 4 cells.
+- **`ground_square_centre_a`:** 5 × 5 (2 × 2 cells), with a disc of radius 2.0. For smaller squares.
+- **Centre point:** both have a `square_centre` decoration point at the origin. That's where a fountain or well goes.
+- **`ground_square_border_a` and `ground_square_border_corner_a`:** a band of flagstones 0.6 wide just inside the square's edge, with corners by the one-in-four rule. Run it round every square.
+- **`ground_square_setts_a/b`:** banded setts for the other cells. Turn each tile so its bands run parallel to the nearest side of the square. b has a drain grate.
+
+## Two levels (1.20)
+
+For a raised block, place the upper level's tiles at y = 1.20, eight 0.15 risers up. Lay it from a cell map exactly as with lanes. `terrace()` in `families/ground/scenes.ts` and the `terrace` scene show it.
+- **Edges:** `edge_retain_h12_a/b/c` and `_short_a` go on every upper-cell side that drops. Use the edge frame: the upper level on +Z.
+  - a: rubble with a dressed base and coping;
+  - b: a drain spout;
+  - c: moss.
+- **Corners:** pick them by the one-in-four rule.
+  - `edge_retain_h12_corner_out_a`: a dressed pier, for one upper cell of the four.
+  - `edge_retain_h12_corner_in_a`: fills the notch, for one lower cell of the four.
+- **`step_flight8_in_a`:** 8 risers cut into the upper level. It replaces an edge span, and the upper cell behind it gets no tile.
+- **`step_flight8_along_l/_r`:** 8 risers along the wall face, on the lower side.
+- **`path_ramp_cobble_a`:** a cart ramp. It replaces an edge span and climbs into the upper level over three cells, which get no tiles. Its cheeks retain its sides, so those cells' side edges are left out.
+- **On the coping:** `edge_retain_planter_a` and `edge_retain_parapet_a`, at the edge's origin.
+
+## Steps
+
+- **`step_stone_a/b`:** one 0.15 riser, 0.35 deep, standing out on −Z from its origin, which is the edge of the upper level, at ground.
+- **`step_flight3_a`:** three 0.15 risers with 0.30 treads, 2.2 wide between stepped cheek walls.
+  - It replaces one `edge_retain_a` span at the same origin and turn.
+  - It stands 0.94 out from the terrace edge on −Z.
+
+## Doorstep aprons
+
+- **Pieces:** `apron_flag_l/m/r` (flagstones, 2 cm proud) and `apron_path_l/m/r` (worn earth, 1 cm proud).
+- **Placing them:** each apron has its **door slice's origin**, so place `apron_*_l` exactly where `door_slice_l` is, at the same turn, and the same for `_m` and `_r`.
+- **What they cover:** they start 0.28 out from the wall face, under the house's step (0.30 out, 0.15 high), and reach 1.30 out in the middle. The left and right pieces step back away from the door, so the apron fans out.
+- **Sizes:**
+  - a 2-slice door (1.43 wide) takes `l` + `r`;
+  - each `door_slice_m` takes an `m`.
+- **`beside_door`:** each side apron has a `beside_door` point on its outer flags, for a barrel or a boot scraper.
+
+## Farm plots
+
+A field is a block of 2.5 cells. For each cell:
+1. A furrow tile, `field_furrow_a` (or `_b`, with weeds and stones). It has five ridges along its local X, on a 0.5 pitch, with tops at 0.10. Rows continue tile to tile, so give a whole field one turn: rows along the field's long side.
+2. Optionally a crop, with the tile's origin and turn: `crop_<crop>_<stage>`.
+   - Crops are `cabbage`, `wheat` and `vine`; stages are 1 (young), 2 (growing) and 3 (ripe).
+   - Use one stage per field, or per crop row of cells.
+   - Vines stand in two rows on stakes 1.25 apart, which line up tile to tile.
+   - Metadata gives `crop`, `stage`, `stages`, `walkable` (vines aren't) and `blocks_sight` (ripe wheat).
+3. **Edges:** on every cell edge that meets anything but another field cell, `field_edge_a/b` (or `_short_a`). It's a turf margin that covers the row ends and slopes into the lawn. Use the edge frame: the field is on +Z. Put `field_edge_corner_a` on every point where the field's outline turns. It closes both turns:
+   - **Outer** (one field cell of the four round the point): turn it by the field quadrant with the outer-corner table under Edges.
+   - **Inner** (one lawn cell of the four, as in an L-shaped field): turn it by the lawn quadrant with the inner-corner table.
+   `fieldMap()` in `families/ground/scenes.ts` fills any field shape this way; the `farm` scene has an L.
+4. **Fence, wall or hedge** (optional): run `lineRun('fence_rail' | 'lowwall' | 'hedge', perimeter, { closed: true, gates })` on the same perimeter, clockwise as seen from above. The line's body stands on the margin. The margin's `fits_lines` lists the lines it takes.
+
+Garden beds for cottage yards are free-standing, 2.5 × 1.25, with their origin at the bed's centre:
+- `field_bed_a`: cabbages, herbs and flowers;
+- `field_bed_b`: leeks and young cabbages;
+- `field_bed_c`: seedlings.
+Two fit in a cell.
+
+The `farm` scene shows a fenced wheat field, a walled cabbage plot, an open vineyard, beds and a bare plot.
+
+## Water's edge, crossings, docks
+
+Water is the renderer's region: surface at y = −0.30, bed at −0.60, fogged below about −0.45. These pieces are built to those heights.
+
+- **Banks:** `edge_bank_a/b/c`, `edge_bank_short_a`.
+  - Use the edge frame, but here the **water** is on +Z and the lawn on −Z.
+  - A turf lip runs from under the lawn shader (−0.08) to the edge line, then an earth face drops to the bed, so the waterline lands on the face. The bank edge draws the shoreline.
+  - b has reeds, c has tufts on the lip.
+- **Bank corners:** `edge_bank_corner_out_a` and `edge_bank_corner_in_a`.
+  - **Outer:** the water turns a convex corner, as at a pond's corners. The two banks' faces already meet in a valley, so this piece only dresses it.
+  - **Inner:** a spit of lawn into the water. A stepped cone of earth fills the notch.
+  - Turns are as for the grass-edge corners, with water in place of road.
+- **Stone banks:** `edge_bank_stone_a`, `_short_a` and `edge_bank_stone_corner_a` (either turn). A plumb rubble revetment with coping, for town channels. You can walk along its top.
+- **Stepping stones:** `path_stepstones_a/b`, across one 2.5 water cell along X, tops at −0.05. Origin: the cell's centre.
+- **Bridges:** both cross, along X, a channel 2.5 wide (banks at x = ±1.25), and reach x = ±2.5 onto the banks. Origin: the bridge's centre at ground.
+  - `bridge_timber_a`: deck at 0.25 with ramps, piles to the bed, handrails.
+  - `bridge_stone_a`: a humpback with an arch 2.0 wide and the deck at 0.45.
+- **Docks:**
+  - `dock_span_a/b`: 2.5 along +X out over the water, deck 1.8 wide at 0.20. The first span starts on the bank line; the piles are at each span's start.
+  - `dock_end_a` closes the run with bollards and a ladder.
+  - `dock_post_a` is a free mooring pile.
+
+- **Road bridge** for a river two cells wide (5.0): `bridge_road_mid_a` and `bridge_road_side_a`, 2.5-wide modules laid one per street row.
+  - Two arches on a central pier, the deck humped to 0.40, landing at x = ±3.75.
+  - The side modules carry the parapet, the arch faces and a cutwater on their outer side (−Z). Turn the far one 180°.
+
+- **Covered bridge:** `bridge_covered_a`, a covered timber bridge for a lane over the 5.0 river: deck at 0.30, framed sides, a tile roof.
+- **Weir:** `edge_weir_a`, across the 5.0 river (along X, flow to +Z): a dressed crest with foam spilling over it.
+- **Quay:**
+  - `edge_quay_a/b`, `_short_a` and `edge_quay_corner_a`: a dressed quay wall for a town riverside, using the bank frame (water on +Z). b has a bollard, an iron ring and a ladder.
+  - `step_quay_a` replaces a quay span with four steps down to the water.
+- **Mill race:** `edge_millrace_a`, a timber-lined channel 5.0 along X, 1.2 wide inside, bank tops at 0.10, with a sluice at −X.
+  - Give it its own water region, x ±2.5 and z ±0.6 round its origin.
+  - Its `water_edge` point (x +0.8, on the water surface, with a `flow` along +X) is where a waterwheel goes, axle 1.0 above.
+
+**Raised water:** a water region may give its own surface height `y` (fountain basins, troughs). Only regions below the lawn (the default −0.30) cut holes in the ground.
+
+The `water` scene shows streams, a pond, and a river with the road bridge. It's drawn with the water region, the ground cut round it.
+
+## Materials
+
+| Material | Drawing |
+|---|---|
+| `stone.201`/`.202`/`.203` | cobbles a/b/c: setts in ragged courses, step 2 body (75%+), one-texel joints at step 1 (19%), a few whole setts at step 3 in small groups clear of the border (b and c move them) |
+| `stone.204` | flagstones |
+| `dirt.201`/`.202`/`.203` | path a/b/c |
+| `grass.201` | tufts |
+| `grass.202` | verge turf, matched to the lawn shader |
+| `dirt.204` | tilled soil (80 px, one per field tile) |
+| `gold.201` | ripe wheat |
+| `stone.205` | banded square setts (80 px per tile) |
+| `stone.206`, `stone.207` | radial setts for the 5.0 and 10.0 centre pieces |
+
+- All in `textures/ground/`. The tile drawings are 80 px and repeat every 2.5 (the build sets their UV repeat to 2.5).
+- Other materials:
+  - `stone.001`: shared ashlar (kerbs, steps, coping);
+  - `stone`: rubble (retaining faces);
+  - `stone.209`: loose stones, flat.

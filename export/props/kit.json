@@ -1,0 +1,8647 @@
+{
+ "pieces": {
+  "barrel_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "barrel",
+   "state": "closed",
+   "attach": [
+    "wall_base",
+    "beside_door",
+    "street",
+    "yard"
+   ],
+   "cluster": [
+    "cellar",
+    "yard",
+    "market"
+   ],
+   "states": [
+    "barrel_a",
+    "barrel_open_a",
+    "barrel_apples_a",
+    "barrel_small_a",
+    "barrel_lying_a",
+    "barrel_broken_a"
+   ],
+   "top": 0.8,
+   "size": [
+    0.61,
+    0.84
+   ],
+   "footprint": [
+    0.61,
+    0.61
+   ],
+   "layer": "ground"
+  },
+  "barrel_open_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "barrel",
+   "state": "open",
+   "attach": [
+    "wall_base",
+    "beside_door",
+    "street",
+    "yard"
+   ],
+   "cluster": [
+    "cellar",
+    "yard",
+    "market"
+   ],
+   "variant_of": "barrel_a",
+   "size": [
+    0.66,
+    0.84
+   ],
+   "footprint": [
+    0.66,
+    0.66
+   ],
+   "layer": "ground"
+  },
+  "barrel_apples_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "barrel",
+   "state": "apples",
+   "attach": [
+    "wall_base",
+    "beside_door",
+    "street",
+    "yard"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "variant_of": "barrel_a",
+   "size": [
+    0.66,
+    0.84
+   ],
+   "footprint": [
+    0.66,
+    0.66
+   ],
+   "layer": "ground"
+  },
+  "barrel_small_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "barrel",
+   "state": "small",
+   "attach": [
+    "wall_base",
+    "beside_door",
+    "street",
+    "yard"
+   ],
+   "cluster": [
+    "cellar",
+    "yard",
+    "market"
+   ],
+   "variant_of": "barrel_a",
+   "top": 0.53,
+   "stack": {
+    "on": [
+     "crate_a",
+     "crate_long_a",
+     "barrel_a",
+     "table_a",
+     "chest_a"
+    ]
+   },
+   "size": [
+    0.4,
+    0.55
+   ],
+   "footprint": [
+    0.4,
+    0.4
+   ],
+   "layer": "ground"
+  },
+  "barrel_lying_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "barrel",
+   "state": "lying",
+   "attach": [
+    "wall_base",
+    "yard"
+   ],
+   "cluster": [
+    "cellar",
+    "yard",
+    "market"
+   ],
+   "variant_of": "barrel_a",
+   "note": "Lies along X on two chocks.",
+   "size": [
+    0.84,
+    0.61
+   ],
+   "footprint": [
+    0.84,
+    0.76
+   ],
+   "layer": "ground"
+  },
+  "barrel_broken_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "barrel",
+   "state": "broken",
+   "attach": [
+    "yard",
+    "wall_base"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "variant_of": "barrel_a",
+   "note": "Two loose staves lie beside it.",
+   "size": [
+    1.25,
+    0.84
+   ],
+   "footprint": [
+    1.25,
+    1.22
+   ],
+   "layer": "ground"
+  },
+  "crate_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "crate",
+   "state": "closed",
+   "attach": [
+    "wall_base",
+    "beside_door",
+    "street",
+    "yard"
+   ],
+   "cluster": [
+    "cellar",
+    "yard",
+    "market"
+   ],
+   "states": [
+    "crate_a",
+    "crate_small_a",
+    "crate_long_a",
+    "crate_open_a",
+    "crate_apples_a",
+    "crate_shallow_a",
+    "crate_shallow_apples_a",
+    "crate_shallow_cabbages_a"
+   ],
+   "top": 0.595,
+   "stack": {
+    "on": [
+     "crate_a",
+     "crate_long_a"
+    ]
+   },
+   "size": [
+    0.74,
+    0.6
+   ],
+   "footprint": [
+    0.74,
+    0.74
+   ],
+   "layer": "ground"
+  },
+  "crate_small_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "crate",
+   "state": "small",
+   "attach": [
+    "wall_base",
+    "beside_door",
+    "street",
+    "yard"
+   ],
+   "cluster": [
+    "cellar",
+    "yard",
+    "market"
+   ],
+   "variant_of": "crate_a",
+   "top": 0.415,
+   "stack": {
+    "on": [
+     "crate_a",
+     "crate_long_a",
+     "barrel_a",
+     "crate_small_a"
+    ]
+   },
+   "size": [
+    0.56,
+    0.42
+   ],
+   "footprint": [
+    0.56,
+    0.56
+   ],
+   "layer": "ground"
+  },
+  "crate_long_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "crate",
+   "state": "long",
+   "attach": [
+    "wall_base",
+    "beside_door",
+    "street",
+    "yard"
+   ],
+   "cluster": [
+    "cellar",
+    "yard",
+    "market"
+   ],
+   "variant_of": "crate_a",
+   "top": 0.445,
+   "stack": {
+    "on": [
+     "crate_long_a"
+    ]
+   },
+   "size": [
+    1.1,
+    0.45
+   ],
+   "footprint": [
+    1.1,
+    0.62
+   ],
+   "layer": "ground"
+  },
+  "crate_open_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "crate",
+   "state": "open",
+   "attach": [
+    "wall_base",
+    "beside_door",
+    "street",
+    "yard"
+   ],
+   "cluster": [
+    "cellar",
+    "yard",
+    "market"
+   ],
+   "variant_of": "crate_a",
+   "stack": {
+    "on": [
+     "crate_a",
+     "crate_long_a"
+    ]
+   },
+   "size": [
+    0.74,
+    0.6
+   ],
+   "footprint": [
+    0.74,
+    0.74
+   ],
+   "layer": "ground"
+  },
+  "crate_apples_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "crate",
+   "state": "apples",
+   "attach": [
+    "wall_base",
+    "beside_door",
+    "street",
+    "yard"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "variant_of": "crate_a",
+   "stack": {
+    "on": [
+     "crate_a",
+     "crate_long_a"
+    ]
+   },
+   "size": [
+    0.74,
+    0.61
+   ],
+   "footprint": [
+    0.74,
+    0.74
+   ],
+   "layer": "ground"
+  },
+  "crate_shallow_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "crate",
+   "state": "shallow",
+   "attach": [
+    "wall_base",
+    "beside_door",
+    "street",
+    "yard"
+   ],
+   "cluster": [
+    "cellar",
+    "yard",
+    "market"
+   ],
+   "variant_of": "crate_a",
+   "stack": {
+    "on": [
+     "crate_a",
+     "crate_long_a",
+     "barrel_a",
+     "table_a",
+     "chest_a",
+     "crate_small_a",
+     "crate_shallow_a"
+    ]
+   },
+   "top": 0.255,
+   "size": [
+    0.82,
+    0.26
+   ],
+   "footprint": [
+    0.82,
+    0.54
+   ],
+   "layer": "ground"
+  },
+  "crate_shallow_apples_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "crate",
+   "state": "shallow apples",
+   "attach": [
+    "wall_base",
+    "beside_door",
+    "street",
+    "yard",
+    "stall"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "variant_of": "crate_a",
+   "stack": {
+    "on": [
+     "crate_a",
+     "crate_long_a",
+     "barrel_a",
+     "table_a",
+     "chest_a",
+     "crate_shallow_a"
+    ]
+   },
+   "size": [
+    0.82,
+    0.3
+   ],
+   "footprint": [
+    0.82,
+    0.54
+   ],
+   "layer": "ground"
+  },
+  "crate_shallow_cabbages_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "crate",
+   "state": "shallow cabbages",
+   "attach": [
+    "wall_base",
+    "beside_door",
+    "street",
+    "yard",
+    "stall"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "variant_of": "crate_a",
+   "stack": {
+    "on": [
+     "crate_a",
+     "crate_long_a",
+     "barrel_a",
+     "table_a",
+     "chest_a",
+     "crate_shallow_a"
+    ]
+   },
+   "size": [
+    0.82,
+    0.3
+   ],
+   "footprint": [
+    0.82,
+    0.54
+   ],
+   "layer": "ground"
+  },
+  "sack_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "sack",
+   "state": "tied",
+   "attach": [
+    "wall_base",
+    "beside_door",
+    "street",
+    "yard"
+   ],
+   "cluster": [
+    "cellar",
+    "yard",
+    "market"
+   ],
+   "states": [
+    "sack_a",
+    "sack_slumped_a",
+    "sack_open_a",
+    "sack_lying_a"
+   ],
+   "size": [
+    0.46,
+    0.55
+   ],
+   "footprint": [
+    0.46,
+    0.38
+   ],
+   "layer": "ground"
+  },
+  "sack_slumped_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "sack",
+   "state": "slumped",
+   "attach": [
+    "wall_base",
+    "beside_door",
+    "street",
+    "yard"
+   ],
+   "cluster": [
+    "cellar",
+    "yard",
+    "market"
+   ],
+   "variant_of": "sack_a",
+   "size": [
+    0.53,
+    0.4
+   ],
+   "footprint": [
+    0.53,
+    0.4
+   ],
+   "layer": "ground"
+  },
+  "sack_open_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "sack",
+   "state": "open",
+   "attach": [
+    "wall_base",
+    "beside_door",
+    "street",
+    "yard"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "variant_of": "sack_a",
+   "size": [
+    0.5,
+    0.44
+   ],
+   "footprint": [
+    0.5,
+    0.5
+   ],
+   "layer": "ground"
+  },
+  "sack_lying_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "sack",
+   "state": "lying",
+   "attach": [
+    "wall_base",
+    "beside_door",
+    "street",
+    "yard"
+   ],
+   "cluster": [
+    "cellar",
+    "yard",
+    "market"
+   ],
+   "variant_of": "sack_a",
+   "stack": {
+    "on": [
+     "sack_lying_a",
+     "crate_a",
+     "crate_long_a"
+    ]
+   },
+   "top": 0.24,
+   "note": "Lies along X, the tied neck at +X.",
+   "size": [
+    0.7,
+    0.25
+   ],
+   "footprint": [
+    0.7,
+    0.47
+   ],
+   "layer": "ground"
+  },
+  "basket_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "basket",
+   "state": "empty",
+   "attach": [
+    "wall_base",
+    "beside_door",
+    "street",
+    "yard",
+    "stall"
+   ],
+   "cluster": [
+    "market",
+    "yard"
+   ],
+   "states": [
+    "basket_a",
+    "basket_apples_a",
+    "basket_tall_a"
+   ],
+   "stack": {
+    "on": [
+     "crate_a",
+     "crate_long_a",
+     "barrel_a",
+     "table_a",
+     "chest_a"
+    ]
+   },
+   "size": [
+    0.62,
+    0.3
+   ],
+   "footprint": [
+    0.62,
+    0.57
+   ],
+   "layer": "ground"
+  },
+  "basket_apples_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "basket",
+   "state": "apples",
+   "attach": [
+    "wall_base",
+    "beside_door",
+    "street",
+    "yard",
+    "stall"
+   ],
+   "cluster": [
+    "market",
+    "yard"
+   ],
+   "variant_of": "basket_a",
+   "stack": {
+    "on": [
+     "crate_a",
+     "crate_long_a",
+     "barrel_a",
+     "table_a",
+     "chest_a"
+    ]
+   },
+   "size": [
+    0.62,
+    0.3
+   ],
+   "footprint": [
+    0.62,
+    0.57
+   ],
+   "layer": "ground"
+  },
+  "basket_tall_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "basket",
+   "state": "tall",
+   "attach": [
+    "wall_base",
+    "beside_door",
+    "street",
+    "yard",
+    "stall"
+   ],
+   "cluster": [
+    "market",
+    "yard"
+   ],
+   "variant_of": "basket_a",
+   "size": [
+    0.43,
+    0.69
+   ],
+   "footprint": [
+    0.43,
+    0.43
+   ],
+   "layer": "ground"
+  },
+  "pot_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "pot",
+   "state": "jar",
+   "attach": [
+    "wall_base",
+    "beside_door",
+    "street",
+    "yard",
+    "stall"
+   ],
+   "cluster": [
+    "market",
+    "yard"
+   ],
+   "states": [
+    "pot_a",
+    "pot_small_a",
+    "pot_broken_a"
+   ],
+   "size": [
+    0.46,
+    0.63
+   ],
+   "footprint": [
+    0.46,
+    0.46
+   ],
+   "layer": "ground"
+  },
+  "pot_small_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "pot",
+   "state": "small",
+   "attach": [
+    "wall_base",
+    "beside_door",
+    "street",
+    "yard",
+    "stall"
+   ],
+   "cluster": [
+    "market",
+    "yard"
+   ],
+   "variant_of": "pot_a",
+   "stack": {
+    "on": [
+     "crate_a",
+     "crate_long_a",
+     "barrel_a",
+     "table_a",
+     "chest_a"
+    ]
+   },
+   "size": [
+    0.31,
+    0.36
+   ],
+   "footprint": [
+    0.31,
+    0.31
+   ],
+   "layer": "ground"
+  },
+  "pot_broken_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "pot",
+   "state": "broken",
+   "attach": [
+    "wall_base",
+    "beside_door",
+    "street",
+    "yard",
+    "stall"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "variant_of": "pot_a",
+   "note": "Three shards lie around it.",
+   "size": [
+    0.96,
+    0.36
+   ],
+   "footprint": [
+    0.96,
+    0.64
+   ],
+   "layer": "ground"
+  },
+  "bucket_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "bucket",
+   "state": "empty",
+   "attach": [
+    "wall_base",
+    "beside_door",
+    "street",
+    "yard"
+   ],
+   "cluster": [
+    "yard",
+    "well"
+   ],
+   "states": [
+    "bucket_a",
+    "bucket_water_a"
+   ],
+   "stack": {
+    "on": [
+     "crate_a",
+     "crate_long_a",
+     "barrel_a",
+     "table_a",
+     "chest_a"
+    ]
+   },
+   "size": [
+    0.44,
+    0.55
+   ],
+   "footprint": [
+    0.44,
+    0.41
+   ],
+   "layer": "ground"
+  },
+  "bucket_water_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "bucket",
+   "state": "water",
+   "attach": [
+    "wall_base",
+    "beside_door",
+    "street",
+    "yard"
+   ],
+   "cluster": [
+    "yard",
+    "well"
+   ],
+   "variant_of": "bucket_a",
+   "stack": {
+    "on": [
+     "crate_a",
+     "crate_long_a",
+     "barrel_a",
+     "table_a",
+     "chest_a"
+    ]
+   },
+   "size": [
+    0.44,
+    0.55
+   ],
+   "footprint": [
+    0.44,
+    0.41
+   ],
+   "layer": "ground"
+  },
+  "cart_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "cart",
+   "state": "empty",
+   "attach": [
+    "street",
+    "yard"
+   ],
+   "cluster": [
+    "yard",
+    "market"
+   ],
+   "states": [
+    "cart_a",
+    "cart_load_sacks_a",
+    "cart_load_hay_a",
+    "cart_barrow_a"
+   ],
+   "front": true,
+   "set": [
+    "cart_a",
+    "cart_load_sacks_a",
+    "cart_load_hay_a"
+   ],
+   "note": "Hand cart, long axis X, its side and wheel facing out. Place one load piece at the same origin to fill it, or none.",
+   "size": [
+    2.01,
+    1.1
+   ],
+   "footprint": [
+    2.01,
+    1.24
+   ],
+   "layer": "ground"
+  },
+  "cart_load_sacks_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "cart",
+   "state": "sacks",
+   "attach": [
+    "street",
+    "yard"
+   ],
+   "cluster": [
+    "yard",
+    "market"
+   ],
+   "variant_of": "cart_a",
+   "fits": "cart_a",
+   "note": "Goes on cart_a, same origin and turn.",
+   "size": [
+    1.29,
+    1.12
+   ],
+   "footprint": [
+    1.29,
+    0.81
+   ],
+   "layer": "ground"
+  },
+  "cart_load_hay_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "cart",
+   "state": "hay",
+   "attach": [
+    "street",
+    "yard"
+   ],
+   "cluster": [
+    "yard",
+    "market"
+   ],
+   "variant_of": "cart_a",
+   "fits": "cart_a",
+   "note": "Goes on cart_a, same origin and turn.",
+   "size": [
+    1.5,
+    1.3
+   ],
+   "footprint": [
+    1.5,
+    0.92
+   ],
+   "layer": "ground"
+  },
+  "cart_barrow_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "cart",
+   "state": "barrow",
+   "attach": [
+    "street",
+    "yard"
+   ],
+   "cluster": [
+    "yard",
+    "market"
+   ],
+   "variant_of": "cart_a",
+   "front": true,
+   "note": "Wheelbarrow, wheel at +X. A piece on its own.",
+   "size": [
+    1.56,
+    0.62
+   ],
+   "footprint": [
+    1.56,
+    0.72
+   ],
+   "layer": "ground"
+  },
+  "ox_cart_a": {
+   "slot": "prop_ground",
+   "origin": "the ground under the axle; the bed runs along X, the pole out to +X (glTF)",
+   "prop": "ox_cart",
+   "state": "empty",
+   "attach": [
+    "street",
+    "yard",
+    "quay",
+    "road"
+   ],
+   "cluster": [
+    "yard",
+    "quay",
+    "camp"
+   ],
+   "states": [
+    "ox_cart_a",
+    "ox_cart_b"
+   ],
+   "front": true,
+   "decor": [
+    {
+     "name": "yoke",
+     "at": [
+      3.25,
+      1.29,
+      0
+     ],
+     "facing": [
+      1,
+      0,
+      0
+     ],
+     "note": "the pole tip: the pole point of ox_yoke_pair_a (its pole point here, the pair facing +X)"
+    }
+   ],
+   "note": "The convoy's ox-cart, 4.5 long and 1.9 across the wheel hubs: a plank bed 2.4 x 1.45 at 0.95 with rack sides (stakes, two side boards, a top rail) and a low tail board, two spoked wheels 1.36 across on an iron-capped axle, and a pole out to +X (3.25 from the axle) with hounds bracing it and a ring at its tip for the yoke pin. The pole climbs to its tip 1.29 up, at the pole point of ox_yoke_pair_a; unhitched, it rests on a forked prop. Its side and wheel face out (-Z in glTF).",
+   "size": [
+    4.53,
+    1.6
+   ],
+   "footprint": [
+    4.53,
+    1.96
+   ],
+   "layer": "ground"
+  },
+  "ox_cart_b": {
+   "slot": "prop_ground",
+   "origin": "the ground under the axle (as ox_cart_a)",
+   "prop": "ox_cart",
+   "state": "loaded",
+   "attach": [
+    "street",
+    "yard",
+    "quay",
+    "road"
+   ],
+   "cluster": [
+    "yard",
+    "quay",
+    "camp"
+   ],
+   "variant_of": "ox_cart_a",
+   "front": true,
+   "decor": [
+    {
+     "name": "yoke",
+     "at": [
+      3.25,
+      1.29,
+      0
+     ],
+     "facing": [
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "note": "The cart loaded for the road west: three crates stacked at the front, sacks and a trunk amidships, and the back half heaped under a brown canvas tarp roped down to the rails, its skirt over the tail board. 2.1 tall. The cart Pell drives.",
+   "size": [
+    4.57,
+    2.06
+   ],
+   "footprint": [
+    4.57,
+    1.96
+   ],
+   "layer": "ground"
+  },
+  "wagon_four_a": {
+   "slot": "prop_ground",
+   "origin": "the ground under the middle of the bed; the bed runs along X, the pole out to +X (glTF)",
+   "prop": "wagon_four",
+   "state": "empty",
+   "attach": [
+    "street",
+    "yard",
+    "quay",
+    "road",
+    "field_track"
+   ],
+   "cluster": [
+    "yard",
+    "quay",
+    "farm"
+   ],
+   "states": [
+    "wagon_four_a",
+    "wagon_four_b"
+   ],
+   "front": true,
+   "trade": "farm",
+   "decor": [
+    {
+     "name": "yoke",
+     "at": [
+      3.85,
+      1.29,
+      0
+     ],
+     "facing": [
+      1,
+      0,
+      0
+     ],
+     "note": "the pole tip: the pole point of ox_yoke_pair_a (its pole point here, the pair facing +X)"
+    }
+   ],
+   "note": "The island's four-wheeled farm wagon, 5.5 long with its pole and 1.9 across the hubs: a plank bed 3.1 x 1.25 at 1.05 with flared side boards on raves and stakes, a high head board and a low tail board. Big rear wheels (1.24 across) and small front wheels (0.84) that lock under the bed, on a turning bolster with a round iron fifth wheel and a king pin, a reach joining the axles. The pole runs from the front axle between hounds to its tip 1.29 up, at the pole point of ox_yoke_pair_a; unhitched, it rests on a forked prop. Its side and wheels face out (-Z in glTF).",
+   "size": [
+    5.52,
+    1.68
+   ],
+   "footprint": [
+    5.52,
+    1.96
+   ],
+   "layer": "ground"
+  },
+  "wagon_four_b": {
+   "slot": "prop_ground",
+   "origin": "the ground under the middle of the bed (as wagon_four_a)",
+   "prop": "wagon_four",
+   "state": "loaded",
+   "attach": [
+    "street",
+    "yard",
+    "quay",
+    "road",
+    "field_track"
+   ],
+   "cluster": [
+    "yard",
+    "quay",
+    "farm"
+   ],
+   "variant_of": "wagon_four_a",
+   "front": true,
+   "trade": "farm",
+   "decor": [
+    {
+     "name": "yoke",
+     "at": [
+      3.85,
+      1.29,
+      0
+     ],
+     "facing": [
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "note": "The wagon loaded: two barrels and a keg standing at the head, a barrel lying on chocks, sacks piled lying and standing to the tail.",
+   "size": [
+    5.52,
+    1.9
+   ],
+   "footprint": [
+    5.52,
+    1.96
+   ],
+   "layer": "ground"
+  },
+  "stall_frame_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "stall",
+   "state": "frame",
+   "attach": [
+    "street",
+    "wall_base"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "states": [
+    "stall_frame_a",
+    "stall_cloth_red_a",
+    "stall_cloth_blue_a",
+    "stall_goods_produce_a",
+    "stall_goods_pots_a"
+   ],
+   "front": true,
+   "counter": 1.0,
+   "set": [
+    "stall_frame_a",
+    "stall_cloth_red_a | stall_cloth_blue_a",
+    "stall_goods_* (theme: produce, pottery, fish, cloth, bread, books, meat)"
+   ],
+   "note": "One bay wide; the counter faces out. Place one cloth top and at most one goods piece at the same origin and turn. The origin is the centre of the posts; the cloth overhangs 0.34 in front of the front posts.",
+   "size": [
+    2.44,
+    2.62
+   ],
+   "footprint": [
+    2.44,
+    1.19
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "stall_cloth_red_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "stall",
+   "state": "red top",
+   "attach": [
+    "street",
+    "wall_base"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "variant_of": "stall_frame_a",
+   "fits": "stall_frame_a",
+   "note": "Goes on stall_frame_a, same origin and turn.",
+   "size": [
+    2.6,
+    2.71
+   ],
+   "footprint": [
+    2.6,
+    1.52
+   ],
+   "layer": "crown",
+   "occludes": true
+  },
+  "stall_cloth_blue_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "stall",
+   "state": "blue top",
+   "attach": [
+    "street",
+    "wall_base"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "variant_of": "stall_frame_a",
+   "fits": "stall_frame_a",
+   "note": "Goes on stall_frame_a, same origin and turn.",
+   "size": [
+    2.6,
+    2.71
+   ],
+   "footprint": [
+    2.6,
+    1.52
+   ],
+   "layer": "crown",
+   "occludes": true
+  },
+  "stall_goods_produce_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "stall",
+   "state": "produce",
+   "attach": [
+    "street",
+    "wall_base"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "variant_of": "stall_frame_a",
+   "fits": "stall_frame_a",
+   "note": "Stands on the counter of stall_frame_a, same origin and turn.",
+   "theme": "produce",
+   "size": [
+    2.12,
+    1.29
+   ],
+   "footprint": [
+    2.12,
+    1.01
+   ],
+   "layer": "ground"
+  },
+  "stall_goods_pots_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "stall",
+   "state": "pots",
+   "attach": [
+    "street",
+    "wall_base"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "variant_of": "stall_frame_a",
+   "fits": "stall_frame_a",
+   "note": "Stands on the counter of stall_frame_a, same origin and turn.",
+   "theme": "pottery",
+   "size": [
+    2.04,
+    1.62
+   ],
+   "footprint": [
+    2.04,
+    0.9
+   ],
+   "layer": "ground"
+  },
+  "well_base_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "well",
+   "state": "base",
+   "attach": [
+    "street",
+    "yard"
+   ],
+   "cluster": [
+    "well"
+   ],
+   "states": [
+    "well_base_a",
+    "well_frame_a",
+    "well_bucket_a",
+    "well_cover_a"
+   ],
+   "set": [
+    "well_base_a",
+    "well_frame_a",
+    "well_bucket_a"
+   ],
+   "top": 0.82,
+   "note": "A well is well_base_a with either well_frame_a + well_bucket_a (open well) or well_cover_a (covered), all at one origin.",
+   "size": [
+    1.7,
+    0.82
+   ],
+   "footprint": [
+    1.7,
+    1.7
+   ],
+   "layer": "ground"
+  },
+  "well_frame_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "well",
+   "state": "frame",
+   "attach": [
+    "street",
+    "yard"
+   ],
+   "cluster": [
+    "well"
+   ],
+   "variant_of": "well_base_a",
+   "fits": "well_base_a",
+   "note": "Goes over well_base_a, same origin. The winch runs along X.",
+   "size": [
+    2.36,
+    2.34
+   ],
+   "footprint": [
+    2.36,
+    1.44
+   ],
+   "layer": "ground"
+  },
+  "well_bucket_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "well",
+   "state": "bucket",
+   "attach": [
+    "street",
+    "yard"
+   ],
+   "cluster": [
+    "well"
+   ],
+   "variant_of": "well_base_a",
+   "fits": "well_frame_a",
+   "note": "Hangs from the winch of well_frame_a, same origin and turn.",
+   "size": [
+    0.44,
+    1.4
+   ],
+   "footprint": [
+    0.44,
+    0.41
+   ],
+   "layer": "ground"
+  },
+  "well_cover_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "well",
+   "state": "cover",
+   "attach": [
+    "street",
+    "yard"
+   ],
+   "cluster": [
+    "well"
+   ],
+   "variant_of": "well_base_a",
+   "fits": "well_base_a",
+   "note": "A plank lid on the cap of well_base_a, same origin.",
+   "size": [
+    1.2,
+    0.92
+   ],
+   "footprint": [
+    1.2,
+    1.2
+   ],
+   "layer": "ground"
+  },
+  "stool_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "stool",
+   "state": "round",
+   "attach": [
+    "wall_base",
+    "beside_door",
+    "street",
+    "yard"
+   ],
+   "cluster": [
+    "yard",
+    "market"
+   ],
+   "states": [
+    "stool_a",
+    "stool_square_a"
+   ],
+   "top": 0.455,
+   "size": [
+    0.34,
+    0.46
+   ],
+   "footprint": [
+    0.34,
+    0.35
+   ],
+   "layer": "ground"
+  },
+  "stool_square_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "stool",
+   "state": "square",
+   "attach": [
+    "wall_base",
+    "beside_door",
+    "street",
+    "yard"
+   ],
+   "cluster": [
+    "yard",
+    "market"
+   ],
+   "variant_of": "stool_a",
+   "top": 0.465,
+   "size": [
+    0.38,
+    0.47
+   ],
+   "footprint": [
+    0.38,
+    0.38
+   ],
+   "layer": "ground"
+  },
+  "trough_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "trough",
+   "state": "water",
+   "attach": [
+    "street",
+    "yard",
+    "wall_base"
+   ],
+   "cluster": [
+    "yard",
+    "well"
+   ],
+   "states": [
+    "trough_a",
+    "trough_hay_a"
+   ],
+   "note": "Long axis X. Beside a well, a stable door or a cart.",
+   "size": [
+    1.4,
+    0.43
+   ],
+   "footprint": [
+    1.4,
+    0.56
+   ],
+   "layer": "ground"
+  },
+  "trough_hay_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "trough",
+   "state": "hay",
+   "attach": [
+    "street",
+    "yard",
+    "wall_base"
+   ],
+   "cluster": [
+    "yard",
+    "well"
+   ],
+   "variant_of": "trough_a",
+   "size": [
+    1.4,
+    0.54
+   ],
+   "footprint": [
+    1.4,
+    0.56
+   ],
+   "layer": "ground"
+  },
+  "chest_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "chest",
+   "state": "closed",
+   "attach": [
+    "wall_base",
+    "beside_door",
+    "yard",
+    "stall"
+   ],
+   "cluster": [
+    "cellar",
+    "market"
+   ],
+   "states": [
+    "chest_a",
+    "chest_open_a"
+   ],
+   "front": true,
+   "top": 0.59,
+   "note": "The lock faces out (-Z in glTF).",
+   "size": [
+    0.94,
+    0.62
+   ],
+   "footprint": [
+    0.94,
+    0.58
+   ],
+   "layer": "ground"
+  },
+  "chest_open_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "chest",
+   "state": "open",
+   "attach": [
+    "wall_base",
+    "beside_door",
+    "yard",
+    "stall"
+   ],
+   "cluster": [
+    "cellar",
+    "market"
+   ],
+   "variant_of": "chest_a",
+   "front": true,
+   "note": "Lid thrown back, gold heaped inside.",
+   "size": [
+    0.94,
+    0.92
+   ],
+   "footprint": [
+    0.94,
+    0.81
+   ],
+   "layer": "ground"
+  },
+  "table_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "table",
+   "state": "trestle",
+   "attach": [
+    "street",
+    "yard"
+   ],
+   "cluster": [
+    "market",
+    "yard"
+   ],
+   "states": [
+    "table_a"
+   ],
+   "top": 0.755,
+   "note": "Long axis X. Baskets, pots and shallow crates may stand on it (top 0.755).",
+   "size": [
+    1.6,
+    0.77
+   ],
+   "footprint": [
+    1.6,
+    0.72
+   ],
+   "layer": "ground"
+  },
+  "lamppost_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "lamppost",
+   "state": "iron",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "street"
+   ],
+   "states": [
+    "lamppost_a",
+    "lamppost_b",
+    "lamppost_c"
+   ],
+   "place": [
+    "street_edge",
+    "junction",
+    "square_centre"
+   ],
+   "lights": [
+    {
+     "at": [
+      0,
+      2.98,
+      0
+     ],
+     "color": "#ffc070",
+     "intensity": 10,
+     "distance": 7
+    },
+    {
+     "at": [
+      0,
+      1.1,
+      0
+     ],
+     "color": "#ffb460",
+     "intensity": 5,
+     "distance": 4.5,
+     "pool": true
+    }
+   ],
+   "street": {
+    "spacing": 10.0,
+    "stagger": 5.0,
+    "side": "both",
+    "setback": 0.2,
+    "kerb_inset": 0.2,
+    "max_gap": 20.0,
+    "clear_of": {
+     "door": 1.3,
+     "corner": 0.8
+    },
+    "use": "streets and lanes 5+ wide; none in the poor district (wall lanterns only)",
+    "rule": "No regular rhythm (CRITIQUE \u00a76). Place posts first at lane mouths, square corners, bridge ends and beside inn and shop doors, then one in any stretch over max_gap along a side. The base stands on the kerb line, at most setback (0.2) into the street. Keep clear_of doors along the frontage. spacing and stagger are the old even rhythm, kept for reference only."
+   },
+   "size": [
+    0.44,
+    3.22
+   ],
+   "footprint": [
+    0.44,
+    0.44
+   ],
+   "layer": "ground"
+  },
+  "lamppost_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "lamppost",
+   "state": "wood",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "street"
+   ],
+   "variant_of": "lamppost_a",
+   "place": [
+    "street_edge",
+    "junction",
+    "square_centre"
+   ],
+   "lights": [
+    {
+     "at": [
+      0.58,
+      2.38,
+      0
+     ],
+     "color": "#ffc070",
+     "intensity": 10,
+     "distance": 7
+    },
+    {
+     "at": [
+      0.58,
+      1.1,
+      0
+     ],
+     "color": "#ffb460",
+     "intensity": 5,
+     "distance": 4.5,
+     "pool": true
+    }
+   ],
+   "note": "The arm points +X: turn it over the street.",
+   "street": {
+    "spacing": 8.0,
+    "stagger": 4.0,
+    "side": "both",
+    "setback": 0.7,
+    "kerb_inset": 0.3,
+    "clear_of": {
+     "door": 1.0,
+     "corner": 0.8
+    },
+    "use": "narrow lanes and back streets",
+    "turn": "arm (+X) toward the street centre"
+   },
+   "sway": {
+    "pivot": [
+     0.58,
+     2.86,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "amp": 3,
+    "freq": 0.5,
+    "box": [
+     0.4,
+     2.2,
+     -0.16,
+     0.76,
+     2.85,
+     0.16
+    ]
+   },
+   "size": [
+    0.79,
+    3.05
+   ],
+   "footprint": [
+    0.79,
+    0.26
+   ],
+   "layer": "ground"
+  },
+  "lamppost_c": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "lamppost",
+   "state": "double",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "street"
+   ],
+   "variant_of": "lamppost_a",
+   "place": [
+    "square_centre",
+    "junction"
+   ],
+   "lights": [
+    {
+     "at": [
+      0.635,
+      2.5,
+      0
+     ],
+     "color": "#ffc070",
+     "intensity": 10,
+     "distance": 7
+    },
+    {
+     "at": [
+      -0.635,
+      2.5,
+      0
+     ],
+     "color": "#ffc070",
+     "intensity": 10,
+     "distance": 7
+    },
+    {
+     "at": [
+      0.635,
+      1.1,
+      0
+     ],
+     "color": "#ffb460",
+     "intensity": 5,
+     "distance": 4.5,
+     "pool": true
+    }
+   ],
+   "note": "Two lanterns: for a square or a wide junction.",
+   "street": {
+    "use": "one at each corner of a square, 1.5 in from its edge, or at the corner of a junction",
+    "turn": "arms along the diagonal"
+   },
+   "sway": [
+    {
+     "pivot": [
+      0.635,
+      3.02,
+      0
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "amp": 3,
+     "freq": 0.5,
+     "box": [
+      0.48,
+      2.3,
+      -0.16,
+      0.79,
+      3.01,
+      0.16
+     ]
+    },
+    {
+     "pivot": [
+      -0.635,
+      3.02,
+      0
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "amp": 3,
+     "freq": 0.5,
+     "box": [
+      -0.79,
+      2.3,
+      -0.16,
+      -0.48,
+      3.01,
+      0.16
+     ]
+    }
+   ],
+   "size": [
+    1.53,
+    3.32
+   ],
+   "footprint": [
+    1.53,
+    0.48
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "lamppost_newel_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "lamppost_newel",
+   "state": "pier",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "street"
+   ],
+   "states": [
+    "lamppost_newel_a",
+    "lamppost_newel_iron_a"
+   ],
+   "place": [
+    "stair_foot",
+    "stair_head",
+    "landing",
+    "gate_pier",
+    "balustrade_end"
+   ],
+   "lights": [
+    {
+     "at": [
+      0,
+      1.89,
+      0
+     ],
+     "color": "#ffc070",
+     "intensity": 8,
+     "distance": 6
+    },
+    {
+     "at": [
+      0,
+      1.55,
+      -0.0
+     ],
+     "color": "#ffb460",
+     "intensity": 4,
+     "distance": 4.0,
+     "pool": true
+    }
+   ],
+   "note": "A dressed pier 0.6 square with a moulded cap at 1.30, an iron lantern on it to 2.30. A pair at the foot and head of a civic stair, one on a landing, a gate pier or the end of a balustrade run (it stands in for the run's end pier). Square: turn it to the stair.",
+   "size": [
+    0.6,
+    2.3
+   ],
+   "footprint": [
+    0.6,
+    0.6
+   ],
+   "layer": "ground"
+  },
+  "lamppost_newel_iron_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "lamppost_newel",
+   "state": "iron",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "street"
+   ],
+   "variant_of": "lamppost_newel_a",
+   "place": [
+    "stair_foot",
+    "landing",
+    "path_edge",
+    "quay"
+   ],
+   "lights": [
+    {
+     "at": [
+      0,
+      1.89,
+      0
+     ],
+     "color": "#ffc070",
+     "intensity": 8,
+     "distance": 6
+    },
+    {
+     "at": [
+      0,
+      1.55,
+      -0.0
+     ],
+     "color": "#ffb460",
+     "intensity": 4,
+     "distance": 4.0,
+     "pool": true
+    }
+   ],
+   "note": "The same lantern on a plain iron post 0.34 square at the foot, with a collar at 1.0 to tie a rope rail to: for rope-and-bollard edges, where a stone pier would be too heavy.",
+   "size": [
+    0.36,
+    2.3
+   ],
+   "footprint": [
+    0.36,
+    0.36
+   ],
+   "layer": "ground"
+  },
+  "lamppost_arch_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "lamppost_arch",
+   "state": "arch",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "street"
+   ],
+   "states": [
+    "lamppost_arch_a"
+   ],
+   "place": [
+    "path_edge",
+    "garden_gate",
+    "lane_mouth"
+   ],
+   "lights": [
+    {
+     "at": [
+      0,
+      2.99,
+      0
+     ],
+     "color": "#ffc070",
+     "intensity": 10,
+     "distance": 7
+    },
+    {
+     "at": [
+      0,
+      1.1,
+      0
+     ],
+     "color": "#ffb460",
+     "intensity": 5,
+     "distance": 4.5,
+     "pool": true
+    }
+   ],
+   "note": "An iron arch 2.5 between its uprights (2.76 over the footings) and 3.45 to the finial, the lantern hung from the crown on a short chain, clearing 2.80 under it. The arch spans X: stand it across a garden path, a gate or a lane mouth so the way runs along Z through it. Thin, so not an occluder; its pool of light on the path does the work.",
+   "size": [
+    2.76,
+    3.46
+   ],
+   "footprint": [
+    2.76,
+    0.26
+   ],
+   "layer": "ground"
+  },
+  "keeper_lamp_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "keeper_lamp",
+   "state": "lit",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "street"
+   ],
+   "states": [
+    "keeper_lamp_a",
+    "keeper_lamp_b"
+   ],
+   "place": [
+    "path_edge",
+    "landing",
+    "street_edge"
+   ],
+   "lit": true,
+   "pair": "keeper_lamp_b",
+   "lights": [
+    {
+     "at": [
+      0.073,
+      2.89,
+      -0.031
+     ],
+     "color": "#ffc070",
+     "intensity": 10,
+     "distance": 7
+    },
+    {
+     "at": [
+      0.073,
+      1.1,
+      -0.031
+     ],
+     "color": "#ffb460",
+     "intensity": 5,
+     "distance": 4.5,
+     "pool": true
+    }
+   ],
+   "note": "A lamp-row standard: an iron standard 3.2 tall on a granite foot, leaning a little toward +X, with a ladder rest (crossbar at 2.2, along X) under a big lantern. Line a stepped path with them, about 6 apart, alternating sides. Lit: swap for keeper_lamp_b (same origin and turn) to put one out at dawn.",
+   "size": [
+    0.6,
+    3.23
+   ],
+   "footprint": [
+    0.6,
+    0.48
+   ],
+   "layer": "ground"
+  },
+  "keeper_lamp_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "keeper_lamp",
+   "state": "unlit",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "street"
+   ],
+   "variant_of": "keeper_lamp_a",
+   "place": [
+    "path_edge",
+    "landing",
+    "street_edge"
+   ],
+   "lit": false,
+   "pair": "keeper_lamp_a",
+   "note": "The same standard put out: dark glass, no light. Swap for keeper_lamp_a at dusk.",
+   "size": [
+    0.6,
+    3.23
+   ],
+   "footprint": [
+    0.6,
+    0.48
+   ],
+   "layer": "ground"
+  },
+  "signpost_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "signpost",
+   "state": "two arms",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "street"
+   ],
+   "states": [
+    "signpost_a",
+    "signpost_b",
+    "signpost_c"
+   ],
+   "place": [
+    "junction"
+   ],
+   "arms": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "note": "arms: unit directions in the glTF frame, top first. Turn the post so they point down the roads.",
+   "size": [
+    0.9,
+    2.42
+   ],
+   "footprint": [
+    0.9,
+    0.9
+   ],
+   "layer": "ground"
+  },
+  "signpost_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "signpost",
+   "state": "three arms",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "street"
+   ],
+   "variant_of": "signpost_a",
+   "place": [
+    "junction"
+   ],
+   "arms": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "size": [
+    1.44,
+    2.42
+   ],
+   "footprint": [
+    1.44,
+    0.9
+   ],
+   "layer": "ground"
+  },
+  "signpost_c": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "signpost",
+   "state": "four arms",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "street"
+   ],
+   "variant_of": "signpost_a",
+   "place": [
+    "junction"
+   ],
+   "arms": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ],
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "size": [
+    1.44,
+    2.42
+   ],
+   "footprint": [
+    1.44,
+    1.44
+   ],
+   "layer": "ground"
+  },
+  "signpost_old_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "signpost",
+   "state": "old",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "street"
+   ],
+   "states": [
+    "signpost_old_a"
+   ],
+   "place": [
+    "junction",
+    "road_side"
+   ],
+   "variant_of": "signpost_b",
+   "arms": [
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   "note": "A forgotten road's signpost, 2.3 tall: grey with weather, leaning toward +X off a tilted, half-sunk stone foot, moss on its cap. One arm still points +X, drooping, its lettering worn away; the -X arm has snapped off at a splintered stub and lies in the grass at the foot. For a ruined fork or an overgrown road. About 1.4 x 0.4.",
+   "size": [
+    1.65,
+    2.45
+   ],
+   "footprint": [
+    1.65,
+    0.55
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "shrine_wayside_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "shrine_wayside",
+   "state": "on a stone pier",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "street"
+   ],
+   "states": [
+    "shrine_wayside_a",
+    "shrine_wayside_b"
+   ],
+   "place": [
+    "junction",
+    "street_edge",
+    "road_side"
+   ],
+   "front": true,
+   "lights": [
+    {
+     "at": [
+      0,
+      1.28,
+      -0.06
+     ],
+     "color": "#ffb060",
+     "intensity": 4,
+     "distance": 3.5,
+     "flicker": 0.2
+    }
+   ],
+   "note": "A small roofed shrine 0.9 x 0.7, 2.3 tall to its cross, on a dressed stone pier: a limewashed candle niche with two lit candles under a shingled gable, a gold cross on its blue-painted back. The niche faces out (-Z in glTF): turn it to the street. For town corners and lane mouths.",
+   "size": [
+    0.92,
+    2.3
+   ],
+   "footprint": [
+    0.92,
+    0.72
+   ],
+   "layer": "ground"
+  },
+  "shrine_wayside_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "shrine_wayside",
+   "state": "on a post",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "street"
+   ],
+   "variant_of": "shrine_wayside_a",
+   "place": [
+    "road_side",
+    "junction",
+    "path_edge"
+   ],
+   "front": true,
+   "lights": [
+    {
+     "at": [
+      0,
+      1.34,
+      -0.06
+     ],
+     "color": "#ffb060",
+     "intensity": 4,
+     "distance": 3.5,
+     "flicker": 0.2
+    }
+   ],
+   "note": "The same shrine on a braced timber post with a stone foot, for country roads and field tracks. The niche faces out (-Z in glTF).",
+   "size": [
+    0.92,
+    2.36
+   ],
+   "footprint": [
+    0.92,
+    0.72
+   ],
+   "layer": "ground"
+  },
+  "noticeboard_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "noticeboard",
+   "state": "roofed",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "street"
+   ],
+   "states": [
+    "noticeboard_a",
+    "noticeboard_b"
+   ],
+   "place": [
+    "square_centre",
+    "street_edge"
+   ],
+   "front": true,
+   "note": "Notices on the front face (-Z in glTF).",
+   "size": [
+    1.84,
+    2.24
+   ],
+   "footprint": [
+    1.84,
+    0.62
+   ],
+   "layer": "ground"
+  },
+  "noticeboard_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "noticeboard",
+   "state": "small",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "street"
+   ],
+   "variant_of": "noticeboard_a",
+   "place": [
+    "square_centre",
+    "street_edge"
+   ],
+   "front": true,
+   "size": [
+    0.92,
+    1.74
+   ],
+   "footprint": [
+    0.92,
+    0.12
+   ],
+   "layer": "ground"
+  },
+  "noticeboard_guild_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "noticeboard_guild",
+   "state": "pent",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "street"
+   ],
+   "states": [
+    "noticeboard_guild_a",
+    "noticeboard_guild_b"
+   ],
+   "place": [
+    "square_centre",
+    "street_edge",
+    "wall_base"
+   ],
+   "front": true,
+   "lights": [
+    {
+     "at": [
+      2.36,
+      2.4,
+      -0.42
+     ],
+     "color": "#ffc070",
+     "intensity": 10,
+     "distance": 7
+    },
+    {
+     "at": [
+      -2.36,
+      2.4,
+      -0.42
+     ],
+     "color": "#ffc070",
+     "intensity": 10,
+     "distance": 7
+    },
+    {
+     "at": [
+      2.36,
+      1.1,
+      -0.42
+     ],
+     "color": "#ffb460",
+     "intensity": 5,
+     "distance": 4.5,
+     "pool": true
+    }
+   ],
+   "note": "The guild notice wall, 5.0 x 1.2 x 3.2: a board 4.6 wide of dozens of notices under a pent roof, a lantern hung under the eave at each end. Notices on the front face (-Z in glTF); the roof is high at the back, so it can stand against a hall front or a square edge.",
+   "size": [
+    5.1,
+    3.2
+   ],
+   "footprint": [
+    5.1,
+    1.26
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "noticeboard_guild_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "noticeboard_guild",
+   "state": "double",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "street"
+   ],
+   "variant_of": "noticeboard_guild_a",
+   "place": [
+    "square_centre"
+   ],
+   "lights": [
+    {
+     "at": [
+      2.36,
+      2.4,
+      -0.42
+     ],
+     "color": "#ffc070",
+     "intensity": 10,
+     "distance": 7
+    },
+    {
+     "at": [
+      -2.36,
+      2.4,
+      0.42
+     ],
+     "color": "#ffc070",
+     "intensity": 10,
+     "distance": 7
+    },
+    {
+     "at": [
+      2.36,
+      1.1,
+      -0.42
+     ],
+     "color": "#ffb460",
+     "intensity": 5,
+     "distance": 4.5,
+     "pool": true
+    }
+   ],
+   "note": "Double-sided: notices on both faces under a low gable, freestanding in the middle of a square. Its two lanterns hang at opposite corners, one lighting each face.",
+   "size": [
+    5.1,
+    3.24
+   ],
+   "footprint": [
+    5.1,
+    1.28
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "pump_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "pump",
+   "state": "iron",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "street"
+   ],
+   "states": [
+    "pump_a",
+    "pump_b"
+   ],
+   "place": [
+    "square_centre",
+    "junction",
+    "street_edge"
+   ],
+   "front": true,
+   "note": "The spout and trough face out (-Z in glTF).",
+   "size": [
+    0.76,
+    1.64
+   ],
+   "footprint": [
+    0.76,
+    1.4
+   ],
+   "layer": "ground"
+  },
+  "pump_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "pump",
+   "state": "wood",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "street"
+   ],
+   "variant_of": "pump_a",
+   "place": [
+    "square_centre",
+    "junction",
+    "street_edge"
+   ],
+   "front": true,
+   "note": "The spout faces out over a round basin.",
+   "size": [
+    0.96,
+    1.68
+   ],
+   "footprint": [
+    0.96,
+    1.17
+   ],
+   "layer": "ground"
+  },
+  "fountain_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "square_centre",
+   "state": "large",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "street"
+   ],
+   "states": [
+    "fountain_a",
+    "fountain_b",
+    "marketcross_a"
+   ],
+   "place": [
+    "square_centre"
+   ],
+   "note": "Octagonal basin 2.8 across with an upper bowl: the centre of a large square.",
+   "size": [
+    2.76,
+    1.8
+   ],
+   "footprint": [
+    2.76,
+    2.76
+   ],
+   "layer": "ground"
+  },
+  "fountain_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "square_centre",
+   "state": "small",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "street"
+   ],
+   "variant_of": "fountain_a",
+   "place": [
+    "square_centre",
+    "street_edge"
+   ],
+   "front": true,
+   "note": "A round basin with a spout column at its back: a small square, or against a wall.",
+   "size": [
+    1.72,
+    1.48
+   ],
+   "footprint": [
+    1.72,
+    1.74
+   ],
+   "layer": "ground"
+  },
+  "marketcross_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "square_centre",
+   "state": "market cross",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "street"
+   ],
+   "variant_of": "fountain_a",
+   "place": [
+    "square_centre"
+   ],
+   "note": "Three steps, a shaft and a cross, 3.8 tall.",
+   "size": [
+    2.4,
+    3.84
+   ],
+   "footprint": [
+    2.4,
+    2.4
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "hitching_post_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "hitching",
+   "state": "post",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "street"
+   ],
+   "states": [
+    "hitching_post_a",
+    "hitching_rail_a",
+    "hitching_rail_b"
+   ],
+   "place": [
+    "street_edge",
+    "square_centre"
+   ],
+   "note": "The ring faces out (-Z in glTF).",
+   "size": [
+    0.22,
+    1.26
+   ],
+   "footprint": [
+    0.22,
+    0.24
+   ],
+   "layer": "ground"
+  },
+  "hitching_rail_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "hitching",
+   "state": "rail",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "street"
+   ],
+   "variant_of": "hitching_post_a",
+   "place": [
+    "street_edge",
+    "square_centre"
+   ],
+   "front": true,
+   "size": [
+    2.24,
+    1.08
+   ],
+   "footprint": [
+    2.24,
+    0.18
+   ],
+   "layer": "ground"
+  },
+  "hitching_rail_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "hitching",
+   "state": "rail and trough",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "street"
+   ],
+   "variant_of": "hitching_post_a",
+   "place": [
+    "street_edge",
+    "square_centre"
+   ],
+   "front": true,
+   "note": "A water trough in front of the rail.",
+   "size": [
+    2.84,
+    1.08
+   ],
+   "footprint": [
+    2.84,
+    0.91
+   ],
+   "layer": "ground"
+  },
+  "pole_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "pole",
+   "state": "plain",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "street"
+   ],
+   "states": [
+    "pole_a",
+    "pole_b"
+   ],
+   "place": [
+    "square_centre",
+    "street_edge"
+   ],
+   "hook": [
+    0,
+    3.21,
+    -0.09
+   ],
+   "note": "Hook at 3.2 on its -Z face: anchors bunting_* or laundry_line_* (attachments) between two poles, or a pole and a wall.",
+   "size": [
+    0.4,
+    3.72
+   ],
+   "footprint": [
+    0.4,
+    0.4
+   ],
+   "layer": "ground"
+  },
+  "pole_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "pole",
+   "state": "maypole",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "street"
+   ],
+   "variant_of": "pole_a",
+   "place": [
+    "square_centre",
+    "street_edge"
+   ],
+   "hook": [
+    0,
+    3.21,
+    -0.09
+   ],
+   "note": "Taller and banded red: a maypole for the square, with the same hook.",
+   "size": [
+    0.4,
+    4.52
+   ],
+   "footprint": [
+    0.4,
+    0.4
+   ],
+   "layer": "ground"
+  },
+  "post_crown_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "post_crown",
+   "state": "crown post",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "street"
+   ],
+   "states": [
+    "post_crown_a"
+   ],
+   "place": [
+    "junction",
+    "street_edge",
+    "square_centre"
+   ],
+   "landmark": "crown_post",
+   "note": "The Crown Post: a carved timber post 3.8 tall on a stone foot 0.6 square, a gilt crown on top. A named landmark, one at each of a few street corners: set it on the corner itself, 0.4 in from both kerbs.",
+   "size": [
+    0.6,
+    3.8
+   ],
+   "footprint": [
+    0.6,
+    0.6
+   ],
+   "layer": "ground"
+  },
+  "scarecrow_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "scarecrow",
+   "state": "blue coat",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "states": [
+    "scarecrow_a",
+    "scarecrow_b"
+   ],
+   "place": [
+    "near_fields",
+    "farm_yard"
+   ],
+   "trade": "farm",
+   "size": [
+    1.27,
+    2.27
+   ],
+   "footprint": [
+    1.27,
+    0.48
+   ],
+   "layer": "ground"
+  },
+  "scarecrow_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "scarecrow",
+   "state": "red coat",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "variant_of": "scarecrow_a",
+   "place": [
+    "near_fields",
+    "farm_yard"
+   ],
+   "trade": "farm",
+   "size": [
+    1.27,
+    2.33
+   ],
+   "footprint": [
+    1.27,
+    0.48
+   ],
+   "layer": "ground"
+  },
+  "beehive_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "beehive",
+   "state": "one skep",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "states": [
+    "beehive_a",
+    "beehive_b"
+   ],
+   "place": [
+    "farm_yard",
+    "near_fields"
+   ],
+   "trade": "farm",
+   "note": "A straw skep on a stool under a straw hood.",
+   "size": [
+    0.61,
+    1.02
+   ],
+   "footprint": [
+    0.61,
+    0.64
+   ],
+   "layer": "ground"
+  },
+  "beehive_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "beehive",
+   "state": "bench of three",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "variant_of": "beehive_a",
+   "place": [
+    "farm_yard",
+    "near_fields"
+   ],
+   "trade": "farm",
+   "size": [
+    1.7,
+    0.88
+   ],
+   "footprint": [
+    1.7,
+    0.5
+   ],
+   "layer": "ground"
+  },
+  "coop_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "coop",
+   "state": "hen house",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "states": [
+    "coop_a",
+    "coop_b",
+    "chickens_a"
+   ],
+   "place": [
+    "farm_yard"
+   ],
+   "trade": "farm",
+   "front": true,
+   "note": "Door and ramp face out (-Z in glTF); two hens included.",
+   "size": [
+    1.39,
+    1.4
+   ],
+   "footprint": [
+    1.39,
+    1.79
+   ],
+   "layer": "ground"
+  },
+  "coop_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "coop",
+   "state": "ark",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "variant_of": "coop_a",
+   "place": [
+    "farm_yard"
+   ],
+   "trade": "farm",
+   "note": "A-frame along X, door at +X.",
+   "size": [
+    2.09,
+    0.92
+   ],
+   "footprint": [
+    2.09,
+    1.24
+   ],
+   "layer": "ground"
+  },
+  "chickens_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "coop",
+   "state": "three hens",
+   "attach": [
+    "yard",
+    "street"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "variant_of": "coop_a",
+   "place": [
+    "farm_yard"
+   ],
+   "trade": "farm",
+   "note": "Three loose hens: scatter near coops and doors.",
+   "loop": [
+    {
+     "kind": "peck",
+     "pivot": [
+      0,
+      0.04,
+      0
+     ],
+     "axis": [
+      -0.0,
+      0,
+      -1.0
+     ],
+     "amp": 28,
+     "freq": 0.45,
+     "box": [
+      -0.16,
+      -0.01,
+      -0.16,
+      0.16,
+      0.35,
+      0.16
+     ]
+    },
+    {
+     "kind": "peck",
+     "pivot": [
+      0.35,
+      0.04,
+      -0.25
+     ],
+     "axis": [
+      -0.6427876096865395,
+      0,
+      0.7660444431189779
+     ],
+     "amp": 28,
+     "freq": 0.45,
+     "box": [
+      0.18999999999999997,
+      -0.01,
+      -0.41000000000000003,
+      0.51,
+      0.35,
+      -0.09
+     ]
+    },
+    {
+     "kind": "peck",
+     "pivot": [
+      -0.3,
+      0.04,
+      -0.3
+     ],
+     "axis": [
+      0.984807753012208,
+      0,
+      0.17364817766693033
+     ],
+     "amp": 28,
+     "freq": 0.45,
+     "box": [
+      -0.45999999999999996,
+      -0.01,
+      -0.45999999999999996,
+      -0.13999999999999999,
+      0.35,
+      -0.13999999999999999
+     ]
+    }
+   ],
+   "size": [
+    0.86,
+    0.31
+   ],
+   "footprint": [
+    0.86,
+    0.53
+   ],
+   "layer": "ground"
+  },
+  "haystack_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "haystack",
+   "state": "round rick",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "states": [
+    "haystack_a",
+    "haystack_b"
+   ],
+   "place": [
+    "farm_yard",
+    "near_fields"
+   ],
+   "trade": "farm",
+   "size": [
+    2.03,
+    2.55
+   ],
+   "footprint": [
+    2.03,
+    2.03
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "haystack_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "haystack",
+   "state": "loaf rick",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "variant_of": "haystack_a",
+   "place": [
+    "farm_yard",
+    "near_fields"
+   ],
+   "trade": "farm",
+   "note": "Long axis X, 3.0 long.",
+   "size": [
+    3.0,
+    1.88
+   ],
+   "footprint": [
+    3.0,
+    1.74
+   ],
+   "layer": "ground"
+  },
+  "woodshed_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "woodshed",
+   "state": "long log store",
+   "attach": [
+    "yard",
+    "wall_base"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "states": [
+    "woodshed_a",
+    "woodshed_b"
+   ],
+   "place": [
+    "farm_yard",
+    "workshop"
+   ],
+   "trade": "farm",
+   "front": true,
+   "note": "An open lean-to log store; sawn ends face out (-Z in glTF). Its back can stand against a house wall.",
+   "size": [
+    2.9,
+    2.16
+   ],
+   "footprint": [
+    2.9,
+    1.4
+   ],
+   "layer": "whole"
+  },
+  "woodshed_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "woodshed",
+   "state": "short, with block",
+   "attach": [
+    "yard",
+    "wall_base"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "variant_of": "woodshed_a",
+   "place": [
+    "farm_yard",
+    "workshop"
+   ],
+   "trade": "farm",
+   "front": true,
+   "size": [
+    2.4,
+    2.16
+   ],
+   "footprint": [
+    2.4,
+    1.4
+   ],
+   "layer": "whole"
+  },
+  "chopping_block_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "chopping_block",
+   "state": "axe in the block",
+   "attach": [
+    "yard",
+    "street"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "states": [
+    "chopping_block_a"
+   ],
+   "place": [
+    "farm_yard",
+    "workshop",
+    "forest_path",
+    "woodcutter"
+   ],
+   "trade": "woodcutter",
+   "set": [
+    "chopping_block_a beside woodshed_a | heap_logs_a by a path"
+   ],
+   "note": "A woodcutter's block, about 1.0 x 1.0 and 0.85 to the top of the axe haft: a squat stump with roots, sawn flat at 0.46, an axe bitten into its top (head toward -X, haft rising toward +X), a billet stood on end waiting, and split billets and chips thrown round it. Set it beside a log stack (woodshed_a, heap_logs_a) at a path edge in the woods or a yard. Any turn.",
+   "size": [
+    1.01,
+    0.85
+   ],
+   "footprint": [
+    1.01,
+    0.97
+   ],
+   "layer": "ground"
+  },
+  "anvil_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "smithy",
+   "state": "anvil",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "states": [
+    "anvil_a",
+    "forge_a",
+    "quench_tub_a",
+    "tool_rack_a",
+    "grindstone_a"
+   ],
+   "place": [
+    "smithy"
+   ],
+   "trade": "smith",
+   "note": "Horn toward +X.",
+   "size": [
+    0.69,
+    0.8
+   ],
+   "footprint": [
+    0.69,
+    0.5
+   ],
+   "layer": "ground"
+  },
+  "forge_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "smithy",
+   "state": "forge",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "variant_of": "anvil_a",
+   "place": [
+    "smithy"
+   ],
+   "trade": "smith",
+   "front": true,
+   "lights": [
+    {
+     "at": [
+      0,
+      0.85,
+      -0.05
+     ],
+     "color": "#ff8a3a",
+     "intensity": 8,
+     "distance": 5
+    }
+   ],
+   "note": "Hearth, hood and chimney against its own back wall; coals glow. Set the anvil and quench tub in front of it.",
+   "size": [
+    2.47,
+    3.1
+   ],
+   "footprint": [
+    2.47,
+    1.0
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "quench_tub_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "smithy",
+   "state": "quench tub",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "variant_of": "anvil_a",
+   "place": [
+    "smithy"
+   ],
+   "trade": "smith",
+   "size": [
+    0.76,
+    0.76
+   ],
+   "footprint": [
+    0.76,
+    0.76
+   ],
+   "layer": "ground"
+  },
+  "tool_rack_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "smithy",
+   "state": "tool rack",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "variant_of": "anvil_a",
+   "place": [
+    "smithy"
+   ],
+   "trade": "smith",
+   "front": true,
+   "size": [
+    1.44,
+    1.6
+   ],
+   "footprint": [
+    1.44,
+    0.7
+   ],
+   "layer": "ground"
+  },
+  "grindstone_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "smithy",
+   "state": "grindstone",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "variant_of": "anvil_a",
+   "place": [
+    "smithy"
+   ],
+   "trade": "smith",
+   "size": [
+    0.72,
+    0.91
+   ],
+   "footprint": [
+    0.72,
+    0.75
+   ],
+   "layer": "ground"
+  },
+  "alchemy_bench_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "alchemy bench",
+   "state": "bench and still",
+   "attach": [
+    "yard",
+    "wall_base"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "states": [
+    "alchemy_bench_a"
+   ],
+   "place": [
+    "alchemist",
+    "workshop"
+   ],
+   "trade": "alchemist",
+   "front": true,
+   "lights": [
+    {
+     "at": [
+      0.68,
+      0.32,
+      -0.4
+     ],
+     "color": "#ff8a3a",
+     "intensity": 6,
+     "distance": 4
+    }
+   ],
+   "note": "Table at -X (top 0.80), the brick athanor and copper still at +X, its fire mouth glowing on the front (-Z in glTF). Its back can stand against a wall.",
+   "size": [
+    2.0,
+    1.9
+   ],
+   "footprint": [
+    2.0,
+    0.76
+   ],
+   "layer": "ground"
+  },
+  "cauldron_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "cauldron",
+   "state": "cauldron",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "states": [
+    "cauldron_a"
+   ],
+   "place": [
+    "alchemist",
+    "workshop",
+    "farm_yard",
+    "camp"
+   ],
+   "trade": "alchemist",
+   "lights": [
+    {
+     "at": [
+      0,
+      0.25,
+      0
+     ],
+     "color": "#ff8a3a",
+     "intensity": 6,
+     "distance": 4
+    }
+   ],
+   "note": "An iron cauldron on a chain from a tripod over a small fire, 1.0 across: a yard or a camp.",
+   "size": [
+    0.89,
+    1.43
+   ],
+   "footprint": [
+    0.89,
+    0.94
+   ],
+   "layer": "ground"
+  },
+  "camp_hearth_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "camp_hearth",
+   "state": "lit",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "states": [
+    "camp_hearth_a",
+    "camp_hearth_b"
+   ],
+   "place": [
+    "camp",
+    "open_ground"
+   ],
+   "trade": "camp",
+   "lights": [
+    {
+     "at": [
+      0,
+      0.3,
+      0
+     ],
+     "color": "#ff8a3a",
+     "intensity": 9,
+     "distance": 6,
+     "flicker": 0.3
+    }
+   ],
+   "decor": [
+    {
+     "name": "smoke",
+     "at": [
+      0,
+      0.62,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "note": "The camp's cooking fire, 1.6 across: fieldstones round burning logs, an iron tripod with a pot on a chain. The camp's centre: leave 1.5 clear round it to sit. Light (warm, flicker) and smoke at the fire.",
+   "size": [
+    1.35,
+    1.62
+   ],
+   "footprint": [
+    1.35,
+    1.39
+   ],
+   "layer": "ground"
+  },
+  "camp_hearth_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "camp_hearth",
+   "state": "cold",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "variant_of": "camp_hearth_a",
+   "place": [
+    "camp",
+    "open_ground"
+   ],
+   "trade": "camp",
+   "note": "The same hearth after the camp has moved on: grey ash, charred ends, two stones knocked out of the ring; no tripod.",
+   "size": [
+    1.22,
+    0.16
+   ],
+   "footprint": [
+    1.22,
+    1.58
+   ],
+   "layer": "ground"
+  },
+  "camp_oven_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "camp_oven",
+   "state": "lit",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "states": [
+    "camp_oven_a"
+   ],
+   "place": [
+    "camp",
+    "green"
+   ],
+   "trade": "camp",
+   "front": true,
+   "lights": [
+    {
+     "at": [
+      0,
+      0.14,
+      -0.52
+     ],
+     "color": "#ff8a3a",
+     "intensity": 6,
+     "distance": 4,
+     "flicker": 0.2
+    }
+   ],
+   "decor": [
+    {
+     "name": "smoke",
+     "at": [
+      0,
+      1.92,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "set": [
+    "camp_oven_a beside tent_a | tent_large_a, its mouth out to the camp, camp_kit_f (the cook's table) near it"
+   ],
+   "note": "The camp's bread oven, 1.2 across: a squat rubble drum packed with clay, a round rubble stack to 2.0 with rough cap stones, the fire mouth glowing at the front foot (-Z in glTF) over a flat hearth stone. A bread peel leans on it at -X, billets lie at +X. Light (warm, flicker) at the mouth, smoke at the top. Set it beside a tent, its mouth out to the camp.",
+   "size": [
+    1.37,
+    1.94
+   ],
+   "footprint": [
+    1.37,
+    1.33
+   ],
+   "layer": "ground"
+  },
+  "armour_stand_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "armour_stand",
+   "state": "mail and helm",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "states": [
+    "armour_stand_a",
+    "armour_stand_b"
+   ],
+   "place": [
+    "camp",
+    "training_yard"
+   ],
+   "trade": "arms",
+   "front": true,
+   "set": [
+    "armour_stand_a | armour_stand_b beside a tent_a, two or three in a row along the camp's edge"
+   ],
+   "note": "A soldier's armour stand, 0.9 x 0.5 x 1.8: a post driven into the ground with a cross arm, a belted mail shirt hung on it, a conical iron helm with a nasal on top, a red round shield leaning against its foot at the front (-Z in glTF).",
+   "size": [
+    0.94,
+    1.82
+   ],
+   "footprint": [
+    0.94,
+    0.52
+   ],
+   "layer": "ground"
+  },
+  "armour_stand_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "armour_stand",
+   "state": "leather jack",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "variant_of": "armour_stand_a",
+   "place": [
+    "camp",
+    "training_yard"
+   ],
+   "trade": "arms",
+   "front": true,
+   "note": "The same stand with a brown leather jack, laced at the front, and no helmet; a blue shield at its foot.",
+   "size": [
+    0.94,
+    1.6
+   ],
+   "footprint": [
+    0.94,
+    0.52
+   ],
+   "layer": "ground"
+  },
+  "brazier_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "brazier",
+   "state": "lit",
+   "attach": [
+    "yard",
+    "street"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "states": [
+    "brazier_a"
+   ],
+   "place": [
+    "yard_corner",
+    "square_centre",
+    "gate",
+    "camp"
+   ],
+   "trade": "watch",
+   "lights": [
+    {
+     "at": [
+      0,
+      1.02,
+      0
+     ],
+     "color": "#ff8a3a",
+     "intensity": 9,
+     "distance": 6,
+     "flicker": 0.3
+    }
+   ],
+   "decor": [
+    {
+     "name": "smoke",
+     "at": [
+      0,
+      1.2,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "note": "An iron fire basket on three legs, 0.7 across and 1.2 to the flame tips: glowing coals behind eight bars, billets and flames above the rim. For a yard's corners, a gate or a square at night; set them in pairs or fours. Light (warm, flicker) and smoke at the fire.",
+   "size": [
+    0.67,
+    1.22
+   ],
+   "footprint": [
+    0.67,
+    0.67
+   ],
+   "layer": "ground"
+  },
+  "training_dummy_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "training dummy",
+   "state": "dummy",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "states": [
+    "training_dummy_a",
+    "training_dummy_b"
+   ],
+   "place": [
+    "training_yard"
+   ],
+   "trade": "arms",
+   "front": true,
+   "note": "A drill dummy for the Hall of Arms yard; the painted target faces out (-Z in glTF).",
+   "size": [
+    1.11,
+    2.04
+   ],
+   "footprint": [
+    1.11,
+    0.44
+   ],
+   "layer": "ground"
+  },
+  "training_dummy_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "training dummy",
+   "state": "quintain",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "variant_of": "training_dummy_a",
+   "place": [
+    "training_yard"
+   ],
+   "trade": "arms",
+   "front": true,
+   "note": "The quintain: shield arm at -X, sandbag on a cord at +X, on an iron pivot collar.",
+   "size": [
+    1.49,
+    2.04
+   ],
+   "footprint": [
+    1.49,
+    0.44
+   ],
+   "layer": "ground"
+  },
+  "weapon_rack_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "weapon rack",
+   "state": "rack",
+   "attach": [
+    "yard",
+    "wall_base"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "states": [
+    "weapon_rack_a",
+    "weapon_rack_b"
+   ],
+   "place": [
+    "training_yard",
+    "smithy"
+   ],
+   "trade": "arms",
+   "front": true,
+   "note": "Four wooden practice swords, two spears, a red shield leaning on the front (-Z in glTF). Its back can stand against a wall.",
+   "size": [
+    1.52,
+    1.92
+   ],
+   "footprint": [
+    1.52,
+    0.56
+   ],
+   "layer": "ground"
+  },
+  "weapon_rack_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "weapon rack",
+   "state": "barrel of staves",
+   "attach": [
+    "yard",
+    "wall_base"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "variant_of": "weapon_rack_a",
+   "place": [
+    "training_yard",
+    "smithy"
+   ],
+   "trade": "arms",
+   "note": "An open barrel of quarterstaves and blunted swords.",
+   "size": [
+    0.95,
+    1.76
+   ],
+   "footprint": [
+    0.95,
+    0.79
+   ],
+   "layer": "ground"
+  },
+  "archery_butt_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "archery butt",
+   "state": "straw boss",
+   "attach": [
+    "yard",
+    "wall_base"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "states": [
+    "archery_butt_a",
+    "archery_butt_b"
+   ],
+   "place": [
+    "training_yard",
+    "bowyer"
+   ],
+   "trade": "arms",
+   "front": true,
+   "note": "A straw boss 1.4 across, painted red, bone and blue, on a leaning timber easel, four arrows in it. Its face is -Z in glTF; shoot from that side.",
+   "size": [
+    1.41,
+    1.94
+   ],
+   "footprint": [
+    1.41,
+    1.42
+   ],
+   "layer": "ground"
+  },
+  "archery_butt_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "archery butt",
+   "state": "turf butt",
+   "attach": [
+    "yard",
+    "wall_base"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "variant_of": "archery_butt_a",
+   "place": [
+    "training_yard",
+    "bowyer"
+   ],
+   "trade": "arms",
+   "front": true,
+   "note": "A turf butt: a mound of sods against a planked backing wall, a painted target on its sloping face (-Z in glTF). Its back can stand against a wall.",
+   "size": [
+    1.96,
+    1.77
+   ],
+   "footprint": [
+    1.96,
+    1.19
+   ],
+   "layer": "ground"
+  },
+  "wheel_spare_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "workshop",
+   "state": "standing",
+   "attach": [
+    "yard",
+    "wall_base"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "states": [
+    "wheel_spare_a",
+    "wheel_spare_b",
+    "sawhorse_a",
+    "sawhorse_b"
+   ],
+   "place": [
+    "workshop",
+    "farm_yard"
+   ],
+   "trade": "wheelwright",
+   "size": [
+    1.1,
+    1.1
+   ],
+   "footprint": [
+    1.1,
+    0.32
+   ],
+   "layer": "ground"
+  },
+  "wheel_spare_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "workshop",
+   "state": "lying flat",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "variant_of": "wheel_spare_a",
+   "place": [
+    "workshop",
+    "farm_yard"
+   ],
+   "trade": "wheelwright",
+   "size": [
+    1.1,
+    0.27
+   ],
+   "footprint": [
+    1.1,
+    1.1
+   ],
+   "layer": "ground"
+  },
+  "sawhorse_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "workshop",
+   "state": "with a log",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "variant_of": "wheel_spare_a",
+   "place": [
+    "workshop",
+    "farm_yard"
+   ],
+   "trade": "carpenter",
+   "size": [
+    1.71,
+    1.13
+   ],
+   "footprint": [
+    1.71,
+    0.62
+   ],
+   "layer": "ground"
+  },
+  "sawhorse_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "workshop",
+   "state": "with a plank",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "variant_of": "wheel_spare_a",
+   "place": [
+    "workshop",
+    "farm_yard"
+   ],
+   "trade": "carpenter",
+   "size": [
+    1.9,
+    0.82
+   ],
+   "footprint": [
+    1.9,
+    0.62
+   ],
+   "layer": "ground"
+  },
+  "herb_rack_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "herb_rack",
+   "state": "herbs",
+   "attach": [
+    "yard",
+    "wall_base"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "states": [
+    "herb_rack_a"
+   ],
+   "place": [
+    "farm_yard",
+    "garden",
+    "house_front",
+    "yard"
+   ],
+   "trade": "alchemist",
+   "note": "An A-frame drying rack 1.6 long (along X), 0.6 deep and 1.6 tall, a ridge rail and a rail down each side all hung with bunches of herbs head-down: green leaf, grey sage, lavender and gold tansy. For a herbalist's or cottage yard, a kitchen garden, beside a door.",
+   "size": [
+    1.6,
+    1.57
+   ],
+   "footprint": [
+    1.6,
+    0.6
+   ],
+   "layer": "ground"
+  },
+  "fire_ring_cold_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "fire_ring",
+   "state": "cold",
+   "attach": [
+    "yard",
+    "street"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "states": [
+    "fire_ring_cold_a"
+   ],
+   "place": [
+    "camp",
+    "open_ground",
+    "roadside",
+    "ruins",
+    "beach"
+   ],
+   "trade": "camp",
+   "note": "An old campfire, 1.0 across and 0.2 tall: nine fieldstones in a ring (one rolled out) round a scorched patch of grey ash and charred ends. Someone camped here once: by a road, in ruins, above a beach. Smaller and older than camp_hearth_b, with no camp round it. Any turn.",
+   "size": [
+    1.09,
+    0.15
+   ],
+   "footprint": [
+    1.09,
+    0.91
+   ],
+   "layer": "ground"
+  },
+  "cart_wreck_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre of the tipped bed; long axis along X, the handles toward -X",
+   "prop": "cart_wreck",
+   "state": "wrecked",
+   "attach": [
+    "yard",
+    "street"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "states": [
+    "cart_wreck_a"
+   ],
+   "front": true,
+   "place": [
+    "roadside",
+    "ruins",
+    "farm_yard",
+    "open_ground"
+   ],
+   "note": "cart_a broken and tipped on its side, 2.6 x 1.4 and 1.2 tall: the bed on edge with its open side facing out (-Z in glTF), the top board and rail smashed, one handle snapped, the top wheel off and lying propped on a loose board at +X, its load of apples rolled out in front. By a forgotten road, in a ditch or in ruins; with goods_spill_b for a cart that went over on the way to market.",
+   "size": [
+    2.68,
+    1.24
+   ],
+   "footprint": [
+    2.68,
+    1.74
+   ],
+   "layer": "ground"
+  },
+  "rug_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "rug",
+   "state": "laid out",
+   "attach": [
+    "street",
+    "yard"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "states": [
+    "rug_a"
+   ],
+   "place": [
+    "market_street",
+    "market_square",
+    "house_front",
+    "yard",
+    "camp"
+   ],
+   "walkable": true,
+   "note": "A patterned rug 1.8 x 1.2 (along X), flat on the ground (0.03), cream fringes at the short ends: a trader's pitch with goods set on it, or a rug put out to air in a yard. Walk over it. Any turn; vary it with the colourways.",
+   "size": [
+    1.98,
+    0.03
+   ],
+   "footprint": [
+    1.98,
+    1.2
+   ],
+   "layer": "ground"
+  },
+  "hide_frame_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "tannery",
+   "state": "standing",
+   "attach": [
+    "yard",
+    "wall_base"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "states": [
+    "hide_frame_a",
+    "hide_frame_b",
+    "tanning_vat_a"
+   ],
+   "place": [
+    "tannery",
+    "workshop"
+   ],
+   "trade": "tanner",
+   "note": "A fresh hide laced into a frame of poles 1.8 wide and 2.0 tall (along X), on two braced feet: stand a row of them across a tannery yard.",
+   "size": [
+    1.9,
+    2.0
+   ],
+   "footprint": [
+    1.9,
+    0.48
+   ],
+   "layer": "ground"
+  },
+  "hide_frame_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "tannery",
+   "state": "leaning",
+   "attach": [
+    "yard",
+    "wall_base"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "variant_of": "hide_frame_a",
+   "place": [
+    "tannery",
+    "workshop"
+   ],
+   "trade": "tanner",
+   "front": true,
+   "note": "The frame without feet, leaning back against a wall with a tanned hide in it: put the origin 0.35 out from the wall face, the wall behind (+Z in glTF).",
+   "size": [
+    1.9,
+    2.0
+   ],
+   "footprint": [
+    1.9,
+    0.62
+   ],
+   "layer": "ground"
+  },
+  "tanning_vat_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "tannery",
+   "state": "vat",
+   "attach": [
+    "yard",
+    "wall_base"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "variant_of": "hide_frame_a",
+   "place": [
+    "tannery",
+    "workshop"
+   ],
+   "trade": "tanner",
+   "note": "A sunken round vat 1.6 across, its stone kerb 0.30 above the yard, dark tan liquor inside, a tanned hide hung over its rim and a stirring pole. Set two or three near the hide frames.",
+   "size": [
+    1.79,
+    1.07
+   ],
+   "footprint": [
+    1.79,
+    1.61
+   ],
+   "layer": "ground"
+  },
+  "planter_box_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "planter_box",
+   "state": "flowers",
+   "attach": [
+    "wall_base",
+    "beside_door",
+    "street"
+   ],
+   "cluster": [
+    "street",
+    "market"
+   ],
+   "states": [
+    "planter_box_a",
+    "planter_box_b"
+   ],
+   "place": [
+    "house_front",
+    "square_edge",
+    "street_edge",
+    "tavern_front"
+   ],
+   "top": 0.4,
+   "note": "A long timber planter of flowers, 1.5 long (along X) and 0.45 deep: along a house front under the windows, or in a row at a square's edge. Set its long side 0.1 out from a wall; vary _a and _b down a street.",
+   "size": [
+    1.51,
+    0.58
+   ],
+   "footprint": [
+    1.51,
+    0.61
+   ],
+   "layer": "ground"
+  },
+  "planter_box_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "planter_box",
+   "state": "herbs",
+   "attach": [
+    "wall_base",
+    "beside_door",
+    "street"
+   ],
+   "cluster": [
+    "street",
+    "market"
+   ],
+   "variant_of": "planter_box_a",
+   "place": [
+    "house_front",
+    "tavern_front",
+    "yard"
+   ],
+   "note": "The same box as a kitchen-herb planter: lavender spikes over sage and parsley.",
+   "size": [
+    1.51,
+    0.71
+   ],
+   "footprint": [
+    1.51,
+    0.61
+   ],
+   "layer": "ground"
+  },
+  "urn_planted_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "urn_planted",
+   "state": "mixed",
+   "attach": [
+    "street",
+    "pier_cap"
+   ],
+   "cluster": [
+    "street"
+   ],
+   "states": [
+    "urn_planted_a",
+    "urn_planted_b",
+    "urn_planted_c"
+   ],
+   "place": [
+    "balustrade_end",
+    "gate_pier",
+    "landing",
+    "stair_foot",
+    "terrace",
+    "square_edge"
+   ],
+   "note": "A turned stone urn of flowers, 1.0 tall: a square plinth 0.30, a moulded foot and stem, a bowl 0.52 across, greens trailing over the lip with red, gold, cream and blue flowers. Sits on a pier cap 0.36 square or more: lamppost_newel_a's pier (with no lantern), the end or corner pier of edge_retain_balustrade_*, a gate pier, or on the ground at a stair landing or a terrace edge. Round: turn it any way; a pair flanks a stair or a gate.",
+   "size": [
+    0.65,
+    0.94
+   ],
+   "footprint": [
+    0.65,
+    0.66
+   ],
+   "layer": "ground"
+  },
+  "urn_planted_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "urn_planted",
+   "state": "blue and white",
+   "attach": [
+    "street",
+    "pier_cap"
+   ],
+   "cluster": [
+    "street"
+   ],
+   "variant_of": "urn_planted_a",
+   "place": [
+    "balustrade_end",
+    "gate_pier",
+    "landing",
+    "stair_foot",
+    "terrace",
+    "square_edge"
+   ],
+   "note": "urn_planted_a planted blue and white.",
+   "size": [
+    0.68,
+    0.95
+   ],
+   "footprint": [
+    0.68,
+    0.65
+   ],
+   "layer": "ground"
+  },
+  "urn_planted_c": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "urn_planted",
+   "state": "autumn",
+   "attach": [
+    "street",
+    "pier_cap"
+   ],
+   "cluster": [
+    "street"
+   ],
+   "variant_of": "urn_planted_a",
+   "place": [
+    "balustrade_end",
+    "gate_pier",
+    "landing",
+    "stair_foot",
+    "terrace",
+    "square_edge"
+   ],
+   "season": "autumn",
+   "note": "urn_planted_a planted for autumn: rust, gold and red heads.",
+   "size": [
+    0.67,
+    0.96
+   ],
+   "footprint": [
+    0.67,
+    0.66
+   ],
+   "layer": "ground"
+  },
+  "bench_free_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "bench_free",
+   "state": "free-standing",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "street"
+   ],
+   "states": [
+    "bench_free_a"
+   ],
+   "front": true,
+   "place": [
+    "square_centre",
+    "square_edge",
+    "green"
+   ],
+   "note": "A timber bench with a back and arms, 1.7 long (along X), seat 0.45 up, for open paving and greens where there is no wall for bench_a or bench_b. The sitter faces out (-Z in glTF): face it onto the square's middle, a fountain or a view; pairs face each other across a path.",
+   "size": [
+    1.7,
+    0.99
+   ],
+   "footprint": [
+    1.7,
+    0.61
+   ],
+   "layer": "ground"
+  },
+  "bench_tree_ring_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "bench_tree_ring",
+   "state": "round a tree",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "street"
+   ],
+   "states": [
+    "bench_tree_ring_a"
+   ],
+   "place": [
+    "square_centre",
+    "square_edge",
+    "green"
+   ],
+   "fits": "tree_lime_a",
+   "note": "An octagonal timber bench 3.4 across built round a tree, seats facing out on all eight sides (seat 0.45 up), its back ring 0.9 tall. Same origin as the tree: stand it on tree_lime_a (or any trunk under 1.0 across), the trunk through its open middle (2.3 across inside the back). Turn it in 45 degree steps.",
+   "size": [
+    3.4,
+    0.9
+   ],
+   "footprint": [
+    3.4,
+    3.4
+   ],
+   "layer": "ground"
+  },
+  "cargo_luggage_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "cargo",
+   "state": "luggage",
+   "attach": [
+    "quay",
+    "dock",
+    "street",
+    "yard"
+   ],
+   "cluster": [
+    "quay"
+   ],
+   "states": [
+    "cargo_luggage_a",
+    "cargo_luggage_b",
+    "cargo_luggage_c",
+    "cargo_luggage_d"
+   ],
+   "place": [
+    "quay",
+    "dock",
+    "pier",
+    "harbour",
+    "landing"
+   ],
+   "note": "The passengers' luggage heaped where the ship's boat or gangway landed it, 1.5 x 1.0 x 0.8: a big plank trunk with a leather trunk on it, a domed iron-bound trunk, a cream bundle tied with cord, a carpet bag and a blue bedroll. Any turn.",
+   "size": [
+    1.58,
+    0.78
+   ],
+   "footprint": [
+    1.58,
+    1.09
+   ],
+   "layer": "ground"
+  },
+  "cargo_luggage_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "cargo",
+   "state": "net of sacks",
+   "attach": [
+    "quay",
+    "dock",
+    "street",
+    "yard"
+   ],
+   "cluster": [
+    "quay"
+   ],
+   "variant_of": "cargo_luggage_a",
+   "place": [
+    "quay",
+    "dock",
+    "pier",
+    "harbour",
+    "landing",
+    "crane_foot"
+   ],
+   "decor": [
+    {
+     "name": "hook",
+     "at": [
+      0,
+      1.04,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "note": "A cargo net full of sacks, 1.3 x 1.05, 1.06 to the lifting ring, as the derrick crane (crane_derrick_a) set it down: sacks bulge between the cords and the net gathers into an iron ring for the hook (the hook point). Set one at the crane's foot, or hang one from its hook. Any turn.",
+   "size": [
+    1.35,
+    1.22
+   ],
+   "footprint": [
+    1.35,
+    1.15
+   ],
+   "layer": "ground"
+  },
+  "cargo_luggage_c": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "cargo",
+   "state": "barrels netted",
+   "attach": [
+    "quay",
+    "dock",
+    "street",
+    "yard"
+   ],
+   "cluster": [
+    "quay"
+   ],
+   "variant_of": "cargo_luggage_a",
+   "place": [
+    "quay",
+    "dock",
+    "pier",
+    "harbour",
+    "landing"
+   ],
+   "top": 0.88,
+   "note": "Four barrels stood together, 1.35 square and 0.88 high, a net thrown over their tops and lashed to the lower hoops. Any turn; a crate_small_a or sack can stand on top.",
+   "size": [
+    1.38,
+    0.89
+   ],
+   "footprint": [
+    1.38,
+    1.38
+   ],
+   "layer": "ground"
+  },
+  "cargo_luggage_d": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "cargo",
+   "state": "crates chalked",
+   "attach": [
+    "quay",
+    "dock",
+    "street",
+    "yard"
+   ],
+   "cluster": [
+    "quay"
+   ],
+   "variant_of": "cargo_luggage_a",
+   "place": [
+    "quay",
+    "dock",
+    "pier",
+    "harbour",
+    "landing"
+   ],
+   "front": true,
+   "note": "A block of mixed crates 1.5 x 1.0, 1.02 at its high end: a big crate with a smaller one on it, a long crate and two small ones in front, chalked with a cross, a tally, a ring and an arrow (most marks face out, -Z in glTF). Stack crate_a or crate_small_a beside it to build up the quay's blocks.",
+   "size": [
+    1.6,
+    1.02
+   ],
+   "footprint": [
+    1.6,
+    1.07
+   ],
+   "layer": "ground"
+  },
+  "cargo_stack_large_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "cargo_stack",
+   "state": "crates netted",
+   "attach": [
+    "quay",
+    "dock",
+    "yard"
+   ],
+   "cluster": [
+    "quay"
+   ],
+   "states": [
+    "cargo_stack_large_a",
+    "cargo_stack_large_b",
+    "cargo_stack_large_c",
+    "cargo_stack_large_d"
+   ],
+   "place": [
+    "quay",
+    "dock",
+    "pier",
+    "harbour",
+    "landing"
+   ],
+   "front": true,
+   "note": "A big stack of crates three high, 2.3 x 1.6 and about 2.0 to the top, a net thrown over it and down its faces, an iron hook ring on top, two crates loose at its foot; chalk marks on the front (-Z in glTF). For a loaded quay: set two or three of these with cargo_luggage_* between.",
+   "size": [
+    3.32,
+    1.99
+   ],
+   "footprint": [
+    3.32,
+    1.72
+   ],
+   "layer": "ground"
+  },
+  "cargo_stack_large_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "cargo_stack",
+   "state": "barrel pyramid",
+   "attach": [
+    "quay",
+    "dock",
+    "yard"
+   ],
+   "cluster": [
+    "quay"
+   ],
+   "variant_of": "cargo_stack_large_a",
+   "place": [
+    "quay",
+    "dock",
+    "pier",
+    "harbour",
+    "landing"
+   ],
+   "note": "Twelve barrels on their sides in a pyramid two deep (three, two, one), on skids with chocks, 1.8 x 2.2 and 1.65 high, one more barrel stood beside it. Any turn.",
+   "size": [
+    2.47,
+    1.77
+   ],
+   "footprint": [
+    2.47,
+    2.24
+   ],
+   "layer": "ground"
+  },
+  "cargo_stack_large_c": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "cargo_stack",
+   "state": "sacks on a pallet",
+   "attach": [
+    "quay",
+    "dock",
+    "yard"
+   ],
+   "cluster": [
+    "quay"
+   ],
+   "variant_of": "cargo_stack_large_a",
+   "place": [
+    "quay",
+    "dock",
+    "pier",
+    "harbour",
+    "landing",
+    "warehouse"
+   ],
+   "note": "Sacks heaped on a plank pallet 1.6 x 1.2: four courses turned each way like bricks, two tied sacks stood on top (about 1.6 high), a slumped sack and a lying one at the foot. Any turn.",
+   "size": [
+    2.59,
+    1.6
+   ],
+   "footprint": [
+    2.59,
+    1.24
+   ],
+   "layer": "ground"
+  },
+  "cargo_stack_large_d": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "cargo_stack",
+   "state": "chests and bales",
+   "attach": [
+    "quay",
+    "dock",
+    "yard"
+   ],
+   "cluster": [
+    "quay"
+   ],
+   "variant_of": "cargo_stack_large_a",
+   "place": [
+    "quay",
+    "dock",
+    "pier",
+    "harbour",
+    "landing",
+    "warehouse"
+   ],
+   "front": true,
+   "note": "Chests and corded bales of sacking (the small one on top cream cloth), 2.2 x 1.4 and about 1.5 high: two big bales with a strongbox and a bale on them, a small bale on top, a chest (its lock out, -Z in glTF) and a bale at the foot.",
+   "size": [
+    2.42,
+    1.53
+   ],
+   "footprint": [
+    2.42,
+    1.49
+   ],
+   "layer": "ground"
+  },
+  "stall_trestle_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "stall_trestle",
+   "state": "red",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "states": [
+    "stall_trestle_a",
+    "stall_trestle_b"
+   ],
+   "place": [
+    "market_square"
+   ],
+   "front": true,
+   "top": 0.815,
+   "note": "A light trestle stall 1.9 wide. Goods sit on its table (top 0.815): shallow crates, baskets, pots.",
+   "size": [
+    2.3,
+    2.25
+   ],
+   "footprint": [
+    2.3,
+    1.4
+   ],
+   "layer": "ground"
+  },
+  "stall_trestle_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "stall_trestle",
+   "state": "blue",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "variant_of": "stall_trestle_a",
+   "place": [
+    "market_square"
+   ],
+   "front": true,
+   "top": 0.815,
+   "size": [
+    2.3,
+    2.25
+   ],
+   "footprint": [
+    2.3,
+    1.4
+   ],
+   "layer": "ground"
+  },
+  "goods_spill_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "goods_spill",
+   "state": "crates",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "states": [
+    "goods_spill_a",
+    "goods_spill_b"
+   ],
+   "place": [
+    "market_square"
+   ],
+   "note": "Stacked crates, a crate of apples and apples rolled out: at a stall foot.",
+   "size": [
+    1.6,
+    1.01
+   ],
+   "footprint": [
+    1.6,
+    1.96
+   ],
+   "layer": "ground"
+  },
+  "goods_spill_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "goods_spill",
+   "state": "sacks",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "variant_of": "goods_spill_a",
+   "place": [
+    "market_square"
+   ],
+   "size": [
+    2.01,
+    0.56
+   ],
+   "footprint": [
+    2.01,
+    1.38
+   ],
+   "layer": "ground"
+  },
+  "well_canopy_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "well_canopy",
+   "state": "canopy",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "states": [
+    "well_canopy_a"
+   ],
+   "place": [
+    "square_centre",
+    "market_square"
+   ],
+   "fits": "well_base_a",
+   "note": "Instead of well_frame_a: four posts and a tiled pyramid roof over well_base_a, same origin.",
+   "size": [
+    2.4,
+    3.36
+   ],
+   "footprint": [
+    2.4,
+    2.4
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "stocks_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "punishment",
+   "state": "stocks",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "states": [
+    "stocks_a",
+    "pillory_a"
+   ],
+   "place": [
+    "square_edge",
+    "market_square"
+   ],
+   "size": [
+    1.62,
+    0.62
+   ],
+   "footprint": [
+    1.62,
+    0.69
+   ],
+   "layer": "ground"
+  },
+  "pillory_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "punishment",
+   "state": "pillory",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "variant_of": "stocks_a",
+   "place": [
+    "square_edge",
+    "market_square"
+   ],
+   "note": "On a raised platform with a step at +Y (glTF -Z).",
+   "size": [
+    1.8,
+    2.42
+   ],
+   "footprint": [
+    1.8,
+    2.15
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "tavern_table_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "tavern_table",
+   "state": "long table",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "states": [
+    "tavern_table_a",
+    "tavern_table_b"
+   ],
+   "place": [
+    "square_edge",
+    "tavern_front"
+   ],
+   "note": "Table, two benches, mugs and a jug: outside an inn, along a wall.",
+   "size": [
+    1.6,
+    0.99
+   ],
+   "footprint": [
+    1.6,
+    1.52
+   ],
+   "layer": "ground"
+  },
+  "tavern_table_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "tavern_table",
+   "state": "barrel table",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "variant_of": "tavern_table_a",
+   "place": [
+    "square_edge",
+    "tavern_front"
+   ],
+   "size": [
+    1.53,
+    0.92
+   ],
+   "footprint": [
+    1.53,
+    0.94
+   ],
+   "layer": "ground"
+  },
+  "flagpole_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "flagpole",
+   "state": "flag",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "states": [
+    "flagpole_a",
+    "flagpole_b"
+   ],
+   "place": [
+    "square_centre",
+    "square_edge",
+    "gate"
+   ],
+   "note": "5.3 tall; the flag flies toward +X.",
+   "sway": {
+    "kind": "flutter",
+    "pivot": [
+     0,
+     4.7,
+     0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "amp": 10,
+    "freq": 0.6,
+    "box": [
+     0.03,
+     4.25,
+     -0.08,
+     1.32,
+     5.15,
+     0.08
+    ]
+   },
+   "size": [
+    1.5,
+    5.34
+   ],
+   "footprint": [
+    1.5,
+    0.5
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "flagpole_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "flagpole",
+   "state": "banner",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "variant_of": "flagpole_a",
+   "place": [
+    "square_centre",
+    "square_edge",
+    "gate"
+   ],
+   "sway": {
+    "pivot": [
+     0,
+     4.7,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "amp": 3,
+    "freq": 0.35,
+    "box": [
+     -0.5,
+     2.3,
+     -0.07,
+     0.5,
+     4.69,
+     0.07
+    ]
+   },
+   "size": [
+    1.1,
+    5.34
+   ],
+   "footprint": [
+    1.1,
+    0.5
+   ],
+   "layer": "ground"
+  },
+  "statue_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "statue",
+   "state": "figure",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "states": [
+    "statue_a",
+    "statue_b"
+   ],
+   "place": [
+    "square_centre",
+    "chapel_close"
+   ],
+   "front": true,
+   "note": "A robed figure with a staff on a plinth, 3.7 tall; the plaque faces out.",
+   "size": [
+    1.5,
+    3.7
+   ],
+   "footprint": [
+    1.5,
+    1.5
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "statue_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "statue",
+   "state": "urn column",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "variant_of": "statue_a",
+   "place": [
+    "square_centre",
+    "chapel_close"
+   ],
+   "size": [
+    1.5,
+    3.3
+   ],
+   "footprint": [
+    1.5,
+    1.5
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "statue_column_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "statue_column",
+   "state": "column",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "states": [
+    "statue_column_a"
+   ],
+   "place": [
+    "square_centre"
+   ],
+   "front": true,
+   "lights": [
+    {
+     "at": [
+      -1.32,
+      2.44,
+      1.32
+     ],
+     "color": "#ffc070",
+     "intensity": 10,
+     "distance": 7
+    },
+    {
+     "at": [
+      -1.32,
+      2.44,
+      -1.32
+     ],
+     "color": "#ffc070",
+     "intensity": 10,
+     "distance": 7
+    },
+    {
+     "at": [
+      1.32,
+      2.44,
+      1.32
+     ],
+     "color": "#ffc070",
+     "intensity": 10,
+     "distance": 7
+    },
+    {
+     "at": [
+      1.32,
+      2.44,
+      -1.32
+     ],
+     "color": "#ffc070",
+     "intensity": 10,
+     "distance": 7
+    }
+   ],
+   "note": "A founder on a column, 8.0 to the sword tip (figure 2.4 on a 5.0 column and pedestal), for the centre of a big square (70 x 50) where statue_a is too small at survey zoom. A three-step base 3.0 square with a lit lamp at each corner. The figure and the plaque face out (-Z in glTF): face it down the square's long axis or toward its main approach. Needs 4 x 4 clear.",
+   "size": [
+    3.0,
+    8.58
+   ],
+   "footprint": [
+    3.0,
+    3.0
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "fountain_c": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "fountain_large",
+   "state": "tiered",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "states": [
+    "fountain_c"
+   ],
+   "place": [
+    "square_centre"
+   ],
+   "note": "Three tiers, 4.8 across, 2.9 tall: the centre of a large square. Needs a 6 x 6 clear centre.",
+   "size": [
+    4.8,
+    2.85
+   ],
+   "footprint": [
+    4.8,
+    4.8
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "trough_horse_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "water",
+   "state": "horse trough",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "states": [
+    "trough_horse_a",
+    "wash_basin_a"
+   ],
+   "place": [
+    "square_edge",
+    "street_edge",
+    "yard"
+   ],
+   "note": "Long axis X, spout post at +X.",
+   "size": [
+    2.15,
+    1.25
+   ],
+   "footprint": [
+    2.15,
+    0.76
+   ],
+   "layer": "ground"
+  },
+  "wash_basin_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "water",
+   "state": "wash basin",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "variant_of": "trough_horse_a",
+   "place": [
+    "square_edge",
+    "street_edge",
+    "yard"
+   ],
+   "note": "With a washboard, a bucket and a basket of linen.",
+   "size": [
+    2.43,
+    1.02
+   ],
+   "footprint": [
+    2.43,
+    1.5
+   ],
+   "layer": "ground"
+  },
+  "cat_sitting_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "animal",
+   "state": "cat sitting",
+   "attach": [
+    "yard",
+    "street",
+    "beside_door"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "states": [
+    "cat_sitting_a",
+    "cat_lying_a",
+    "dog_lying_a"
+   ],
+   "place": [
+    "doorstep",
+    "tavern_front",
+    "wall_top"
+   ],
+   "size": [
+    0.22,
+    0.41
+   ],
+   "footprint": [
+    0.22,
+    0.23
+   ],
+   "layer": "ground"
+  },
+  "cat_lying_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "animal",
+   "state": "cat lying",
+   "attach": [
+    "yard",
+    "street",
+    "beside_door"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "variant_of": "cat_sitting_a",
+   "place": [
+    "doorstep",
+    "tavern_front",
+    "wall_top"
+   ],
+   "note": "A grey cat curled lying, 0.2 tall: on a doorstep, a wall top (lowwall_*) or a barrel lid.",
+   "loop": {
+    "kind": "flick",
+    "pivot": [
+     -0.18,
+     0.08,
+     -0.03
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "amp": 25,
+    "freq": 0.2,
+    "box": [
+     -0.4,
+     0.0,
+     -0.1,
+     -0.19,
+     0.14,
+     0.06
+    ]
+   },
+   "size": [
+    0.58,
+    0.22
+   ],
+   "footprint": [
+    0.58,
+    0.19
+   ],
+   "layer": "ground"
+  },
+  "dog_lying_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "animal",
+   "state": "dog lying",
+   "attach": [
+    "yard",
+    "street",
+    "beside_door"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "variant_of": "cat_sitting_a",
+   "place": [
+    "doorstep",
+    "tavern_front",
+    "wall_top"
+   ],
+   "note": "Lying with its head up, facing +X: at a tavern or a farmhouse door.",
+   "loop": {
+    "kind": "flick",
+    "pivot": [
+     -0.3,
+     0.1,
+     0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "amp": 22,
+    "freq": 0.3,
+    "box": [
+     -0.6,
+     0.0,
+     -0.12,
+     -0.31,
+     0.2,
+     0.12
+    ]
+   },
+   "size": [
+    1.15,
+    0.35
+   ],
+   "footprint": [
+    1.15,
+    0.28
+   ],
+   "layer": "ground"
+  },
+  "pig_pen_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "animal",
+   "state": "pig in a pen",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "states": [
+    "pig_pen_a",
+    "geese_a"
+   ],
+   "place": [
+    "farm_yard"
+   ],
+   "trade": "farm",
+   "note": "A rail pen 2.0 x 1.6 with a pig and a trough.",
+   "size": [
+    2.1,
+    0.75
+   ],
+   "footprint": [
+    2.1,
+    1.7
+   ],
+   "layer": "ground"
+  },
+  "geese_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "animal",
+   "state": "geese",
+   "attach": [
+    "yard",
+    "street",
+    "beside_door"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "variant_of": "pig_pen_a",
+   "place": [
+    "farm_yard"
+   ],
+   "trade": "farm",
+   "loop": [
+    {
+     "kind": "peck",
+     "pivot": [
+      0,
+      0.04,
+      0
+     ],
+     "axis": [
+      -0.17364817766693033,
+      0,
+      -0.984807753012208
+     ],
+     "amp": 18,
+     "freq": 0.3,
+     "box": [
+      -0.24,
+      -0.01,
+      -0.24,
+      0.24,
+      0.6,
+      0.24
+     ]
+    },
+    {
+     "kind": "peck",
+     "pivot": [
+      0.45,
+      0.04,
+      -0.3
+     ],
+     "axis": [
+      -0.49999999999999994,
+      0,
+      0.8660254037844387
+     ],
+     "amp": 18,
+     "freq": 0.3,
+     "box": [
+      0.21000000000000002,
+      -0.01,
+      -0.54,
+      0.69,
+      0.6,
+      -0.06
+     ]
+    },
+    {
+     "kind": "peck",
+     "pivot": [
+      -0.35,
+      0.04,
+      -0.4
+     ],
+     "axis": [
+      0.8660254037844386,
+      0,
+      -0.5000000000000001
+     ],
+     "amp": 18,
+     "freq": 0.3,
+     "box": [
+      -0.59,
+      -0.01,
+      -0.64,
+      -0.10999999999999999,
+      0.6,
+      -0.16000000000000003
+     ]
+    }
+   ],
+   "size": [
+    1.11,
+    0.53
+   ],
+   "footprint": [
+    1.11,
+    0.69
+   ],
+   "layer": "ground"
+  },
+  "horse_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "animal",
+   "state": "horse",
+   "attach": [
+    "yard",
+    "street",
+    "beside_door"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "states": [
+    "horse_a"
+   ],
+   "place": [
+    "hitching_rail",
+    "stable",
+    "inn_yard"
+   ],
+   "note": "A saddled chestnut, 1.95 tall at the ears, 1.9 long, head toward +X: stand it alongside a hitching rail, head to the rail.",
+   "loop": [
+    {
+     "kind": "flick",
+     "pivot": [
+      -0.66,
+      1.26,
+      0
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "amp": 10,
+     "freq": 0.25,
+     "box": [
+      -0.85,
+      0.55,
+      -0.1,
+      -0.62,
+      1.3,
+      0.1
+     ]
+    },
+    {
+     "kind": "shift",
+     "pivot": [
+      0.6,
+      1.4,
+      0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "amp": -5,
+     "freq": 0.12,
+     "box": [
+      0.57,
+      1.1,
+      -0.2,
+      1.12,
+      1.95,
+      0.2
+     ]
+    }
+   ],
+   "size": [
+    1.88,
+    1.96
+   ],
+   "footprint": [
+    1.88,
+    0.63
+   ],
+   "layer": "ground"
+  },
+  "ox_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "animal",
+   "state": "standing",
+   "attach": [
+    "yard",
+    "street",
+    "beside_door"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "states": [
+    "ox_a",
+    "ox_b",
+    "ox_c"
+   ],
+   "place": [
+    "convoy",
+    "quay",
+    "pen",
+    "pasture",
+    "farm_yard",
+    "field_track",
+    "camp"
+   ],
+   "trade": "farm",
+   "note": "A big brown draught ox, 2.6 long, 1.66 at the withers and 1.75 at the horns, 1.2 across the horns, head toward +X: a deep barrel of a body, a hump of withers, a dewlap, wide horns curving forward. Loops: tail flick, a slow head turn. Two or three standing together on the quay or a track; in a pen with ox_b and ox_c.",
+   "loop": [
+    {
+     "kind": "flick",
+     "pivot": [
+      -1.02,
+      1.4,
+      0.0
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "amp": 12,
+     "freq": 0.21,
+     "box": [
+      -1.16,
+      0.35,
+      -0.09,
+      -1.01,
+      1.48,
+      0.09
+     ]
+    },
+    {
+     "kind": "shift",
+     "pivot": [
+      0.62,
+      1.15,
+      0
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "amp": 14,
+     "freq": 0.07,
+     "box": [
+      0.72,
+      0.6,
+      -0.62,
+      1.8,
+      1.85,
+      0.62
+     ]
+    }
+   ],
+   "size": [
+    2.5,
+    1.68
+   ],
+   "footprint": [
+    2.5,
+    1.12
+   ],
+   "layer": "ground"
+  },
+  "ox_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "animal",
+   "state": "grazing",
+   "attach": [
+    "yard",
+    "street",
+    "beside_door"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "variant_of": "ox_a",
+   "place": [
+    "convoy",
+    "quay",
+    "pen",
+    "pasture",
+    "farm_yard",
+    "field_track",
+    "camp"
+   ],
+   "trade": "farm",
+   "note": "A dun ox grazing, its head down to the grass (1.66 at the withers); the loop nods it as it crops. In a pen or on the pasture beside ox_a.",
+   "loop": [
+    {
+     "kind": "flick",
+     "pivot": [
+      -1.02,
+      1.4,
+      0.0
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "amp": 12,
+     "freq": 0.24,
+     "box": [
+      -1.16,
+      0.35,
+      -0.09,
+      -1.01,
+      1.48,
+      0.09
+     ]
+    },
+    {
+     "kind": "shift",
+     "pivot": [
+      0.62,
+      1.15,
+      0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "amp": 7,
+     "freq": 0.18,
+     "box": [
+      0.72,
+      -0.05,
+      -0.62,
+      1.9,
+      1.45,
+      0.62
+     ]
+    }
+   ],
+   "size": [
+    2.62,
+    1.69
+   ],
+   "footprint": [
+    2.62,
+    1.12
+   ],
+   "layer": "ground"
+  },
+  "ox_c": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "animal",
+   "state": "lying",
+   "attach": [
+    "yard",
+    "street",
+    "beside_door"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "variant_of": "ox_a",
+   "place": [
+    "convoy",
+    "quay",
+    "pen",
+    "pasture",
+    "farm_yard",
+    "field_track",
+    "camp"
+   ],
+   "trade": "farm",
+   "note": "A brown ox couched on the ground, legs folded under, head up, 1.2 at the withers; the loop turns its head. In a pen (ground_pen_trampled_a) or at the camp.",
+   "loop": [
+    {
+     "kind": "flick",
+     "pivot": [
+      -1.02,
+      0.9,
+      0.0
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "amp": 12,
+     "freq": 0.15,
+     "box": [
+      -1.16,
+      -0.01,
+      -0.09,
+      -1.01,
+      1.0,
+      0.09
+     ]
+    },
+    {
+     "kind": "shift",
+     "pivot": [
+      0.62,
+      0.6499999999999999,
+      0
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "amp": 18,
+     "freq": 0.06,
+     "box": [
+      0.72,
+      0.2,
+      -0.62,
+      1.8,
+      1.4,
+      0.62
+     ]
+    }
+   ],
+   "size": [
+    2.5,
+    1.32
+   ],
+   "footprint": [
+    2.5,
+    1.35
+   ],
+   "layer": "ground"
+  },
+  "ox_yoke_pair_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "animal",
+   "state": "yoked pair",
+   "attach": [
+    "yard",
+    "street",
+    "beside_door"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "states": [
+    "ox_yoke_pair_a"
+   ],
+   "place": [
+    "convoy",
+    "quay",
+    "field_track",
+    "road"
+   ],
+   "trade": "farm",
+   "front": true,
+   "footprint_note": "2.6 x 2.3",
+   "decor": [
+    {
+     "name": "pole",
+     "at": [
+      0.9,
+      1.29,
+      0
+     ],
+     "facing": [
+      -1,
+      0,
+      0
+     ]
+    }
+   ],
+   "note": "Two oxen side by side (brown on the left, dun on the right, looking along +X) under one neck yoke: a heavy beam across both necks with a bow under each, knobbed ends, an iron ring hanging at its middle. Put a cart behind them (ox_cart_a) with its pole tip at the pole point (0.90, 1.29, 0), the cart toward -X. Loops: both tails flick.",
+   "loop": [
+    {
+     "kind": "flick",
+     "pivot": [
+      -1.02,
+      1.4,
+      -0.56
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "amp": 12,
+     "freq": 0.22,
+     "box": [
+      -1.16,
+      0.35,
+      -0.65,
+      -1.01,
+      1.48,
+      -0.4700000000000001
+     ]
+    },
+    {
+     "kind": "flick",
+     "pivot": [
+      -1.02,
+      1.4,
+      0.56
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "amp": 12,
+     "freq": 0.17,
+     "box": [
+      -1.16,
+      0.35,
+      0.4700000000000001,
+      -1.01,
+      1.48,
+      0.65
+     ]
+    }
+   ],
+   "size": [
+    2.5,
+    1.68
+   ],
+   "footprint": [
+    2.5,
+    2.24
+   ],
+   "layer": "ground"
+  },
+  "pigeons_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "animal",
+   "state": "pigeons",
+   "attach": [
+    "yard",
+    "street",
+    "beside_door"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "states": [
+    "pigeons_a"
+   ],
+   "place": [
+    "square_centre",
+    "square_edge"
+   ],
+   "note": "Five pigeons pecking: on a square near the fountain or the market cross.",
+   "loop": [
+    {
+     "kind": "hop",
+     "pivot": [
+      0.0,
+      0.04,
+      0.0
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "amp": 90,
+     "freq": 0.5,
+     "box": [
+      -0.11,
+      -0.01,
+      -0.11,
+      0.11,
+      0.2,
+      0.11
+     ]
+    },
+    {
+     "kind": "hop",
+     "pivot": [
+      0.28,
+      0.04,
+      -0.18
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "amp": 90,
+     "freq": 0.5,
+     "box": [
+      0.17000000000000004,
+      -0.01,
+      -0.29,
+      0.39,
+      0.2,
+      -0.06999999999999999
+     ]
+    },
+    {
+     "kind": "hop",
+     "pivot": [
+      -0.22,
+      0.04,
+      -0.26
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "amp": 90,
+     "freq": 0.5,
+     "box": [
+      -0.33,
+      -0.01,
+      -0.37,
+      -0.11,
+      0.2,
+      -0.15000000000000002
+     ]
+    },
+    {
+     "kind": "hop",
+     "pivot": [
+      -0.3,
+      0.04,
+      0.12
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "amp": 90,
+     "freq": 0.5,
+     "box": [
+      -0.41,
+      -0.01,
+      0.009999999999999995,
+      -0.19,
+      0.2,
+      0.22999999999999998
+     ]
+    },
+    {
+     "kind": "flyoff",
+     "pivot": [
+      0.1,
+      0.04,
+      0.3
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "amp": 12,
+     "freq": 0.05555555555555555,
+     "box": [
+      -0.009999999999999995,
+      -0.01,
+      0.19,
+      0.21000000000000002,
+      0.2,
+      0.41
+     ],
+     "dir": [
+      0.5,
+      -0.866
+     ],
+     "away": 5
+    },
+    {
+     "kind": "flock",
+     "freq": 0.04
+    }
+   ],
+   "size": [
+    0.79,
+    0.17
+   ],
+   "footprint": [
+    0.79,
+    0.74
+   ],
+   "layer": "ground"
+  },
+  "gulls_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre of the rock",
+   "prop": "animal",
+   "state": "gulls",
+   "attach": [
+    "yard",
+    "street",
+    "beside_door"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "states": [
+    "gulls_a"
+   ],
+   "place": [
+    "landing",
+    "shore",
+    "beach",
+    "strand",
+    "quay"
+   ],
+   "note": "Four herring gulls on a low shore rock 1.5 x 1.0, 0.6 to the top of the tallest: three standing on the rock, white-splashed, one on the shingle at -X with its wings up, about to go. The loop hops that one now and then; the flock loop takes them all off and brings them back. At the landing or among the shore rocks above the tide line; any turn.",
+   "loop": [
+    {
+     "kind": "flyoff",
+     "pivot": [
+      -0.5,
+      0.04,
+      -0.28
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "amp": 12,
+     "freq": 0.0625,
+     "box": [
+      -0.8400000000000001,
+      0.05,
+      -0.6200000000000001,
+      -0.15999999999999998,
+      0.62,
+      0.06
+     ],
+     "dir": [
+      0.342,
+      -0.94
+     ],
+     "away": 7,
+     "chance": 0.7
+    },
+    {
+     "kind": "flyoff",
+     "pivot": [
+      0.14,
+      0.33999999999999997,
+      -0.05
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "amp": 12,
+     "freq": 0.038461538461538464,
+     "box": [
+      -0.2,
+      0.35,
+      -0.39,
+      0.48000000000000004,
+      0.9199999999999999,
+      0.29000000000000004
+     ],
+     "dir": [
+      0.94,
+      -0.342
+     ],
+     "away": 7,
+     "chance": 0.5
+    },
+    {
+     "kind": "peck",
+     "pivot": [
+      -0.22,
+      0.31,
+      0.12
+     ],
+     "axis": [
+      0.34202014332566866,
+      0,
+      0.9396926207859084
+     ],
+     "amp": 15,
+     "freq": 0.29,
+     "box": [
+      -0.56,
+      0.32,
+      -0.22000000000000003,
+      0.12000000000000002,
+      0.89,
+      0.46
+     ]
+    },
+    {
+     "kind": "peck",
+     "pivot": [
+      0.4,
+      0.24000000000000002,
+      0.18
+     ],
+     "axis": [
+      0.6427876096865396,
+      0,
+      -0.7660444431189778
+     ],
+     "amp": 15,
+     "freq": 0.32999999999999996,
+     "box": [
+      0.06,
+      0.25,
+      -0.16000000000000003,
+      0.74,
+      0.8200000000000001,
+      0.52
+     ]
+    }
+   ],
+   "size": [
+    1.53,
+    0.64
+   ],
+   "footprint": [
+    1.53,
+    0.97
+   ],
+   "layer": "ground"
+  },
+  "cow_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "animal",
+   "state": "cow",
+   "attach": [
+    "yard",
+    "street",
+    "beside_door"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "states": [
+    "cow_a",
+    "sheep_flock_a"
+   ],
+   "place": [
+    "pasture",
+    "meadow",
+    "farm_yard",
+    "field_track"
+   ],
+   "trade": "farm",
+   "note": "A brown cow with a white blaze, 2.1 long, 1.47 tall at the horns, head toward +X: one in a farmyard, two or three spread over a pasture, turned every way.",
+   "loop": [
+    {
+     "kind": "flick",
+     "pivot": [
+      -0.76,
+      1.33,
+      0
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "amp": 12,
+     "freq": 0.22,
+     "box": [
+      -0.95,
+      0.38,
+      -0.09,
+      -0.785,
+      1.3,
+      0.09
+     ]
+    },
+    {
+     "kind": "shift",
+     "pivot": [
+      0.5,
+      1.02,
+      0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "amp": -40,
+     "freq": 0.09,
+     "box": [
+      0.47,
+      0.7,
+      -0.4,
+      1.3,
+      1.5,
+      0.4
+     ]
+    }
+   ],
+   "size": [
+    2.13,
+    1.47
+   ],
+   "footprint": [
+    2.13,
+    0.76
+   ],
+   "layer": "ground"
+  },
+  "sheep_flock_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "animal",
+   "state": "sheep",
+   "attach": [
+    "yard",
+    "street",
+    "beside_door"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "variant_of": "cow_a",
+   "place": [
+    "pasture",
+    "meadow",
+    "farm_yard",
+    "field_track"
+   ],
+   "trade": "farm",
+   "note": "Four sheep in a loose cluster 2.1 x 1.6, two grazing, two looking up: meadows, the field track, a hurdle pen. Turn it; two flocks a little apart read as a bigger one.",
+   "loop": [
+    {
+     "kind": "shift",
+     "pivot": [
+      -0.218,
+      0.6,
+      0.258
+     ],
+     "axis": [
+      -0.25881904510252074,
+      0,
+      -0.9659258262890683
+     ],
+     "amp": -30,
+     "freq": 0.07,
+     "box": [
+      -0.281,
+      0.03,
+      0.01,
+      0.104,
+      0.71,
+      0.402
+     ]
+    },
+    {
+     "kind": "shift",
+     "pivot": [
+      0.746,
+      0.6,
+      0.302
+     ],
+     "axis": [
+      0.3420201433256687,
+      0,
+      -0.9396926207859084
+     ],
+     "amp": 35,
+     "freq": 0.09000000000000001,
+     "box": [
+      0.653,
+      0.51,
+      0.156,
+      1.111,
+      0.89,
+      0.549
+     ]
+    },
+    {
+     "kind": "shift",
+     "pivot": [
+      -0.186,
+      0.6,
+      -0.422
+     ],
+     "axis": [
+      -0.17364817766693028,
+      0,
+      0.984807753012208
+     ],
+     "amp": -30,
+     "freq": 0.11000000000000001,
+     "box": [
+      -0.51,
+      0.03,
+      -0.655,
+      -0.134,
+      0.71,
+      -0.258
+     ]
+    },
+    {
+     "kind": "shift",
+     "pivot": [
+      -0.74,
+      0.6,
+      -0.628
+     ],
+     "axis": [
+      -0.8660254037844387,
+      0,
+      0.49999999999999983
+     ],
+     "amp": 35,
+     "freq": 0.07,
+     "box": [
+      -1.0,
+      0.51,
+      -0.975,
+      -0.597,
+      0.89,
+      -0.518
+     ]
+    }
+   ],
+   "size": [
+    2.09,
+    0.88
+   ],
+   "footprint": [
+    2.09,
+    1.59
+   ],
+   "layer": "ground"
+  },
+  "rabbits_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "animal",
+   "state": "rabbits",
+   "attach": [
+    "yard",
+    "street",
+    "beside_door"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "states": [
+    "rabbits_a",
+    "rabbit_warren_a"
+   ],
+   "place": [
+    "machair",
+    "dune",
+    "pasture",
+    "meadow",
+    "field_track",
+    "shore"
+   ],
+   "note": "Four wild rabbits spread over 1.5 x 1.0, 0.46 to the ear tips of the one sat up: two grazing, one alert, one sat up on its haunches. The loop sits a grazer up now and then and hops the alert one. On machair turf or round rabbit_warren_a; any turn; two groups a little apart read as a busy warren.",
+   "loop": [
+    {
+     "kind": "shift",
+     "pivot": [
+      -0.65,
+      0.0,
+      0.275
+     ],
+     "axis": [
+      -0.3420201433256687,
+      0,
+      -0.9396926207859084
+     ],
+     "amp": 45,
+     "freq": 0.08,
+     "box": [
+      -0.72,
+      -0.01,
+      0.0,
+      -0.28,
+      0.5,
+      0.44
+     ]
+    },
+    {
+     "kind": "hop",
+     "pivot": [
+      -0.18,
+      0.04,
+      -0.3
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "amp": 90,
+     "freq": 0.3,
+     "box": [
+      -0.4,
+      -0.01,
+      -0.52,
+      0.04000000000000001,
+      0.5,
+      -0.07999999999999999
+     ]
+    }
+   ],
+   "size": [
+    1.34,
+    0.46
+   ],
+   "footprint": [
+    1.34,
+    0.89
+   ],
+   "layer": "ground"
+  },
+  "rabbit_warren_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "animal",
+   "state": "warren",
+   "attach": [
+    "yard",
+    "street",
+    "beside_door"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "variant_of": "rabbits_a",
+   "place": [
+    "machair",
+    "dune",
+    "pasture",
+    "meadow",
+    "field_track",
+    "shore"
+   ],
+   "note": "A turfed machair hummock 1.8 x 1.35, 0.44 tall, its flanks dug into five burrow mouths, each in a sandy scar with the spoil fanned out on the grass below. Mouths face every way: any turn. Set rabbits_a beside it, or a few of them round dunes and the field track.",
+   "size": [
+    1.84,
+    0.44
+   ],
+   "footprint": [
+    1.84,
+    1.36
+   ],
+   "layer": "ground"
+  },
+  "net_rack_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "quay",
+   "state": "net rack",
+   "attach": [
+    "quay",
+    "yard",
+    "wall_base"
+   ],
+   "cluster": [
+    "quay"
+   ],
+   "states": [
+    "net_rack_a",
+    "net_heap_a",
+    "rope_coil_a",
+    "creels_a",
+    "oars_a",
+    "crane_quay_a"
+   ],
+   "place": [
+    "quay",
+    "riverside"
+   ],
+   "trade": "fisher",
+   "note": "Two posts and a rail 2.0 long (along X) with a net hung to dry.",
+   "size": [
+    2.2,
+    1.7
+   ],
+   "footprint": [
+    2.2,
+    0.72
+   ],
+   "layer": "ground"
+  },
+  "net_heap_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "quay",
+   "state": "net heap",
+   "attach": [
+    "quay",
+    "yard",
+    "wall_base"
+   ],
+   "cluster": [
+    "quay"
+   ],
+   "variant_of": "net_rack_a",
+   "place": [
+    "quay",
+    "riverside"
+   ],
+   "trade": "fisher",
+   "size": [
+    1.14,
+    0.45
+   ],
+   "footprint": [
+    1.14,
+    0.94
+   ],
+   "layer": "ground"
+  },
+  "rope_coil_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "quay",
+   "state": "rope coil",
+   "attach": [
+    "quay",
+    "yard",
+    "wall_base"
+   ],
+   "cluster": [
+    "quay"
+   ],
+   "variant_of": "net_rack_a",
+   "place": [
+    "quay",
+    "riverside"
+   ],
+   "stack": {
+    "on": [
+     "crate_a",
+     "barrel_a"
+    ]
+   },
+   "size": [
+    0.64,
+    0.21
+   ],
+   "footprint": [
+    0.64,
+    0.64
+   ],
+   "layer": "ground"
+  },
+  "creels_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "quay",
+   "state": "creels",
+   "attach": [
+    "quay",
+    "yard",
+    "wall_base"
+   ],
+   "cluster": [
+    "quay"
+   ],
+   "variant_of": "net_rack_a",
+   "place": [
+    "quay",
+    "riverside"
+   ],
+   "trade": "fisher",
+   "note": "Two wicker eel or lobster pots, one on a crate.",
+   "size": [
+    1.45,
+    0.51
+   ],
+   "footprint": [
+    1.45,
+    0.66
+   ],
+   "layer": "ground"
+  },
+  "oars_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "quay",
+   "state": "oars",
+   "attach": [
+    "quay",
+    "yard",
+    "wall_base"
+   ],
+   "cluster": [
+    "quay"
+   ],
+   "variant_of": "net_rack_a",
+   "place": [
+    "quay",
+    "riverside"
+   ],
+   "trade": "fisher",
+   "front": true,
+   "note": "Leaning back against a wall: put the origin 0.3 out from the wall face, the wall behind (+Z in glTF).",
+   "size": [
+    0.54,
+    2.61
+   ],
+   "footprint": [
+    0.54,
+    0.63
+   ],
+   "layer": "ground"
+  },
+  "crane_quay_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "quay",
+   "state": "quay crane",
+   "attach": [
+    "quay",
+    "yard",
+    "wall_base"
+   ],
+   "cluster": [
+    "quay"
+   ],
+   "variant_of": "net_rack_a",
+   "place": [
+    "quay"
+   ],
+   "front": true,
+   "note": "A timber hoist 3.0 tall, the jib reaching 1.7 out over the water toward -Z (glTF): stand it at the quay edge, jib to the water.",
+   "size": [
+    0.8,
+    3.02
+   ],
+   "footprint": [
+    0.8,
+    2.58
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "bollard_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "bollard",
+   "state": "iron, roped",
+   "attach": [
+    "quay",
+    "dock"
+   ],
+   "cluster": [
+    "quay"
+   ],
+   "states": [
+    "bollard_a",
+    "bollard_b",
+    "bollard_c"
+   ],
+   "place": [
+    "quay",
+    "riverside",
+    "dock",
+    "harbour"
+   ],
+   "front": true,
+   "note": "A cast-iron mooring bollard about 0.4 x 0.4 x 0.7, bolted to the quay top, a rope looped on its neck and running off 0.5 toward the water (-Z in glTF): stand it 0.5 back from a quay edge (edge_quay_a) or a dock edge, the rope to the water. For a quay without edge_quay_b spans, so it still reads as a mooring.",
+   "size": [
+    0.39,
+    0.66
+   ],
+   "footprint": [
+    0.39,
+    0.7
+   ],
+   "layer": "ground"
+  },
+  "bollard_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "bollard",
+   "state": "iron",
+   "attach": [
+    "quay",
+    "dock"
+   ],
+   "cluster": [
+    "quay"
+   ],
+   "variant_of": "bollard_a",
+   "place": [
+    "quay",
+    "riverside",
+    "dock",
+    "harbour"
+   ],
+   "note": "The iron bollard, bare: any turn, 0.3 back from the edge.",
+   "size": [
+    0.39,
+    0.66
+   ],
+   "footprint": [
+    0.39,
+    0.39
+   ],
+   "layer": "ground"
+  },
+  "bollard_c": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "bollard",
+   "state": "timber",
+   "attach": [
+    "quay",
+    "dock"
+   ],
+   "cluster": [
+    "quay"
+   ],
+   "variant_of": "bollard_a",
+   "place": [
+    "quay",
+    "riverside",
+    "dock",
+    "harbour",
+    "landing"
+   ],
+   "note": "A stout timber bollard, iron-banded, socketed in a stone: for a rougher landing or a dock. Any turn.",
+   "size": [
+    0.37,
+    0.69
+   ],
+   "footprint": [
+    0.37,
+    0.37
+   ],
+   "layer": "ground"
+  },
+  "boat_fishing_a": {
+   "slot": "dock_boat",
+   "origin": "centre of the boat at ground (it floats: keel about -0.47 under the -0.30 surface); long axis along X, bow at +X",
+   "prop": "boat",
+   "state": "decked fishing boat",
+   "attach": [
+    "water"
+   ],
+   "cluster": [
+    "quay"
+   ],
+   "states": [
+    "boat_fishing_a"
+   ],
+   "place": [
+    "harbour",
+    "quay",
+    "dock"
+   ],
+   "trade": "fisher",
+   "walkable": false,
+   "water_surface": -0.3,
+   "decor": [
+    {
+     "name": "mooring",
+     "at": [
+      2.78,
+      0.85,
+      0
+     ],
+     "facing": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "mooring",
+     "at": [
+      -2.62,
+      0.58,
+      0
+     ],
+     "facing": [
+      -1,
+      0,
+      0
+     ]
+    }
+   ],
+   "note": "Moor it off a quay (edge_quay_*) or alongside a dock (dock_span_*), its side 0.2 off the edge. Stub mast forward (3.5 tall), sail furled on the boom, a heap of net aft.",
+   "loop": {
+    "kind": "bob",
+    "amp": 1,
+    "freq": 0.16
+   },
+   "size": [
+    5.7,
+    3.99
+   ],
+   "footprint": [
+    5.7,
+    1.96
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "boat_landing_a": {
+   "slot": "dock_boat",
+   "origin": "centre of the boat at ground (it floats: keel about -0.47 under the -0.30 surface); long axis along X, bow at +X",
+   "prop": "boat_landing",
+   "state": "moored",
+   "attach": [
+    "water"
+   ],
+   "cluster": [
+    "quay"
+   ],
+   "states": [
+    "boat_landing_a"
+   ],
+   "place": [
+    "landing",
+    "quay",
+    "dock",
+    "harbour"
+   ],
+   "walkable": false,
+   "water_surface": -0.3,
+   "lights": [
+    {
+     "at": [
+      1.7,
+      0.88,
+      0
+     ],
+     "color": "#ffc070",
+     "intensity": 6,
+     "distance": 5
+    }
+   ],
+   "decor": [
+    {
+     "name": "mooring",
+     "at": [
+      2.04,
+      0.62,
+      0
+     ],
+     "facing": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "mooring",
+     "at": [
+      -2.04,
+      0.44,
+      0
+     ],
+     "facing": [
+      -1,
+      0,
+      0
+     ]
+    }
+   ],
+   "note": "The rowing boat the Race brought you in on: a clinker boat 4.2 long with a lit lantern on a short pole at the bow and the oars shipped. Moor it at the foot of step_quay_a, its side 0.2 off the bottom step, bow out or along the quay.",
+   "loop": {
+    "kind": "bob",
+    "amp": 1,
+    "freq": 0.2
+   },
+   "size": [
+    4.1,
+    1.63
+   ],
+   "footprint": [
+    4.1,
+    1.64
+   ],
+   "layer": "ground"
+  },
+  "boat_canopy_a": {
+   "slot": "dock_boat",
+   "origin": "centre of the boat at ground (it floats: keel about -0.47 under the -0.30 surface); long axis along X, bow at +X",
+   "prop": "boat_canopy",
+   "state": "moored",
+   "attach": [
+    "water"
+   ],
+   "cluster": [
+    "quay",
+    "market"
+   ],
+   "states": [
+    "boat_canopy_a",
+    "boat_canopy_cloth_a"
+   ],
+   "place": [
+    "harbour",
+    "quay",
+    "dock",
+    "boardwalk",
+    "market"
+   ],
+   "trade": "trader",
+   "walkable": false,
+   "water_surface": -0.3,
+   "front": true,
+   "set": [
+    "boat_canopy_a",
+    "boat_canopy_cloth_a"
+   ],
+   "decor": [
+    {
+     "name": "mooring",
+     "at": [
+      2.22,
+      0.66,
+      0
+     ],
+     "facing": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "mooring",
+     "at": [
+      -2.2,
+      0.44,
+      0
+     ],
+     "facing": [
+      -1,
+      0,
+      0
+     ]
+    }
+   ],
+   "note": "A clinker trading boat 4.5 x 1.5 with its cargo stowed amidships under three hoops (crates, a barrel, sacks, baskets of fruit). Put boat_canopy_cloth_a on it, same origin and turn, for the canopy. Moor it along a boardwalk or a dock (dock_span_*) or a quay, its front (-Z in glTF, +Y in the build) to the edge with its side 0.2 off: its two mooring lines run 1.1 out that way to the boards.",
+   "loop": {
+    "kind": "bob",
+    "amp": 1,
+    "freq": 0.14
+   },
+   "size": [
+    5.4,
+    1.81
+   ],
+   "footprint": [
+    5.4,
+    1.86
+   ],
+   "layer": "ground"
+  },
+  "boat_canopy_cloth_a": {
+   "slot": "dock_boat",
+   "origin": "as boat_canopy_a",
+   "prop": "boat_canopy",
+   "state": "canopy",
+   "attach": [
+    "water"
+   ],
+   "cluster": [
+    "quay",
+    "market"
+   ],
+   "variant_of": "boat_canopy_a",
+   "fits": "boat_canopy_a",
+   "walkable": false,
+   "note": "The canopy over boat_canopy_a's hoops, same origin and turn: striped canvas, open at both ends, crown 1.38 above the water line. Vary it with the colourways.",
+   "loop": {
+    "kind": "bob",
+    "amp": 1,
+    "freq": 0.14
+   },
+   "in_water": false,
+   "size": [
+    2.11,
+    1.38
+   ],
+   "footprint": [
+    2.11,
+    1.45
+   ],
+   "layer": "crown"
+  },
+  "boat_upturned_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre; long axis along X, bow at +X",
+   "prop": "boat_upturned",
+   "state": "upturned",
+   "attach": [
+    "quay",
+    "yard"
+   ],
+   "cluster": [
+    "quay"
+   ],
+   "states": [
+    "boat_upturned_a"
+   ],
+   "place": [
+    "beach",
+    "strand",
+    "quay",
+    "harbour"
+   ],
+   "trade": "fisher",
+   "note": "A clinker rowing boat 2.5 long hauled out and turned keel-up, its stern propped on a block so it airs: on a beach above the tide line or a quay top. Vary the turn; two or three together with net_heap_a and oars_a.",
+   "size": [
+    2.56,
+    0.76
+   ],
+   "footprint": [
+    2.56,
+    1.24
+   ],
+   "layer": "ground"
+  },
+  "drying_rack_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre; long axis along X",
+   "prop": "drying_rack",
+   "state": "split fish",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "quay"
+   ],
+   "states": [
+    "drying_rack_a"
+   ],
+   "place": [
+    "strand",
+    "beach",
+    "shore",
+    "quay"
+   ],
+   "trade": "fisher",
+   "note": "A fish flake 2.2 long (along X), 0.6 deep and 1.6 tall: three crossed-pole trestles carry a ridge pole hung with split fish on both sides, a lower rail each side hung with the backbones, a basket of fish heads under it. On the Strand above the tide line, near boat_upturned_a and net_rack_a.",
+   "size": [
+    2.2,
+    1.64
+   ],
+   "footprint": [
+    2.2,
+    0.65
+   ],
+   "layer": "ground"
+  },
+  "boat_wreck_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre at the mud line; long axis along X, bow at +X",
+   "prop": "boat_wreck",
+   "state": "wreck",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "quay"
+   ],
+   "states": [
+    "boat_wreck_a"
+   ],
+   "place": [
+    "strand",
+    "mud_flat",
+    "beach",
+    "shore"
+   ],
+   "trade": "fisher",
+   "note": "The ribs and keel of a sunk boat 3.5 long, buried to the bilge: frames rising from silt, a raked stem post at +X, a few strakes left on the -Y side. On the Strand mud or a beach below the tide line. Any turn; on its own, or with hull_small_beached_a further up the shore.",
+   "size": [
+    3.38,
+    0.82
+   ],
+   "footprint": [
+    3.38,
+    1.32
+   ],
+   "layer": "ground"
+  },
+  "flotsam_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre; the log along X",
+   "prop": "flotsam",
+   "state": "washed up",
+   "attach": [
+    "quay",
+    "yard"
+   ],
+   "cluster": [
+    "quay"
+   ],
+   "states": [
+    "flotsam_a",
+    "flotsam_b"
+   ],
+   "place": [
+    "landing",
+    "shore",
+    "beach",
+    "strand",
+    "quay"
+   ],
+   "walkable": false,
+   "note": "What the tide race throws against the landing stones, 2.0 x 1.0 and 0.3 tall: a bleached driftwood log along X (root knob at -X, a snapped branch at +X), a broken oar, a bowed cask stave with a stub of hoop, a tangle of net and rope with a red float, the rope trailing over the log. At the foot of the landing steps or along the tide line among the rocks. Any turn.",
+   "size": [
+    2.04,
+    0.26
+   ],
+   "footprint": [
+    2.04,
+    0.98
+   ],
+   "layer": "ground"
+  },
+  "flotsam_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "flotsam",
+   "state": "blanket",
+   "attach": [
+    "quay",
+    "yard"
+   ],
+   "cluster": [
+    "quay"
+   ],
+   "variant_of": "flotsam_a",
+   "place": [
+    "landing",
+    "quay",
+    "shore"
+   ],
+   "walkable": true,
+   "note": "A red wool blanket folded in four on the quay top, 0.62 x 0.44, a corner turned back, its hem wet dark: left where last night's arrival was pulled out of the boat. Beside the top of step_quay_a or boat_landing_a's mooring, near flotsam_a. Any turn.",
+   "size": [
+    0.67,
+    0.12
+   ],
+   "footprint": [
+    0.67,
+    0.49
+   ],
+   "layer": "ground"
+  },
+  "washing_stone_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre on the bank; the slab slopes down to the water at -Z (glTF)",
+   "prop": "washing_stone",
+   "state": "washing",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "quay"
+   ],
+   "states": [
+    "washing_stone_a"
+   ],
+   "place": [
+    "riverside",
+    "river_bank",
+    "shore",
+    "pond_edge"
+   ],
+   "front": true,
+   "note": "A flat washing slab 1.4 x 0.9 x 0.4 at the river's edge: a rough stone bedded on fieldstones, a wet sheet spread on it and lapping over the water side, a timber paddle lying across it and a basket of linen on the bank at +X. Set it with the water side (-Z) at the water line.",
+   "size": [
+    1.64,
+    0.45
+   ],
+   "footprint": [
+    1.64,
+    0.92
+   ],
+   "layer": "ground"
+  },
+  "stall_double_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "stall_double",
+   "state": "red",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "states": [
+    "stall_double_a",
+    "stall_double_b"
+   ],
+   "place": [
+    "market_street",
+    "market_square"
+   ],
+   "counter": 1.0,
+   "counters": [
+    {
+     "at": [
+      0,
+      0,
+      -0.775
+     ],
+     "yaw": 0
+    },
+    {
+     "at": [
+      0,
+      0,
+      0.775
+     ],
+     "yaw": 180
+    }
+   ],
+   "note": "Two counters back to back under one ridged cloth, 2.6 wide (X) and 2.9 deep, for a line of stalls down a street's middle: a counter faces each long side. Goods: any stall_goods_* at a counter (glTF (0, 0, -0.775) unturned, or (0, 0, 0.775) turned 180).",
+   "size": [
+    2.68,
+    2.86
+   ],
+   "footprint": [
+    2.68,
+    2.98
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "stall_double_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "stall_double",
+   "state": "blue",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "variant_of": "stall_double_a",
+   "place": [
+    "market_street",
+    "market_square"
+   ],
+   "size": [
+    2.68,
+    2.86
+   ],
+   "footprint": [
+    2.68,
+    2.98
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "stall_run_l": {
+   "slot": "prop_ground",
+   "origin": "the bay's centre on the ground; the row runs along X",
+   "prop": "stall_run",
+   "state": "red",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "states": [
+    "stall_run_l",
+    "stall_run_mid_a",
+    "stall_run_mid_b",
+    "stall_run_r"
+   ],
+   "slice": "l",
+   "slice_set": "stall_run",
+   "module": 2.5,
+   "run": 2.5,
+   "place": [
+    "market_street",
+    "market_square"
+   ],
+   "counter": 1.0,
+   "counters": [
+    {
+     "at": [
+      0,
+      0,
+      -0.775
+     ],
+     "yaw": 0
+    },
+    {
+     "at": [
+      0,
+      0,
+      0.775
+     ],
+     "yaw": 180
+    }
+   ],
+   "note": "A market stall row as slices: stall_double_a's section (two counters back to back under one ridged cloth, 2.9 deep) in 2.5 bays. Any length = stall_run_l + n x stall_run_mid_* + stall_run_r (5.0 and up; 2.5 is stall_double_a). This slice: the left end bay: a whole post pair at its outer end, the cloth and counters closed there, half posts at its seam. Goods: any stall_goods_* at each bay's counters.",
+   "size": [
+    2.59,
+    2.86
+   ],
+   "footprint": [
+    2.59,
+    2.98
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "stall_run_mid_a": {
+   "slot": "prop_ground",
+   "origin": "the bay's centre on the ground; the row runs along X",
+   "prop": "stall_run",
+   "state": "red",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "variant_of": "stall_run_l",
+   "slice": "mid",
+   "slice_set": "stall_run",
+   "module": 2.5,
+   "run": 2.5,
+   "place": [
+    "market_street",
+    "market_square"
+   ],
+   "counter": 1.0,
+   "counters": [
+    {
+     "at": [
+      0,
+      0,
+      -0.775
+     ],
+     "yaw": 0
+    },
+    {
+     "at": [
+      0,
+      0,
+      0.775
+     ],
+     "yaw": 180
+    }
+   ],
+   "note": "A market stall row as slices: stall_double_a's section (two counters back to back under one ridged cloth, 2.9 deep) in 2.5 bays. Any length = stall_run_l + n x stall_run_mid_* + stall_run_r (5.0 and up; 2.5 is stall_double_a). This slice: one 2.5 bay of the row, half posts at both seams (two neighbours make a whole post). Goods: any stall_goods_* at each bay's counters.",
+   "size": [
+    2.5,
+    2.86
+   ],
+   "footprint": [
+    2.5,
+    2.98
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "stall_run_mid_b": {
+   "slot": "prop_ground",
+   "origin": "the bay's centre on the ground; the row runs along X",
+   "prop": "stall_run",
+   "state": "blue",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "variant_of": "stall_run_l",
+   "slice": "mid",
+   "slice_set": "stall_run",
+   "module": 2.5,
+   "run": 2.5,
+   "place": [
+    "market_street",
+    "market_square"
+   ],
+   "counter": 1.0,
+   "counters": [
+    {
+     "at": [
+      0,
+      0,
+      -0.775
+     ],
+     "yaw": 0
+    },
+    {
+     "at": [
+      0,
+      0,
+      0.775
+     ],
+     "yaw": 180
+    }
+   ],
+   "note": "A market stall row as slices: stall_double_a's section (two counters back to back under one ridged cloth, 2.9 deep) in 2.5 bays. Any length = stall_run_l + n x stall_run_mid_* + stall_run_r (5.0 and up; 2.5 is stall_double_a). This slice: a mid bay under a blue cloth: mix with red bays for neighbouring traders sharing one frame. Goods: any stall_goods_* at each bay's counters.",
+   "size": [
+    2.5,
+    2.86
+   ],
+   "footprint": [
+    2.5,
+    2.98
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "stall_run_r": {
+   "slot": "prop_ground",
+   "origin": "the bay's centre on the ground; the row runs along X",
+   "prop": "stall_run",
+   "state": "red",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "variant_of": "stall_run_l",
+   "slice": "r",
+   "slice_set": "stall_run",
+   "module": 2.5,
+   "run": 2.5,
+   "place": [
+    "market_street",
+    "market_square"
+   ],
+   "counter": 1.0,
+   "counters": [
+    {
+     "at": [
+      0,
+      0,
+      -0.775
+     ],
+     "yaw": 0
+    },
+    {
+     "at": [
+      0,
+      0,
+      0.775
+     ],
+     "yaw": 180
+    }
+   ],
+   "note": "A market stall row as slices: stall_double_a's section (two counters back to back under one ridged cloth, 2.9 deep) in 2.5 bays. Any length = stall_run_l + n x stall_run_mid_* + stall_run_r (5.0 and up; 2.5 is stall_double_a). This slice: the right end bay. Goods: any stall_goods_* at each bay's counters.",
+   "size": [
+    2.59,
+    2.86
+   ],
+   "footprint": [
+    2.59,
+    2.98
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "awning_pole_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "awning_pole",
+   "state": "red",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "states": [
+    "awning_pole_a",
+    "awning_pole_b"
+   ],
+   "front": true,
+   "place": [
+    "market_street",
+    "market_square"
+   ],
+   "note": "A free-standing striped cloth canopy on four poles, 2.6 wide (X), 2.0 deep and 2.6 tall, the cloth falling to a pointed valance at the front (-Z in glTF). Put it over a trestle table, a few crates or goods_spill_* so they read as a stall without stall_frame_a: the poles stand at x \u00b11.15, z \u00b10.82 and leave 2.2 x 1.5 clear between them.",
+   "size": [
+    2.62,
+    2.7
+   ],
+   "footprint": [
+    2.62,
+    2.04
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "awning_pole_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "awning_pole",
+   "state": "blue",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "variant_of": "awning_pole_a",
+   "front": true,
+   "place": [
+    "market_street",
+    "market_square"
+   ],
+   "note": "awning_pole_a in blue.",
+   "size": [
+    2.62,
+    2.7
+   ],
+   "footprint": [
+    2.62,
+    2.04
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "tent_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "tent",
+   "state": "open",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "camp"
+   ],
+   "states": [
+    "tent_a",
+    "tent_b",
+    "tent_struck_a"
+   ],
+   "front": true,
+   "place": [
+    "camp",
+    "green"
+   ],
+   "set": [
+    "tent_a | tent_b round camp_hearth_a",
+    "tent_struck_a when the camp packs up"
+   ],
+   "note": "A canvas ridge tent 1.9 long under a ridge at 1.70, on crossed A-frame poles (tips at 2.0), guyed to pegs: 2.5 wide and 3.0 deep with them. The door faces out (-Z in glTF), its flaps tied back on the slopes so a red bedroll shows inside. Three round a fire: vary them with tent_b and the colourways.",
+   "size": [
+    2.58,
+    2.1
+   ],
+   "footprint": [
+    2.58,
+    3.06
+   ],
+   "layer": "ground"
+  },
+  "tent_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "tent",
+   "state": "closed",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "camp"
+   ],
+   "variant_of": "tent_a",
+   "front": true,
+   "place": [
+    "camp",
+    "green"
+   ],
+   "note": "tent_a with its door laced shut.",
+   "size": [
+    2.58,
+    2.1
+   ],
+   "footprint": [
+    2.58,
+    3.06
+   ],
+   "layer": "ground"
+  },
+  "tent_struck_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "tent",
+   "state": "struck",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "camp"
+   ],
+   "variant_of": "tent_a",
+   "place": [
+    "camp",
+    "green"
+   ],
+   "note": "The tent struck for the road: canvas folded in a tied stack, the poles bundled at +Y (glTF -Z), pegs, a coiled guy and the rolled bedroll. About 2.3 x 1.5.",
+   "size": [
+    2.55,
+    0.3
+   ],
+   "footprint": [
+    2.55,
+    1.54
+   ],
+   "layer": "ground"
+  },
+  "tent_large_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "tent_large",
+   "state": "pitched",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "camp"
+   ],
+   "states": [
+    "tent_large_a"
+   ],
+   "front": true,
+   "place": [
+    "camp",
+    "green"
+   ],
+   "set": [
+    "tent_large_a at the camp's head, its door toward camp_hearth_a, tent_a | tent_b round it"
+   ],
+   "decor": [
+    {
+     "name": "smoke",
+     "at": [
+      0.7,
+      2.8,
+      0.85
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "note": "The officers' wall tent, the camp's centre: canvas side walls 0.95 high under a ridged roof (ridge 2.45) on two upright poles (spikes 2.76), 3.1 long and 2.5 wide at the walls, guyed from the eaves and the pole tips: 3.5 wide and 5.0 deep with them. The door faces out (-Z in glTF), its flaps rolled back and tied, a cot, chest and map table inside. A stove pipe through the roof at the back right, with smoke at its cap. Colourways as tent_a.",
+   "size": [
+    3.62,
+    2.87
+   ],
+   "footprint": [
+    3.62,
+    5.06
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "mess_fly_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "mess_fly",
+   "state": "pitched",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "camp"
+   ],
+   "states": [
+    "mess_fly_a",
+    "mess_fly_struck_a"
+   ],
+   "front": true,
+   "place": [
+    "camp",
+    "green"
+   ],
+   "set": [
+    "mess_fly_a over camp_hearth_a (at its open front) and table_a",
+    "mess_fly_struck_a when the camp packs up"
+   ],
+   "note": "The camp's mess shelter: tent_a's weathered canvas pitched as one sloping fly, 3.7 wide, high at the open front (-Z in glTF) on a spar between two poles (tips 2.4), lower at the back (1.55) with a mud-stained hem, guyed to pegs: 4.0 wide and 3.0 deep with them. Under it, 3.5 x 1.9 is clear and over 1.45 high: set table_a under it and the cook fire (camp_hearth_a) just out from the front edge.",
+   "size": [
+    4.22,
+    2.5
+   ],
+   "footprint": [
+    4.22,
+    3.09
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "mess_fly_struck_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "mess_fly",
+   "state": "struck",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "camp"
+   ],
+   "variant_of": "mess_fly_a",
+   "place": [
+    "camp",
+    "green"
+   ],
+   "note": "The fly struck: the canvas folded in a tied stack, the two poles and the spar bundled at +Y (glTF -Z), pegs and a coiled guy. About 2.5 x 1.5.",
+   "size": [
+    2.46,
+    0.37
+   ],
+   "footprint": [
+    2.46,
+    1.62
+   ],
+   "layer": "ground"
+  },
+  "boathook_rack_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "boathook_rack",
+   "state": "boathooks",
+   "attach": [
+    "quay",
+    "wall_base"
+   ],
+   "cluster": [
+    "quay"
+   ],
+   "states": [
+    "boathook_rack_a"
+   ],
+   "front": true,
+   "place": [
+    "landing",
+    "quay",
+    "harbour"
+   ],
+   "trade": "keeper",
+   "lights": [
+    {
+     "at": [
+      -0.58,
+      1.62,
+      -0.24
+     ],
+     "color": "#ffc070",
+     "intensity": 6,
+     "distance": 5
+    }
+   ],
+   "note": "The keepers' landing gear: a rack 1.4 long (along X) on a granite sill, three boathooks 2.4 tall standing in it, a coiled line with a mooring ring on a peg, and a lit lantern on an iron arm out from the left post (-X). Stand it at the head of the quay steps (step_quay_a), its back to the wall or the quay edge, front out (-Z in glTF).",
+   "size": [
+    1.41,
+    2.44
+   ],
+   "footprint": [
+    1.41,
+    0.6
+   ],
+   "layer": "ground"
+  },
+  "camp_kit_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "camp_kit",
+   "state": "bedrolls",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "camp"
+   ],
+   "states": [
+    "camp_kit_a",
+    "camp_kit_b",
+    "camp_kit_c",
+    "camp_kit_d",
+    "camp_kit_e",
+    "camp_kit_f",
+    "camp_kit_g",
+    "camp_kit_h"
+   ],
+   "place": [
+    "camp",
+    "muster",
+    "training_yard"
+   ],
+   "trade": "soldier",
+   "walkable": true,
+   "set": [
+    "camp_kit_* round camp_hearth_a among tent_a | tent_b"
+   ],
+   "note": "A soldiers' camp at breakfast, as eight pieces: lay them round camp_hearth_a and the tents. a: two bedrolls unrolled on groundsheets to air, red and grey wool, long axis X, rolled head ends and packs at opposite ends, boots at -X. Walkable. About 2.2 x 1.4.",
+   "size": [
+    2.02,
+    0.37
+   ],
+   "footprint": [
+    2.02,
+    1.36
+   ],
+   "layer": "ground"
+  },
+  "camp_kit_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "camp_kit",
+   "state": "kit bags",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "camp"
+   ],
+   "variant_of": "camp_kit_a",
+   "place": [
+    "camp",
+    "muster",
+    "training_yard"
+   ],
+   "trade": "soldier",
+   "note": "Kit bags thrown in a pile: canvas duffels across each other, a pack with a red blanket roll, a slumped sack. About 1.4 x 0.8 x 0.6.",
+   "size": [
+    1.57,
+    0.6
+   ],
+   "footprint": [
+    1.57,
+    0.72
+   ],
+   "layer": "ground"
+  },
+  "camp_kit_c": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "camp_kit",
+   "state": "shields",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "camp"
+   ],
+   "variant_of": "camp_kit_a",
+   "place": [
+    "camp",
+    "muster",
+    "training_yard"
+   ],
+   "trade": "soldier",
+   "front": true,
+   "note": "Four round shields (plain red, blue, cream, red fields in iron rims) leaning on a log in a row, faces out (-Z in glTF); two more lying flat in front.",
+   "size": [
+    1.6,
+    0.65
+   ],
+   "footprint": [
+    1.6,
+    1.11
+   ],
+   "layer": "ground"
+  },
+  "camp_kit_d": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "camp_kit",
+   "state": "spear tripod",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "camp"
+   ],
+   "variant_of": "camp_kit_a",
+   "place": [
+    "camp",
+    "muster",
+    "training_yard"
+   ],
+   "trade": "soldier",
+   "note": "Five spears piled in a tripod, lashed at 1.55, heads to 2.2; a blue shield leaning on its foot. 1.0 across. Any turn.",
+   "size": [
+    1.12,
+    2.22
+   ],
+   "footprint": [
+    1.12,
+    0.97
+   ],
+   "layer": "ground"
+  },
+  "camp_kit_e": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "camp_kit",
+   "state": "armour stand",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "camp"
+   ],
+   "variant_of": "camp_kit_a",
+   "place": [
+    "camp",
+    "muster",
+    "training_yard"
+   ],
+   "trade": "soldier",
+   "front": true,
+   "note": "An armour stand on a cross foot: a mail shirt with a belt on a shoulder bar, an iron cap on top, about 0.9 x 1.8; its front (buckle) is -Z in glTF.",
+   "size": [
+    0.98,
+    1.8
+   ],
+   "footprint": [
+    0.98,
+    0.64
+   ],
+   "layer": "ground"
+  },
+  "camp_kit_f": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "camp_kit",
+   "state": "cook's table",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "camp"
+   ],
+   "variant_of": "camp_kit_a",
+   "place": [
+    "camp",
+    "muster",
+    "training_yard"
+   ],
+   "trade": "soldier",
+   "front": true,
+   "top": 0.76,
+   "note": "The cook's work table (table_a's trestles): chopping board and cleaver, roots, a cabbage, a loaf, two iron pots and a ladle; onions in a basket and a bucket underneath. Long axis X; set it near camp_hearth_a.",
+   "size": [
+    1.6,
+    1.24
+   ],
+   "footprint": [
+    1.6,
+    0.72
+   ],
+   "layer": "ground"
+  },
+  "camp_kit_g": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "camp_kit",
+   "state": "water butt",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "camp"
+   ],
+   "variant_of": "camp_kit_a",
+   "place": [
+    "camp",
+    "muster",
+    "training_yard"
+   ],
+   "trade": "soldier",
+   "front": true,
+   "note": "A lidded water butt on a timber cradle at 0.42, the tap at the front (-Z in glTF) over a bucket, a dipper hung on the hoop.",
+   "size": [
+    0.86,
+    1.26
+   ],
+   "footprint": [
+    0.86,
+    0.94
+   ],
+   "layer": "ground"
+  },
+  "camp_kit_h": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "camp_kit",
+   "state": "standard",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "camp"
+   ],
+   "variant_of": "camp_kit_a",
+   "place": [
+    "camp",
+    "muster",
+    "training_yard"
+   ],
+   "trade": "soldier",
+   "front": true,
+   "note": "The company standard: a 3.1 staff on a stone-weighted cross foot, a hanging banner of one plain red field in a cream border with a swallowtail, gilt finial and tassels; no emblem. The banner faces -Z in glTF. Plant it by the captain's tent.",
+   "size": [
+    0.93,
+    3.08
+   ],
+   "footprint": [
+    0.93,
+    0.9
+   ],
+   "layer": "ground"
+  },
+  "peat_stack_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre; the stack runs along X",
+   "prop": "peat_stack",
+   "state": "stacked",
+   "attach": [
+    "yard",
+    "wall_base"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "states": [
+    "peat_stack_a"
+   ],
+   "front": true,
+   "place": [
+    "croft",
+    "yard",
+    "keepers_house",
+    "moor_edge"
+   ],
+   "trade": "keeper",
+   "top": 1.12,
+   "note": "The keepers' fuel: a stack of cut peat 2.0 long (along X), 1.3 deep and 1.15 tall. Both long sides are three courses of turves set on edge in herringbone, the lean turning each course; the ends are flat turves in a brick bond; a ridged cap of turves laid down the slopes. Two turves lean together drying at its front foot (-Z in glTF). Beside the gable or back wall of a cottage or the keepers' house, its back to the wall; near heap_logs_a and a creel.",
+   "size": [
+    1.94,
+    1.12
+   ],
+   "footprint": [
+    1.94,
+    1.56
+   ],
+   "layer": "ground"
+  },
+  "parasol_table_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "parasol_table",
+   "state": "red",
+   "attach": [
+    "street",
+    "yard"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "states": [
+    "parasol_table_a",
+    "parasol_table_b"
+   ],
+   "place": [
+    "square_edge",
+    "terrace",
+    "tavern_front",
+    "market_street"
+   ],
+   "note": "A round caf\u00e9 table 0.9 across under an octagonal cloth parasol 2.0 across (edge 2.32, peak 2.58), three stools round it 0.78 out: terraces, inn fronts and the edges of squares. Round, so turn it any way; set a few in a row, a and b mixed, for a lively square.",
+   "size": [
+    1.85,
+    2.68
+   ],
+   "footprint": [
+    1.85,
+    1.86
+   ],
+   "layer": "crown",
+   "occludes": true
+  },
+  "parasol_table_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "parasol_table",
+   "state": "blue",
+   "attach": [
+    "street",
+    "yard"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "variant_of": "parasol_table_a",
+   "place": [
+    "square_edge",
+    "terrace",
+    "tavern_front",
+    "market_street"
+   ],
+   "note": "parasol_table_a in blue.",
+   "size": [
+    1.85,
+    2.68
+   ],
+   "footprint": [
+    1.85,
+    1.86
+   ],
+   "layer": "crown",
+   "occludes": true
+  },
+  "stall_goods_fish_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "stall",
+   "state": "fish",
+   "attach": [
+    "street",
+    "wall_base"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "variant_of": "stall_frame_a",
+   "fits": "stall_frame_a",
+   "note": "Stands on the counter of stall_frame_a, same origin and turn.",
+   "theme": "fish",
+   "size": [
+    2.19,
+    1.29
+   ],
+   "footprint": [
+    2.19,
+    0.98
+   ],
+   "layer": "ground"
+  },
+  "stall_goods_cloth_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "stall",
+   "state": "cloth",
+   "attach": [
+    "street",
+    "wall_base"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "variant_of": "stall_frame_a",
+   "fits": "stall_frame_a",
+   "note": "Stands on the counter of stall_frame_a, same origin and turn.",
+   "theme": "cloth",
+   "size": [
+    1.93,
+    1.33
+   ],
+   "footprint": [
+    1.93,
+    0.57
+   ],
+   "layer": "ground"
+  },
+  "stall_goods_bread_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "stall",
+   "state": "bread",
+   "attach": [
+    "street",
+    "wall_base"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "variant_of": "stall_frame_a",
+   "fits": "stall_frame_a",
+   "note": "Stands on the counter of stall_frame_a, same origin and turn.",
+   "theme": "bread",
+   "size": [
+    2.0,
+    1.51
+   ],
+   "footprint": [
+    2.0,
+    0.57
+   ],
+   "layer": "ground"
+  },
+  "stall_goods_harvest_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "stall",
+   "state": "harvest",
+   "attach": [
+    "street",
+    "wall_base"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "variant_of": "stall_frame_a",
+   "fits": "stall_frame_a",
+   "note": "Stands on the counter of stall_frame_a, same origin and turn.",
+   "theme": "harvest",
+   "season": "autumn",
+   "size": [
+    2.12,
+    1.54
+   ],
+   "footprint": [
+    2.12,
+    0.7
+   ],
+   "layer": "ground"
+  },
+  "stall_goods_flowers_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "stall",
+   "state": "flowers",
+   "attach": [
+    "street",
+    "wall_base"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "variant_of": "stall_frame_a",
+   "fits": "stall_frame_a",
+   "note": "Stands on the counter of stall_frame_a, same origin and turn.",
+   "theme": "flowers",
+   "season": "spring",
+   "size": [
+    1.93,
+    1.5
+   ],
+   "footprint": [
+    1.93,
+    0.54
+   ],
+   "layer": "ground"
+  },
+  "stall_goods_books_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "stall",
+   "state": "books",
+   "attach": [
+    "street",
+    "wall_base"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "variant_of": "stall_frame_a",
+   "fits": "stall_frame_a",
+   "note": "Stands on the counter of stall_frame_a, same origin and turn.",
+   "theme": "books",
+   "size": [
+    2.09,
+    1.63
+   ],
+   "footprint": [
+    2.09,
+    0.6
+   ],
+   "layer": "ground"
+  },
+  "stall_goods_meat_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "stall",
+   "state": "meat",
+   "attach": [
+    "street",
+    "wall_base"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "variant_of": "stall_frame_a",
+   "fits": "stall_frame_a",
+   "note": "The butcher's stall. Stands on the counter of stall_frame_a, same origin and turn: a meat rail runs post to post just under the front lintel (2.06, strapped up to it), with two hams, a flitch of bacon and strings of sausages on hooks; on the counter a chopping block with a cleaver in it, a tied joint on a board and a tray of chops. Fits stall_double_a and the stall_run_* bays the same way.",
+   "theme": "meat",
+   "size": [
+    2.08,
+    2.18
+   ],
+   "footprint": [
+    2.08,
+    0.69
+   ],
+   "layer": "ground"
+  }
+ },
+ "family": "props"
+}

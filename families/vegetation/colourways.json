@@ -1,0 +1,328 @@
+{
+ "about": "Colourways (CONVENTIONS.md \"Colourways\"): named remaps of a piece's materials onto other ramps, applied by the rig at load (one GLB, no new drawings). Each group: \"pieces\" (names or fnmatch globs within this family) and \"colourways\" (the first is the piece as built, with no ramps). make index merges them into each piece in export/kit.json.",
+ "groups": [
+  {
+   "pieces": [
+    "bush_round_a",
+    "bush_hedge_a",
+    "bush_round_b",
+    "bush_round_c"
+   ],
+   "colourways": [
+    {
+     "name": "summer",
+     "ramps": {}
+    },
+    {
+     "name": "dark",
+     "ramps": {
+      "grass.501": "pine",
+      "grass.502": "pine"
+     },
+     "note": "a darker green: shade, damp ground, an older tree"
+    },
+    {
+     "name": "turning",
+     "ramps": {
+      "grass.502": "autumn"
+     },
+     "note": "early autumn: one leaf mass turned"
+    },
+    {
+     "name": "yellowing",
+     "ramps": {
+      "grass.502": "gold"
+     },
+     "note": "late summer: one leaf mass yellowing"
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "heap_sacks_a"
+   ],
+   "colourways": [
+    {
+     "name": "hessian",
+     "ramps": {}
+    },
+    {
+     "name": "bleached",
+     "ramps": {
+      "dirt.501": "bone"
+     }
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "tree_tub_clipped_a",
+    "tree_tub_clipped_b"
+   ],
+   "colourways": [
+    {
+     "name": "oak",
+     "ramps": {}
+    },
+    {
+     "name": "painted-green",
+     "ramps": {
+      "wood.001": "cloth"
+     },
+     "note": "the tub painted green"
+    },
+    {
+     "name": "painted-white",
+     "ramps": {
+      "wood.001": "bone"
+     },
+     "note": "the tub painted white"
+    },
+    {
+     "name": "tarred",
+     "ramps": {
+      "wood.001": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "heather_a",
+    "heather_b"
+   ],
+   "colourways": [
+    {
+     "name": "quiet",
+     "ramps": {}
+    },
+    {
+     "name": "bloom",
+     "ramps": {
+      "heath.501": "purple"
+     },
+     "note": "patches only: a group of 3-8 together, at most about one placement in five across a zone (CONVENTIONS.md, Quiet budget)"
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "gorse_a",
+    "gorse_b"
+   ],
+   "colourways": [
+    {
+     "name": "bloom",
+     "ramps": {}
+    },
+    {
+     "name": "quiet",
+     "ramps": {
+      "gold.505": "ochre"
+     },
+     "note": "natural ground (CONVENTIONS.md, Quiet budget): the default for a clump that repeats across a heath or meadow; keep the as-built colours for a few patches in bloom"
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "thrift_a",
+    "thrift_b"
+   ],
+   "colourways": [
+    {
+     "name": "bloom",
+     "ramps": {}
+    },
+    {
+     "name": "quiet",
+     "ramps": {
+      "red.503": "rose"
+     },
+     "note": "natural ground (CONVENTIONS.md, Quiet budget): the default for a clump that repeats across a heath or meadow; keep the as-built colours for a few patches in bloom"
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "larkspur_a",
+    "larkspur_b",
+    "larkspur_c"
+   ],
+   "colourways": [
+    {
+     "name": "bloom",
+     "ramps": {}
+    },
+    {
+     "name": "quiet",
+     "ramps": {
+      "blue.503": "woad",
+      "blue.502": "woad"
+     },
+     "note": "natural ground (CONVENTIONS.md, Quiet budget): the default for a clump that repeats across a heath or meadow; keep the as-built colours for a few patches in bloom"
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "rock_c",
+    "rock_d"
+   ],
+   "colourways": [
+    {
+     "name": "mossy",
+     "ramps": {}
+    },
+    {
+     "name": "bare",
+     "ramps": {
+      "pine.503": "stone"
+     },
+     "note": "no moss: the cap re-inked on the rock's own stone ramp (the moss drawing lands on stone step 2, the rock drawing's body step), so it disappears into the rock. For open heath and hillsides, where the green cap reads as a flat square"
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "rock_tor_*"
+   ],
+   "colourways": [
+    {
+     "name": "quiet",
+     "ramps": {}
+    },
+    {
+     "name": "bloom",
+     "ramps": {
+      "ochre.501": "gold",
+      "heath.501": "purple"
+     },
+     "note": "the gorse and heather in its cracks in flower: patches only, a group of 3-8 together, at most about one placement in five across a zone (CONVENTIONS.md, Quiet budget)"
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "rock_halfburied_*"
+   ],
+   "colourways": [
+    {
+     "name": "quiet",
+     "ramps": {}
+    },
+    {
+     "name": "bloom",
+     "ramps": {
+      "rose.501": "red",
+      "ochre.502": "gold"
+     },
+     "note": "the sea pinks and little flowers in its gaps in flower: patches only, a group of 3-8 together, at most about one placement in five across a zone (CONVENTIONS.md, Quiet budget)"
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "gorse_drift_*"
+   ],
+   "colourways": [
+    {
+     "name": "quiet",
+     "ramps": {}
+    },
+    {
+     "name": "bloom",
+     "ramps": {
+      "moss.501": "gold"
+     },
+     "note": "in flower, the heath's main mass of colour (gold step 3): patches only, a group of 3-8 together, at most about one placement in five across a zone (CONVENTIONS.md, Quiet budget)"
+    },
+    {
+     "name": "out",
+     "ramps": {
+      "moss.501": "pine"
+     },
+     "note": "out of flower: other seasons and islands"
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "heather_drift_*"
+   ],
+   "colourways": [
+    {
+     "name": "quiet",
+     "ramps": {}
+    },
+    {
+     "name": "pink",
+     "ramps": {
+      "heath.501": "rose"
+     },
+     "note": "in flower: patches only, a group of 3-8 together, at most about one placement in five across a zone (CONVENTIONS.md, Quiet budget)"
+    },
+    {
+     "name": "lilac",
+     "ramps": {
+      "heath.501": "purple"
+     },
+     "note": "in flower: patches only, a group of 3-8 together, at most about one placement in five across a zone (CONVENTIONS.md, Quiet budget)"
+    },
+    {
+     "name": "out",
+     "ramps": {
+      "heath.501": "dirt"
+     },
+     "note": "out of flower: brown, for autumn and winter"
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "tuft_verge_heath_*"
+   ],
+   "colourways": [
+    {
+     "name": "quiet",
+     "ramps": {}
+    },
+    {
+     "name": "bloom",
+     "ramps": {
+      "heath.501": "purple",
+      "ochre.501": "gold",
+      "ochre.502": "gold",
+      "rose.501": "red"
+     },
+     "note": "in flower: patches only, a few lengths of a path together, at most about one in five (CONVENTIONS.md, Quiet budget)"
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "tuft_squill_*"
+   ],
+   "colourways": [
+    {
+     "name": "quiet",
+     "ramps": {}
+    },
+    {
+     "name": "bloom",
+     "ramps": {
+      "woad.501": "blue"
+     },
+     "note": "in flower: patches only, a group of 3-8 together, at most about one placement in five across a zone (CONVENTIONS.md, Quiet budget)"
+    },
+    {
+     "name": "thyme",
+     "ramps": {
+      "woad.501": "purple"
+     },
+     "note": "wild thyme's violet; in flower: patches only, a group of 3-8 together, at most about one placement in five across a zone (CONVENTIONS.md, Quiet budget)"
+    }
+   ]
+  }
+ ]
+}

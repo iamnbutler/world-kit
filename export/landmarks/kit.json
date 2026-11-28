@@ -1,0 +1,2483 @@
+{
+ "pieces": {
+  "windmill_tower_a": {
+   "slot": "landmark",
+   "landmark": "windmill",
+   "origin": "bottom centre of the tower; all windmill parts share it",
+   "place": [
+    "near_fields",
+    "town_edge",
+    "rise"
+   ],
+   "set": [
+    "windmill_tower_a",
+    "windmill_cap_a",
+    "windmill_sails_a",
+    "windmill_gallery_a"
+   ],
+   "front": true,
+   "note": "A stone tower mill, 6.0 tall, 4.6 across at the foot; its door faces out (-Z in glTF). Needs a clear 8 x 8 (the sails sweep 5.3).",
+   "size": [
+    4.96,
+    6.02
+   ],
+   "footprint": [
+    4.96,
+    6.03
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "windmill_cap_a": {
+   "slot": "landmark",
+   "landmark": "windmill",
+   "origin": "bottom centre of the tower; all windmill parts share it",
+   "place": [
+    "near_fields",
+    "town_edge",
+    "rise"
+   ],
+   "set": [
+    "windmill_tower_a",
+    "windmill_cap_a",
+    "windmill_sails_a",
+    "windmill_gallery_a"
+   ],
+   "note": "Boarded boat cap on the curb (to 7.45), windshaft at the front, tail pole to the ground at the back.",
+   "size": [
+    3.9,
+    7.45
+   ],
+   "footprint": [
+    3.9,
+    6.65
+   ],
+   "layer": "roof",
+   "occludes": true
+  },
+  "windmill_sails_a": {
+   "slot": "landmark",
+   "landmark": "windmill",
+   "origin": "bottom centre of the tower; all windmill parts share it",
+   "place": [
+    "near_fields",
+    "town_edge",
+    "rise"
+   ],
+   "set": [
+    "windmill_tower_a",
+    "windmill_cap_a",
+    "windmill_sails_a",
+    "windmill_gallery_a"
+   ],
+   "rotor": {
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "centre": [
+     0.0,
+     6.55,
+     -2.78
+    ],
+    "rpm": 6
+   },
+   "note": "Four lattice sails, 10.6 across, turning about the windshaft.",
+   "size": [
+    8.99,
+    11.05
+   ],
+   "footprint": [
+    8.99,
+    0.24
+   ],
+   "layer": "roof",
+   "occludes": true
+  },
+  "windmill_gallery_a": {
+   "slot": "landmark",
+   "landmark": "windmill",
+   "origin": "bottom centre of the tower; all windmill parts share it",
+   "place": [
+    "near_fields",
+    "town_edge",
+    "rise"
+   ],
+   "set": [
+    "windmill_tower_a",
+    "windmill_cap_a",
+    "windmill_sails_a",
+    "windmill_gallery_a"
+   ],
+   "note": "Optional: a reefing stage round the tower at 2.6.",
+   "size": [
+    5.82,
+    3.6
+   ],
+   "footprint": [
+    5.82,
+    5.82
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "waterwheel_a": {
+   "slot": "landmark",
+   "landmark": "watermill",
+   "fits": "edge_millrace_a",
+   "origin": "the water_edge point on edge_millrace_a (race centre line, water surface); the axle is 1.0 above it, across the race",
+   "rotor": {
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "centre": [
+     0,
+     1.0,
+     0
+    ],
+    "rpm": 5
+   },
+   "note": "An undershot wheel 3.2 across, 0.6 wide; its floats dip 0.6 below the surface. Water flows +X; the wheel turns with it.",
+   "size": [
+    3.32,
+    3.32
+   ],
+   "footprint": [
+    3.32,
+    1.9
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "millstone_a": {
+   "slot": "prop_ground",
+   "landmark": "watermill",
+   "origin": "bottom centre",
+   "place": [
+    "mill_yard",
+    "windmill_yard"
+   ],
+   "note": "A spare millstone leaning on a block: at a watermill or windmill door.",
+   "size": [
+    1.2,
+    1.22
+   ],
+   "footprint": [
+    1.2,
+    0.46
+   ],
+   "layer": "ground"
+  },
+  "chapel_door_a": {
+   "slot": "landmark",
+   "landmark": "chapel",
+   "fits": "door_arched",
+   "origin": "the door_arched hole bottom centre (bay origin + 0.15 sill)",
+   "note": "Oak leaf with strap hinges, set back in the arch.",
+   "size": [
+    1.16,
+    2.68
+   ],
+   "footprint": [
+    1.16,
+    0.08
+   ],
+   "layer": "ground"
+  },
+  "bellcote_a": {
+   "slot": "landmark",
+   "landmark": "chapel",
+   "origin": "the top of the ridge cap at a gable end (end piece's ridge line)",
+   "note": "Stone bell-cote with a bronze bell and a cross, 2.1 tall.",
+   "size": [
+    1.32,
+    2.15
+   ],
+   "footprint": [
+    1.32,
+    0.6
+   ],
+   "layer": "roof"
+  },
+  "cross_ridge_a": {
+   "slot": "landmark",
+   "landmark": "chapel",
+   "origin": "the top of the ridge cap at a gable end",
+   "note": "A stone cross for the other gable.",
+   "size": [
+    0.56,
+    1.05
+   ],
+   "footprint": [
+    0.56,
+    0.3
+   ],
+   "layer": "roof"
+  },
+  "headstone_a": {
+   "slot": "prop_ground",
+   "landmark": "chapel",
+   "origin": "bottom centre",
+   "note": "Round-headed headstone; faces -Z.",
+   "place": [
+    "chapel_close",
+    "churchyard"
+   ],
+   "size": [
+    0.6,
+    0.85
+   ],
+   "footprint": [
+    0.6,
+    0.24
+   ],
+   "layer": "ground"
+  },
+  "headstone_b": {
+   "slot": "prop_ground",
+   "landmark": "chapel",
+   "origin": "bottom centre",
+   "note": "A stone cross.",
+   "place": [
+    "chapel_close",
+    "churchyard"
+   ],
+   "size": [
+    0.52,
+    1.0
+   ],
+   "footprint": [
+    0.52,
+    0.4
+   ],
+   "layer": "ground"
+  },
+  "headstone_c": {
+   "slot": "prop_ground",
+   "landmark": "chapel",
+   "origin": "bottom centre",
+   "note": "A low tomb slab, long axis Y.",
+   "place": [
+    "chapel_close",
+    "churchyard"
+   ],
+   "size": [
+    0.7,
+    0.22
+   ],
+   "footprint": [
+    0.7,
+    1.4
+   ],
+   "layer": "ground"
+  },
+  "lychgate_a": {
+   "slot": "prop_ground",
+   "landmark": "chapel",
+   "origin": "bottom centre",
+   "note": "A roofed churchyard gate; its path runs along Y (glTF -Z) through it.",
+   "size": [
+    2.9,
+    3.34
+   ],
+   "footprint": [
+    2.9,
+    2.65
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "barn_doors_a": {
+   "slot": "landmark",
+   "landmark": "barn",
+   "fits": "barn_door",
+   "origin": "the barn_door hole bottom centre (wall_barn_doorway_a origin)",
+   "note": "Two braced leaves, shut.",
+   "size": [
+    2.96,
+    2.76
+   ],
+   "footprint": [
+    2.96,
+    0.14
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "barn_doors_open_a": {
+   "slot": "landmark",
+   "landmark": "barn",
+   "fits": "barn_door",
+   "origin": "the barn_door hole bottom centre",
+   "note": "Both leaves folded back flat against the wall, 1.5 either side of the opening.",
+   "variant_of": "barn_doors_a",
+   "size": [
+    6.04,
+    2.76
+   ],
+   "footprint": [
+    6.04,
+    0.14
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "stable_door_a": {
+   "slot": "landmark",
+   "landmark": "stable",
+   "fits": "stable_door",
+   "origin": "the stable_door hole bottom centre: leanto_bay_door_a origin + (0, 0, -2.40) in glTF",
+   "note": "Split door: the lower leaf shut, the upper open.",
+   "size": [
+    2.4,
+    2.2
+   ],
+   "footprint": [
+    2.4,
+    0.3
+   ],
+   "layer": "ground"
+  },
+  "tower_church_a": {
+   "slot": "landmark",
+   "landmark": "church",
+   "front": true,
+   "origin": "bottom centre of the tower",
+   "note": "A stone tower 4.2 square, 12.0 to the parapet (12.85 to the merlons): west door, clock, belfry. Its door faces -Z (glTF).",
+   "size": [
+    4.44,
+    12.85
+   ],
+   "footprint": [
+    4.44,
+    4.44
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "spire_a": {
+   "slot": "landmark",
+   "landmark": "church",
+   "origin": "the tower origin (same point)",
+   "note": "A slated octagonal spire to 20.3 with a gilt cock. Goes on tower_church_a.",
+   "size": [
+    3.42,
+    20.45
+   ],
+   "footprint": [
+    3.42,
+    3.42
+   ],
+   "layer": "roof",
+   "occludes": true
+  },
+  "tower_cap_a": {
+   "slot": "landmark",
+   "landmark": "church",
+   "origin": "the tower origin",
+   "note": "A low pyramid cap instead of the spire, to 15.0.",
+   "variant_of": "spire_a",
+   "size": [
+    4.0,
+    15.3
+   ],
+   "footprint": [
+    4.0,
+    4.0
+   ],
+   "layer": "roof",
+   "occludes": true
+  },
+  "inn_gallery_a": {
+   "slot": "landmark",
+   "landmark": "inn",
+   "origin": "the wall face at ground, bay centre; the gallery reaches 1.66 out",
+   "note": "One 2.5 bay of an open first-floor gallery (deck at the upper floor, 3.54) with a pent roof under the eaves: along an inn-yard wall.",
+   "size": [
+    2.64,
+    5.83
+   ],
+   "footprint": [
+    2.64,
+    1.45
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "tower_mage_base_a": {
+   "slot": "landmark",
+   "landmark": "mage_tower",
+   "front": true,
+   "origin": "bottom centre of the tower; every part stacks on it",
+   "stack_top": 6.0,
+   "set": [
+    "tower_mage_base_a",
+    "tower_mage_shaft_a",
+    "tower_mage_top_a"
+   ],
+   "note": "The mage tower's foot: octagonal, 6.0 across on a dressed plinth, an arched door 1.43 x 2.6 facing -Z (glTF), slits on the other faces. Stack 1-4 tower_mage_shaft_a from stack_top (6.0), then tower_mage_top_a.",
+   "size": [
+    6.0,
+    6.0
+   ],
+   "footprint": [
+    6.0,
+    6.65
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "tower_mage_shaft_a": {
+   "slot": "landmark",
+   "landmark": "mage_tower",
+   "origin": "bottom centre; put it at the stack_top of the part below",
+   "stack_top": 8.0,
+   "set": [
+    "tower_mage_base_a",
+    "tower_mage_shaft_a",
+    "tower_mage_top_a"
+   ],
+   "note": "One 8.0 stage, 5.0 across, a lancet on each axis face; a string course marks its foot. Repeat 2-4 (35-47 tall with the base and top); turn alternate stages 45 degrees to stagger the windows.",
+   "size": [
+    5.28,
+    8.0
+   ],
+   "footprint": [
+    5.28,
+    5.28
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "tower_mage_top_a": {
+   "slot": "landmark",
+   "landmark": "mage_tower",
+   "origin": "bottom centre; put it at the stack_top of the last shaft",
+   "stack_top": 9.0,
+   "set": [
+    "tower_mage_base_a",
+    "tower_mage_shaft_a",
+    "tower_mage_top_a"
+   ],
+   "note": "A corbelled gallery 6.0 across with a parapet, a drum, and a steep octagonal slate roof to 9.0 with a gilt orb.",
+   "size": [
+    6.1,
+    9.0
+   ],
+   "footprint": [
+    6.1,
+    6.1
+   ],
+   "layer": "roof",
+   "occludes": true
+  },
+  "tower_bell_slender_a": {
+   "slot": "landmark",
+   "landmark": "bell_tower",
+   "front": true,
+   "origin": "bottom centre of the tower",
+   "place": [
+    "square",
+    "town_centre",
+    "harbour",
+    "rise"
+   ],
+   "note": "A bell tower: a slender square stone tower 20.8 tall to its vane, 4.1 across the plinth and 3.2 across the shaft, with an open belfry and its big bronze bell under a saddleback roof: the ridge runs across the tower (along X), with stone gables over the side faces and quiet slate slopes over the door and back. Each face differs: the arched door faces -Z (glTF), stair slits +X, a small window and a two-light lancet +Z, a plain face -X. One piece; build it taller from the stacking parts (tower_bell_slender_base_a).",
+   "size": [
+    4.1,
+    20.82
+   ],
+   "footprint": [
+    4.1,
+    4.83
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "tower_bell_slender_b": {
+   "slot": "landmark",
+   "landmark": "bell_tower",
+   "front": true,
+   "origin": "bottom centre of the tower",
+   "variant_of": "tower_bell_slender_a",
+   "place": [
+    "square",
+    "town_centre",
+    "harbour",
+    "rise"
+   ],
+   "note": "The same tower with a clock face 1.7 across high on its plain face (-X in glTF), so one side view reads \"clock\".",
+   "size": [
+    4.1,
+    20.82
+   ],
+   "footprint": [
+    4.1,
+    4.83
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "tower_bell_slender_base_a": {
+   "slot": "landmark",
+   "landmark": "bell_tower",
+   "front": true,
+   "origin": "bottom centre of the tower; every part stacks on it",
+   "stack_top": 7.0,
+   "set": [
+    "tower_bell_slender_base_a",
+    "tower_bell_slender_shaft_a",
+    "tower_bell_slender_shaft_b",
+    "tower_bell_slender_top_a"
+   ],
+   "note": "The bell tower's foot stage, 7.0 tall: a plinth 4.1 across, the arched door facing -Z (glTF), stair slits, a small window. Stack 1-2 tower_bell_slender_shaft_a (or _b) from stack_top (7.0), then tower_bell_slender_top_a.",
+   "size": [
+    4.1,
+    7.0
+   ],
+   "footprint": [
+    4.1,
+    4.75
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "tower_bell_slender_shaft_a": {
+   "slot": "landmark",
+   "landmark": "bell_tower",
+   "origin": "bottom centre; put it at the stack_top of the part below",
+   "stack_top": 6.0,
+   "set": [
+    "tower_bell_slender_base_a",
+    "tower_bell_slender_shaft_a",
+    "tower_bell_slender_shaft_b",
+    "tower_bell_slender_top_a"
+   ],
+   "note": "One 6.0 shaft stage, 3.2 across: a lancet -Z, stair slits +X, a two-light lancet +Z, plain -X; a string course at its foot. One makes 20.8 with the base and top, two 26.8. Keep the faces turned the same, so the stair slits climb one side.",
+   "size": [
+    3.44,
+    6.0
+   ],
+   "footprint": [
+    3.44,
+    3.49
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "tower_bell_slender_shaft_b": {
+   "slot": "landmark",
+   "landmark": "bell_tower",
+   "origin": "bottom centre; put it at the stack_top of the part below",
+   "stack_top": 6.0,
+   "set": [
+    "tower_bell_slender_base_a",
+    "tower_bell_slender_shaft_a",
+    "tower_bell_slender_shaft_b",
+    "tower_bell_slender_top_a"
+   ],
+   "variant_of": "tower_bell_slender_shaft_a",
+   "note": "The shaft stage with a clock face 1.7 across on its plain face (-X in glTF). Use it as the top shaft.",
+   "size": [
+    3.52,
+    6.0
+   ],
+   "footprint": [
+    3.52,
+    3.49
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "tower_bell_slender_top_a": {
+   "slot": "landmark",
+   "landmark": "bell_tower",
+   "origin": "bottom centre; put it at the stack_top of the last shaft",
+   "stack_top": 7.8,
+   "set": [
+    "tower_bell_slender_base_a",
+    "tower_bell_slender_shaft_a",
+    "tower_bell_slender_shaft_b",
+    "tower_bell_slender_top_a"
+   ],
+   "note": "The open belfry (round arches 2.2 wide on all four faces, the Ebb Bell 1.8 across hung inside) under a cornice and a saddleback roof: coped stone gables on +-X, quiet slate slopes toward -Z and +Z with eaves 0.35 out, the ridge at 7.1; an iron vane on the -X gable to 7.8.",
+   "size": [
+    3.6,
+    7.82
+   ],
+   "footprint": [
+    3.6,
+    4.26
+   ],
+   "layer": "roof",
+   "occludes": true
+  },
+  "shed_open_bay_a": {
+   "slot": "landmark",
+   "landmark": "shed",
+   "origin": "bottom centre of the bay, between its two post lines (x +-1.25)",
+   "place": [
+    "ropewalk",
+    "cart_shed",
+    "net_loft",
+    "yard"
+   ],
+   "note": "One 2.5 bay of a long open-sided shed, 2.5 deep: posts on stone pads, top plates at 2.05, a low tiled gable to 2.9 with its ridge along X. Repeat along X every 2.5: each bay carries half of each post line, so neighbours make whole posts. Close a run with shed_open_end_a at each end (the -X end turned 180 degrees). A ropewalk of 14.5: an end, four bays, an end.",
+   "size": [
+    2.5,
+    2.9
+   ],
+   "footprint": [
+    2.5,
+    2.84
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "shed_open_end_a": {
+   "slot": "landmark",
+   "landmark": "shed",
+   "origin": "bottom centre of the bay (same as shed_open_bay_a)",
+   "variant_of": "shed_open_bay_a",
+   "place": [
+    "ropewalk",
+    "cart_shed",
+    "net_loft",
+    "yard"
+   ],
+   "note": "The last bay of a run: its +X post line is whole, with a boarded gable, barge boards and the roof run out 0.21 past it. Turn it 180 degrees for the -X end.",
+   "size": [
+    2.71,
+    2.9
+   ],
+   "footprint": [
+    2.71,
+    2.97
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "shed_open_bay_b": {
+   "slot": "landmark",
+   "landmark": "shed",
+   "origin": "bottom centre of the bay (same as shed_open_bay_a)",
+   "variant_of": "shed_open_bay_a",
+   "place": [
+    "ropewalk"
+   ],
+   "note": "The ropewalk's working bay: a spinner's wheel and jack at -X, three yarns at waist height running out through +X over a stake head, and coils of rope on the floor. Put it next to an end; the yarns stop at the bay line.",
+   "size": [
+    2.5,
+    2.92
+   ],
+   "footprint": [
+    2.5,
+    2.84
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "hull_beached_a": {
+   "slot": "landmark",
+   "landmark": "beached_hull",
+   "front": true,
+   "place": [
+    "strand",
+    "dry_harbour",
+    "beach",
+    "mud_flat"
+   ],
+   "origin": "bottom centre (the mud line under the hull); the low bilge lies 0.3 into the mud",
+   "note": "The Gannet: a ship's hull 11 long lying over 30 degrees in the dry harbour. Its keel and bottom planking face -Z (glTF, toward the town), the deck and the broken mast lean +Z; the bow is +X. A few planks gone near the bow show ribs over the dark hold. Walk-around, not walk-on: 11.6 long, 3.7 across, 4.4 to the mast stub.",
+   "size": [
+    11.55,
+    4.36
+   ],
+   "footprint": [
+    11.55,
+    3.69
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "hull_small_beached_a": {
+   "slot": "landmark",
+   "landmark": "beached_hull",
+   "front": true,
+   "place": [
+    "strand",
+    "beach",
+    "mud_flat",
+    "slipway",
+    "dry_harbour"
+   ],
+   "origin": "bottom centre (the mud line under the keel); the keel sits 0.06 into the mud",
+   "note": "The Lark: a small clinker fishing boat 5.2 long, upright on its keel in the mud, held by three timber shores a side (staggered, so the sides differ). A red sheer strake over a bare one and three tarred, a stem post to 1.95 at the bow (+X) and the rudder shipped on the transom; open inside, with floorboards, thwarts, the unstepped mast and two oars laid fore and aft, and a heap of net aft. 5.6 long with the rudder and mast heel, 2.8 across the shore pads, 2.0 tall. Walk-around, not walk-on; the smaller neighbour of hull_beached_a.",
+   "size": [
+    5.57,
+    2.03
+   ],
+   "footprint": [
+    5.57,
+    2.76
+   ],
+   "layer": "ground"
+  },
+  "ship_cog_a": {
+   "slot": "landmark",
+   "landmark": "ship",
+   "front": true,
+   "place": [
+    "harbour",
+    "bay",
+    "anchorage",
+    "pier"
+   ],
+   "attach": [
+    "water"
+   ],
+   "walkable": false,
+   "water_surface": -0.3,
+   "origin": "the hull's centre at ground (it floats: the water at -0.30, the keel on the bed at -0.60), as ship_cargo_a; long axis along X, the bow at +X",
+   "note": "An old cog moored for good: a broad round clinker hull 13 between the posts (14.7 from the rudder to the bowsprit), 6.0 across the rails, its bow +X (glTF). Weathered unpainted planking with a tarred wale and weed along the waterline; railed castles fore (deck 3.70) and aft (deck 3.85) with ladders from the waist and doors in their bulkheads; the waist (deck 1.75) has a hatch, barrels, a crate and a coil of rope. One mast to 12.45, its square sail furled on a cocked yard with two torn cloths hanging; three shrouds a side with ratlines, slack stays and braces, one parted and hanging. Smaller and older than ship_cargo_a: with its two- and three-masted ships the bay holds three different rigs. Not walk-on (ship_deck_a is the walkable ship).",
+   "size": [
+    14.78,
+    13.05
+   ],
+   "footprint": [
+    14.78,
+    6.52
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "ship_hull_stripped_a": {
+   "slot": "landmark",
+   "landmark": "ship",
+   "front": true,
+   "place": [
+    "harbour",
+    "bay_edge",
+    "shallows",
+    "strand",
+    "shore"
+   ],
+   "attach": [
+    "water"
+   ],
+   "walkable": false,
+   "water_surface": -0.3,
+   "origin": "the hull's centre at ground (the water at -0.30); its keel sits on the bed at -0.60. Long axis along X, the bow +X; the stripped side and the timber pile face -Z (glTF): put the pile on the shore",
+   "note": "The first batch's ship, half broken up for its timber: ship_cargo_a's hull (21 long, 6.6 across) aground in the shallows at the bay's edge, listing 5 degrees away from its stripped side. That side (-Z in glTF) has lost its planking above the bilge over most of its length, so the ribs show, a few broken short, with a clamp inside them, the dark flooded hold below and two planks hanging from their last nails; the far side is whole. The masts are cut to stumps and the main topmast lies along the deck beams; the deck is torn up to its beams but at the ends; the stern castle is a frame of posts with a scrap of its deck. On the shore beside it (4.0-5.6 out on -Z) lies a pile of salvaged planks on three bearers, two curved frames leaning on it. 21.5 x 9.6 overall, 5.3 tall.",
+   "size": [
+    21.51,
+    6.02
+   ],
+   "footprint": [
+    21.51,
+    9.85
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "ship_cargo_a": {
+   "slot": "landmark",
+   "landmark": "ship",
+   "place": [
+    "harbour",
+    "dock",
+    "jetty",
+    "anchorage",
+    "sea"
+   ],
+   "attach": [
+    "water"
+   ],
+   "walkable": false,
+   "water_surface": -0.3,
+   "origin": "the ship's centre at ground (it floats: the water at -0.30, the keel 1.25 under it); long axis along X, the bow at +X",
+   "decor": [
+    {
+     "name": "mooring",
+     "at": [
+      10.55,
+      3.75,
+      0
+     ],
+     "facing": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "mooring",
+     "at": [
+      -10.55,
+      4.4,
+      0
+     ],
+     "facing": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "mooring",
+     "at": [
+      -0.2,
+      2.45,
+      -3.4
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "mooring",
+     "at": [
+      -0.2,
+      2.45,
+      3.4
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "gangway",
+     "at": [
+      -2.6,
+      2.4,
+      -3.36
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "gangway",
+     "at": [
+      -2.6,
+      2.4,
+      3.36
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "note": "A big old two-masted merchantman moored for good: 21 long on the water (24 from the rudder to the jib-boom), 7 across the yards and channels, 18 from the keel to the main truck. Weathered brown carvel planking with two tarred wales, tarred below the water and mossy along the waterline; a high square stern castle (the quarterdeck at 3.55, its rail at 4.4) with four cabin windows in the transom and two a side, ladders up from the main deck, the wheel and a stern lantern; a low forecastle with the bowsprit, jib-boom and an anchor at the cathead (+Z in glTF). Two masts with tops (fore to 14.6, main to 16.7), the sails furled on the yards except the main topsail, hanging loose and torn; shrouds with ratlines, stays to the bow, braces aft with a few hanging slack. The main deck (at about 1.5, 0.9 under the bulwark rail) carries a half-covered hatch, a capstan, barrels and two pairs of bitts. Its deck is not walkable (ship_deck_a is the one you walk). Moor it 0.3 off a jetty (dock_span_*), the rail 2.4 up, with gangway_a from a gangway point to the jetty and mooring lines from the bow, stern and midship points to bollards or piles. Keep it on the far side of the jetty from the camera: the masts hide a lot behind them.",
+   "size": [
+    24.8,
+    18.07
+   ],
+   "footprint": [
+    24.8,
+    7.15
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "lighthouse_a": {
+   "slot": "landmark",
+   "landmark": "lighthouse",
+   "front": true,
+   "origin": "bottom centre (the foot of the rocks, at the water line; the rocks sit 0.08 into it)",
+   "place": [
+    "harbour_mouth",
+    "pier_head",
+    "headland",
+    "shore_rocks"
+   ],
+   "lights": [
+    {
+     "at": [
+      0,
+      11.35,
+      0
+     ],
+     "color": "#ffd07a",
+     "intensity": 40,
+     "distance": 18
+    }
+   ],
+   "note": "The harbour mouth's lighthouse: a tapering round tower, lime-washed with a red band (colourways: blue-band, ochre-band, black-band, plain), 3.6 across at the foot and 2.5 under the gallery, on a rubble plinth set into rocks, 4.5 across, 14.0 to the vane. The arched door and its steps (climbing from +X) face -Z (glTF); seven small windows climb the tower in a spiral, so each yaw differs. A corbelled gallery with an iron rail at 10.0, and a glazed lantern room on glow (its light point at 11.35) under a domed iron cap, a gilt ball and a vane. Visibility rule 8: one per place.",
+   "size": [
+    4.77,
+    14.08
+   ],
+   "footprint": [
+    4.77,
+    4.66
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "water_tower_a": {
+   "slot": "landmark",
+   "landmark": "water_tower",
+   "front": true,
+   "origin": "bottom centre (the middle of the trestle at the ground)",
+   "place": [
+    "yard",
+    "square",
+    "small_square",
+    "station_yard",
+    "farm_yard"
+   ],
+   "note": "A timber water tank on a trestle, 6.3 tall: a staved drum 2.4 across and 2.0 tall with three iron hoops under a low tarred cone lid, on a deck 2.7 square at 3.5 carried by four battered posts on stone pads, girted and X-braced on every face. The faces differ: a ladder climbs the +X face to the deck (and an iron one on up the tank to a hatch); at the front (-Z in glTF) a down-pipe ends in a spout and tap over a plank trough (trough_a scale) on the ground; -X and the back are braced only. Tall and open below, so it orients a view without hiding the square.",
+   "size": [
+    3.13,
+    6.48
+   ],
+   "footprint": [
+    3.13,
+    3.48
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "standing_stone_a": {
+   "slot": "prop_ground",
+   "landmark": "standing_stone",
+   "origin": "bottom centre (the stone sits 0.06 into the ground)",
+   "place": [
+    "old_road",
+    "ruins",
+    "moor",
+    "hilltop"
+   ],
+   "note": "A tall weathered standing stone, 0.7 x 0.5 and 2.4 high, near upright, its top broken on a slant, moss over the top and down its back, a chock stone and grass at its foot. Alone, or with standing_stone_b in a group of three (two a, one b, turned apart).",
+   "size": [
+    1.11,
+    2.44
+   ],
+   "footprint": [
+    1.11,
+    1.01
+   ],
+   "layer": "ground"
+  },
+  "standing_stone_b": {
+   "slot": "prop_ground",
+   "landmark": "standing_stone",
+   "origin": "bottom centre",
+   "variant_of": "standing_stone_a",
+   "place": [
+    "old_road",
+    "ruins",
+    "moor",
+    "hilltop"
+   ],
+   "note": "A shorter standing stone, 1.75 high, leaning hard toward +X (glTF): the odd one out in a group of three.",
+   "size": [
+    1.08,
+    1.8
+   ],
+   "footprint": [
+    1.08,
+    0.73
+   ],
+   "layer": "ground"
+  },
+  "standing_stone_race_a": {
+   "slot": "prop_ground",
+   "landmark": "standing_stone",
+   "front": true,
+   "origin": "bottom centre",
+   "variant_of": "standing_stone_a",
+   "place": [
+    "landing",
+    "shore"
+   ],
+   "note": "The Race-Mark: a broad weathered standing stone, 0.8 x 0.6 and 2.2 high, by the landing. Its front (-Z in glTF; face it to the sea) is cut with eleven tallies, two gates of five and one, in pale fresh stone between 0.3 and 1.7 up. Turn it so the cuts face away from the path, so they're found, not seen.",
+   "size": [
+    1.22,
+    2.28
+   ],
+   "footprint": [
+    1.22,
+    0.9
+   ],
+   "layer": "ground"
+  },
+  "cairn_a": {
+   "slot": "prop_ground",
+   "landmark": "cairn",
+   "origin": "bottom centre (the bottom course sits a little into the ground)",
+   "place": [
+    "old_road",
+    "fork",
+    "moor",
+    "hilltop",
+    "pass"
+   ],
+   "note": "A waymark cairn of rounded granite field stones, 1.2 across and 1.4 high: five courses drawing in to a pointed top stone set on end, a few stones a step paler, grass and a chock stone at its foot. Round, so it reads the same from every side; put one at a fork of the old road.",
+   "size": [
+    1.41,
+    1.38
+   ],
+   "footprint": [
+    1.41,
+    1.35
+   ],
+   "layer": "ground"
+  },
+  "cairn_b": {
+   "slot": "prop_ground",
+   "landmark": "cairn",
+   "origin": "bottom centre",
+   "variant_of": "cairn_a",
+   "place": [
+    "rise",
+    "hilltop",
+    "moor",
+    "headland"
+   ],
+   "note": "A small cairn, 0.7 across and 0.65 high: three courses and a top stone. Set it on a rise or knoll, where it marks the skyline.",
+   "size": [
+    0.8,
+    0.56
+   ],
+   "footprint": [
+    0.8,
+    0.68
+   ],
+   "layer": "ground"
+  },
+  "sea_arch_a": {
+   "slot": "landmark",
+   "landmark": "sea_arch",
+   "origin": "the water line at the middle of the channel; the feet and fallen boulders go 0.6 below it",
+   "place": [
+    "coast",
+    "headland",
+    "sea",
+    "shore_rocks"
+   ],
+   "note": "A natural granite sea arch standing in the water off a headland, 8.0 x 3.0 (8.9 x 3.6 with the fallen boulders) and about 5.3 high to the turf (5.5 to the tufts). Two jointed piers, the +X one a little bigger and higher, carry a span of rock over a channel 3.4 wide at the water, the soffit 3.3 up at the crown: the sea and small boats pass through it along Z (glTF). The feet are wet dark rock to the tide line (0.85-0.95) with a fringe of weed, a few boulders fallen round them; turf over the top. Natural terrain is a heightfield and can't overhang, so set this in the sea off a headland, its channel square to the shore. Not walkable on top.",
+   "size": [
+    8.9,
+    6.13
+   ],
+   "footprint": [
+    8.9,
+    3.65
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "hall_post_a": {
+   "slot": "landmark",
+   "landmark": "market_hall",
+   "origin": "bottom centre",
+   "note": "A timber post on a stone pad, to 3.70.",
+   "size": [
+    0.52,
+    3.1
+   ],
+   "footprint": [
+    0.52,
+    0.52
+   ],
+   "layer": "ground"
+  },
+  "hall_bay_a": {
+   "slot": "landmark",
+   "landmark": "market_hall",
+   "origin": "bottom centre, between two posts 2.5 apart (at x +-1.25)",
+   "note": "Top plate up to the ground storey wall top (3.30) and two knee braces; the roof strips sit at wall_top(1).",
+   "size": [
+    2.52,
+    3.3
+   ],
+   "footprint": [
+    2.52,
+    0.28
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "hall_tie_a": {
+   "slot": "landmark",
+   "landmark": "market_hall",
+   "origin": "bottom centre, on a post line across the 10.0 span (posts at y +-5.0)",
+   "note": "Tie beam and braces.",
+   "size": [
+    0.24,
+    3.12
+   ],
+   "footprint": [
+    0.24,
+    10.2
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "ship_deck_a": {
+   "slot": "landmark",
+   "landmark": "ship",
+   "front": true,
+   "set": [
+    "ship_deck_hull_a",
+    "ship_deck_rig_a",
+    "ship_deck_cargo_a"
+   ],
+   "place": [
+    "sea",
+    "harbour",
+    "pier",
+    "quay"
+   ],
+   "attach": [
+    "water"
+   ],
+   "loop": {
+    "kind": "bob",
+    "amp": 1,
+    "freq": 0.12
+   },
+   "origin": "the harbour frame, as the boats: y 0 is ground level and the water surface is at -0.30 (the waterline); the keel goes to -2.6. All four ship_deck pieces share this origin and turn. Bow +X, port -Z (glTF: the side with the entry port)",
+   "walkable": true,
+   "water_surface": -0.3,
+   "walk": 2.3,
+   "decks": [
+    {
+     "name": "main",
+     "y": 2.3,
+     "outline": [
+      [
+       -5.0,
+       -3.08
+      ],
+      [
+       -2.0,
+       -3.11
+      ],
+      [
+       -0.2,
+       -3.11
+      ],
+      [
+       1.0,
+       -3.1
+      ],
+      [
+       3.5,
+       -3.04
+      ],
+      [
+       6.0,
+       -2.79
+      ],
+      [
+       8.0,
+       -2.3
+      ],
+      [
+       9.4,
+       -1.53
+      ],
+      [
+       9.6,
+       -1.34
+      ],
+      [
+       9.6,
+       1.34
+      ],
+      [
+       9.4,
+       1.53
+      ],
+      [
+       8.0,
+       2.3
+      ],
+      [
+       6.0,
+       2.79
+      ],
+      [
+       3.5,
+       3.04
+      ],
+      [
+       1.0,
+       3.1
+      ],
+      [
+       -0.2,
+       3.11
+      ],
+      [
+       -2.0,
+       3.11
+      ],
+      [
+       -5.0,
+       3.08
+      ]
+     ]
+    },
+    {
+     "name": "stern",
+     "y": 3.8,
+     "outline": [
+      [
+       -10.8,
+       -2.27
+      ],
+      [
+       -10.0,
+       -2.58
+      ],
+      [
+       -8.0,
+       -2.84
+      ],
+      [
+       -5.1,
+       -2.95
+      ],
+      [
+       -5.1,
+       2.95
+      ],
+      [
+       -8.0,
+       2.84
+      ],
+      [
+       -10.0,
+       2.58
+      ],
+      [
+       -10.8,
+       2.27
+      ]
+     ]
+    }
+   ],
+   "stairs": [
+    {
+     "from": "main",
+     "to": "stern",
+     "box": [
+      -5.0,
+      -0.8,
+      -3.2,
+      0.8
+     ],
+     "up": [
+      -1,
+      0
+     ],
+     "steps": 6,
+     "rise": 0.25,
+     "tread": 0.3
+    }
+   ],
+   "blocked": [
+    [
+     0.4,
+     -0.95,
+     2.4,
+     0.95
+    ],
+    [
+     -2.2,
+     -0.65,
+     -1.0,
+     0.65
+    ],
+    [
+     6.0,
+     -0.65,
+     7.2,
+     0.65
+    ],
+    [
+     -9.05,
+     -0.9,
+     -7.4,
+     0.9
+    ],
+    [
+     -5.0,
+     0.8,
+     -3.14,
+     0.92
+    ],
+    [
+     -5.0,
+     -0.92,
+     -3.14,
+     -0.8
+    ],
+    [
+     3.0,
+     -1.3,
+     5.8,
+     1.3
+    ],
+    [
+     -3.0,
+     1.45,
+     -0.6,
+     2.8
+    ],
+    [
+     0.5,
+     1.55,
+     2.4,
+     2.8
+    ],
+    [
+     -4.4,
+     -2.7,
+     -2.0,
+     -1.0
+    ],
+    [
+     -1.35,
+     -2.35,
+     -0.55,
+     -1.55
+    ],
+    [
+     -4.9,
+     1.6,
+     -3.8,
+     2.6
+    ],
+    [
+     7.2,
+     -1.9,
+     8.6,
+     -0.6
+    ],
+    [
+     7.3,
+     0.7,
+     8.65,
+     1.75
+    ],
+    [
+     1.1,
+     -1.95,
+     2.45,
+     -1.25
+    ]
+   ],
+   "decor": [
+    {
+     "name": "gangway",
+     "at": [
+      0.4,
+      2.3,
+      -3.36
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "helm",
+     "at": [
+      -9.45,
+      3.8,
+      0
+     ],
+     "facing": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "mooring",
+     "at": [
+      7.6,
+      3.82,
+      0
+     ],
+     "facing": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "mooring",
+     "at": [
+      -9.2,
+      4.82,
+      0
+     ],
+     "facing": [
+      -1,
+      0,
+      0
+     ]
+    }
+   ],
+   "lights": [
+    {
+     "at": [
+      -11.5,
+      5.21,
+      0
+     ],
+     "color": "#ffc070",
+     "intensity": 10,
+     "distance": 8
+    }
+   ],
+   "note": "The Kestrel, the ship the game starts on: a two-masted merchant ship, 21.9 on deck, 26.3 with the bowsprit and rudder, 7.2 across the chains (the course yards 8.0), the main truck 16.0 over the origin. Carvel hull tarred to a hand above the water, natural planking above with one blue strake under a wale; a flat main deck at 2.30 (2.6 over the water) inside bulwarks 1.0 high, a stern deck at 3.80 over a planked cabin front, reached by a six-step stair up its middle, with the wheel, a binnacle and a lit stern lantern; the hatch amidships, fife rails at the masts, an entry port in the port bulwark (decor gangway) for gangway_a. Sails furled on the yards (still air). Deck cargo: two oxen in a hurdle pen forward of the hatch, crates under nets, the passengers' luggage by the stair, barrels, rope. Walk data in the glTF frame: decks (outline polygons at height y), stairs, blocked boxes (this piece lists the hull's and the cargo's). One piece; the same ship as parts: ship_deck_hull_a (walk on it), ship_deck_rig_a (cut it when the camera is aboard), ship_deck_cargo_a (take it away when the ship is unloaded).",
+   "size": [
+    26.28,
+    18.58
+   ],
+   "footprint": [
+    26.28,
+    8.0
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "ship_deck_hull_a": {
+   "slot": "landmark",
+   "landmark": "ship",
+   "front": true,
+   "set": [
+    "ship_deck_hull_a",
+    "ship_deck_rig_a",
+    "ship_deck_cargo_a"
+   ],
+   "place": [
+    "sea",
+    "harbour",
+    "pier",
+    "quay"
+   ],
+   "attach": [
+    "water"
+   ],
+   "loop": {
+    "kind": "bob",
+    "amp": 1,
+    "freq": 0.12
+   },
+   "origin": "the harbour frame, as the boats: y 0 is ground level and the water surface is at -0.30 (the waterline); the keel goes to -2.6. All four ship_deck pieces share this origin and turn. Bow +X, port -Z (glTF: the side with the entry port)",
+   "walkable": true,
+   "water_surface": -0.3,
+   "walk": 2.3,
+   "decks": [
+    {
+     "name": "main",
+     "y": 2.3,
+     "outline": [
+      [
+       -5.0,
+       -3.08
+      ],
+      [
+       -2.0,
+       -3.11
+      ],
+      [
+       -0.2,
+       -3.11
+      ],
+      [
+       1.0,
+       -3.1
+      ],
+      [
+       3.5,
+       -3.04
+      ],
+      [
+       6.0,
+       -2.79
+      ],
+      [
+       8.0,
+       -2.3
+      ],
+      [
+       9.4,
+       -1.53
+      ],
+      [
+       9.6,
+       -1.34
+      ],
+      [
+       9.6,
+       1.34
+      ],
+      [
+       9.4,
+       1.53
+      ],
+      [
+       8.0,
+       2.3
+      ],
+      [
+       6.0,
+       2.79
+      ],
+      [
+       3.5,
+       3.04
+      ],
+      [
+       1.0,
+       3.1
+      ],
+      [
+       -0.2,
+       3.11
+      ],
+      [
+       -2.0,
+       3.11
+      ],
+      [
+       -5.0,
+       3.08
+      ]
+     ]
+    },
+    {
+     "name": "stern",
+     "y": 3.8,
+     "outline": [
+      [
+       -10.8,
+       -2.27
+      ],
+      [
+       -10.0,
+       -2.58
+      ],
+      [
+       -8.0,
+       -2.84
+      ],
+      [
+       -5.1,
+       -2.95
+      ],
+      [
+       -5.1,
+       2.95
+      ],
+      [
+       -8.0,
+       2.84
+      ],
+      [
+       -10.0,
+       2.58
+      ],
+      [
+       -10.8,
+       2.27
+      ]
+     ]
+    }
+   ],
+   "stairs": [
+    {
+     "from": "main",
+     "to": "stern",
+     "box": [
+      -5.0,
+      -0.8,
+      -3.2,
+      0.8
+     ],
+     "up": [
+      -1,
+      0
+     ],
+     "steps": 6,
+     "rise": 0.25,
+     "tread": 0.3
+    }
+   ],
+   "blocked": [
+    [
+     0.4,
+     -0.95,
+     2.4,
+     0.95
+    ],
+    [
+     -2.2,
+     -0.65,
+     -1.0,
+     0.65
+    ],
+    [
+     6.0,
+     -0.65,
+     7.2,
+     0.65
+    ],
+    [
+     -9.05,
+     -0.9,
+     -7.4,
+     0.9
+    ],
+    [
+     -5.0,
+     0.8,
+     -3.14,
+     0.92
+    ],
+    [
+     -5.0,
+     -0.92,
+     -3.14,
+     -0.8
+    ]
+   ],
+   "decor": [
+    {
+     "name": "gangway",
+     "at": [
+      0.4,
+      2.3,
+      -3.36
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "helm",
+     "at": [
+      -9.45,
+      3.8,
+      0
+     ],
+     "facing": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "mooring",
+     "at": [
+      7.6,
+      3.82,
+      0
+     ],
+     "facing": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "mooring",
+     "at": [
+      -9.2,
+      4.82,
+      0
+     ],
+     "facing": [
+      -1,
+      0,
+      0
+     ]
+    }
+   ],
+   "lights": [
+    {
+     "at": [
+      -11.5,
+      5.21,
+      0
+     ],
+     "color": "#ffc070",
+     "intensity": 10,
+     "distance": 8
+    }
+   ],
+   "note": "The Kestrel's hull and decks without rig or cargo: the walkable piece. walk is the main deck's height (2.30); decks gives both decks' outlines inside the bulwarks, stairs the stair to the stern deck (6 steps of 0.25 up toward -X), blocked the hatch, the masts' fife rails, the wheel and the stair's side rails. Decor: gangway (the entry port, port side, on the main deck), helm (where the helmsman stands, facing the bow), two mooring points.",
+   "size": [
+    26.28,
+    8.27
+   ],
+   "footprint": [
+    26.28,
+    7.18
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "ship_deck_rig_a": {
+   "slot": "landmark",
+   "landmark": "ship",
+   "set": [
+    "ship_deck_hull_a",
+    "ship_deck_rig_a",
+    "ship_deck_cargo_a"
+   ],
+   "place": [
+    "sea",
+    "harbour",
+    "pier",
+    "quay"
+   ],
+   "attach": [
+    "water"
+   ],
+   "loop": {
+    "kind": "bob",
+    "amp": 1,
+    "freq": 0.12
+   },
+   "origin": "the harbour frame, as the boats: y 0 is ground level and the water surface is at -0.30 (the waterline); the keel goes to -2.6. All four ship_deck pieces share this origin and turn. Bow +X, port -Z (glTF: the side with the entry port)",
+   "note": "The Kestrel's masts and rigging, on the hull's origin: mainmast at x -1.6 to 16.0, foremast at x 6.6 to 14.2, each with a top, a course and a topsail yard with its sail furled, three shrouds a side with ratlines, lifts, and stays forward to the bowsprit. Its own layer (roof), so a renderer can cut it while the camera follows someone on deck.",
+   "in_water": false,
+   "size": [
+    23.65,
+    16.0
+   ],
+   "footprint": [
+    23.65,
+    8.0
+   ],
+   "layer": "roof",
+   "occludes": true
+  },
+  "ship_deck_cargo_a": {
+   "slot": "landmark",
+   "landmark": "ship",
+   "set": [
+    "ship_deck_hull_a",
+    "ship_deck_rig_a",
+    "ship_deck_cargo_a"
+   ],
+   "place": [
+    "sea",
+    "harbour",
+    "pier",
+    "quay"
+   ],
+   "attach": [
+    "water"
+   ],
+   "loop": {
+    "kind": "bob",
+    "amp": 1,
+    "freq": 0.12
+   },
+   "origin": "the harbour frame, as the boats: y 0 is ground level and the water surface is at -0.30 (the waterline); the keel goes to -2.6. All four ship_deck pieces share this origin and turn. Bow +X, port -Z (glTF: the side with the entry port)",
+   "blocked": [
+    [
+     3.0,
+     -1.3,
+     5.8,
+     1.3
+    ],
+    [
+     -3.0,
+     1.45,
+     -0.6,
+     2.8
+    ],
+    [
+     0.5,
+     1.55,
+     2.4,
+     2.8
+    ],
+    [
+     -4.4,
+     -2.7,
+     -2.0,
+     -1.0
+    ],
+    [
+     -1.35,
+     -2.35,
+     -0.55,
+     -1.55
+    ],
+    [
+     -4.9,
+     1.6,
+     -3.8,
+     2.6
+    ],
+    [
+     7.2,
+     -1.9,
+     8.6,
+     -0.6
+    ],
+    [
+     7.3,
+     0.7,
+     8.65,
+     1.75
+    ],
+    [
+     1.1,
+     -1.95,
+     2.45,
+     -1.25
+    ]
+   ],
+   "note": "The Kestrel's deck cargo, on the hull's origin: a hurdle pen forward of the hatch with two oxen (a black one, a brown one with its head down), crates two high under rope nets either side, a crate by the entry port, the luggage heaped at the stair foot (trunks, a chest, cloth bundles), sacks, barrels at the foremast and two on the stern deck, coils of rope. blocked lists their footprints on the deck (glTF [x0, z0, x1, z1]). Take it away (or swap in ox_a, cargo_luggage_a) as the ship unloads.",
+   "in_water": false,
+   "size": [
+    19.06,
+    4.49
+   ],
+   "footprint": [
+    19.06,
+    5.46
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "crane_derrick_a": {
+   "slot": "landmark",
+   "landmark": "crane",
+   "front": true,
+   "place": [
+    "quay",
+    "quay_corner",
+    "pier_head",
+    "harbour",
+    "dock"
+   ],
+   "origin": "bottom centre of the plinth (the tower stands on it); the jib reaches toward -Z (glTF)",
+   "sway": {
+    "kind": "sway",
+    "pivot": [
+     0.0,
+     4.05,
+     -4.67
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 3,
+    "freq": 0.12,
+    "box": [
+     -0.75,
+     1.0,
+     -5.42,
+     0.75,
+     4.42,
+     -3.92
+    ]
+   },
+   "note": "The quay's timber derrick crane, 7.15 tall: a four-legged tower battered in from 2.3 at the foot to 1.1 at its head (5.2), girted and X-braced on every face, rope-bound at the joints, on a granite plinth 2.8 square. A post through the head carries the jib, slanting up to 6.85 and reaching 4.55 out toward -Z (glTF), on a strut and a tie, and a tail beam with a box of stones behind (+Z). A rope runs from the winch on the back face over the head and down from the jib's sheave to a block and hook hanging a net of sacks 1.3 tall (it sways a little). Stand it at the quay's seaward corner, the jib over the water: it is the quay's silhouette. Hides about 11 cells, mostly water.",
+   "size": [
+    2.8,
+    7.15
+   ],
+   "footprint": [
+    2.8,
+    7.29
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "crane_derrick_b": {
+   "slot": "landmark",
+   "landmark": "crane",
+   "front": true,
+   "place": [
+    "quay",
+    "quay_corner",
+    "pier_head",
+    "harbour",
+    "dock"
+   ],
+   "variant_of": "crane_derrick_a",
+   "origin": "bottom centre of the plinth",
+   "sway": {
+    "kind": "sway",
+    "pivot": [
+     4.67,
+     4.05,
+     -0.0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "amp": 3,
+    "freq": 0.12,
+    "box": [
+     3.92,
+     1.0,
+     -0.75,
+     5.42,
+     4.42,
+     0.75
+    ]
+   },
+   "note": "The same crane with the jib swung along the quay, toward +X (glTF), the net hung over the quay top: a load just lifted out of a ship or about to go in.",
+   "size": [
+    7.29,
+    7.15
+   ],
+   "footprint": [
+    7.29,
+    3.06
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "ship_wreck_reef_a": {
+   "slot": "landmark",
+   "landmark": "wreck",
+   "front": true,
+   "place": [
+    "reef",
+    "sea",
+    "offshore",
+    "headland",
+    "shore_rocks"
+   ],
+   "attach": [
+    "water"
+   ],
+   "origin": "the harbour frame, as the boats: y 0 is ground level, the water at -0.30; the hull goes 1.9 under it. Long axis along X, the bow +X",
+   "note": "A merchant ship of the Kestrel's lines broken in two on the reef, 18 long and 8 across with the wreckage, the foremast's broken head 9.6 up. The bow section is pitched up with its forefoot on a few wet rocks, the stern section heeled over and settling at the break, water between them; the strakes end ragged at the split, planks are gone over the ribs and the dark hold, the deck is holed. The mainmast is snapped at its stump with its top lying out into the water, the foremast leans to the side with its yard fallen across it and a torn sail hanging, a mizzen stub aft; planks and a cask adrift. Seen from the deck sailing past and from the headland. The few rocks are enough to stand alone; lay it along rock_reef_a for the rest of the reef. Not walkable. Still: it doesn't bob.",
+   "size": [
+    20.78,
+    12.58
+   ],
+   "footprint": [
+    20.78,
+    9.74
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "headstone_granite_a": {
+   "slot": "prop_ground",
+   "landmark": "chapel",
+   "set": [
+    "headstone_granite_a",
+    "headstone_granite_b",
+    "headstone_granite_c",
+    "headstone_granite_d"
+   ],
+   "origin": "bottom centre (where the stone meets the turf)",
+   "place": [
+    "churchyard",
+    "chapel_close",
+    "island"
+   ],
+   "note": "An old pale granite headstone, round-headed, 0.56 wide and 0.85 out of the turf, 0.13 thick with soft cut edges, tipped back and over to the left. Yellow-ochre lichen crusts on the face and over the back of the head, a worn three-line inscription. Its face is -Z (glTF); heaved sod and tufts round its foot. Reads light against the turf, where headstone_a/b go dark.",
+   "size": [
+    1.13,
+    1.01
+   ],
+   "footprint": [
+    1.13,
+    0.64
+   ],
+   "layer": "ground"
+  },
+  "headstone_granite_b": {
+   "slot": "prop_ground",
+   "landmark": "chapel",
+   "set": [
+    "headstone_granite_a",
+    "headstone_granite_b",
+    "headstone_granite_c",
+    "headstone_granite_d"
+   ],
+   "origin": "bottom centre (where the stone meets the turf)",
+   "place": [
+    "churchyard",
+    "chapel_close",
+    "island"
+   ],
+   "note": "A broad granite slab with a flat, shouldered top, 0.60 wide and 0.76 out of the turf, leaning forward: lichen at a top corner and low on the face, a two-line inscription.",
+   "variant_of": "headstone_granite_a",
+   "size": [
+    1.13,
+    0.89
+   ],
+   "footprint": [
+    1.13,
+    0.64
+   ],
+   "layer": "ground"
+  },
+  "headstone_granite_c": {
+   "slot": "prop_ground",
+   "landmark": "chapel",
+   "set": [
+    "headstone_granite_a",
+    "headstone_granite_b",
+    "headstone_granite_c",
+    "headstone_granite_d"
+   ],
+   "origin": "bottom centre (where the stone meets the turf)",
+   "place": [
+    "churchyard",
+    "chapel_close",
+    "island"
+   ],
+   "note": "A small plain granite cross 0.80 tall, its shaft and arms thick, on a sunk base block, leaning to the right; lichen on the shaft and an arm.",
+   "variant_of": "headstone_granite_a",
+   "size": [
+    0.9,
+    0.91
+   ],
+   "footprint": [
+    0.9,
+    0.58
+   ],
+   "layer": "ground"
+  },
+  "headstone_granite_d": {
+   "slot": "prop_ground",
+   "landmark": "chapel",
+   "set": [
+    "headstone_granite_a",
+    "headstone_granite_b",
+    "headstone_granite_c",
+    "headstone_granite_d"
+   ],
+   "origin": "bottom centre (where the stone meets the turf)",
+   "place": [
+    "churchyard",
+    "chapel_close",
+    "island"
+   ],
+   "note": "A low granite marker, a squat block 0.31 out of the turf with a rounded top, tipped back, one initial cut on it, lichen over the top.",
+   "variant_of": "headstone_granite_a",
+   "size": [
+    0.97,
+    0.47
+   ],
+   "footprint": [
+    0.97,
+    0.59
+   ],
+   "layer": "ground"
+  },
+  "grave_variety_a": {
+   "slot": "prop_ground",
+   "landmark": "chapel",
+   "set": [
+    "grave_variety_a",
+    "grave_variety_b",
+    "grave_variety_c",
+    "grave_variety_d"
+   ],
+   "origin": "bottom centre (where the stone meets the turf)",
+   "place": [
+    "churchyard",
+    "chapel_close"
+   ],
+   "note": "An old slate headstone, 0.6 wide, sunk to 0.8 and tipped back and over to the right, with a shouldered top and a raised border round its panel. Its face is -Z (glTF). Heaved sod and grass round its foot.",
+   "size": [
+    1.08,
+    1.07
+   ],
+   "footprint": [
+    1.08,
+    0.6
+   ],
+   "layer": "ground"
+  },
+  "grave_variety_b": {
+   "slot": "prop_ground",
+   "landmark": "chapel",
+   "set": [
+    "grave_variety_a",
+    "grave_variety_b",
+    "grave_variety_c",
+    "grave_variety_d"
+   ],
+   "variant_of": "grave_variety_a",
+   "origin": "bottom centre",
+   "place": [
+    "churchyard",
+    "chapel_close"
+   ],
+   "note": "A weathered timber cross 1.2 tall, leaning, its arm sagged to one side, in a little heap of stones. Face -Z (glTF).",
+   "size": [
+    0.95,
+    1.31
+   ],
+   "footprint": [
+    0.95,
+    0.75
+   ],
+   "layer": "ground"
+  },
+  "grave_variety_c": {
+   "slot": "prop_ground",
+   "landmark": "chapel",
+   "set": [
+    "grave_variety_a",
+    "grave_variety_b",
+    "grave_variety_c",
+    "grave_variety_d"
+   ],
+   "variant_of": "grave_variety_a",
+   "origin": "bottom centre of the mound",
+   "place": [
+    "churchyard",
+    "chapel_close"
+   ],
+   "note": "A turfed grave mound 0.8 x 1.8 (long axis along the glTF Z) in a kerb of rough stones with one missing, and a rough moorstone 0.6 tall at its head (-Z in glTF).",
+   "size": [
+    1.37,
+    0.68
+   ],
+   "footprint": [
+    1.37,
+    2.16
+   ],
+   "layer": "ground"
+  },
+  "grave_variety_d": {
+   "slot": "prop_ground",
+   "landmark": "chapel",
+   "set": [
+    "grave_variety_a",
+    "grave_variety_b",
+    "grave_variety_c",
+    "grave_variety_d"
+   ],
+   "front": true,
+   "origin": "bottom centre of the bole",
+   "place": [
+    "churchyard",
+    "chapel_close",
+    "old_road"
+   ],
+   "attach": [
+    "yard"
+   ],
+   "fade_box": [
+    -2.5,
+    1.2,
+    -2.5,
+    2.5,
+    4.6,
+    2.5
+   ],
+   "note": "The churchyard yew: old, dark and spreading, 4.9 across and 4.1 tall. A short fluted bole splits at 1.3 into three limbs under a heaped crown that hangs to 0.8 at the back and sides and lifts at the front (-Z in glTF) to show the trunk. Stand it at a corner of the yard, its front to the path.",
+   "size": [
+    4.89,
+    4.07
+   ],
+   "footprint": [
+    4.89,
+    4.66
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "cottage_ruin_a": {
+   "slot": "landmark",
+   "landmark": "hamlet_ruin",
+   "front": true,
+   "set": [
+    "cottage_ruin_a",
+    "cottage_ruin_b",
+    "cottage_ruin_c",
+    "net_loft_ruin_a"
+   ],
+   "origin": "bottom centre of the footprint",
+   "place": [
+    "abandoned_hamlet",
+    "ruins",
+    "moor",
+    "shore"
+   ],
+   "note": "A roofless granite croft 7.5 x 5.0: rubble walls 0.55 thick to 2.45, both gables standing to 4.75 with ashlar coping, an empty chimney on the -X gable (to 5.5) over the old hearth inside it. The front (-Z in glTF) has the doorway (1.0 x 1.95 under its lintel, sill stone) between two window holes under lintels; the back one small window. The front +X corner has fallen into a rubble spill, out over the ground and in onto the floor, and that gable stands broken at the front. Nettles and bramble inside and round the walls. Walk in through the doorway or over the spill.",
+   "size": [
+    9.1,
+    5.56
+   ],
+   "footprint": [
+    9.1,
+    5.88
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "cottage_ruin_b": {
+   "slot": "landmark",
+   "landmark": "hamlet_ruin",
+   "front": true,
+   "set": [
+    "cottage_ruin_a",
+    "cottage_ruin_b",
+    "cottage_ruin_c",
+    "net_loft_ruin_a"
+   ],
+   "variant_of": "cottage_ruin_a",
+   "origin": "bottom centre of the footprint",
+   "place": [
+    "abandoned_hamlet",
+    "ruins",
+    "moor",
+    "shore"
+   ],
+   "note": "The same croft further gone: only the back and the two end walls stand, 1.0-2.05 high and falling toward the front, no gables; the hearth on the -X end. The front wall is a footing course in the grass with two gaps, its stones spilled out in front (-Z). Nettles and bramble inside.",
+   "size": [
+    8.12,
+    2.2
+   ],
+   "footprint": [
+    8.12,
+    5.95
+   ],
+   "layer": "whole"
+  },
+  "cottage_ruin_c": {
+   "slot": "landmark",
+   "landmark": "hamlet_ruin",
+   "set": [
+    "cottage_ruin_a",
+    "cottage_ruin_b",
+    "cottage_ruin_c",
+    "net_loft_ruin_a"
+   ],
+   "variant_of": "cottage_ruin_a",
+   "origin": "bottom centre of the footprint",
+   "place": [
+    "abandoned_hamlet",
+    "ruins",
+    "moor",
+    "machair"
+   ],
+   "note": "The croft as a footprint: walls knee-high (0.45-0.6), turfed over, a doorway gap at the front (-Z), grass inside, a few stones and weeds round it.",
+   "size": [
+    8.36,
+    0.76
+   ],
+   "footprint": [
+    8.36,
+    5.69
+   ],
+   "layer": "ground"
+  },
+  "net_loft_ruin_a": {
+   "slot": "landmark",
+   "landmark": "hamlet_ruin",
+   "front": true,
+   "set": [
+    "cottage_ruin_a",
+    "cottage_ruin_b",
+    "cottage_ruin_c",
+    "net_loft_ruin_a"
+   ],
+   "origin": "bottom centre (between the posts, at the ground)",
+   "place": [
+    "abandoned_hamlet",
+    "shore",
+    "landing",
+    "ruins"
+   ],
+   "note": "The bare timber frame of a two-storey net loft, 5.0 x 3.5 on stone pads: six posts (the front middle one broken off at 3.1), floor beams at 2.4 with a few joists and boards left at the -X end, wall plates at 4.5, two rafter pairs and a broken ridge to 6.3. A few tarred boards still nailed on the upper back wall, others hanging askew off their top nail at the front and back, one leaning on the +X end and two fallen in front; a scrap of net over the front floor beam.",
+   "size": [
+    5.85,
+    6.3
+   ],
+   "footprint": [
+    5.85,
+    4.6
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "chapel_gable_front_rubble_a": {
+   "slot": "landmark",
+   "landmark": "chapel",
+   "front": true,
+   "set": [
+    "chapel_gable_front_rubble_a",
+    "chapel_gable_back_rubble_a"
+   ],
+   "origin": "the end wall's outer face at ground, on the ridge line: the nave (7.5 span, wall_rubble_* bays, roof_gable40_s75_strip in 40-degree slate) runs back from it along +Z in glTF; its corners are wall_corner_out_rubble_a",
+   "replaces": [
+    "gable_rubble_s75_a",
+    "wall_rubble_a",
+    "wall_rubble_door_l",
+    "wall_rubble_door_r"
+   ],
+   "fits": "roof_gable40_s75_strip",
+   "covers_inward": 1.25,
+   "place": [
+    "chapel_west_end"
+   ],
+   "note": "The island chapel's west front, 7.5 wide (8.4 with the kneelers and eaves) and 10.2 to the cross: the 5.0 of rubble wall between the corners, a round-arched doorway 1.2 x 2.7 in the middle (dressed granite voussoirs and jambs, a granite step, a plank door set back with strap hinges), and over the wall top the gable carried up past the slates as a parapet, granite kneelers at its feet and coping stones up both rakes. A rubble bell-cote rises from the apex: one round-arched opening with the bronze bell, a granite gabled cap and a cross. Behind the parapet the last 1.25 of the slate roof, so it replaces gable_rubble_s75_a and the two bays under it; use with #stone_slate like the walls.",
+   "size": [
+    8.44,
+    10.24
+   ],
+   "footprint": [
+    8.44,
+    1.59
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "chapel_gable_back_rubble_a": {
+   "slot": "landmark",
+   "landmark": "chapel",
+   "front": true,
+   "set": [
+    "chapel_gable_front_rubble_a",
+    "chapel_gable_back_rubble_a"
+   ],
+   "variant_of": "chapel_gable_front_rubble_a",
+   "origin": "the end wall's outer face at ground, on the ridge line: the nave (7.5 span, wall_rubble_* bays, roof_gable40_s75_strip in 40-degree slate) runs back from it along +Z in glTF; its corners are wall_corner_out_rubble_a",
+   "replaces": [
+    "gable_rubble_s75_a",
+    "wall_rubble_a",
+    "wall_rubble_b"
+   ],
+   "fits": "roof_gable40_s75_strip",
+   "covers_inward": 1.25,
+   "place": [
+    "chapel_east_end"
+   ],
+   "note": "The chapel's east end to match: the same wall and coped parapet gable, no doorway or bell-cote, 8.1 to its cross; a tall narrow round-headed lancet (0.46 x 1.95, sill at 2.55) centred, deep set in a granite surround, and a small cross on an apex stone. Replaces gable_rubble_s75_a and the two bays under it.",
+   "size": [
+    8.44,
+    8.08
+   ],
+   "footprint": [
+    8.44,
+    1.35
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "cottage_ruin_gable_a": {
+   "slot": "landmark",
+   "landmark": "hamlet_ruin",
+   "front": true,
+   "set": [
+    "cottage_ruin_gable_a",
+    "cottage_ruin_gable_b",
+    "cottage_ruin_gable_c"
+   ],
+   "origin": "bottom centre of the wall",
+   "place": [
+    "abandoned_hamlet",
+    "ruins",
+    "moor",
+    "heath"
+   ],
+   "note": "A freestanding ruined gable end of a granite cottage, 5.0 long and 0.6 thick (about 5.6 x 1.6 with the rubble), the left slope standing to 4.45 with a kneeler and two coping stones, the apex and right slope broken away. A round-arched doorway 1.0 x 2.05 with a dressed voussoir ring and step stone, and a small round-headed window high on the right; ragged stubs of the side walls at both ends. Grass and heather along the broken wall head, rubble and heather at the foot. Its front is -Z (glTF) but both faces are finished: walk through the doorway.",
+   "size": [
+    5.34,
+    4.44
+   ],
+   "footprint": [
+    5.34,
+    2.15
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "cottage_ruin_gable_b": {
+   "slot": "landmark",
+   "landmark": "hamlet_ruin",
+   "front": true,
+   "set": [
+    "cottage_ruin_gable_a",
+    "cottage_ruin_gable_b",
+    "cottage_ruin_gable_c"
+   ],
+   "variant_of": "cottage_ruin_gable_a",
+   "origin": "bottom centre of the arch",
+   "place": [
+    "abandoned_hamlet",
+    "ruins",
+    "moor",
+    "heath"
+   ],
+   "note": "Lower: only the arched doorway standing, 2.5 of wall to 2.85 falling away either side, a knee-high footing running on to +X; rubble, grass and heather.",
+   "size": [
+    3.92,
+    3.32
+   ],
+   "footprint": [
+    3.92,
+    1.83
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "cottage_ruin_gable_c": {
+   "slot": "landmark",
+   "landmark": "hamlet_ruin",
+   "set": [
+    "cottage_ruin_gable_a",
+    "cottage_ruin_gable_b",
+    "cottage_ruin_gable_c"
+   ],
+   "variant_of": "cottage_ruin_gable_a",
+   "origin": "bottom centre of the front wall (the corner is at -1.5 along X)",
+   "place": [
+    "abandoned_hamlet",
+    "ruins",
+    "moor",
+    "heath"
+   ],
+   "note": "A corner: a front wall 3.0 long to 3.25 with a round-arched window (0.63 wide, sill at 1.1), meeting a side wall running 2.2 back (+Z in glTF) at its -X end, dressed quoins up the corner; both heads broken and grassed, heather inside the angle.",
+   "size": [
+    4.29,
+    3.77
+   ],
+   "footprint": [
+    4.29,
+    4.0
+   ],
+   "layer": "whole",
+   "occludes": true
+  }
+ },
+ "family": "landmarks"
+}

@@ -1,0 +1,4692 @@
+{
+ "pieces": {
+  "wall_lantern_a": {
+   "slot": "prop_attached",
+   "kind": "lantern",
+   "attach": [
+    "over_door_lamp",
+    "wall"
+   ],
+   "variants": [
+    "wall_lantern_a",
+    "lantern_wall_b",
+    "lantern_wall_c"
+   ],
+   "origin": "wall face at the mounting plate",
+   "mount_height": 2.5,
+   "lights": [
+    {
+     "at": [
+      0,
+      -0.24,
+      -0.38
+     ],
+     "color": "#ffc070",
+     "intensity": 10,
+     "distance": 6
+    }
+   ],
+   "size": [
+    0.22,
+    0.52
+   ],
+   "footprint": [
+    0.22,
+    0.49
+   ],
+   "layer": "ground"
+  },
+  "lantern_wall_b": {
+   "slot": "prop_attached",
+   "kind": "lantern",
+   "attach": [
+    "over_door_lamp",
+    "wall"
+   ],
+   "variant_of": "wall_lantern_a",
+   "origin": "wall face at the mounting plate",
+   "mount_height": 2.5,
+   "lights": [
+    {
+     "at": [
+      0,
+      0.1,
+      -0.3
+     ],
+     "color": "#ffc070",
+     "intensity": 10,
+     "distance": 6
+    }
+   ],
+   "size": [
+    0.24,
+    0.62
+   ],
+   "footprint": [
+    0.24,
+    0.42
+   ],
+   "layer": "ground"
+  },
+  "lantern_wall_c": {
+   "slot": "prop_attached",
+   "kind": "lantern",
+   "attach": [
+    "over_door_lamp",
+    "wall"
+   ],
+   "variant_of": "wall_lantern_a",
+   "origin": "wall face at the mounting plate",
+   "mount_height": 2.2,
+   "lights": [
+    {
+     "at": [
+      0,
+      0.0,
+      -0.24
+     ],
+     "color": "#ffc070",
+     "intensity": 10,
+     "distance": 6
+    }
+   ],
+   "note": "Sits close to the wall: for porches, under a jetty, and narrow lanes.",
+   "size": [
+    0.26,
+    0.46
+   ],
+   "footprint": [
+    0.26,
+    0.25
+   ],
+   "layer": "ground"
+  },
+  "sign_hanging_a": {
+   "slot": "prop_attached",
+   "kind": "sign",
+   "attach": [
+    "over_shop",
+    "over_door_lamp",
+    "wall"
+   ],
+   "variants": [
+    "sign_hanging_a",
+    "sign_hanging_b",
+    "sign_hanging_c",
+    "sign_board_a"
+   ],
+   "mount_height": 2.9,
+   "origin": "wall face at the bracket root",
+   "note": "The sign hangs edge-on to the wall, so it reads from both ways along the street.",
+   "trade": "inn",
+   "sway": {
+    "pivot": [
+     0,
+     0.045,
+     -0.6
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 4,
+    "freq": 0.35,
+    "box": [
+     -0.25,
+     -1.1,
+     -1.3,
+     0.25,
+     -0.1,
+     -0.25
+    ]
+   },
+   "size": [
+    0.12,
+    0.74
+   ],
+   "footprint": [
+    0.12,
+    1.08
+   ],
+   "layer": "ground"
+  },
+  "sign_hanging_b": {
+   "slot": "prop_attached",
+   "kind": "sign",
+   "attach": [
+    "over_shop",
+    "over_door_lamp",
+    "wall"
+   ],
+   "variant_of": "sign_hanging_a",
+   "mount_height": 2.9,
+   "origin": "wall face at the bracket root",
+   "note": "The sign hangs edge-on to the wall, so it reads from both ways along the street.",
+   "trade": "smith",
+   "sway": {
+    "pivot": [
+     0,
+     0.045,
+     -0.6
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 4,
+    "freq": 0.35,
+    "box": [
+     -0.25,
+     -1.1,
+     -1.3,
+     0.25,
+     -0.1,
+     -0.25
+    ]
+   },
+   "size": [
+    0.12,
+    0.84
+   ],
+   "footprint": [
+    0.12,
+    1.08
+   ],
+   "layer": "ground"
+  },
+  "sign_hanging_c": {
+   "slot": "prop_attached",
+   "kind": "sign",
+   "attach": [
+    "over_shop",
+    "over_door_lamp",
+    "wall"
+   ],
+   "variant_of": "sign_hanging_a",
+   "mount_height": 2.9,
+   "origin": "wall face at the bracket root",
+   "note": "The sign hangs edge-on to the wall, so it reads from both ways along the street.",
+   "trade": "tavern",
+   "sway": {
+    "pivot": [
+     0,
+     0.045,
+     -0.6
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 4,
+    "freq": 0.35,
+    "box": [
+     -0.25,
+     -1.1,
+     -1.3,
+     0.25,
+     -0.1,
+     -0.25
+    ]
+   },
+   "size": [
+    0.37,
+    0.76
+   ],
+   "footprint": [
+    0.37,
+    1.08
+   ],
+   "layer": "ground"
+  },
+  "sign_board_a": {
+   "slot": "prop_attached",
+   "kind": "sign",
+   "attach": [
+    "over_shop",
+    "wall"
+   ],
+   "variant_of": "sign_hanging_a",
+   "mount_height": 2.95,
+   "origin": "wall face at the board bottom centre",
+   "note": "Flat to the wall over a shop opening; it stands 0.15 off the wall on two brackets.",
+   "size": [
+    1.8,
+    0.44
+   ],
+   "footprint": [
+    1.8,
+    0.23
+   ],
+   "layer": "ground"
+  },
+  "awning_cloth_a": {
+   "slot": "prop_attached",
+   "kind": "awning",
+   "attach": [
+    "over_shop",
+    "wall"
+   ],
+   "variants": [
+    "awning_cloth_a",
+    "awning_cloth_b",
+    "awning_cloth_c",
+    "awning_plank_a"
+   ],
+   "mount_height": 2.75,
+   "origin": "wall face at the awning top centre",
+   "size": [
+    2.3,
+    0.66
+   ],
+   "footprint": [
+    2.3,
+    1.22
+   ],
+   "layer": "ground"
+  },
+  "awning_cloth_b": {
+   "slot": "prop_attached",
+   "kind": "awning",
+   "attach": [
+    "over_shop",
+    "wall"
+   ],
+   "variant_of": "awning_cloth_a",
+   "mount_height": 2.75,
+   "origin": "wall face at the awning top centre",
+   "size": [
+    2.3,
+    0.7
+   ],
+   "footprint": [
+    2.3,
+    1.22
+   ],
+   "layer": "ground"
+  },
+  "awning_cloth_c": {
+   "slot": "prop_attached",
+   "kind": "awning",
+   "attach": [
+    "over_shop",
+    "wall"
+   ],
+   "variant_of": "awning_cloth_a",
+   "mount_height": 2.75,
+   "origin": "wall face at the awning top centre",
+   "note": "Short (1.6): over a door or a single window.",
+   "size": [
+    1.6,
+    0.6
+   ],
+   "footprint": [
+    1.6,
+    1.23
+   ],
+   "layer": "ground"
+  },
+  "awning_plank_a": {
+   "slot": "prop_attached",
+   "kind": "awning",
+   "attach": [
+    "over_door_lamp",
+    "wall"
+   ],
+   "variant_of": "awning_cloth_a",
+   "mount_height": 2.8,
+   "origin": "wall face at the awning top centre",
+   "note": "A door hood, 1.6 wide: centre it over a door (between the two over_door_lamp points), not at one of them.",
+   "size": [
+    1.72,
+    0.78
+   ],
+   "footprint": [
+    1.72,
+    0.74
+   ],
+   "layer": "ground"
+  },
+  "window_box_flowers_a": {
+   "slot": "prop_attached",
+   "kind": "window_box",
+   "attach": [
+    "under_window"
+   ],
+   "variants": [
+    "window_box_flowers_a",
+    "window_box_flowers_b",
+    "window_box_herbs_a"
+   ],
+   "fits": "window",
+   "origin": "the under_window point: the window hole bottom centre on the outer face (the sill line), same as the window insert origin",
+   "size": [
+    1.1,
+    0.35
+   ],
+   "footprint": [
+    1.1,
+    0.25
+   ],
+   "layer": "ground"
+  },
+  "window_box_flowers_b": {
+   "slot": "prop_attached",
+   "kind": "window_box",
+   "attach": [
+    "under_window"
+   ],
+   "variant_of": "window_box_flowers_a",
+   "fits": "window",
+   "origin": "the under_window point: the window hole bottom centre on the outer face (the sill line), same as the window insert origin",
+   "size": [
+    1.1,
+    0.35
+   ],
+   "footprint": [
+    1.1,
+    0.25
+   ],
+   "layer": "ground"
+  },
+  "window_box_herbs_a": {
+   "slot": "prop_attached",
+   "kind": "window_box",
+   "attach": [
+    "under_window"
+   ],
+   "variant_of": "window_box_flowers_a",
+   "fits": "window",
+   "origin": "the under_window point: the window hole bottom centre on the outer face (the sill line), same as the window insert origin",
+   "size": [
+    1.08,
+    0.47
+   ],
+   "footprint": [
+    1.08,
+    0.3
+   ],
+   "layer": "ground"
+  },
+  "downpipe_a": {
+   "slot": "prop_attached",
+   "kind": "downpipe",
+   "attach": [
+    "corner_base"
+   ],
+   "variants": [
+    "downpipe_a",
+    "downpipe_jetty_a",
+    "downpipe_barrel_a"
+   ],
+   "origin": "corner_base point, on the ground; turn it to the point's diagonal facing",
+   "note": "One storey: the head sits under the eave at 3.6-3.8.",
+   "size": [
+    0.26,
+    3.8
+   ],
+   "footprint": [
+    0.26,
+    0.37
+   ],
+   "layer": "whole"
+  },
+  "downpipe_jetty_a": {
+   "slot": "prop_attached",
+   "kind": "downpipe",
+   "attach": [
+    "corner_base"
+   ],
+   "variant_of": "downpipe_a",
+   "origin": "corner_base point, on the ground; turn it to the point's diagonal facing",
+   "note": "Two storeys with a 0.45 jetty: steps out 0.64 on the diagonal above 3.6 to the upper corner, head at 6.9-7.1.",
+   "size": [
+    0.26,
+    7.14
+   ],
+   "footprint": [
+    0.26,
+    0.9
+   ],
+   "layer": "whole"
+  },
+  "downpipe_barrel_a": {
+   "slot": "prop_attached",
+   "kind": "downpipe",
+   "attach": [
+    "corner_base"
+   ],
+   "variant_of": "downpipe_a",
+   "origin": "corner_base point, on the ground; turn it to the point's diagonal facing",
+   "note": "One storey, ending in a rain barrel 0.30 out from the corner.",
+   "size": [
+    0.6,
+    3.8
+   ],
+   "footprint": [
+    0.6,
+    0.73
+   ],
+   "layer": "whole"
+  },
+  "ivy_a": {
+   "slot": "prop_attached",
+   "kind": "ivy",
+   "attach": [
+    "wall_base"
+   ],
+   "variants": [
+    "ivy_a",
+    "ivy_b",
+    "ivy_c"
+   ],
+   "origin": "wall_base point (plinth cap front edge); the ground is 0.48 below, the plaster 0.26 behind",
+   "note": "Climbs to about 1.8 above the ground: under a window.",
+   "size": [
+    1.16,
+    1.8
+   ],
+   "footprint": [
+    1.16,
+    0.39
+   ],
+   "layer": "ground"
+  },
+  "ivy_b": {
+   "slot": "prop_attached",
+   "kind": "ivy",
+   "attach": [
+    "wall_base"
+   ],
+   "variant_of": "ivy_a",
+   "origin": "wall_base point (plinth cap front edge); the ground is 0.48 below, the plaster 0.26 behind",
+   "note": "Climbs to about 3.7, just under the top plate: a solid bay.",
+   "size": [
+    1.68,
+    3.62
+   ],
+   "footprint": [
+    1.68,
+    0.41
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "ivy_c": {
+   "slot": "prop_attached",
+   "kind": "ivy",
+   "attach": [
+    "wall_base"
+   ],
+   "variant_of": "ivy_a",
+   "origin": "wall_base point (plinth cap front edge); the ground is 0.48 below, the plaster 0.26 behind",
+   "note": "Low and wide (1.7): along a plinth, under a window or a bench.",
+   "size": [
+    1.72,
+    1.2
+   ],
+   "footprint": [
+    1.72,
+    0.39
+   ],
+   "layer": "ground"
+  },
+  "ivy_top_a": {
+   "slot": "prop_attached",
+   "kind": "ivy_top",
+   "attach": [
+    "wall"
+   ],
+   "variants": [
+    "ivy_top_a",
+    "ivy_top_b"
+   ],
+   "origin": "on the wall top, on its centre line (z = 0 the top); the curtains hang down both faces, +Y and -Y",
+   "place": [
+    "ruins",
+    "wall_top"
+   ],
+   "fits": "walls 0.30-0.45 thick: the ruin bays (wall_stone_ruin_*), lowwall_span_*",
+   "note": "Over 2.5 of a ruined bay top, hanging to 1.3 below it. Ivy over a broken wall top, down both faces.",
+   "size": [
+    2.38,
+    1.59
+   ],
+   "footprint": [
+    2.38,
+    0.64
+   ],
+   "layer": "ground"
+  },
+  "ivy_top_b": {
+   "slot": "prop_attached",
+   "kind": "ivy_top",
+   "attach": [
+    "wall"
+   ],
+   "variant_of": "ivy_top_a",
+   "origin": "on the wall top, on its centre line (z = 0 the top); the curtains hang down both faces, +Y and -Y",
+   "place": [
+    "ruins",
+    "wall_top"
+   ],
+   "fits": "walls 0.30-0.45 thick: the ruin bays (wall_stone_ruin_*), lowwall_span_*",
+   "note": "Short (1.25), hanging to 0.75: for the low wall (top 1.0), or one step of a ruin bay.",
+   "size": [
+    1.27,
+    0.99
+   ],
+   "footprint": [
+    1.27,
+    0.73
+   ],
+   "layer": "ground"
+  },
+  "firewood_a": {
+   "slot": "prop_attached",
+   "kind": "firewood",
+   "attach": [
+    "wall_base"
+   ],
+   "variants": [
+    "firewood_a",
+    "firewood_b"
+   ],
+   "origin": "wall_base point; stands on the ground 0.48 below, in front of the plinth",
+   "size": [
+    1.68,
+    1.05
+   ],
+   "footprint": [
+    1.68,
+    0.64
+   ],
+   "layer": "ground"
+  },
+  "firewood_b": {
+   "slot": "prop_attached",
+   "kind": "firewood",
+   "attach": [
+    "wall_base"
+   ],
+   "variant_of": "firewood_a",
+   "origin": "wall_base point; stands on the ground 0.48 below, in front of the plinth",
+   "note": "A short stack with a chopping block and axe to its right.",
+   "size": [
+    1.52,
+    0.7
+   ],
+   "footprint": [
+    1.52,
+    0.84
+   ],
+   "layer": "ground"
+  },
+  "bench_a": {
+   "slot": "prop_attached",
+   "kind": "bench",
+   "attach": [
+    "wall_base"
+   ],
+   "variants": [
+    "bench_a",
+    "bench_b"
+   ],
+   "origin": "wall_base point; stands on the ground 0.48 below, in front of the plinth. Seat 0.45 up.",
+   "note": "Best under a window or beside a door.",
+   "size": [
+    1.6,
+    0.46
+   ],
+   "footprint": [
+    1.6,
+    0.4
+   ],
+   "layer": "ground"
+  },
+  "bench_b": {
+   "slot": "prop_attached",
+   "kind": "bench",
+   "attach": [
+    "wall_base"
+   ],
+   "variant_of": "bench_a",
+   "origin": "wall_base point; stands on the ground 0.48 below, in front of the plinth. Seat 0.45 up.",
+   "note": "Best under a window or beside a door.",
+   "size": [
+    1.44,
+    0.45
+   ],
+   "footprint": [
+    1.44,
+    0.42
+   ],
+   "layer": "ground"
+  },
+  "birdbox_a": {
+   "slot": "prop_attached",
+   "kind": "birdbox",
+   "attach": [
+    "under_eave",
+    "wall"
+   ],
+   "variants": [
+    "birdbox_a",
+    "birdbox_b"
+   ],
+   "mount_height": 3.55,
+   "origin": "the under_eave point on the plaster under the top plate; the box hangs below it",
+   "size": [
+    0.34,
+    0.48
+   ],
+   "footprint": [
+    0.34,
+    0.32
+   ],
+   "layer": "roof"
+  },
+  "birdbox_b": {
+   "slot": "prop_attached",
+   "kind": "birdbox",
+   "attach": [
+    "under_eave",
+    "wall"
+   ],
+   "variant_of": "birdbox_a",
+   "mount_height": 3.55,
+   "origin": "the under_eave point on the plaster under the top plate; the box hangs below it",
+   "note": "A hollowed log on an iron strap.",
+   "size": [
+    0.29,
+    0.46
+   ],
+   "footprint": [
+    0.29,
+    0.31
+   ],
+   "layer": "roof"
+  },
+  "dovecote_a": {
+   "slot": "prop_attached",
+   "kind": "dovecote",
+   "attach": [
+    "gable_apex",
+    "under_eave"
+   ],
+   "variants": [
+    "dovecote_a",
+    "dovecote_b"
+   ],
+   "origin": "the gable_apex (or under_eave) point on the wall face; the dovecote hangs around it, roof 0.44 above",
+   "note": "Three holes and two doves on the ledge.",
+   "size": [
+    1.04,
+    0.9
+   ],
+   "footprint": [
+    1.04,
+    0.51
+   ],
+   "layer": "roof"
+  },
+  "dovecote_b": {
+   "slot": "prop_attached",
+   "kind": "dovecote",
+   "attach": [
+    "gable_apex",
+    "under_eave"
+   ],
+   "variant_of": "dovecote_a",
+   "origin": "the gable_apex (or under_eave) point on the wall face; the dovecote hangs around it, roof 0.44 above",
+   "note": "Four holes on a long ledge, on brackets: for a wide gable.",
+   "size": [
+    1.24,
+    0.9
+   ],
+   "footprint": [
+    1.24,
+    0.51
+   ],
+   "layer": "roof"
+  },
+  "clock_face_a": {
+   "slot": "prop_attached",
+   "kind": "clock",
+   "attach": [
+    "gable_apex",
+    "wall"
+   ],
+   "variants": [
+    "clock_face_a",
+    "clock_face_hooded_a"
+   ],
+   "mount_height": 5.6,
+   "origin": "the gable_apex point on the wall face (or a tower or turret face); the dial is centred 0.35 below it",
+   "note": "A clock: a bone dial 1.0 across in a round stone surround 1.2 across, 0.15 proud, hands at ten past ten. A \"which way am I looking\" cue: it reads only in the views it faces, so put one on the face a street or square looks at. At a gable_apex it clears the verge of every gable, the s50 included. On a wall or tower face, mount_height is the origin (5.6: the dial over a two-storey front's upper window line; on tower_church_a about 8.5).",
+   "size": [
+    1.2,
+    1.2
+   ],
+   "footprint": [
+    1.2,
+    0.16
+   ],
+   "layer": "roof"
+  },
+  "clock_face_hooded_a": {
+   "slot": "prop_attached",
+   "kind": "clock",
+   "attach": [
+    "gable_apex",
+    "wall"
+   ],
+   "variant_of": "clock_face_a",
+   "mount_height": 5.6,
+   "origin": "the gable_apex point on the wall face (or a tower or turret face); the dial is centred 0.35 below it",
+   "note": "Under a small boarded pent hood on two brackets, 1.36 wide: for tower and turret faces and gables of s75 and up (on an s50 gable the hood meets the verge). Otherwise as clock_face_a.",
+   "size": [
+    1.36,
+    1.45
+   ],
+   "footprint": [
+    1.36,
+    0.36
+   ],
+   "layer": "roof"
+  },
+  "laundry_line_a": {
+   "slot": "prop_attached",
+   "kind": "laundry",
+   "attach": [
+    "wall_pair",
+    "wall"
+   ],
+   "variants": [
+    "laundry_line_a",
+    "laundry_line_b",
+    "laundry_line_c"
+   ],
+   "mount_height": 3.2,
+   "origin": "the anchor on the first wall face; the line runs straight out (-Z in glTF) to the facing wall",
+   "note": "Between two walls facing each other across a lane or street, span apart, both anchors at mount_height.",
+   "span": 2.5,
+   "anchors": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -2.5
+    ]
+   ],
+   "sway": {
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 3.5,
+    "freq": 0.4
+   },
+   "size": [
+    0.06,
+    0.71
+   ],
+   "footprint": [
+    0.06,
+    2.51
+   ],
+   "layer": "upper"
+  },
+  "laundry_line_b": {
+   "slot": "prop_attached",
+   "kind": "laundry",
+   "attach": [
+    "wall_pair",
+    "wall"
+   ],
+   "variant_of": "laundry_line_a",
+   "mount_height": 3.2,
+   "origin": "the anchor on the first wall face; the line runs straight out (-Z in glTF) to the facing wall",
+   "note": "Between two walls facing each other across a lane or street, span apart, both anchors at mount_height.",
+   "span": 4.0,
+   "anchors": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -4.0
+    ]
+   ],
+   "sway": {
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 3.5,
+    "freq": 0.4
+   },
+   "size": [
+    0.06,
+    0.77
+   ],
+   "footprint": [
+    0.06,
+    4.01
+   ],
+   "layer": "upper"
+  },
+  "laundry_line_c": {
+   "slot": "prop_attached",
+   "kind": "laundry",
+   "attach": [
+    "wall_pair",
+    "wall"
+   ],
+   "variant_of": "laundry_line_a",
+   "mount_height": 3.2,
+   "origin": "the anchor on the first wall face; the line runs straight out (-Z in glTF) to the facing wall",
+   "note": "Between two walls facing each other across a lane or street, span apart, both anchors at mount_height.",
+   "span": 5.0,
+   "anchors": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -5.0
+    ]
+   ],
+   "sway": {
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 3.5,
+    "freq": 0.4
+   },
+   "size": [
+    0.06,
+    0.86
+   ],
+   "footprint": [
+    0.06,
+    5.01
+   ],
+   "layer": "upper"
+  },
+  "bunting_a": {
+   "slot": "prop_attached",
+   "kind": "bunting",
+   "attach": [
+    "wall_pair",
+    "wall"
+   ],
+   "variants": [
+    "bunting_a",
+    "bunting_b",
+    "bunting_c"
+   ],
+   "mount_height": 3.2,
+   "origin": "the anchor on the first wall face; the line runs straight out (-Z in glTF) to the facing wall",
+   "note": "Between two walls facing each other across a lane or street, span apart, both anchors at mount_height.",
+   "span": 2.5,
+   "anchors": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -2.5
+    ]
+   ],
+   "slice_set": "bunting",
+   "sway": {
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 4,
+    "freq": 0.45
+   },
+   "size": [
+    0.06,
+    0.51
+   ],
+   "footprint": [
+    0.06,
+    2.51
+   ],
+   "layer": "upper"
+  },
+  "bunting_b": {
+   "slot": "prop_attached",
+   "kind": "bunting",
+   "attach": [
+    "wall_pair",
+    "wall"
+   ],
+   "variant_of": "bunting_a",
+   "mount_height": 3.2,
+   "origin": "the anchor on the first wall face; the line runs straight out (-Z in glTF) to the facing wall",
+   "note": "Between two walls facing each other across a lane or street, span apart, both anchors at mount_height.",
+   "span": 4.0,
+   "anchors": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -4.0
+    ]
+   ],
+   "slice_set": "bunting",
+   "sway": {
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 4,
+    "freq": 0.45
+   },
+   "size": [
+    0.06,
+    0.6
+   ],
+   "footprint": [
+    0.06,
+    4.01
+   ],
+   "layer": "upper"
+  },
+  "bunting_c": {
+   "slot": "prop_attached",
+   "kind": "bunting",
+   "attach": [
+    "wall_pair",
+    "wall"
+   ],
+   "variant_of": "bunting_a",
+   "mount_height": 3.2,
+   "origin": "the anchor on the first wall face; the line runs straight out (-Z in glTF) to the facing wall",
+   "note": "Between two walls facing each other across a lane or street, span apart, both anchors at mount_height.",
+   "span": 5.0,
+   "anchors": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -5.0
+    ]
+   ],
+   "slice_set": "bunting",
+   "sway": {
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 4,
+    "freq": 0.45
+   },
+   "size": [
+    0.06,
+    0.66
+   ],
+   "footprint": [
+    0.06,
+    5.01
+   ],
+   "layer": "upper"
+  },
+  "street_banner_span_a": {
+   "slot": "prop_attached",
+   "kind": "street_banner",
+   "attach": [
+    "wall_pair",
+    "wall"
+   ],
+   "variants": [
+    "street_banner_span_a",
+    "street_banner_span_b"
+   ],
+   "origin": "the anchor on the first wall face; the rope runs straight out (-Z in glTF) to the facing wall",
+   "note": "For the 15-wide Guildway: a red cloth 3.0 wide with a gold star, hanging to 1.7 below the anchors. Mount at 6.0 (upper storeys) so the hem clears 4.3 over the street.",
+   "span": 15.0,
+   "anchors": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -15.0
+    ]
+   ],
+   "mount_height": 6.0,
+   "slice_set": "street_banner",
+   "sway": {
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 2,
+    "freq": 0.3
+   },
+   "size": [
+    0.14,
+    1.88
+   ],
+   "footprint": [
+    0.14,
+    15.01
+   ],
+   "layer": "upper"
+  },
+  "street_banner_span_b": {
+   "slot": "prop_attached",
+   "kind": "street_banner",
+   "attach": [
+    "wall_pair",
+    "wall"
+   ],
+   "variant_of": "street_banner_span_a",
+   "origin": "the anchor on the first wall face; the rope runs straight out (-Z in glTF) to the facing wall",
+   "note": "For the 10-wide streets (Anvil Row): a blue cloth 2.4 wide with a cream anvil, hanging to 1.5 below the anchors.",
+   "span": 10.0,
+   "anchors": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -10.0
+    ]
+   ],
+   "mount_height": 5.5,
+   "slice_set": "street_banner",
+   "sway": {
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 2,
+    "freq": 0.3
+   },
+   "size": [
+    0.14,
+    1.71
+   ],
+   "footprint": [
+    0.14,
+    10.01
+   ],
+   "layer": "upper"
+  },
+  "lantern_string_a": {
+   "slot": "prop_attached",
+   "kind": "lantern_string",
+   "attach": [
+    "wall_pair",
+    "wall"
+   ],
+   "variants": [
+    "lantern_string_a",
+    "lantern_string_b",
+    "lantern_string_c"
+   ],
+   "mount_height": 3.2,
+   "origin": "the anchor on the first wall face; the line runs straight out (-Z in glTF) to the facing wall",
+   "note": "The night version of bunting: paper lanterns every 0.8 on a line between two walls (or two pole_a) facing each other across a lane or market, span apart, both anchors at mount_height. Lit after dark; a light on every third lantern. Colourways red and gold, blue and white, green and gold, purple and gold, all white.",
+   "span": 2.5,
+   "anchors": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -2.5
+    ]
+   ],
+   "lights": [
+    {
+     "at": [
+      0.0,
+      -0.375,
+      -1.25
+     ],
+     "color": "#ffc070",
+     "intensity": 5,
+     "distance": 4
+    }
+   ],
+   "slice_set": "lantern_string",
+   "sway": {
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 4,
+    "freq": 0.45
+   },
+   "size": [
+    0.2,
+    0.66
+   ],
+   "footprint": [
+    0.2,
+    2.51
+   ],
+   "layer": "upper"
+  },
+  "lantern_string_b": {
+   "slot": "prop_attached",
+   "kind": "lantern_string",
+   "attach": [
+    "wall_pair",
+    "wall"
+   ],
+   "variant_of": "lantern_string_a",
+   "mount_height": 3.2,
+   "origin": "the anchor on the first wall face; the line runs straight out (-Z in glTF) to the facing wall",
+   "note": "The night version of bunting: paper lanterns every 0.8 on a line between two walls (or two pole_a) facing each other across a lane or market, span apart, both anchors at mount_height. Lit after dark; a light on every third lantern. Colourways red and gold, blue and white, green and gold, purple and gold, all white.",
+   "span": 4.0,
+   "anchors": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -4.0
+    ]
+   ],
+   "lights": [
+    {
+     "at": [
+      0.0,
+      -0.427,
+      -1.2
+     ],
+     "color": "#ffc070",
+     "intensity": 5,
+     "distance": 4
+    },
+    {
+     "at": [
+      0.0,
+      -0.311,
+      -3.6
+     ],
+     "color": "#ffc070",
+     "intensity": 5,
+     "distance": 4
+    }
+   ],
+   "slice_set": "lantern_string",
+   "sway": {
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 4,
+    "freq": 0.45
+   },
+   "size": [
+    0.2,
+    0.75
+   ],
+   "footprint": [
+    0.2,
+    4.01
+   ],
+   "layer": "upper"
+  },
+  "lantern_string_c": {
+   "slot": "prop_attached",
+   "kind": "lantern_string",
+   "attach": [
+    "wall_pair",
+    "wall"
+   ],
+   "variant_of": "lantern_string_a",
+   "mount_height": 3.2,
+   "origin": "the anchor on the first wall face; the line runs straight out (-Z in glTF) to the facing wall",
+   "note": "The night version of bunting: paper lanterns every 0.8 on a line between two walls (or two pole_a) facing each other across a lane or market, span apart, both anchors at mount_height. Lit after dark; a light on every third lantern. Colourways red and gold, blue and white, green and gold, purple and gold, all white.",
+   "span": 5.0,
+   "anchors": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -5.0
+    ]
+   ],
+   "lights": [
+    {
+     "at": [
+      0.0,
+      -0.456,
+      -1.3
+     ],
+     "color": "#ffc070",
+     "intensity": 5,
+     "distance": 4
+    },
+    {
+     "at": [
+      0.0,
+      -0.456,
+      -3.7
+     ],
+     "color": "#ffc070",
+     "intensity": 5,
+     "distance": 4
+    }
+   ],
+   "slice_set": "lantern_string",
+   "sway": {
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 4,
+    "freq": 0.45
+   },
+   "size": [
+    0.2,
+    0.8
+   ],
+   "footprint": [
+    0.2,
+    5.01
+   ],
+   "layer": "upper"
+  },
+  "bunting_span_10_a": {
+   "slot": "prop_attached",
+   "kind": "bunting",
+   "attach": [
+    "wall_pair",
+    "wall"
+   ],
+   "variants": [
+    "bunting_span_10_a",
+    "bunting_span_15_a"
+   ],
+   "mount_height": 5.0,
+   "origin": "the anchor on the first wall face; the rope runs straight out (-Z in glTF) to the facing wall",
+   "note": "Bunting for the 10- and 15-wide streets: a heavier rope dipping 0.035 of the span, bigger pennants (0.34 x 0.44). Between two walls (or two pole_a) facing each other, span apart, both anchors at mount_height.",
+   "span": 10.0,
+   "anchors": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -10.0
+    ]
+   ],
+   "slice_set": "street_banner",
+   "sway": {
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 4,
+    "freq": 0.45
+   },
+   "size": [
+    0.14,
+    0.89
+   ],
+   "footprint": [
+    0.14,
+    10.01
+   ],
+   "layer": "upper"
+  },
+  "bunting_span_15_a": {
+   "slot": "prop_attached",
+   "kind": "bunting",
+   "attach": [
+    "wall_pair",
+    "wall"
+   ],
+   "variant_of": "bunting_span_10_a",
+   "mount_height": 5.0,
+   "origin": "the anchor on the first wall face; the rope runs straight out (-Z in glTF) to the facing wall",
+   "note": "Bunting for the 10- and 15-wide streets: a heavier rope dipping 0.035 of the span, bigger pennants (0.34 x 0.44). Between two walls (or two pole_a) facing each other, span apart, both anchors at mount_height.",
+   "span": 15.0,
+   "anchors": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -15.0
+    ]
+   ],
+   "slice_set": "street_banner",
+   "sway": {
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 4,
+    "freq": 0.45
+   },
+   "size": [
+    0.14,
+    1.06
+   ],
+   "footprint": [
+    0.14,
+    15.01
+   ],
+   "layer": "upper"
+  },
+  "lantern_string_l": {
+   "slot": "prop_attached",
+   "kind": "lantern_string",
+   "attach": [
+    "wall_pair",
+    "wall"
+   ],
+   "variants": [
+    "lantern_string_l",
+    "lantern_string_mid_a",
+    "lantern_string_mid_b",
+    "lantern_string_r"
+   ],
+   "mount_height": 3.2,
+   "origin": "the centre of its 2.5 of line, at the anchor height; the line runs out along -Z in glTF from the first wall",
+   "slice": "l",
+   "slice_set": "lantern_string",
+   "module": 2.5,
+   "run": 2.5,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "The first wall's hook and 2.5 of a lantern festoon: a taut guide line at the anchor height, a swag under it with three paper lanterns. Any span = lantern_string_l + n x lantern_string_mid_* + lantern_string_r (5.0 and up, in 2.5s).",
+   "lights": [
+    {
+     "at": [
+      0.0,
+      -0.375,
+      -0.0
+     ],
+     "color": "#ffc070",
+     "intensity": 5,
+     "distance": 4
+    }
+   ],
+   "anchors": [
+    [
+     0,
+     0,
+     1.25
+    ]
+   ],
+   "sway": {
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 4,
+    "freq": 0.45
+   },
+   "size": [
+    0.2,
+    0.66
+   ],
+   "footprint": [
+    0.2,
+    2.51
+   ],
+   "layer": "upper"
+  },
+  "lantern_string_mid_a": {
+   "slot": "prop_attached",
+   "kind": "lantern_string",
+   "attach": [
+    "wall_pair",
+    "wall"
+   ],
+   "variant_of": "lantern_string_l",
+   "mount_height": 3.2,
+   "origin": "the centre of its 2.5 of line, at the anchor height; the line runs out along -Z in glTF from the first wall",
+   "slice": "mid",
+   "slice_set": "lantern_string",
+   "module": 2.5,
+   "run": 2.5,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "2.5 of lantern festoon, tied up to the guide line at both ends: caps red, gold, red.",
+   "lights": [
+    {
+     "at": [
+      0.0,
+      -0.375,
+      -0.0
+     ],
+     "color": "#ffc070",
+     "intensity": 5,
+     "distance": 4
+    }
+   ],
+   "sway": {
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 4,
+    "freq": 0.45
+   },
+   "size": [
+    0.2,
+    0.65
+   ],
+   "footprint": [
+    0.2,
+    2.51
+   ],
+   "layer": "upper"
+  },
+  "lantern_string_mid_b": {
+   "slot": "prop_attached",
+   "kind": "lantern_string",
+   "attach": [
+    "wall_pair",
+    "wall"
+   ],
+   "variant_of": "lantern_string_l",
+   "mount_height": 3.2,
+   "origin": "the centre of its 2.5 of line, at the anchor height; the line runs out along -Z in glTF from the first wall",
+   "slice": "mid",
+   "slice_set": "lantern_string",
+   "module": 2.5,
+   "run": 2.5,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "As mid_a with the caps the other way round (gold, red, gold): alternate with mid_a.",
+   "lights": [
+    {
+     "at": [
+      0.0,
+      -0.375,
+      -0.0
+     ],
+     "color": "#ffc070",
+     "intensity": 5,
+     "distance": 4
+    }
+   ],
+   "sway": {
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 4,
+    "freq": 0.45
+   },
+   "size": [
+    0.2,
+    0.65
+   ],
+   "footprint": [
+    0.2,
+    2.51
+   ],
+   "layer": "upper"
+  },
+  "lantern_string_r": {
+   "slot": "prop_attached",
+   "kind": "lantern_string",
+   "attach": [
+    "wall_pair",
+    "wall"
+   ],
+   "variant_of": "lantern_string_l",
+   "mount_height": 3.2,
+   "origin": "the centre of its 2.5 of line, at the anchor height; the line runs out along -Z in glTF from the first wall",
+   "slice": "r",
+   "slice_set": "lantern_string",
+   "module": 2.5,
+   "run": 2.5,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "The facing wall's hook and the last 2.5 of the festoon.",
+   "lights": [
+    {
+     "at": [
+      0.0,
+      -0.375,
+      -0.0
+     ],
+     "color": "#ffc070",
+     "intensity": 5,
+     "distance": 4
+    }
+   ],
+   "anchors": [
+    [
+     0,
+     0,
+     -1.25
+    ]
+   ],
+   "sway": {
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 4,
+    "freq": 0.45
+   },
+   "size": [
+    0.2,
+    0.66
+   ],
+   "footprint": [
+    0.2,
+    2.51
+   ],
+   "layer": "upper"
+  },
+  "bunting_l": {
+   "slot": "prop_attached",
+   "kind": "bunting",
+   "attach": [
+    "wall_pair",
+    "wall"
+   ],
+   "variants": [
+    "bunting_l",
+    "bunting_mid_a",
+    "bunting_mid_b",
+    "bunting_r"
+   ],
+   "mount_height": 3.2,
+   "origin": "the centre of its 2.5 of line, at the anchor height; the line runs out along -Z in glTF from the first wall",
+   "slice": "l",
+   "slice_set": "bunting",
+   "module": 2.5,
+   "run": 2.5,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "The first wall's hook and 2.5 of a bunting festoon (seven pennants on a swag under a taut guide line). Any span = bunting_l + n x bunting_mid_* + bunting_r.",
+   "anchors": [
+    [
+     0,
+     0,
+     1.25
+    ]
+   ],
+   "sway": {
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 4,
+    "freq": 0.45
+   },
+   "size": [
+    0.06,
+    0.48
+   ],
+   "footprint": [
+    0.06,
+    2.51
+   ],
+   "layer": "upper"
+  },
+  "bunting_mid_a": {
+   "slot": "prop_attached",
+   "kind": "bunting",
+   "attach": [
+    "wall_pair",
+    "wall"
+   ],
+   "variant_of": "bunting_l",
+   "mount_height": 3.2,
+   "origin": "the centre of its 2.5 of line, at the anchor height; the line runs out along -Z in glTF from the first wall",
+   "slice": "mid",
+   "slice_set": "bunting",
+   "module": 2.5,
+   "run": 2.5,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "2.5 of bunting festoon.",
+   "sway": {
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 4,
+    "freq": 0.45
+   },
+   "size": [
+    0.06,
+    0.47
+   ],
+   "footprint": [
+    0.06,
+    2.51
+   ],
+   "layer": "upper"
+  },
+  "bunting_mid_b": {
+   "slot": "prop_attached",
+   "kind": "bunting",
+   "attach": [
+    "wall_pair",
+    "wall"
+   ],
+   "variant_of": "bunting_l",
+   "mount_height": 3.2,
+   "origin": "the centre of its 2.5 of line, at the anchor height; the line runs out along -Z in glTF from the first wall",
+   "slice": "mid",
+   "slice_set": "bunting",
+   "module": 2.5,
+   "run": 2.5,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "As mid_a, the colours one pennant on.",
+   "sway": {
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 4,
+    "freq": 0.45
+   },
+   "size": [
+    0.06,
+    0.47
+   ],
+   "footprint": [
+    0.06,
+    2.51
+   ],
+   "layer": "upper"
+  },
+  "bunting_r": {
+   "slot": "prop_attached",
+   "kind": "bunting",
+   "attach": [
+    "wall_pair",
+    "wall"
+   ],
+   "variant_of": "bunting_l",
+   "mount_height": 3.2,
+   "origin": "the centre of its 2.5 of line, at the anchor height; the line runs out along -Z in glTF from the first wall",
+   "slice": "r",
+   "slice_set": "bunting",
+   "module": 2.5,
+   "run": 2.5,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "The facing wall's hook and the last 2.5.",
+   "anchors": [
+    [
+     0,
+     0,
+     -1.25
+    ]
+   ],
+   "sway": {
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 4,
+    "freq": 0.45
+   },
+   "size": [
+    0.06,
+    0.48
+   ],
+   "footprint": [
+    0.06,
+    2.51
+   ],
+   "layer": "upper"
+  },
+  "street_banner_l": {
+   "slot": "prop_attached",
+   "kind": "street_banner",
+   "attach": [
+    "wall_pair",
+    "wall"
+   ],
+   "variants": [
+    "street_banner_l",
+    "street_banner_mid_a",
+    "street_banner_mid_b",
+    "street_banner_key_a",
+    "street_banner_key_b",
+    "street_banner_r"
+   ],
+   "mount_height": 6.0,
+   "origin": "the centre of its 2.5 of line, at the anchor height; the line runs out along -Z in glTF from the first wall",
+   "slice": "l",
+   "slice_set": "street_banner",
+   "module": 2.5,
+   "run": 2.5,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "The first wall's plate and 2.5 of a heavy rope drawn taut across a wide street. Any span = street_banner_l + n x mid/key + street_banner_r; put a key (the cloth) at the middle of an odd count. Mount at 6.0 on the 15-wide streets, 5.5 on the 10-wide.",
+   "anchors": [
+    [
+     0,
+     0,
+     1.25
+    ]
+   ],
+   "sway": {
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 2,
+    "freq": 0.3
+   },
+   "size": [
+    0.14,
+    0.22
+   ],
+   "footprint": [
+    0.14,
+    2.5
+   ],
+   "layer": "upper"
+  },
+  "street_banner_mid_a": {
+   "slot": "prop_attached",
+   "kind": "street_banner",
+   "attach": [
+    "wall_pair",
+    "wall"
+   ],
+   "variant_of": "street_banner_l",
+   "mount_height": 6.0,
+   "origin": "the centre of its 2.5 of line, at the anchor height; the line runs out along -Z in glTF from the first wall",
+   "slice": "mid",
+   "slice_set": "street_banner",
+   "module": 2.5,
+   "run": 2.5,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "2.5 of bare rope.",
+   "sway": {
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 2,
+    "freq": 0.3
+   },
+   "size": [
+    0.06,
+    0.06
+   ],
+   "footprint": [
+    0.06,
+    2.5
+   ],
+   "layer": "upper"
+  },
+  "street_banner_mid_b": {
+   "slot": "prop_attached",
+   "kind": "street_banner",
+   "attach": [
+    "wall_pair",
+    "wall"
+   ],
+   "variant_of": "street_banner_l",
+   "mount_height": 6.0,
+   "origin": "the centre of its 2.5 of line, at the anchor height; the line runs out along -Z in glTF from the first wall",
+   "slice": "mid",
+   "slice_set": "street_banner",
+   "module": 2.5,
+   "run": 2.5,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "2.5 of rope with five big pennants (0.34 x 0.44): the wide streets' bunting (bunting_span_10_a / _15_a as slices).",
+   "sway": {
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 2,
+    "freq": 0.3
+   },
+   "size": [
+    0.06,
+    0.49
+   ],
+   "footprint": [
+    0.06,
+    2.5
+   ],
+   "layer": "upper"
+  },
+  "street_banner_key_a": {
+   "slot": "prop_attached",
+   "kind": "street_banner",
+   "attach": [
+    "wall_pair",
+    "wall"
+   ],
+   "variant_of": "street_banner_l",
+   "mount_height": 6.0,
+   "origin": "the centre of its 2.5 of line, at the anchor height; the line runs out along -Z in glTF from the first wall",
+   "slice": "key",
+   "slice_set": "street_banner",
+   "module": 2.5,
+   "run": 2.5,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "The banner: a red cloth 2.3 wide with a gold star on a batten under 2.5 of rope, hanging to 1.3 below it, broadside along the street.",
+   "sway": {
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 2,
+    "freq": 0.3
+   },
+   "size": [
+    0.09,
+    1.31
+   ],
+   "footprint": [
+    0.09,
+    2.54
+   ],
+   "layer": "upper"
+  },
+  "street_banner_key_b": {
+   "slot": "prop_attached",
+   "kind": "street_banner",
+   "attach": [
+    "wall_pair",
+    "wall"
+   ],
+   "variant_of": "street_banner_l",
+   "mount_height": 6.0,
+   "origin": "the centre of its 2.5 of line, at the anchor height; the line runs out along -Z in glTF from the first wall",
+   "slice": "key",
+   "slice_set": "street_banner",
+   "module": 2.5,
+   "run": 2.5,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "As key_a in blue with a cream anvil (Anvil Row).",
+   "sway": {
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 2,
+    "freq": 0.3
+   },
+   "size": [
+    0.09,
+    1.31
+   ],
+   "footprint": [
+    0.09,
+    2.54
+   ],
+   "layer": "upper"
+  },
+  "street_banner_r": {
+   "slot": "prop_attached",
+   "kind": "street_banner",
+   "attach": [
+    "wall_pair",
+    "wall"
+   ],
+   "variant_of": "street_banner_l",
+   "mount_height": 6.0,
+   "origin": "the centre of its 2.5 of line, at the anchor height; the line runs out along -Z in glTF from the first wall",
+   "slice": "r",
+   "slice_set": "street_banner",
+   "module": 2.5,
+   "run": 2.5,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "The facing wall's plate and the last 2.5 of rope.",
+   "anchors": [
+    [
+     0,
+     0,
+     -1.25
+    ]
+   ],
+   "sway": {
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 2,
+    "freq": 0.3
+   },
+   "size": [
+    0.14,
+    0.22
+   ],
+   "footprint": [
+    0.14,
+    2.5
+   ],
+   "layer": "upper"
+  },
+  "laundry_poles_l": {
+   "slot": "prop_ground",
+   "kind": "laundry_poles",
+   "attach": [
+    "yard",
+    "field"
+   ],
+   "place": [
+    "camp",
+    "green",
+    "farm_yard",
+    "yard",
+    "pasture"
+   ],
+   "origin": "bottom centre of its 2.5 of run, on the ground; the line runs along +X, the washing broadside to +-Z",
+   "line_height": 1.7,
+   "note": "The first end of a freestanding washing line: a forked pole 0.45 in from the run's left end, guyed out to a peg at the end, and 2.05 of line sagging to the next pole, with washing pegged along it. Any length = laundry_poles_l + n x laundry_poles_mid_* + laundry_poles_r (5.0 and up, in 2.5s).",
+   "sway": {
+    "pivot": [
+     0,
+     1.7,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "amp": 3.5,
+    "freq": 0.4,
+    "box": [
+     -0.7000000000000001,
+     0.6,
+     -0.3,
+     1.25,
+     1.75,
+     0.3
+    ]
+   },
+   "slice": "l",
+   "slice_set": "laundry_poles",
+   "module": 2.5,
+   "run": 2.5,
+   "variants": [
+    "laundry_poles_l",
+    "laundry_poles_mid_a",
+    "laundry_poles_mid_b",
+    "laundry_poles_r"
+   ],
+   "size": [
+    2.54,
+    1.89
+   ],
+   "footprint": [
+    2.54,
+    0.08
+   ],
+   "layer": "ground"
+  },
+  "laundry_poles_mid_a": {
+   "slot": "prop_ground",
+   "kind": "laundry_poles",
+   "attach": [
+    "yard",
+    "field"
+   ],
+   "place": [
+    "camp",
+    "green",
+    "farm_yard",
+    "yard",
+    "pasture"
+   ],
+   "origin": "bottom centre of its 2.5 of run, on the ground; the line runs along +X, the washing broadside to +-Z",
+   "line_height": 1.7,
+   "note": "A forked pole at its left seam and 2.5 of line sagging 0.22 to the next pole, hung with white shirts, cloths and stockings.",
+   "sway": {
+    "pivot": [
+     0,
+     1.7,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "amp": 3.5,
+    "freq": 0.4,
+    "box": [
+     -1.15,
+     0.6,
+     -0.3,
+     1.25,
+     1.75,
+     0.3
+    ]
+   },
+   "slice": "mid",
+   "slice_set": "laundry_poles",
+   "module": 2.5,
+   "run": 2.5,
+   "variant_of": "laundry_poles_l",
+   "size": [
+    2.64,
+    1.89
+   ],
+   "footprint": [
+    2.64,
+    0.08
+   ],
+   "layer": "ground"
+  },
+  "laundry_poles_mid_b": {
+   "slot": "prop_ground",
+   "kind": "laundry_poles",
+   "attach": [
+    "yard",
+    "field"
+   ],
+   "place": [
+    "camp",
+    "green",
+    "farm_yard",
+    "yard",
+    "pasture"
+   ],
+   "origin": "bottom centre of its 2.5 of run, on the ground; the line runs along +X, the washing broadside to +-Z",
+   "line_height": 1.7,
+   "note": "As mid_a, the washing in another order and colours: alternate with mid_a.",
+   "sway": {
+    "pivot": [
+     0,
+     1.7,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "amp": 3.5,
+    "freq": 0.4,
+    "box": [
+     -1.15,
+     0.6,
+     -0.3,
+     1.25,
+     1.75,
+     0.3
+    ]
+   },
+   "slice": "mid",
+   "slice_set": "laundry_poles",
+   "module": 2.5,
+   "run": 2.5,
+   "variant_of": "laundry_poles_l",
+   "size": [
+    2.64,
+    1.89
+   ],
+   "footprint": [
+    2.64,
+    0.08
+   ],
+   "layer": "ground"
+  },
+  "laundry_poles_r": {
+   "slot": "prop_ground",
+   "kind": "laundry_poles",
+   "attach": [
+    "yard",
+    "field"
+   ],
+   "place": [
+    "camp",
+    "green",
+    "farm_yard",
+    "yard",
+    "pasture"
+   ],
+   "origin": "bottom centre of its 2.5 of run, on the ground; the line runs along +X, the washing broadside to +-Z",
+   "line_height": 1.7,
+   "note": "The last end: the forked pole at its left seam, 2.05 of line with washing, and the end pole guyed out to a peg at the run's right end.",
+   "sway": {
+    "pivot": [
+     0,
+     1.7,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "amp": 3.5,
+    "freq": 0.4,
+    "box": [
+     -1.15,
+     0.6,
+     -0.3,
+     0.7000000000000001,
+     1.75,
+     0.3
+    ]
+   },
+   "slice": "r",
+   "slice_set": "laundry_poles",
+   "module": 2.5,
+   "run": 2.5,
+   "variant_of": "laundry_poles_l",
+   "size": [
+    2.67,
+    1.89
+   ],
+   "footprint": [
+    2.67,
+    0.08
+   ],
+   "layer": "ground"
+  },
+  "laundry_poles_a": {
+   "slot": "prop_ground",
+   "kind": "laundry_poles",
+   "attach": [
+    "yard",
+    "field"
+   ],
+   "place": [
+    "camp",
+    "green",
+    "farm_yard",
+    "yard",
+    "pasture"
+   ],
+   "origin": "bottom centre of its 5.0 run, on the ground; the line runs along +X",
+   "line_height": 1.7,
+   "slice_set": "laundry_poles",
+   "assembly": [
+    {
+     "piece": "laundry_poles_l",
+     "at": -1.25
+    },
+    {
+     "piece": "laundry_poles_r",
+     "at": 1.25
+    }
+   ],
+   "note": "A freestanding washing line on a camp green or farm yard: three forked poles driven into the turf, the end ones guyed out, a line resting in the forks and sagging between, white shirts and cloths pegged along it. 5.0 long, 1.86 to the fork tips; laundry_line_* is the one strung between two walls. Longer lines from the laundry_poles slices.",
+   "sway": [
+    {
+     "pivot": [
+      0,
+      1.7,
+      0
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "amp": 3.5,
+     "freq": 0.4,
+     "box": [
+      -1.9499999999999997,
+      0.6,
+      -0.3,
+      -0.1,
+      1.75,
+      0.3
+     ]
+    },
+    {
+     "pivot": [
+      0,
+      1.7,
+      0
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "amp": 3.5,
+     "freq": 0.4,
+     "box": [
+      0.1,
+      0.6,
+      -0.3,
+      1.9499999999999997,
+      1.75,
+      0.3
+     ]
+    }
+   ],
+   "size": [
+    5.07,
+    1.89
+   ],
+   "footprint": [
+    5.07,
+    0.08
+   ],
+   "layer": "ground"
+  },
+  "rope_mooring_l": {
+   "slot": "prop_attached",
+   "kind": "mooring_line",
+   "attach": [
+    "bollard",
+    "pile"
+   ],
+   "place": [
+    "quay",
+    "dock",
+    "harbour"
+   ],
+   "origin": "the centre of its 1.25 of line, at the eye's height (the top of the post); the line runs out along -Z in glTF toward the ship",
+   "note": "The quay end of a mooring line: a spliced eye 0.52 across dropped over a bollard or pile (its centre on the post, 0.625 before the origin), and 1.25 of slack hawser. Any line = rope_mooring_l + n x rope_mooring_mid_* + rope_mooring_r (3.75 and up, in 2.5s).",
+   "slice": "l",
+   "slice_set": "rope_mooring",
+   "module": 2.5,
+   "run": 1.25,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "variants": [
+    "rope_mooring_l",
+    "rope_mooring_mid_a",
+    "rope_mooring_mid_b",
+    "rope_mooring_r"
+   ],
+   "anchors": [
+    [
+     0,
+     0,
+     0.625
+    ]
+   ],
+   "size": [
+    0.5,
+    0.13
+   ],
+   "footprint": [
+    0.5,
+    1.5
+   ],
+   "layer": "ground"
+  },
+  "rope_mooring_mid_a": {
+   "slot": "prop_attached",
+   "kind": "mooring_line",
+   "attach": [
+    "bollard",
+    "pile"
+   ],
+   "place": [
+    "quay",
+    "dock",
+    "harbour"
+   ],
+   "origin": "the centre of its 2.5 of line, at the eye's height (the top of the post); the line runs out along -Z in glTF toward the ship",
+   "note": "2.5 of slack hawser, dipping 0.10 between seams at the eye's height.",
+   "slice": "mid",
+   "slice_set": "rope_mooring",
+   "module": 2.5,
+   "run": 2.5,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "variant_of": "rope_mooring_l",
+   "size": [
+    0.08,
+    0.18
+   ],
+   "footprint": [
+    0.08,
+    2.51
+   ],
+   "layer": "ground"
+  },
+  "rope_mooring_mid_b": {
+   "slot": "prop_attached",
+   "kind": "mooring_line",
+   "attach": [
+    "bollard",
+    "pile"
+   ],
+   "place": [
+    "quay",
+    "dock",
+    "harbour"
+   ],
+   "origin": "the centre of its 2.5 of line, at the eye's height (the top of the post); the line runs out along -Z in glTF toward the ship",
+   "note": "As mid_a with a tin rat guard on the rope, its cone flared toward the ship: use the mid next to rope_mooring_r.",
+   "slice": "mid",
+   "slice_set": "rope_mooring",
+   "module": 2.5,
+   "run": 2.5,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "variant_of": "rope_mooring_l",
+   "size": [
+    0.46,
+    0.46
+   ],
+   "footprint": [
+    0.46,
+    2.51
+   ],
+   "layer": "ground"
+  },
+  "rope_mooring_r": {
+   "slot": "prop_attached",
+   "kind": "mooring_line",
+   "attach": [
+    "bollard",
+    "pile"
+   ],
+   "place": [
+    "quay",
+    "dock",
+    "harbour"
+   ],
+   "origin": "the centre of its 2.5 of line, at the eye's height (the top of the post); the line runs out along -Z in glTF toward the ship",
+   "note": "The ship end: 2.5 of hawser climbing 1.8 to a fairlead on the ship's rail at the run's end, and the tail over it inboard. Lay the run so the rail is 1.8 above the eye.",
+   "slice": "r",
+   "slice_set": "rope_mooring",
+   "module": 2.5,
+   "run": 2.5,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "variant_of": "rope_mooring_l",
+   "anchors": [
+    [
+     0,
+     1.8,
+     -1.25
+    ]
+   ],
+   "size": [
+    0.33,
+    1.93
+   ],
+   "footprint": [
+    0.33,
+    2.8
+   ],
+   "layer": "ground"
+  },
+  "rope_mooring_a": {
+   "slot": "prop_attached",
+   "kind": "mooring_line",
+   "attach": [
+    "bollard",
+    "pile"
+   ],
+   "place": [
+    "quay",
+    "dock",
+    "harbour"
+   ],
+   "slice_set": "rope_mooring",
+   "origin": "the eye's centre, on the post at the eye's height; the line runs out along -Z in glTF to the ship",
+   "span": 6.25,
+   "anchors": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1.8,
+     -6.25
+    ]
+   ],
+   "assembly": [
+    {
+     "piece": "rope_mooring_l",
+     "at": 0.625
+    },
+    {
+     "piece": "rope_mooring_mid_a",
+     "at": 2.5
+    },
+    {
+     "piece": "rope_mooring_r",
+     "at": 5.0
+    }
+   ],
+   "note": "A ship's mooring line: a heavy hawser from a spliced eye dropped over a bollard (bollard_a/_b/_c) or pile on the quay, slack in a shallow curve, up 1.8 to a fairlead on the ship's rail 6.25 out. Turn it so -Z points at the ship. Colourways rope and chain. Longer or shorter lines from the rope_mooring slices.",
+   "size": [
+    0.5,
+    2.03
+   ],
+   "footprint": [
+    0.5,
+    6.8
+   ],
+   "layer": "ground"
+  },
+  "awning_span_a": {
+   "slot": "prop_attached",
+   "kind": "awning_span",
+   "attach": [
+    "wall_pair",
+    "wall"
+   ],
+   "variants": [
+    "awning_span_a"
+   ],
+   "mount_height": 4.5,
+   "span": 5.0,
+   "anchors": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -5.0
+    ]
+   ],
+   "origin": "the anchor on the first wall face; the cloth runs straight out (-Z in glTF) to the facing wall",
+   "note": "Shade over a market lane: a striped cloth 2.2 wide (along the street) slung between two walls facing each other across a lane, span apart, on ropes at its four corners, both anchors at mount_height (4.5: between the upper storeys). It sags 0.4 at the middle and its hem hangs to about 0.6 below the anchors. Layer crown, so a renderer fades it; at 4.5 it hides about 7.2 behind it, so only over lanes 5 wide or less. Colourways as awning_cloth_b.",
+   "sway": {
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 1.5,
+    "freq": 0.3
+   },
+   "size": [
+    2.26,
+    0.68
+   ],
+   "footprint": [
+    2.26,
+    5.02
+   ],
+   "layer": "crown"
+  },
+  "ladder_a": {
+   "slot": "prop_attached",
+   "kind": "ladder",
+   "attach": [
+    "wall_base"
+   ],
+   "variants": [
+    "ladder_a",
+    "ladder_b",
+    "ladder_hung_a"
+   ],
+   "origin": "wall_base point; the foot stands on the ground 0.48 below",
+   "note": "Leans to 3.5 above the ground, foot 0.95 out.",
+   "size": [
+    0.51,
+    3.5
+   ],
+   "footprint": [
+    0.51,
+    1.12
+   ],
+   "layer": "ground"
+  },
+  "ladder_b": {
+   "slot": "prop_attached",
+   "kind": "ladder",
+   "attach": [
+    "wall_base"
+   ],
+   "variant_of": "ladder_a",
+   "origin": "wall_base point; the foot stands on the ground 0.48 below",
+   "note": "Short: leans to 2.2, foot 0.6 out.",
+   "size": [
+    0.51,
+    2.2
+   ],
+   "footprint": [
+    0.51,
+    0.77
+   ],
+   "layer": "ground"
+  },
+  "ladder_hung_a": {
+   "slot": "prop_attached",
+   "kind": "ladder",
+   "attach": [
+    "wall_base"
+   ],
+   "variant_of": "ladder_a",
+   "origin": "wall_base point; the foot stands on the ground 0.48 below",
+   "note": "Hung flat on the wall on two hooks.",
+   "size": [
+    2.2,
+    0.98
+   ],
+   "footprint": [
+    2.2,
+    0.18
+   ],
+   "layer": "ground"
+  },
+  "roof_patch_a": {
+   "slot": "prop_attached",
+   "kind": "roof_patch",
+   "attach": [
+    "ridge"
+   ],
+   "variants": [
+    "roof_patch_a",
+    "roof_patch_b"
+   ],
+   "origin": "the ridge point of a 40-degree tile roof strip (on the ridge cap); lies on the front slope 1.3-3.0 down from the ridge",
+   "finish": [
+    "tile"
+   ],
+   "note": "A mended patch of new tiles.",
+   "size": [
+    1.1,
+    0.75
+   ],
+   "footprint": [
+    1.1,
+    0.94
+   ],
+   "layer": "roof"
+  },
+  "roof_patch_b": {
+   "slot": "prop_attached",
+   "kind": "roof_patch",
+   "attach": [
+    "ridge"
+   ],
+   "variant_of": "roof_patch_a",
+   "origin": "the ridge point of a 40-degree tile roof strip (on the ridge cap); lies on the front slope 1.3-3.0 down from the ridge",
+   "finish": [
+    "tile"
+   ],
+   "note": "Slipped tiles and a dark gap.",
+   "size": [
+    0.68,
+    0.85
+   ],
+   "footprint": [
+    0.68,
+    1.1
+   ],
+   "layer": "roof"
+  },
+  "roof_moss_a": {
+   "slot": "prop_attached",
+   "kind": "roof_moss",
+   "attach": [
+    "roof_edge"
+   ],
+   "variants": [
+    "roof_moss_a",
+    "roof_moss_b"
+   ],
+   "origin": "the roof_edge point (on the finished surface); clumps lie on the slope up to 1.7 above the eave",
+   "size": [
+    1.77,
+    0.77
+   ],
+   "footprint": [
+    1.77,
+    0.84
+   ],
+   "layer": "roof"
+  },
+  "roof_moss_b": {
+   "slot": "prop_attached",
+   "kind": "roof_moss",
+   "attach": [
+    "roof_edge"
+   ],
+   "variant_of": "roof_moss_a",
+   "origin": "the roof_edge point (on the finished surface); clumps lie on the slope up to 1.7 above the eave",
+   "size": [
+    1.89,
+    0.57
+   ],
+   "footprint": [
+    1.89,
+    0.47
+   ],
+   "layer": "roof"
+  },
+  "bird_ridge_a": {
+   "slot": "prop_attached",
+   "kind": "ridge",
+   "attach": [
+    "ridge"
+   ],
+   "variants": [
+    "bird_ridge_a",
+    "bird_ridge_b",
+    "weathervane_a"
+   ],
+   "origin": "the ridge point, on top of the ridge cap",
+   "note": "Two pigeons.",
+   "size": [
+    0.87,
+    0.21
+   ],
+   "footprint": [
+    0.87,
+    0.13
+   ],
+   "layer": "roof"
+  },
+  "bird_ridge_b": {
+   "slot": "prop_attached",
+   "kind": "ridge",
+   "attach": [
+    "ridge"
+   ],
+   "variant_of": "bird_ridge_a",
+   "origin": "the ridge point, on top of the ridge cap",
+   "note": "A crow.",
+   "size": [
+    0.34,
+    0.21
+   ],
+   "footprint": [
+    0.34,
+    0.13
+   ],
+   "layer": "roof"
+  },
+  "weathervane_a": {
+   "slot": "prop_attached",
+   "kind": "ridge",
+   "attach": [
+    "ridge"
+   ],
+   "variant_of": "bird_ridge_a",
+   "origin": "the ridge point, on top of the ridge cap",
+   "note": "Iron and gilt, 1.6 tall: on the end strip of a ridge, or a chimney-less house.",
+   "loop": {
+    "kind": "vane",
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "amp": 40,
+    "freq": 0.1,
+    "box": [
+     -0.5,
+     1.1,
+     -0.5,
+     0.5,
+     1.7,
+     0.5
+    ]
+   },
+   "size": [
+    0.84,
+    1.56
+   ],
+   "footprint": [
+    0.84,
+    0.6
+   ],
+   "layer": "roof"
+  },
+  "pot_plant_a": {
+   "slot": "prop_attached",
+   "kind": "doorstep",
+   "attach": [
+    "beside_door",
+    "wall_base"
+   ],
+   "variants": [
+    "pot_plant_a",
+    "pot_plant_b",
+    "pot_plant_c",
+    "planter_barrel_a",
+    "doorstep_cluster_a"
+   ],
+   "origin": "on the ground at a beside_door point (the wall face 0.26 behind); at a wall_base point, place it 0.48 lower",
+   "note": "Small clay pot with a round shrub, 0.5 tall.",
+   "size": [
+    0.34,
+    0.51
+   ],
+   "footprint": [
+    0.34,
+    0.3
+   ],
+   "layer": "ground"
+  },
+  "pot_plant_b": {
+   "slot": "prop_attached",
+   "kind": "doorstep",
+   "attach": [
+    "beside_door",
+    "wall_base"
+   ],
+   "variant_of": "pot_plant_a",
+   "origin": "on the ground at a beside_door point (the wall face 0.26 behind); at a wall_base point, place it 0.48 lower",
+   "note": "Medium pot spilling flowers.",
+   "size": [
+    0.44,
+    0.59
+   ],
+   "footprint": [
+    0.44,
+    0.43
+   ],
+   "layer": "ground"
+  },
+  "pot_plant_c": {
+   "slot": "prop_attached",
+   "kind": "doorstep",
+   "attach": [
+    "beside_door",
+    "wall_base"
+   ],
+   "variant_of": "pot_plant_a",
+   "origin": "on the ground at a beside_door point (the wall face 0.26 behind); at a wall_base point, place it 0.48 lower",
+   "note": "Tall urn with a clipped ball tree, 1.3 tall.",
+   "size": [
+    0.48,
+    1.26
+   ],
+   "footprint": [
+    0.48,
+    0.47
+   ],
+   "layer": "ground"
+  },
+  "planter_barrel_a": {
+   "slot": "prop_attached",
+   "kind": "doorstep",
+   "attach": [
+    "beside_door",
+    "wall_base"
+   ],
+   "variant_of": "pot_plant_a",
+   "origin": "on the ground at a beside_door point (the wall face 0.26 behind); at a wall_base point, place it 0.48 lower",
+   "note": "A half barrel of flowers.",
+   "size": [
+    0.6,
+    0.63
+   ],
+   "footprint": [
+    0.6,
+    0.6
+   ],
+   "layer": "ground"
+  },
+  "doorstep_cluster_a": {
+   "slot": "prop_attached",
+   "kind": "doorstep",
+   "attach": [
+    "beside_door",
+    "wall_base"
+   ],
+   "variant_of": "pot_plant_a",
+   "origin": "on the ground at a beside_door point (the wall face 0.26 behind); at a wall_base point, place it 0.48 lower",
+   "note": "A little bench against the wall with a pot either side.",
+   "size": [
+    1.94,
+    0.59
+   ],
+   "footprint": [
+    1.94,
+    0.43
+   ],
+   "layer": "ground"
+  },
+  "basket_hanging_a": {
+   "slot": "prop_attached",
+   "kind": "hanging_basket",
+   "attach": [
+    "over_door_lamp",
+    "wall"
+   ],
+   "variants": [
+    "basket_hanging_a"
+   ],
+   "mount_height": 2.5,
+   "origin": "wall face at the bracket plate",
+   "sway": {
+    "pivot": [
+     0,
+     0.06,
+     -0.34
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 3,
+    "freq": 0.4,
+    "box": [
+     -0.4,
+     -0.7,
+     -0.75,
+     0.4,
+     0.04,
+     -0.05
+    ]
+   },
+   "size": [
+    0.38,
+    0.62
+   ],
+   "footprint": [
+    0.38,
+    0.53
+   ],
+   "layer": "ground"
+  },
+  "climber_rose_a": {
+   "slot": "prop_attached",
+   "kind": "climber",
+   "attach": [
+    "door"
+   ],
+   "variants": [
+    "climber_rose_a",
+    "climber_wisteria_a"
+   ],
+   "origin": "the door's centre on the wall face, on the ground: the join between door_slice_l and door_slice_r (door_slice_l's origin, 0.625 toward the join)",
+   "note": "Frames a two-slice door (1.43 x 2.60): stems up both sides, an arch over the lintel.",
+   "size": [
+    2.27,
+    3.27
+   ],
+   "footprint": [
+    2.27,
+    0.4
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "climber_wisteria_a": {
+   "slot": "prop_attached",
+   "kind": "climber",
+   "attach": [
+    "door"
+   ],
+   "variant_of": "climber_rose_a",
+   "origin": "the door's centre on the wall face, on the ground: the join between door_slice_l and door_slice_r (door_slice_l's origin, 0.625 toward the join)",
+   "note": "Frames a two-slice door (1.43 x 2.60): stems up both sides, an arch over the lintel.",
+   "size": [
+    2.29,
+    3.27
+   ],
+   "footprint": [
+    2.29,
+    0.41
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "sign_trade_boot_a": {
+   "slot": "prop_attached",
+   "kind": "sign",
+   "attach": [
+    "over_shop",
+    "over_door_lamp",
+    "wall"
+   ],
+   "variants": [
+    "sign_trade_boot_a",
+    "sign_trade_pretzel_a",
+    "sign_trade_anvil_a",
+    "sign_trade_tankard_a",
+    "sign_trade_key_a",
+    "sign_trade_fish_a",
+    "sign_trade_cloth_a",
+    "sign_trade_barrel_a",
+    "sign_trade_saw_a",
+    "sign_trade_wheel_a",
+    "sign_trade_flask_a",
+    "sign_trade_shears_a",
+    "sign_trade_quill_a",
+    "sign_trade_swords_a",
+    "sign_trade_star_a",
+    "sign_trade_dagger_a",
+    "sign_trade_bow_a",
+    "sign_trade_scales_a",
+    "sign_trade_gem_a"
+   ],
+   "mount_height": 3.0,
+   "origin": "wall face at the bracket root",
+   "note": "A cut-out trade icon hung edge-on to the wall: reads from both ways along the street.",
+   "trade": "cobbler",
+   "sway": {
+    "pivot": [
+     0,
+     0.045,
+     -0.6
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 4,
+    "freq": 0.35,
+    "box": [
+     -0.25,
+     -1.1,
+     -1.3,
+     0.25,
+     -0.1,
+     -0.25
+    ]
+   },
+   "size": [
+    0.42,
+    0.99
+   ],
+   "footprint": [
+    0.42,
+    1.08
+   ],
+   "layer": "ground"
+  },
+  "sign_trade_pretzel_a": {
+   "slot": "prop_attached",
+   "kind": "sign",
+   "attach": [
+    "over_shop",
+    "over_door_lamp",
+    "wall"
+   ],
+   "variant_of": "sign_trade_boot_a",
+   "mount_height": 3.0,
+   "origin": "wall face at the bracket root",
+   "note": "A cut-out trade icon hung edge-on to the wall: reads from both ways along the street.",
+   "trade": "baker",
+   "sway": {
+    "pivot": [
+     0,
+     0.045,
+     -0.6
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 4,
+    "freq": 0.35,
+    "box": [
+     -0.25,
+     -1.1,
+     -1.3,
+     0.25,
+     -0.1,
+     -0.25
+    ]
+   },
+   "size": [
+    0.44,
+    0.93
+   ],
+   "footprint": [
+    0.44,
+    1.08
+   ],
+   "layer": "ground"
+  },
+  "sign_trade_anvil_a": {
+   "slot": "prop_attached",
+   "kind": "sign",
+   "attach": [
+    "over_shop",
+    "over_door_lamp",
+    "wall"
+   ],
+   "variant_of": "sign_trade_boot_a",
+   "mount_height": 3.0,
+   "origin": "wall face at the bracket root",
+   "note": "A cut-out trade icon hung edge-on to the wall: reads from both ways along the street.",
+   "trade": "smith",
+   "sway": {
+    "pivot": [
+     0,
+     0.045,
+     -0.6
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 4,
+    "freq": 0.35,
+    "box": [
+     -0.25,
+     -1.1,
+     -1.3,
+     0.25,
+     -0.1,
+     -0.25
+    ]
+   },
+   "size": [
+    0.51,
+    0.68
+   ],
+   "footprint": [
+    0.51,
+    1.12
+   ],
+   "layer": "ground"
+  },
+  "sign_trade_tankard_a": {
+   "slot": "prop_attached",
+   "kind": "sign",
+   "attach": [
+    "over_shop",
+    "over_door_lamp",
+    "wall"
+   ],
+   "variant_of": "sign_trade_boot_a",
+   "mount_height": 3.0,
+   "origin": "wall face at the bracket root",
+   "note": "A cut-out trade icon hung edge-on to the wall: reads from both ways along the street.",
+   "trade": "tavern",
+   "sway": {
+    "pivot": [
+     0,
+     0.045,
+     -0.6
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 4,
+    "freq": 0.35,
+    "box": [
+     -0.25,
+     -1.1,
+     -1.3,
+     0.25,
+     -0.1,
+     -0.25
+    ]
+   },
+   "size": [
+    0.47,
+    0.86
+   ],
+   "footprint": [
+    0.47,
+    1.08
+   ],
+   "layer": "ground"
+  },
+  "sign_trade_key_a": {
+   "slot": "prop_attached",
+   "kind": "sign",
+   "attach": [
+    "over_shop",
+    "over_door_lamp",
+    "wall"
+   ],
+   "variant_of": "sign_trade_boot_a",
+   "mount_height": 3.0,
+   "origin": "wall face at the bracket root",
+   "note": "A cut-out trade icon hung edge-on to the wall: reads from both ways along the street.",
+   "trade": "locksmith",
+   "sway": {
+    "pivot": [
+     0,
+     0.045,
+     -0.6
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 4,
+    "freq": 0.35,
+    "box": [
+     -0.25,
+     -1.1,
+     -1.3,
+     0.25,
+     -0.1,
+     -0.25
+    ]
+   },
+   "size": [
+    0.31,
+    1.25
+   ],
+   "footprint": [
+    0.31,
+    1.08
+   ],
+   "layer": "ground"
+  },
+  "sign_trade_fish_a": {
+   "slot": "prop_attached",
+   "kind": "sign",
+   "attach": [
+    "over_shop",
+    "over_door_lamp",
+    "wall"
+   ],
+   "variant_of": "sign_trade_boot_a",
+   "mount_height": 3.0,
+   "origin": "wall face at the bracket root",
+   "note": "A cut-out trade icon hung edge-on to the wall: reads from both ways along the street.",
+   "trade": "fishmonger",
+   "sway": {
+    "pivot": [
+     0,
+     0.045,
+     -0.6
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 4,
+    "freq": 0.35,
+    "box": [
+     -0.25,
+     -1.1,
+     -1.3,
+     0.25,
+     -0.1,
+     -0.25
+    ]
+   },
+   "size": [
+    0.53,
+    0.76
+   ],
+   "footprint": [
+    0.53,
+    1.1
+   ],
+   "layer": "ground"
+  },
+  "sign_trade_cloth_a": {
+   "slot": "prop_attached",
+   "kind": "sign",
+   "attach": [
+    "over_shop",
+    "over_door_lamp",
+    "wall"
+   ],
+   "variant_of": "sign_trade_boot_a",
+   "mount_height": 3.0,
+   "origin": "wall face at the bracket root",
+   "note": "A cut-out trade icon hung edge-on to the wall: reads from both ways along the street.",
+   "trade": "draper",
+   "sway": {
+    "pivot": [
+     0,
+     0.045,
+     -0.6
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 4,
+    "freq": 0.35,
+    "box": [
+     -0.25,
+     -1.1,
+     -1.3,
+     0.25,
+     -0.1,
+     -0.25
+    ]
+   },
+   "size": [
+    0.6,
+    1.02
+   ],
+   "footprint": [
+    0.6,
+    1.08
+   ],
+   "layer": "ground"
+  },
+  "sign_trade_barrel_a": {
+   "slot": "prop_attached",
+   "kind": "sign",
+   "attach": [
+    "over_shop",
+    "over_door_lamp",
+    "wall"
+   ],
+   "variant_of": "sign_trade_boot_a",
+   "mount_height": 3.0,
+   "origin": "wall face at the bracket root",
+   "note": "A cut-out trade icon hung edge-on to the wall: reads from both ways along the street.",
+   "trade": "cooper",
+   "sway": {
+    "pivot": [
+     0,
+     0.045,
+     -0.6
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 4,
+    "freq": 0.35,
+    "box": [
+     -0.25,
+     -1.1,
+     -1.3,
+     0.25,
+     -0.1,
+     -0.25
+    ]
+   },
+   "size": [
+    0.69,
+    0.77
+   ],
+   "footprint": [
+    0.69,
+    1.08
+   ],
+   "layer": "ground"
+  },
+  "sign_trade_saw_a": {
+   "slot": "prop_attached",
+   "kind": "sign",
+   "attach": [
+    "over_shop",
+    "over_door_lamp",
+    "wall"
+   ],
+   "variant_of": "sign_trade_boot_a",
+   "mount_height": 3.0,
+   "origin": "wall face at the bracket root",
+   "note": "A cut-out trade icon hung edge-on to the wall: reads from both ways along the street.",
+   "trade": "carpenter",
+   "sway": {
+    "pivot": [
+     0,
+     0.045,
+     -0.6
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 4,
+    "freq": 0.35,
+    "box": [
+     -0.25,
+     -1.1,
+     -1.3,
+     0.25,
+     -0.1,
+     -0.25
+    ]
+   },
+   "size": [
+    0.44,
+    0.92
+   ],
+   "footprint": [
+    0.44,
+    1.08
+   ],
+   "layer": "ground"
+  },
+  "sign_trade_wheel_a": {
+   "slot": "prop_attached",
+   "kind": "sign",
+   "attach": [
+    "over_shop",
+    "over_door_lamp",
+    "wall"
+   ],
+   "variant_of": "sign_trade_boot_a",
+   "mount_height": 3.0,
+   "origin": "wall face at the bracket root",
+   "note": "A cut-out trade icon hung edge-on to the wall: reads from both ways along the street.",
+   "trade": "wheelwright",
+   "sway": {
+    "pivot": [
+     0,
+     0.045,
+     -0.6
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 4,
+    "freq": 0.35,
+    "box": [
+     -0.25,
+     -1.1,
+     -1.3,
+     0.25,
+     -0.1,
+     -0.25
+    ]
+   },
+   "size": [
+    0.45,
+    0.94
+   ],
+   "footprint": [
+    0.45,
+    1.08
+   ],
+   "layer": "ground"
+  },
+  "sign_trade_flask_a": {
+   "slot": "prop_attached",
+   "kind": "sign",
+   "attach": [
+    "over_shop",
+    "over_door_lamp",
+    "wall"
+   ],
+   "variant_of": "sign_trade_boot_a",
+   "mount_height": 3.0,
+   "origin": "wall face at the bracket root",
+   "note": "A cut-out trade icon hung edge-on to the wall: reads from both ways along the street.",
+   "trade": "alchemist",
+   "sway": {
+    "pivot": [
+     0,
+     0.045,
+     -0.6
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 4,
+    "freq": 0.35,
+    "box": [
+     -0.25,
+     -1.1,
+     -1.3,
+     0.25,
+     -0.1,
+     -0.25
+    ]
+   },
+   "size": [
+    0.33,
+    0.99
+   ],
+   "footprint": [
+    0.33,
+    1.08
+   ],
+   "layer": "ground"
+  },
+  "sign_trade_shears_a": {
+   "slot": "prop_attached",
+   "kind": "sign",
+   "attach": [
+    "over_shop",
+    "over_door_lamp",
+    "wall"
+   ],
+   "variant_of": "sign_trade_boot_a",
+   "mount_height": 3.0,
+   "origin": "wall face at the bracket root",
+   "note": "A cut-out trade icon hung edge-on to the wall: reads from both ways along the street.",
+   "trade": "tailor",
+   "sway": {
+    "pivot": [
+     0,
+     0.045,
+     -0.6
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 4,
+    "freq": 0.35,
+    "box": [
+     -0.25,
+     -1.1,
+     -1.3,
+     0.25,
+     -0.1,
+     -0.25
+    ]
+   },
+   "size": [
+    0.36,
+    0.97
+   ],
+   "footprint": [
+    0.36,
+    1.08
+   ],
+   "layer": "ground"
+  },
+  "sign_trade_quill_a": {
+   "slot": "prop_attached",
+   "kind": "sign",
+   "attach": [
+    "over_shop",
+    "over_door_lamp",
+    "wall"
+   ],
+   "variant_of": "sign_trade_boot_a",
+   "mount_height": 3.0,
+   "origin": "wall face at the bracket root",
+   "note": "A cut-out trade icon hung edge-on to the wall: reads from both ways along the street.",
+   "trade": "scribe",
+   "sway": {
+    "pivot": [
+     0,
+     0.045,
+     -0.6
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 4,
+    "freq": 0.35,
+    "box": [
+     -0.25,
+     -1.1,
+     -1.3,
+     0.25,
+     -0.1,
+     -0.25
+    ]
+   },
+   "size": [
+    0.35,
+    0.99
+   ],
+   "footprint": [
+    0.35,
+    1.08
+   ],
+   "layer": "ground"
+  },
+  "sign_trade_swords_a": {
+   "slot": "prop_attached",
+   "kind": "sign",
+   "attach": [
+    "over_shop",
+    "over_door_lamp",
+    "wall"
+   ],
+   "variant_of": "sign_trade_boot_a",
+   "mount_height": 3.0,
+   "origin": "wall face at the bracket root",
+   "note": "A cut-out trade icon hung edge-on to the wall: reads from both ways along the street.",
+   "trade": "warriors",
+   "sway": {
+    "pivot": [
+     0,
+     0.045,
+     -0.6
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 4,
+    "freq": 0.35,
+    "box": [
+     -0.25,
+     -1.1,
+     -1.3,
+     0.25,
+     -0.1,
+     -0.25
+    ]
+   },
+   "size": [
+    0.49,
+    1.07
+   ],
+   "footprint": [
+    0.49,
+    1.08
+   ],
+   "layer": "ground"
+  },
+  "sign_trade_star_a": {
+   "slot": "prop_attached",
+   "kind": "sign",
+   "attach": [
+    "over_shop",
+    "over_door_lamp",
+    "wall"
+   ],
+   "variant_of": "sign_trade_boot_a",
+   "mount_height": 3.0,
+   "origin": "wall face at the bracket root",
+   "note": "A cut-out trade icon hung edge-on to the wall: reads from both ways along the street.",
+   "trade": "mages",
+   "sway": {
+    "pivot": [
+     0,
+     0.045,
+     -0.6
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 4,
+    "freq": 0.35,
+    "box": [
+     -0.25,
+     -1.1,
+     -1.3,
+     0.25,
+     -0.1,
+     -0.25
+    ]
+   },
+   "size": [
+    0.47,
+    0.92
+   ],
+   "footprint": [
+    0.47,
+    1.08
+   ],
+   "layer": "ground"
+  },
+  "sign_trade_dagger_a": {
+   "slot": "prop_attached",
+   "kind": "sign",
+   "attach": [
+    "over_shop",
+    "over_door_lamp",
+    "wall"
+   ],
+   "variant_of": "sign_trade_boot_a",
+   "mount_height": 3.0,
+   "origin": "wall face at the bracket root",
+   "note": "A cut-out trade icon hung edge-on to the wall: reads from both ways along the street.",
+   "trade": "rogues",
+   "sway": {
+    "pivot": [
+     0,
+     0.045,
+     -0.6
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 4,
+    "freq": 0.35,
+    "box": [
+     -0.25,
+     -1.1,
+     -1.3,
+     0.25,
+     -0.1,
+     -0.25
+    ]
+   },
+   "size": [
+    0.3,
+    1.07
+   ],
+   "footprint": [
+    0.3,
+    1.08
+   ],
+   "layer": "ground"
+  },
+  "sign_trade_bow_a": {
+   "slot": "prop_attached",
+   "kind": "sign",
+   "attach": [
+    "over_shop",
+    "over_door_lamp",
+    "wall"
+   ],
+   "variant_of": "sign_trade_boot_a",
+   "mount_height": 3.0,
+   "origin": "wall face at the bracket root",
+   "note": "A cut-out trade icon hung edge-on to the wall: reads from both ways along the street.",
+   "trade": "bowyer",
+   "sway": {
+    "pivot": [
+     0,
+     0.045,
+     -0.6
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 4,
+    "freq": 0.35,
+    "box": [
+     -0.25,
+     -1.1,
+     -1.3,
+     0.25,
+     -0.1,
+     -0.25
+    ]
+   },
+   "size": [
+    0.53,
+    1.08
+   ],
+   "footprint": [
+    0.53,
+    1.08
+   ],
+   "layer": "ground"
+  },
+  "sign_trade_scales_a": {
+   "slot": "prop_attached",
+   "kind": "sign",
+   "attach": [
+    "over_shop",
+    "over_door_lamp",
+    "wall"
+   ],
+   "variant_of": "sign_trade_boot_a",
+   "mount_height": 3.0,
+   "origin": "wall face at the bracket root",
+   "note": "A cut-out trade icon hung edge-on to the wall: reads from both ways along the street.",
+   "trade": "moneychanger",
+   "sway": {
+    "pivot": [
+     0,
+     0.045,
+     -0.6
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 4,
+    "freq": 0.35,
+    "box": [
+     -0.25,
+     -1.1,
+     -1.3,
+     0.25,
+     -0.1,
+     -0.25
+    ]
+   },
+   "size": [
+    0.52,
+    0.97
+   ],
+   "footprint": [
+    0.52,
+    1.08
+   ],
+   "layer": "ground"
+  },
+  "sign_trade_gem_a": {
+   "slot": "prop_attached",
+   "kind": "sign",
+   "attach": [
+    "over_shop",
+    "over_door_lamp",
+    "wall"
+   ],
+   "variant_of": "sign_trade_boot_a",
+   "mount_height": 3.0,
+   "origin": "wall face at the bracket root",
+   "note": "A cut-out trade icon hung edge-on to the wall: reads from both ways along the street.",
+   "trade": "jeweller",
+   "sway": {
+    "pivot": [
+     0,
+     0.045,
+     -0.6
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 4,
+    "freq": 0.35,
+    "box": [
+     -0.25,
+     -1.1,
+     -1.3,
+     0.25,
+     -0.1,
+     -0.25
+    ]
+   },
+   "size": [
+    0.43,
+    0.9
+   ],
+   "footprint": [
+    0.43,
+    1.08
+   ],
+   "layer": "ground"
+  },
+  "guild_banner_a": {
+   "slot": "prop_attached",
+   "kind": "banner",
+   "attach": [
+    "under_eave",
+    "wall"
+   ],
+   "variants": [
+    "guild_banner_a",
+    "guild_banner_anvil_a",
+    "guild_banner_flask_a",
+    "guild_banner_shears_a",
+    "guild_banner_hide_a",
+    "guild_banner_quill_a",
+    "guild_banner_swords_a",
+    "guild_banner_star_a",
+    "guild_banner_dagger_a",
+    "guild_banner_scales_a"
+   ],
+   "mount_height": 6.0,
+   "origin": "wall face at the pole height, centred on the bay; the banner hangs 0.62 out, 2.85 below",
+   "note": "The plain banner, gold trim and no sign. Mount it at an upper-storey bay centre about 1.0 above the sill (6.0 on two storeys). Colourways red, blue, purple, pine, gold.",
+   "sway": {
+    "pivot": [
+     0,
+     0.055,
+     -0.62
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "amp": 2.5,
+    "freq": 0.3,
+    "box": [
+     -0.45,
+     -2.9,
+     -0.72,
+     0.45,
+     -0.03,
+     -0.52
+    ]
+   },
+   "size": [
+    1.2,
+    2.96
+   ],
+   "footprint": [
+    1.2,
+    0.68
+   ],
+   "layer": "upper"
+  },
+  "guild_banner_anvil_a": {
+   "slot": "prop_attached",
+   "kind": "banner",
+   "attach": [
+    "under_eave",
+    "wall"
+   ],
+   "variant_of": "guild_banner_a",
+   "mount_height": 6.0,
+   "origin": "wall face at the pole height, centred on the bay; the banner hangs 0.62 out, 2.85 below",
+   "note": "A guild hall's banner, facing out: mount it at an upper-storey bay centre about 1.0 above the sill (6.0 on two storeys, the under_eave point 0.2 lower works too). 0.62 out clears a 0.45 jetty. Colourways red, blue, purple, pine, gold.",
+   "guild": "smiths",
+   "sign": "anvil",
+   "sway": {
+    "pivot": [
+     0,
+     0.055,
+     -0.62
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "amp": 2.5,
+    "freq": 0.3,
+    "box": [
+     -0.45,
+     -2.9,
+     -0.72,
+     0.45,
+     -0.03,
+     -0.52
+    ]
+   },
+   "size": [
+    1.2,
+    2.96
+   ],
+   "footprint": [
+    1.2,
+    0.68
+   ],
+   "layer": "upper"
+  },
+  "guild_banner_flask_a": {
+   "slot": "prop_attached",
+   "kind": "banner",
+   "attach": [
+    "under_eave",
+    "wall"
+   ],
+   "variant_of": "guild_banner_a",
+   "mount_height": 6.0,
+   "origin": "wall face at the pole height, centred on the bay; the banner hangs 0.62 out, 2.85 below",
+   "note": "A guild hall's banner, facing out: mount it at an upper-storey bay centre about 1.0 above the sill (6.0 on two storeys, the under_eave point 0.2 lower works too). 0.62 out clears a 0.45 jetty. Colourways red, blue, purple, pine, gold.",
+   "guild": "alchemists",
+   "sign": "flask",
+   "sway": {
+    "pivot": [
+     0,
+     0.055,
+     -0.62
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "amp": 2.5,
+    "freq": 0.3,
+    "box": [
+     -0.45,
+     -2.9,
+     -0.72,
+     0.45,
+     -0.03,
+     -0.52
+    ]
+   },
+   "size": [
+    1.2,
+    2.96
+   ],
+   "footprint": [
+    1.2,
+    0.68
+   ],
+   "layer": "upper"
+  },
+  "guild_banner_shears_a": {
+   "slot": "prop_attached",
+   "kind": "banner",
+   "attach": [
+    "under_eave",
+    "wall"
+   ],
+   "variant_of": "guild_banner_a",
+   "mount_height": 6.0,
+   "origin": "wall face at the pole height, centred on the bay; the banner hangs 0.62 out, 2.85 below",
+   "note": "A guild hall's banner, facing out: mount it at an upper-storey bay centre about 1.0 above the sill (6.0 on two storeys, the under_eave point 0.2 lower works too). 0.62 out clears a 0.45 jetty. Colourways red, blue, purple, pine, gold.",
+   "guild": "tailors",
+   "sign": "shears",
+   "sway": {
+    "pivot": [
+     0,
+     0.055,
+     -0.62
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "amp": 2.5,
+    "freq": 0.3,
+    "box": [
+     -0.45,
+     -2.9,
+     -0.72,
+     0.45,
+     -0.03,
+     -0.52
+    ]
+   },
+   "size": [
+    1.2,
+    2.96
+   ],
+   "footprint": [
+    1.2,
+    0.68
+   ],
+   "layer": "upper"
+  },
+  "guild_banner_hide_a": {
+   "slot": "prop_attached",
+   "kind": "banner",
+   "attach": [
+    "under_eave",
+    "wall"
+   ],
+   "variant_of": "guild_banner_a",
+   "mount_height": 6.0,
+   "origin": "wall face at the pole height, centred on the bay; the banner hangs 0.62 out, 2.85 below",
+   "note": "A guild hall's banner, facing out: mount it at an upper-storey bay centre about 1.0 above the sill (6.0 on two storeys, the under_eave point 0.2 lower works too). 0.62 out clears a 0.45 jetty. Colourways red, blue, purple, pine, gold.",
+   "guild": "leatherworkers",
+   "sign": "hide",
+   "sway": {
+    "pivot": [
+     0,
+     0.055,
+     -0.62
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "amp": 2.5,
+    "freq": 0.3,
+    "box": [
+     -0.45,
+     -2.9,
+     -0.72,
+     0.45,
+     -0.03,
+     -0.52
+    ]
+   },
+   "size": [
+    1.2,
+    2.96
+   ],
+   "footprint": [
+    1.2,
+    0.68
+   ],
+   "layer": "upper"
+  },
+  "guild_banner_quill_a": {
+   "slot": "prop_attached",
+   "kind": "banner",
+   "attach": [
+    "under_eave",
+    "wall"
+   ],
+   "variant_of": "guild_banner_a",
+   "mount_height": 6.0,
+   "origin": "wall face at the pole height, centred on the bay; the banner hangs 0.62 out, 2.85 below",
+   "note": "A guild hall's banner, facing out: mount it at an upper-storey bay centre about 1.0 above the sill (6.0 on two storeys, the under_eave point 0.2 lower works too). 0.62 out clears a 0.45 jetty. Colourways red, blue, purple, pine, gold.",
+   "guild": "scribes",
+   "sign": "quill",
+   "sway": {
+    "pivot": [
+     0,
+     0.055,
+     -0.62
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "amp": 2.5,
+    "freq": 0.3,
+    "box": [
+     -0.45,
+     -2.9,
+     -0.72,
+     0.45,
+     -0.03,
+     -0.52
+    ]
+   },
+   "size": [
+    1.2,
+    2.96
+   ],
+   "footprint": [
+    1.2,
+    0.68
+   ],
+   "layer": "upper"
+  },
+  "guild_banner_swords_a": {
+   "slot": "prop_attached",
+   "kind": "banner",
+   "attach": [
+    "under_eave",
+    "wall"
+   ],
+   "variant_of": "guild_banner_a",
+   "mount_height": 6.0,
+   "origin": "wall face at the pole height, centred on the bay; the banner hangs 0.62 out, 2.85 below",
+   "note": "A guild hall's banner, facing out: mount it at an upper-storey bay centre about 1.0 above the sill (6.0 on two storeys, the under_eave point 0.2 lower works too). 0.62 out clears a 0.45 jetty. Colourways red, blue, purple, pine, gold.",
+   "guild": "arms",
+   "sign": "swords",
+   "sway": {
+    "pivot": [
+     0,
+     0.055,
+     -0.62
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "amp": 2.5,
+    "freq": 0.3,
+    "box": [
+     -0.45,
+     -2.9,
+     -0.72,
+     0.45,
+     -0.03,
+     -0.52
+    ]
+   },
+   "size": [
+    1.2,
+    2.96
+   ],
+   "footprint": [
+    1.2,
+    0.68
+   ],
+   "layer": "upper"
+  },
+  "guild_banner_star_a": {
+   "slot": "prop_attached",
+   "kind": "banner",
+   "attach": [
+    "under_eave",
+    "wall"
+   ],
+   "variant_of": "guild_banner_a",
+   "mount_height": 6.0,
+   "origin": "wall face at the pole height, centred on the bay; the banner hangs 0.62 out, 2.85 below",
+   "note": "A guild hall's banner, facing out: mount it at an upper-storey bay centre about 1.0 above the sill (6.0 on two storeys, the under_eave point 0.2 lower works too). 0.62 out clears a 0.45 jetty. Colourways red, blue, purple, pine, gold.",
+   "guild": "mages",
+   "sign": "star",
+   "sway": {
+    "pivot": [
+     0,
+     0.055,
+     -0.62
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "amp": 2.5,
+    "freq": 0.3,
+    "box": [
+     -0.45,
+     -2.9,
+     -0.72,
+     0.45,
+     -0.03,
+     -0.52
+    ]
+   },
+   "size": [
+    1.2,
+    2.96
+   ],
+   "footprint": [
+    1.2,
+    0.68
+   ],
+   "layer": "upper"
+  },
+  "guild_banner_dagger_a": {
+   "slot": "prop_attached",
+   "kind": "banner",
+   "attach": [
+    "under_eave",
+    "wall"
+   ],
+   "variant_of": "guild_banner_a",
+   "mount_height": 6.0,
+   "origin": "wall face at the pole height, centred on the bay; the banner hangs 0.62 out, 2.85 below",
+   "note": "A guild hall's banner, facing out: mount it at an upper-storey bay centre about 1.0 above the sill (6.0 on two storeys, the under_eave point 0.2 lower works too). 0.62 out clears a 0.45 jetty. Colourways red, blue, purple, pine, gold.",
+   "guild": "rogues",
+   "sign": "dagger",
+   "sway": {
+    "pivot": [
+     0,
+     0.055,
+     -0.62
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "amp": 2.5,
+    "freq": 0.3,
+    "box": [
+     -0.45,
+     -2.9,
+     -0.72,
+     0.45,
+     -0.03,
+     -0.52
+    ]
+   },
+   "size": [
+    1.2,
+    2.96
+   ],
+   "footprint": [
+    1.2,
+    0.68
+   ],
+   "layer": "upper"
+  },
+  "guild_banner_scales_a": {
+   "slot": "prop_attached",
+   "kind": "banner",
+   "attach": [
+    "under_eave",
+    "wall"
+   ],
+   "variant_of": "guild_banner_a",
+   "mount_height": 6.0,
+   "origin": "wall face at the pole height, centred on the bay; the banner hangs 0.62 out, 2.85 below",
+   "note": "A guild hall's banner, facing out: mount it at an upper-storey bay centre about 1.0 above the sill (6.0 on two storeys, the under_eave point 0.2 lower works too). 0.62 out clears a 0.45 jetty. Colourways red, blue, purple, pine, gold.",
+   "guild": "moneychangers",
+   "sign": "scales",
+   "sway": {
+    "pivot": [
+     0,
+     0.055,
+     -0.62
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "amp": 2.5,
+    "freq": 0.3,
+    "box": [
+     -0.45,
+     -2.9,
+     -0.72,
+     0.45,
+     -0.03,
+     -0.52
+    ]
+   },
+   "size": [
+    1.2,
+    2.96
+   ],
+   "footprint": [
+    1.2,
+    0.68
+   ],
+   "layer": "upper"
+  },
+  "flag_bracket_a": {
+   "slot": "prop_attached",
+   "kind": "flag",
+   "attach": [
+    "beside_window_l",
+    "beside_window_r",
+    "gable_apex",
+    "wall"
+   ],
+   "variants": [
+    "flag_bracket_a",
+    "flag_bracket_b",
+    "flag_bracket_pennant_a"
+   ],
+   "mount_height": 4.5,
+   "origin": "wall face at the iron socket; the pole leaves it at 35 degrees, out (-Z in glTF) and up, 2.0 long",
+   "note": "Two-colour split: wall half red, fly half white. Colourways red, blue, gold, green, purple, white.",
+   "sway": {
+    "pivot": [
+     0,
+     0.832,
+     -1.218
+    ],
+    "axis": [
+     0,
+     0.5736,
+     -0.8192
+    ],
+    "amp": 4,
+    "freq": 0.45,
+    "box": [
+     -0.2,
+     -0.8,
+     -1.9,
+     0.2,
+     1.4,
+     -0.45
+    ]
+   },
+   "size": [
+    0.16,
+    1.43
+   ],
+   "footprint": [
+    0.16,
+    1.77
+   ],
+   "layer": "upper"
+  },
+  "flag_bracket_b": {
+   "slot": "prop_attached",
+   "kind": "flag",
+   "attach": [
+    "beside_window_l",
+    "beside_window_r",
+    "gable_apex",
+    "wall"
+   ],
+   "variant_of": "flag_bracket_a",
+   "mount_height": 4.5,
+   "origin": "wall face at the iron socket; the pole leaves it at 35 degrees, out (-Z in glTF) and up, 2.0 long",
+   "note": "A gold stripe along the middle of a red field. Colourways red, blue, green, purple, gold, white.",
+   "sway": {
+    "pivot": [
+     0,
+     0.832,
+     -1.218
+    ],
+    "axis": [
+     0,
+     0.5736,
+     -0.8192
+    ],
+    "amp": 4,
+    "freq": 0.45,
+    "box": [
+     -0.2,
+     -0.8,
+     -1.9,
+     0.2,
+     1.4,
+     -0.45
+    ]
+   },
+   "size": [
+    0.16,
+    1.43
+   ],
+   "footprint": [
+    0.16,
+    1.77
+   ],
+   "layer": "upper"
+  },
+  "flag_bracket_pennant_a": {
+   "slot": "prop_attached",
+   "kind": "flag",
+   "attach": [
+    "beside_window_l",
+    "beside_window_r",
+    "gable_apex",
+    "wall"
+   ],
+   "variant_of": "flag_bracket_a",
+   "mount_height": 4.5,
+   "origin": "wall face at the iron socket; the pole leaves it at 35 degrees, out (-Z in glTF) and up, 2.0 long",
+   "note": "A long pennant tapering to a point 1.5 below the pole end, gold at the hoist. Colourways as flag_bracket_b.",
+   "sway": {
+    "pivot": [
+     0,
+     0.832,
+     -1.218
+    ],
+    "axis": [
+     0,
+     0.5736,
+     -0.8192
+    ],
+    "amp": 4,
+    "freq": 0.45,
+    "box": [
+     -0.2,
+     -0.8,
+     -1.9,
+     0.2,
+     1.4,
+     -0.45
+    ]
+   },
+   "size": [
+    0.16,
+    1.81
+   ],
+   "footprint": [
+    0.16,
+    1.77
+   ],
+   "layer": "upper"
+  }
+ },
+ "family": "attachments"
+}

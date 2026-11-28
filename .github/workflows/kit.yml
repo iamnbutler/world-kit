@@ -1,0 +1,113 @@
+# Build every family from source and check the committed models match it, run the generator's checks, and
+# render thumbnails: on main they go to the media store the piece gallery reads; on a pull request, changed
+# pieces are rendered before and after and shown in a comment.
+name: kit
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+concurrency: { group: 'kit-${{ github.ref }}', cancel-in-progress: true }
+permissions: { contents: read }
+env:
+  BLENDER_VERSION: 5.3.0
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Blender (cached)
+        id: blender
+        uses: actions/cache@v4
+        with: { path: ~/blender, key: 'blender-${{ env.BLENDER_VERSION }}-linux-x64' }
+      - if: steps.blender.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/blender && cd ~/blender
+          curl -sfLO https://download.blender.org/release/Blender5.3/blender-$BLENDER_VERSION-linux-x64.tar.xz
+          curl -sfL https://download.blender.org/release/Blender5.3/blender-$BLENDER_VERSION.sha256 | grep linux-x64 | sha256sum -c -
+          tar xf blender-$BLENDER_VERSION-linux-x64.tar.xz && rm blender-$BLENDER_VERSION-linux-x64.tar.xz
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxkbcommon0 libxrender1 libxfixes3 libxxf86vm1 libsm6 libgl1 libegl1 >/dev/null
+      - name: Build every family
+        run: make build-all BLENDER=$HOME/blender/blender-$BLENDER_VERSION-linux-x64/blender
+      - name: The committed models match their sources
+        run: |
+          git status --short -- export textures blend
+          git diff --exit-code --stat -- export textures blend || {
+            echo "::error::export/, textures/ or blend/ differ from what the sources build. Run make build FAMILY=<family> (Blender $BLENDER_VERSION) and commit the result."; exit 1; }
+      - name: Lockfile uses the public npm registry
+        run: '! grep -n "pkgs.visualstudio.com" bun.lock'
+
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: 1.4.4 }
+      - run: bun install --frozen-lockfile
+      - run: make qa SEEDS=1-20
+
+  render:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions: { contents: read, pull-requests: write }
+    # previews: PREVIEW_KEY (writes previews/ only); media: MEDIA_KEY, released to main only (deployment branch rule)
+    environment: ${{ github.event_name == 'pull_request' && 'previews' || 'media' }}
+    env:
+      WK_MEDIA_KEY: ${{ github.event_name == 'pull_request' && secrets.PREVIEW_KEY || secrets.MEDIA_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: 1.4.4 }
+      - run: bun install --frozen-lockfile && bunx playwright install --with-deps chromium
+      - run: make index
+
+      - name: Render every piece (main)
+        if: github.event_name != 'pull_request'
+        run: bun rig/render/render.ts --all --out renders
+      - name: Upload to the media store (main)
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && env.WK_MEDIA_KEY != ''
+        run: bun rig/render/publish.ts --dir renders --index ${{ github.sha }} --main
+
+      - name: Pieces this pull request changes
+        if: github.event_name == 'pull_request'
+        id: changed
+        run: |
+          base=${{ github.event.pull_request.base.sha }}
+          git diff --name-only --diff-filter=AMR $base...HEAD -- 'export/*/*.glb' | xargs -r -n1 basename | sed 's/\.glb$//' | sort -u | head -40 > after.txt
+          git diff --name-only --diff-filter=DMR $base...HEAD -- 'export/*/*.glb' | xargs -r -n1 basename | sed 's/\.glb$//' | sort -u | head -40 > before.txt
+          echo "after=$(tr '\n' ' ' < after.txt)" >> $GITHUB_OUTPUT
+          echo "before=$(tr '\n' ' ' < before.txt)" >> $GITHUB_OUTPUT
+      - name: Render before and after (pull request)
+        if: github.event_name == 'pull_request' && (steps.changed.outputs.after != '' || steps.changed.outputs.before != '')
+        run: |
+          if [ -n "${{ steps.changed.outputs.after }}" ]; then bun rig/render/render.ts ${{ steps.changed.outputs.after }} --out renders/after; fi
+          git checkout ${{ github.event.pull_request.base.sha }} -- export textures && make index
+          if [ -n "${{ steps.changed.outputs.before }}" ]; then bun rig/render/render.ts ${{ steps.changed.outputs.before }} --out renders/before || true; fi
+          git checkout HEAD -- export textures && make index
+      - name: Keep the renders (pull request)
+        if: github.event_name == 'pull_request' && (steps.changed.outputs.after != '' || steps.changed.outputs.before != '')
+        uses: actions/upload-artifact@v4
+        with: { name: renders, path: renders/, retention-days: 30 }
+      - name: Comment with before and after (pull request from this repo)
+        if: github.event_name == 'pull_request' && env.WK_MEDIA_KEY != '' && (steps.changed.outputs.after != '' || steps.changed.outputs.before != '')
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          p=pr-${{ github.event.number }}/${{ github.run_id }}
+          for side in before after; do [ -f renders/$side/index.json ] && bun rig/render/publish.ts --dir renders/$side --preview $p/$side > /dev/null; done
+          url=https://world-kit-media.nate.rip/previews/$p
+          {
+            echo "### Renders at the game camera"
+            echo "| piece | before | after |"; echo "|---|---|---|"
+            for n in $(cat after.txt before.txt | sort -u); do
+              b=$([ -f renders/before/$n/y45.png ] && echo "![]($url/before/$n/y45.png)" || echo "new")
+              a=$([ -f renders/after/$n/y45.png ] && echo "![]($url/after/$n/y45.png)" || echo "removed")
+              echo "| \`$n\` | $b | $a |"
+            done
+            echo; echo "<sub>Rendered by CI through the rig's pixel pass (yaw 45, day). Images expire after 30 days.</sub>"
+          } > comment.md
+          gh pr comment ${{ github.event.number }} --body-file comment.md

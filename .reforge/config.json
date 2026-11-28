@@ -1,0 +1,15 @@
+{
+  "name": "world-kit",
+  "accent": "#c26846",
+  "icon": "icon.svg",
+  "commands": [
+    {
+      "name": "Rig: the town (http://127.0.0.1:5194/?scene=corner&seed=12)",
+      "run": "make serve PORT=5194"
+    },
+    {
+      "name": "Check and QA",
+      "run": "make check && make qa"
+    }
+  ]
+}

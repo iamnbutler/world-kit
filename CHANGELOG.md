@@ -1,0 +1,15 @@
+# Changelog
+
+All notable changes to the kit are written here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow the rules in [CONVENTIONS](CONVENTIONS.md#versioning).
+
+## Unreleased
+
+First public release: a modular 3D pixel-art building kit of 1,143 pieces in seven families (houses 222, lines 143, ground 287, props 221, attachments 120, landmarks 72, vegetation 78), each built from hand-placed parts by a Python script run in Blender 5.3.0, exported as GLB with per-piece metadata. The pieces are drawn at 32 texels per unit on a palette of five-step ramps for an orthographic camera at 32° and 34 px per unit with a pixel pass. Metadata covers slots, sizes, holes and fits, open sides, decoration points, layers for cutaways, slices for spanning pieces, colourways and ambient motion. `make check` enforces the conventions, including a quiet budget for large surfaces. A slim preview renderer (`rig/`) shows any piece or family at the game camera. Code is MIT; the models, drawings and Blender files are CC0 1.0.
+
+### Removed
+
+- The broadleaf trees, saplings, most pines, the tree stump and planter, and `tuft_flowers_a` are not in this release. They will be rebuilt under the same names.
+
+### Before the public release
+
+The kit was developed privately from 0.1.0 to 1.7.0. 0.1 started with one half-timbered wall bay (frame, infill, hole, window, door slices, a 45° gable roof) and the metadata format. 0.2–0.4 added the upper storey and jetty, chimneys, roof variation and the six house styles that restyle a piece by material role. 0.5 split the kit into families with their own builds; 0.6–0.9 added lines, ground, props, attachments, vegetation and landmarks, water's-edge pieces, terraces and farm plots. 1.0 settled the storeys at 3.30 and 2.80 and every roof at 40°. 1.1–1.2 made drawings calmer under a value budget. 1.3 added layers for cutaways and quiet roof ramps; 1.4 the quiet budget for every large surface and quiet plaster ramps; 1.5 slices for pieces that span a gap; 1.6 the `flyoff` and `bob` motion kinds; and 1.7 seven ramps for natural terrain. Index snapshots from 0.4.0 to 1.2.0 are kept in `releases/`.

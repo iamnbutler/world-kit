@@ -1,0 +1,32 @@
+name: Bug
+description: Something in the kit is wrong (a piece, its metadata, the build, the check or the preview)
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What's wrong
+      description: What you saw, and what you expected instead.
+    validations:
+      required: true
+  - type: input
+    id: pieces
+    attributes:
+      label: Pieces or files
+      description: Piece names (e.g. `barrel_lying_a`) or paths, if it's about specific ones.
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to see it
+      description: Commands you ran, or where to look (camera yaw, day or dusk), and any error output.
+      render: shell
+  - type: input
+    id: version
+    attributes:
+      label: Kit version or commit
+      description: From `shared/VERSION`, a release tag, or a commit hash.
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      description: OS, Blender version, and the engine or viewer you loaded the GLBs in, if relevant.

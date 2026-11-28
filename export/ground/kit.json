@@ -1,0 +1,8947 @@
+{
+ "pieces": {
+  "cobble_tile_a": {
+   "slot": "ground_tile",
+   "size": [
+    2.5,
+    2.5
+   ],
+   "thickness": 0.06,
+   "top": 0.0,
+   "surface": "cobble",
+   "walkable": true,
+   "open": [
+    "left",
+    "right",
+    "front",
+    "back"
+   ],
+   "origin": "centre of the top face (y = 0)",
+   "layer": "ground"
+  },
+  "cobble_tile_b": {
+   "slot": "ground_tile",
+   "size": [
+    2.5,
+    2.5
+   ],
+   "thickness": 0.06,
+   "top": 0.0,
+   "surface": "cobble",
+   "walkable": true,
+   "open": [
+    "left",
+    "right",
+    "front",
+    "back"
+   ],
+   "origin": "centre of the top face (y = 0)",
+   "variant_of": "cobble_tile_a",
+   "note": "a sunken patch",
+   "layer": "ground"
+  },
+  "cobble_tile_c": {
+   "slot": "ground_tile",
+   "size": [
+    2.5,
+    2.5
+   ],
+   "thickness": 0.06,
+   "top": 0.0,
+   "surface": "cobble",
+   "walkable": true,
+   "open": [
+    "left",
+    "right",
+    "front",
+    "back"
+   ],
+   "origin": "centre of the top face (y = 0)",
+   "variant_of": "cobble_tile_a",
+   "note": "a repaired patch, two setts lost",
+   "layer": "ground"
+  },
+  "path_tile_a": {
+   "slot": "ground_tile",
+   "size": [
+    2.5,
+    2.5
+   ],
+   "thickness": 0.06,
+   "top": 0.0,
+   "surface": "path",
+   "walkable": true,
+   "open": [
+    "left",
+    "right",
+    "front",
+    "back"
+   ],
+   "origin": "centre of the top face (y = 0)",
+   "layer": "ground"
+  },
+  "path_tile_b": {
+   "slot": "ground_tile",
+   "size": [
+    2.5,
+    2.5
+   ],
+   "thickness": 0.06,
+   "top": 0.0,
+   "surface": "path",
+   "walkable": true,
+   "open": [
+    "left",
+    "right",
+    "front",
+    "back"
+   ],
+   "origin": "centre of the top face (y = 0)",
+   "variant_of": "path_tile_a",
+   "note": "worn hollow down the middle",
+   "layer": "ground"
+  },
+  "path_tile_c": {
+   "slot": "ground_tile",
+   "size": [
+    2.5,
+    2.5
+   ],
+   "thickness": 0.06,
+   "top": 0.0,
+   "surface": "path",
+   "walkable": true,
+   "open": [
+    "left",
+    "right",
+    "front",
+    "back"
+   ],
+   "origin": "centre of the top face (y = 0)",
+   "variant_of": "path_tile_a",
+   "note": "stonier",
+   "layer": "ground"
+  },
+  "ground_flag_tile_a": {
+   "slot": "ground_tile",
+   "size": [
+    2.5,
+    2.5
+   ],
+   "thickness": 0.06,
+   "top": 0.0,
+   "surface": "flag",
+   "walkable": true,
+   "open": [
+    "left",
+    "right",
+    "front",
+    "back"
+   ],
+   "origin": "centre of the top face (y = 0)",
+   "layer": "ground"
+  },
+  "path_lane_setts_a": {
+   "slot": "ground_tile",
+   "size": [
+    2.5,
+    2.5
+   ],
+   "thickness": 0.06,
+   "top": 0.0,
+   "surface": "cobble",
+   "walkable": true,
+   "open": [
+    "left",
+    "right",
+    "front",
+    "back"
+   ],
+   "origin": "centre of the top face (y = 0)",
+   "lane": true,
+   "note": "earth lane with a run of setts and a drain line down the middle; rows along X",
+   "layer": "ground"
+  },
+  "path_lane_setts_b": {
+   "slot": "ground_tile",
+   "size": [
+    2.5,
+    2.5
+   ],
+   "thickness": 0.06,
+   "top": 0.0,
+   "surface": "cobble",
+   "walkable": true,
+   "open": [
+    "left",
+    "right",
+    "front",
+    "back"
+   ],
+   "origin": "centre of the top face (y = 0)",
+   "lane": true,
+   "note": "as a, with a drain grate",
+   "variant_of": "path_lane_setts_a",
+   "layer": "ground"
+  },
+  "path_lane_flags_a": {
+   "slot": "ground_tile",
+   "size": [
+    2.5,
+    2.5
+   ],
+   "thickness": 0.06,
+   "top": 0.0,
+   "surface": "flag",
+   "walkable": true,
+   "open": [
+    "left",
+    "right",
+    "front",
+    "back"
+   ],
+   "origin": "centre of the top face (y = 0)",
+   "lane": true,
+   "note": "flagged lane with dressed edges; rows along X",
+   "layer": "ground"
+  },
+  "ground_cobble_path_a": {
+   "slot": "ground_tile",
+   "size": [
+    2.5,
+    2.5
+   ],
+   "thickness": 0.06,
+   "top": 0.0,
+   "surface": "cobble",
+   "walkable": true,
+   "open": [
+    "left",
+    "right",
+    "front",
+    "back"
+   ],
+   "origin": "centre of the top face (y = 0)",
+   "surfaces": {
+    "outside (-Z) half": "cobble",
+    "inside (+Z) half": "path"
+   },
+   "transition": [
+    "cobble",
+    "path"
+   ],
+   "note": "boundary at z = -0.10, loose setts strayed onto the path",
+   "layer": "ground"
+  },
+  "ground_cobble_path_b": {
+   "slot": "ground_tile",
+   "size": [
+    2.5,
+    2.5
+   ],
+   "thickness": 0.06,
+   "top": 0.0,
+   "surface": "cobble",
+   "walkable": true,
+   "open": [
+    "left",
+    "right",
+    "front",
+    "back"
+   ],
+   "origin": "centre of the top face (y = 0)",
+   "surfaces": {
+    "outside (-Z) half": "cobble",
+    "inside (+Z) half": "path"
+   },
+   "transition": [
+    "cobble",
+    "path"
+   ],
+   "variant_of": "ground_cobble_path_a",
+   "layer": "ground"
+  },
+  "edge_path_grass_corner_out_a": {
+   "slot": "ground_edge_corner",
+   "edge": "ragged",
+   "surface": "path",
+   "outside": "grass",
+   "walkable": true,
+   "size": [
+    0.6,
+    0.09
+   ],
+   "note": "outer: the surface turns a convex corner and the lawn wraps round it",
+   "origin": "corner of the two edge lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "legs": [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "turn": "out",
+   "layer": "ground"
+  },
+  "edge_path_grass_corner_in_a": {
+   "slot": "ground_edge_corner",
+   "edge": "ragged",
+   "surface": "path",
+   "outside": "grass",
+   "walkable": true,
+   "size": [
+    0.6,
+    0.09
+   ],
+   "note": "inner: two lanes meet and the lawn is a notch between them",
+   "origin": "corner of the two edge lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "legs": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "turn": "in",
+   "layer": "ground"
+  },
+  "edge_cobble_grass_corner_out_a": {
+   "slot": "ground_edge_corner",
+   "edge": "ragged",
+   "surface": "cobble",
+   "outside": "grass",
+   "walkable": true,
+   "size": [
+    0.6,
+    0.09
+   ],
+   "note": "outer: the surface turns a convex corner and the lawn wraps round it",
+   "origin": "corner of the two edge lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "legs": [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "turn": "out",
+   "layer": "ground"
+  },
+  "edge_cobble_grass_corner_in_a": {
+   "slot": "ground_edge_corner",
+   "edge": "ragged",
+   "surface": "cobble",
+   "outside": "grass",
+   "walkable": true,
+   "size": [
+    0.6,
+    0.09
+   ],
+   "note": "inner: two lanes meet and the lawn is a notch between them",
+   "origin": "corner of the two edge lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "legs": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "turn": "in",
+   "layer": "ground"
+  },
+  "edge_cobble_path_a": {
+   "slot": "ground_edge",
+   "edge": "seam",
+   "size": [
+    2.5,
+    0.01
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "middle of the tile edge, at ground; the bordered surface is on +Z, outside on -Z",
+   "surface": "path",
+   "outside": "cobble",
+   "walkable": true,
+   "note": "a lane meeting a square side-on, without the transition tile: cobbles on -Z, the path on +Z",
+   "layer": "ground"
+  },
+  "edge_cobble_path_b": {
+   "slot": "ground_edge",
+   "edge": "seam",
+   "size": [
+    2.5,
+    0.01
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "middle of the tile edge, at ground; the bordered surface is on +Z, outside on -Z",
+   "surface": "path",
+   "outside": "cobble",
+   "walkable": true,
+   "note": "a lane meeting a square side-on, without the transition tile: cobbles on -Z, the path on +Z",
+   "variant_of": "edge_cobble_path_a",
+   "layer": "ground"
+  },
+  "edge_cobble_path_short_a": {
+   "slot": "ground_edge",
+   "edge": "seam",
+   "size": [
+    1.25,
+    0.01
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "middle of the tile edge, at ground; the bordered surface is on +Z, outside on -Z",
+   "surface": "path",
+   "outside": "cobble",
+   "walkable": true,
+   "layer": "ground"
+  },
+  "ground_passage_cobble_a": {
+   "slot": "ground_passage",
+   "surface": "cobble",
+   "walkable": true,
+   "size": [
+    2.6,
+    0.02
+   ],
+   "footprint": [
+    2.6,
+    3.1
+   ],
+   "fits": "gate_townwall_a",
+   "origin": "the gate's origin and turn (on the wall line, centre of the passage)",
+   "note": "floor through the gatehouse; 6 mm over any lane tile beneath",
+   "layer": "ground"
+  },
+  "ground_passage_path_a": {
+   "slot": "ground_passage",
+   "surface": "path",
+   "walkable": true,
+   "size": [
+    2.6,
+    0.02
+   ],
+   "footprint": [
+    2.6,
+    3.1
+   ],
+   "fits": "gate_townwall_a",
+   "origin": "the gate's origin and turn (on the wall line, centre of the passage)",
+   "note": "floor through the gatehouse; 6 mm over any lane tile beneath",
+   "layer": "ground"
+  },
+  "edge_bank_a": {
+   "slot": "ground_edge",
+   "edge": "bank",
+   "size": [
+    2.5,
+    0.6
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "middle of the tile edge, at ground; the water is on +Z, outside on -Z",
+   "surface": "water",
+   "outside": "grass",
+   "water_surface": -0.3,
+   "bed": -0.6,
+   "walkable": false,
+   "note": "earth bank, stones at the waterline",
+   "layer": "ground"
+  },
+  "edge_bank_b": {
+   "slot": "ground_edge",
+   "edge": "bank",
+   "size": [
+    2.5,
+    0.6
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "middle of the tile edge, at ground; the water is on +Z, outside on -Z",
+   "surface": "water",
+   "outside": "grass",
+   "water_surface": -0.3,
+   "bed": -0.6,
+   "walkable": false,
+   "note": "reeds",
+   "variant_of": "edge_bank_a",
+   "layer": "ground"
+  },
+  "edge_bank_c": {
+   "slot": "ground_edge",
+   "edge": "bank",
+   "size": [
+    2.5,
+    0.6
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "middle of the tile edge, at ground; the water is on +Z, outside on -Z",
+   "surface": "water",
+   "outside": "grass",
+   "water_surface": -0.3,
+   "bed": -0.6,
+   "walkable": false,
+   "note": "tufts on the lip",
+   "variant_of": "edge_bank_a",
+   "layer": "ground"
+  },
+  "edge_bank_short_a": {
+   "slot": "ground_edge",
+   "edge": "bank",
+   "size": [
+    1.25,
+    0.6
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "middle of the tile edge, at ground; the bordered surface is on +Z, outside on -Z",
+   "surface": "water",
+   "outside": "grass",
+   "walkable": false,
+   "layer": "ground"
+  },
+  "edge_bank_stone_a": {
+   "slot": "ground_edge",
+   "edge": "bank_stone",
+   "size": [
+    2.5,
+    0.63
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "middle of the tile edge, at ground; the bordered surface is on +Z, outside on -Z",
+   "surface": "water",
+   "outside": "paving or grass",
+   "walkable": true,
+   "note": "a plumb rubble revetment with coping, for town channels",
+   "layer": "ground"
+  },
+  "edge_bank_stone_short_a": {
+   "slot": "ground_edge",
+   "edge": "bank_stone",
+   "size": [
+    1.25,
+    0.63
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "middle of the tile edge, at ground; the bordered surface is on +Z, outside on -Z",
+   "surface": "water",
+   "walkable": true,
+   "layer": "ground"
+  },
+  "edge_bank_corner_out_a": {
+   "slot": "ground_edge_corner",
+   "edge": "bank",
+   "size": [
+    0.5,
+    0.6
+   ],
+   "walkable": false,
+   "note": "water turns a convex corner: dresses the valley the two banks make",
+   "origin": "corner of the two edge lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "legs": [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "turn": "out",
+   "layer": "ground"
+  },
+  "edge_bank_corner_in_a": {
+   "slot": "ground_edge_corner",
+   "edge": "bank",
+   "size": [
+    0.8,
+    0.6
+   ],
+   "walkable": false,
+   "note": "a spit of lawn into the water: fills the notch with a stepped cone",
+   "origin": "corner of the two edge lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "legs": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "turn": "in",
+   "layer": "ground"
+  },
+  "edge_bank_curve_out_a": {
+   "slot": "ground_edge_corner",
+   "edge": "bank",
+   "size": [
+    2.5,
+    0.6
+   ],
+   "footprint": [
+    2.8,
+    2.8
+   ],
+   "radius": 2.5,
+   "walkable": false,
+   "surface": "water",
+   "outside": "grass",
+   "water_surface": -0.3,
+   "bed": -0.6,
+   "replaces": "the last 2.5 of both runs and edge_bank_corner_out_a: the runs stop 2.5 short of the corner",
+   "note": "a pond's corner rounded: edge_bank_a's lip on a quarter circle of radius 2.5 round (-2.5, -2.5) in the corner water cell, tangent to both runs; turf fills the cell corner it leaves dry, so a rectangular water region works, and a polygon one traced on the arc too",
+   "origin": "corner of the two edge lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "legs": [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "turn": "out",
+   "layer": "ground"
+  },
+  "edge_bank_curve_in_a": {
+   "slot": "ground_edge_corner",
+   "edge": "bank",
+   "size": [
+    2.5,
+    0.6
+   ],
+   "footprint": [
+    2.8,
+    2.8
+   ],
+   "radius": 2.5,
+   "walkable": false,
+   "surface": "water",
+   "outside": "grass",
+   "water_surface": -0.3,
+   "bed": -0.6,
+   "replaces": "the first 2.5 of both runs and edge_bank_corner_in_a",
+   "note": "a lawn corner into the water rounded (a spit, a bay's mouth): the lip on a quarter circle of radius 2.5 round (2.5, 2.5), the lawn inside it; needs a polygon water region traced along the arc (the curve takes water out of the lawn cell)",
+   "origin": "corner of the two edge lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "legs": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "turn": "in",
+   "layer": "ground"
+  },
+  "edge_bank_ragged_a": {
+   "slot": "ground_edge",
+   "edge": "bank",
+   "size": [
+    2.5,
+    0.6
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "middle of the tile edge, at ground; the water is on +Z, outside on -Z",
+   "surface": "water",
+   "outside": "grass",
+   "water_surface": -0.3,
+   "bed": -0.6,
+   "walkable": false,
+   "variant_of": "edge_bank_a",
+   "mirror": true,
+   "note": "edge_bank_a with a wandering edge line: a spit 0.30 into the water left of centre, a bite 0.24 into the lawn right of it, back on the tile line at both ends; mirror it (scale x -1) for a second run. The bite shows fully over a polygon water region that follows it",
+   "layer": "ground"
+  },
+  "edge_shore_a": {
+   "slot": "ground_edge",
+   "edge": "shore",
+   "size": [
+    2.5,
+    0.6
+   ],
+   "footprint": [
+    2.5,
+    1.5
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "middle of the tile edge, at ground; the piece lies wholly on the sea side (+Z, 1.5 out), the land cell on -Z",
+   "surface": "water",
+   "outside": "sand or grass",
+   "water_surface": -0.3,
+   "bed": -0.6,
+   "waterline": 1.2,
+   "walkable": true,
+   "note": "a beach meeting the sea: dry sand flush with ground_sand_tile_a at the edge line, a wrack line, wet sand sloping to the waterline 1.2 out, foam, lighter shallows to the end; give the sea cell a water region",
+   "layer": "ground"
+  },
+  "ground_sand_tile_a": {
+   "slot": "ground_tile",
+   "size": [
+    2.5,
+    2.5
+   ],
+   "thickness": 0.06,
+   "top": 0.0,
+   "surface": "sand",
+   "walkable": true,
+   "open": [
+    "left",
+    "right",
+    "front",
+    "back"
+   ],
+   "origin": "centre of the top face (y = 0)",
+   "note": "dry sea sand: lay behind edge_shore_a for a wide beach",
+   "layer": "ground"
+  },
+  "edge_shore_corner_out_a": {
+   "slot": "ground_edge_corner",
+   "edge": "shore",
+   "size": [
+    0.5,
+    0.02
+   ],
+   "walkable": true,
+   "note": "a bay: the two runs cross on their own; this knots their foam lines and wrack where they meet",
+   "origin": "corner of the two edge lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "legs": [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "turn": "out",
+   "layer": "ground"
+  },
+  "edge_shore_corner_in_a": {
+   "slot": "ground_edge_corner",
+   "edge": "shore",
+   "size": [
+    1.5,
+    0.42
+   ],
+   "walkable": true,
+   "note": "a spit of sand into the sea: the tip, the profile turned with the foam and shallows bent round it",
+   "origin": "corner of the two edge lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "legs": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "turn": "in",
+   "layer": "ground"
+  },
+  "wrack_line_a": {
+   "slot": "ground_decal",
+   "size": [
+    2.5,
+    0.014
+   ],
+   "width": 0.6,
+   "walkable": true,
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "centre, at ground; lies 4-14 mm over a rock or quay top, the sea on +Z (the crust's ragged edge), the weed line on -Z; strips join end to end along X",
+   "note": "the Stilling's mark, laid flat: a pale band of dead barnacles with a dry black weed line along its landward edge, at the old high-water level 1.0-1.5 over today's still water",
+   "layer": "ground"
+  },
+  "wrack_line_wall_a": {
+   "slot": "decal",
+   "size": [
+    2.5,
+    0.6
+   ],
+   "depth": 0.02,
+   "fits": "any vertical rock or quay face",
+   "origin": "bottom centre, on the face (z = 0), proud on -Z; set it about 1.0 over still water so the weed line is at about 1.5; strips join end to end along X",
+   "note": "the Stilling's mark on a face: dead barnacles bleached pale, a dry black weed line at the top with strands hanging off it",
+   "variant_of": "wrack_line_a",
+   "layer": "ground"
+  },
+  "seaweed_clump_a": {
+   "slot": "ground_decal",
+   "size": [
+    0.7,
+    0.04
+   ],
+   "walkable": true,
+   "surface": "weed",
+   "origin": "centre, at the surface it lies on (a tide pool's water, a rock, the waterline); turn freely",
+   "note": "bladder wrack floating or stranded: a green-brown mat with strap fronds splayed round it",
+   "layer": "ground"
+  },
+  "seaweed_clump_b": {
+   "slot": "ground_decal",
+   "size": [
+    0.7,
+    0.47
+   ],
+   "walkable": false,
+   "variant_of": "seaweed_clump_a",
+   "origin": "the middle of a rock or pool lip, at its top: the mat lies on the top (-Z), the fronds hang down the face on +Z into the water",
+   "note": "wrack draped over a lip, hanging 0.2-0.45 into a pool or the still water",
+   "layer": "ground"
+  },
+  "tide_weed_bed_a": {
+   "slot": "ground_decal",
+   "size": [
+    3.0,
+    0.05
+   ],
+   "footprint": [
+    3.0,
+    3.0
+   ],
+   "walkable": false,
+   "surface": "weed",
+   "bed": -0.6,
+   "water_surface": -0.3,
+   "place": [
+    "island",
+    "quay",
+    "cove",
+    "shallows"
+   ],
+   "origin": "centre, at ground (like the bank and dock pieces); it lies 6-40 mm over the sea bed at -0.60, under the water: lay it in a water region's shallows and turn it freely",
+   "note": "dark weed and kelp patches on the pale sandy bed: half a dozen ragged brown patches with dark hearts and fronds trailing out, the dark shapes that show through clear shallows by the quay and in the cove",
+   "layer": "ground"
+  },
+  "tide_weed_bed_b": {
+   "slot": "ground_decal",
+   "size": [
+    3.0,
+    0.05
+   ],
+   "footprint": [
+    3.0,
+    3.0
+   ],
+   "walkable": false,
+   "surface": "weed",
+   "bed": -0.6,
+   "water_surface": -0.3,
+   "place": [
+    "island",
+    "quay",
+    "cove",
+    "shallows"
+   ],
+   "origin": "centre, at ground (like the bank and dock pieces); it lies 6-40 mm over the sea bed at -0.60, under the water: lay it in a water region's shallows and turn it freely",
+   "note": "the weed bed sparse: two small patches and a scrap, for the sand between the dense ones",
+   "variant_of": "tide_weed_bed_a",
+   "layer": "ground"
+  },
+  "tide_weed_bed_c": {
+   "slot": "ground_decal",
+   "size": [
+    3.0,
+    0.05
+   ],
+   "footprint": [
+    3.0,
+    1.0
+   ],
+   "walkable": false,
+   "surface": "weed",
+   "bed": -0.6,
+   "water_surface": -0.3,
+   "place": [
+    "island",
+    "quay",
+    "cove",
+    "shallows"
+   ],
+   "origin": "centre, at ground (like the bank and dock pieces); it lies 6-40 mm over the sea bed at -0.60, under the water: lay it in a water region's shallows and turn it freely",
+   "note": "a long streak of weed along X, combed out by the current: lay it lengthways along the quay foot or the cove's channel",
+   "variant_of": "tide_weed_bed_a",
+   "layer": "ground"
+  },
+  "tide_pool_a": {
+   "slot": "ground_feature",
+   "size": [
+    2.5,
+    0.5
+   ],
+   "footprint": [
+    2.5,
+    2.0
+   ],
+   "walkable": false,
+   "origin": "centre at ground; turn freely",
+   "water": 0.1,
+   "place": "the shore above the waterline: on sand or wet rock (ground_sand_tile_a, beside edge_shore_*)",
+   "note": "a ring of wet rocks round a still pool (its own water, on the steel ramp, 0.10 up), weed, a crab pot sunk in it with its rope trailing in from a stake on the sand",
+   "decor": [
+    {
+     "name": "quest",
+     "at": [
+      -0.08,
+      0.1,
+      -0.02
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ],
+     "note": "the crab pot: where a quest marker or a pick-up goes"
+    }
+   ],
+   "layer": "ground"
+  },
+  "pool_drystone_a": {
+   "slot": "ground_feature",
+   "size": [
+    3.5,
+    0.5
+   ],
+   "footprint": [
+    3.5,
+    2.5
+   ],
+   "walkable": false,
+   "origin": "centre at ground; the step end on -X (glTF); turn freely",
+   "water": 0.08,
+   "place": "the heath, by a path: on turf (the lawn or a heath cell)",
+   "note": "the heath pool: a sheep-wash or spring tank, a rectangle of dry-stone fieldstone walls standing a course or two over a turf bank, dark still water inside (its own, peat-dark on the ink ramp with sky glints, 0.08 up), a threshold slab and two stone steps down at the -X end, heather and tufts against the rim",
+   "decor": [
+    {
+     "name": "step",
+     "at": [
+      -1.38,
+      0.34,
+      -0.0
+     ],
+     "facing": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "water",
+     "at": [
+      0.2,
+      0.08,
+      -0.0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "edge_bank_stone_corner_a": {
+   "slot": "ground_edge_corner",
+   "edge": "bank_stone",
+   "size": [
+    0.7,
+    0.63
+   ],
+   "walkable": true,
+   "origin": "corner of the two edge lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "turns": [
+    "out",
+    "in"
+   ],
+   "legs": {
+    "out": [
+     [
+      -1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "in": [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      -1
+     ]
+    ]
+   },
+   "note": "closes an outside or an inside turn (same shape)",
+   "layer": "ground"
+  },
+  "path_stepstones_a": {
+   "slot": "ground_crossing",
+   "size": [
+    2.5,
+    0.55
+   ],
+   "top": -0.05,
+   "walkable": true,
+   "origin": "centre of the water cell, at ground; stones along X",
+   "note": "stepping stones across a 2.5 channel",
+   "layer": "ground"
+  },
+  "path_stepstones_b": {
+   "slot": "ground_crossing",
+   "size": [
+    2.5,
+    0.55
+   ],
+   "top": -0.05,
+   "walkable": true,
+   "origin": "centre of the water cell, at ground; stones along X",
+   "note": "stepping stones across a 2.5 channel",
+   "variant_of": "path_stepstones_a",
+   "layer": "ground"
+  },
+  "bridge_timber_a": {
+   "slot": "ground_bridge",
+   "size": [
+    5.0,
+    1.1
+   ],
+   "width": 1.7,
+   "deck": 0.25,
+   "spans": 2.5,
+   "walkable": true,
+   "origin": "centre of the bridge at ground; crosses along X a channel 2.5 wide (banks at x = +-1.25), ramps reach x = +-2.5",
+   "decor": [
+    {
+     "name": "bridge_end",
+     "at": [
+      -2.6,
+      0,
+      0
+     ],
+     "facing": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "bridge_end",
+     "at": [
+      2.6,
+      0,
+      0
+     ],
+     "facing": [
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "bridge_stone_a": {
+   "slot": "ground_bridge",
+   "size": [
+    5.0,
+    0.86
+   ],
+   "width": 1.96,
+   "deck": 0.45,
+   "spans": 2.5,
+   "walkable": true,
+   "arch": {
+    "width": 2.0,
+    "crown": 0.2
+   },
+   "origin": "centre of the bridge at ground; crosses along X a channel 2.5 wide; deck rises to 0.45",
+   "decor": [
+    {
+     "name": "bridge_end",
+     "at": [
+      -2.6,
+      0,
+      0
+     ],
+     "facing": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "bridge_end",
+     "at": [
+      2.6,
+      0,
+      0
+     ],
+     "facing": [
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "dock_span_a": {
+   "slot": "dock_span",
+   "size": [
+    2.5,
+    0.2
+   ],
+   "width": 1.8,
+   "deck": 0.2,
+   "open": [
+    "left",
+    "right"
+   ],
+   "walkable": true,
+   "origin": "centre of the span at ground; runs out over the water along +X, first span starting on the bank line",
+   "note": "piles at the span start",
+   "in_water": true,
+   "layer": "ground"
+  },
+  "dock_span_b": {
+   "slot": "dock_span",
+   "size": [
+    2.5,
+    0.2
+   ],
+   "width": 1.8,
+   "deck": 0.2,
+   "open": [
+    "left",
+    "right"
+   ],
+   "walkable": true,
+   "origin": "centre of the span at ground; runs out over the water along +X, first span starting on the bank line",
+   "note": "a plank lost",
+   "variant_of": "dock_span_a",
+   "in_water": true,
+   "layer": "ground"
+  },
+  "dock_end_a": {
+   "slot": "dock_end",
+   "size": [
+    1.25,
+    0.85
+   ],
+   "width": 1.8,
+   "deck": 0.2,
+   "open": [
+    "left"
+   ],
+   "walkable": true,
+   "origin": "centre of the end at ground; joins a span on -X",
+   "note": "bollards and a ladder on the end",
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      0.53,
+      0.85,
+      0.8
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "post_top",
+     "at": [
+      0.53,
+      0.85,
+      -0.8
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "in_water": true,
+   "layer": "ground"
+  },
+  "dock_abutment_a": {
+   "slot": "ground_edge",
+   "edge": "quay_h18",
+   "size": [
+    5.0,
+    2.31
+   ],
+   "width": 3.3,
+   "deck": 1.2,
+   "rise": 1.5,
+   "open": [
+    "front"
+   ],
+   "walkable": true,
+   "replaces": "edge_quay_h18_a",
+   "place": [
+    "harbour",
+    "quay"
+   ],
+   "origin": "middle of the quay's face line, at ground (the water surface 0.30 under it, as pier_pile's); the paving 1.50 up on -Z (glTF), the water on +Z",
+   "decor": [
+    {
+     "name": "jetty_start",
+     "at": [
+      0,
+      1.2,
+      0
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "note": "The land end of the timber jetty, let into the tall granite quay in place of two of its 2.5 spans (edge_quay_h18_a). A notch 3.3 wide in the paving steps down 0.15 onto a granite step and 0.15 more onto a short deck at the pier's height (1.20, 0.30 under the paving) on a timber cross-beam, strapped with iron to a granite sill that stands 0.30 out of the face. Start the pier at the jetty_start point: pier_pile_l's -X end (its land end) on the face line, turned to run out over the water (+Z in glTF), so its bearer lies on the sill. Coursed granite cheeks either side, edge_quay_a's coping, weed at the waterline.",
+   "layer": "ground"
+  },
+  "dock_junction_a": {
+   "slot": "dock_junction",
+   "size": [
+    2.5,
+    0.85
+   ],
+   "width": 2.5,
+   "deck": 0.2,
+   "open": [
+    "left",
+    "right",
+    "front",
+    "back"
+   ],
+   "walkable": true,
+   "origin": "centre of the platform at ground; a span joins on any side, its 1.8 deck centred on that side",
+   "note": "where a dock run turns or branches (L or T); bollards at the four corners",
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      -1.13,
+      0.85,
+      1.13
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "post_top",
+     "at": [
+      -1.13,
+      0.85,
+      -1.13
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "post_top",
+     "at": [
+      1.13,
+      0.85,
+      1.13
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "post_top",
+     "at": [
+      1.13,
+      0.85,
+      -1.13
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "in_water": true,
+   "layer": "ground"
+  },
+  "dock_stilt_deck_a": {
+   "slot": "dock_deck",
+   "size": [
+    2.5,
+    0.0
+   ],
+   "footprint": [
+    2.5,
+    2.5
+   ],
+   "deck": 0.0,
+   "walkable": true,
+   "water_surface": -0.3,
+   "open": [
+    "left",
+    "right",
+    "front",
+    "back"
+   ],
+   "origin": "centre of the deck at ground: its plank top is the town ground (0), so house pieces stand on it unchanged; tiles every 2.5 over the water",
+   "note": "a plank deck on piles over the water that a house can stand on; edges plain, flush with the tile, for dock_rail_rope_a or a house wall; joists to -0.27, corner piles to the bed, X braces on the faces",
+   "in_water": true,
+   "layer": "ground"
+  },
+  "dock_stilt_deck_edge_a": {
+   "slot": "dock_deck",
+   "size": [
+    2.5,
+    0.7
+   ],
+   "footprint": [
+    2.5,
+    2.5
+   ],
+   "deck": 0.0,
+   "walkable": true,
+   "water_surface": -0.3,
+   "variant_of": "dock_stilt_deck_a",
+   "open": [
+    "left",
+    "right",
+    "back"
+   ],
+   "origin": "as dock_stilt_deck_a; its water side, with the ladder, is +Z",
+   "note": "the outer edge of a stilt deck: a ladder down its +Z face to a boat, the two piles on that side standing up as bollards",
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      -1.12,
+      0.7,
+      1.12
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "post_top",
+     "at": [
+      1.12,
+      0.7,
+      1.12
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "mooring",
+     "at": [
+      0.0,
+      -0.3,
+      1.45
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "in_water": true,
+   "layer": "ground"
+  },
+  "bridge_road_mid_a": {
+   "slot": "ground_bridge",
+   "size": [
+    7.5,
+    0.4
+   ],
+   "width": 2.5,
+   "deck": 0.4,
+   "spans": 5.0,
+   "walkable": true,
+   "module": true,
+   "origin": "centre of the module at ground; crosses along X a river 5.0 wide (banks at x = +-2.5); the deck humps to 0.40 and lands at x = +-3.75",
+   "note": "an inner 2.5-wide strip of the road bridge: lay one per street row between the two side modules",
+   "layer": "ground"
+  },
+  "bridge_road_side_a": {
+   "slot": "ground_bridge",
+   "size": [
+    7.5,
+    1.02
+   ],
+   "width": 2.5,
+   "deck": 0.4,
+   "spans": 5.0,
+   "walkable": true,
+   "module": true,
+   "origin": "as bridge_road_mid_a; its parapet, arch faces and cutwater are on the outer side (-Z): turn 180 for the far side of the street",
+   "decor": [
+    {
+     "name": "bridge_end",
+     "at": [
+      -3.9,
+      0,
+      -1.0
+     ],
+     "facing": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "bridge_end",
+     "at": [
+      3.9,
+      0,
+      -1.0
+     ],
+     "facing": [
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "edge_millrace_a": {
+   "slot": "water_channel",
+   "size": [
+    5.0,
+    1.22
+   ],
+   "width": 1.2,
+   "water_surface": -0.3,
+   "bank_top": 0.1,
+   "walkable": false,
+   "origin": "centre of the race at ground; runs along X, the sluice at -X; give it a water region x +-2.5, z +-0.6",
+   "decor": [
+    {
+     "name": "water_edge",
+     "at": [
+      0.8,
+      -0.3,
+      0.0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ],
+     "flow": [
+      1,
+      0,
+      0
+     ],
+     "note": "a wheel goes here: axle 1.0 above, along Z"
+    },
+    {
+     "name": "beside_race",
+     "at": [
+      0.8,
+      0.1,
+      -1.0
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "edge_weir_a": {
+   "slot": "water_weir",
+   "size": [
+    5.9,
+    0.12
+   ],
+   "spans": 5.0,
+   "water_surface": -0.3,
+   "walkable": false,
+   "origin": "on the river's centre line, crossing it along X (banks at x = +-2.5); the flow runs to +Z",
+   "note": "a dressed crest with foam over it and broken foam below",
+   "layer": "ground"
+  },
+  "edge_quay_a": {
+   "slot": "ground_edge",
+   "edge": "quay",
+   "size": [
+    2.5,
+    0.66
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "middle of the tile edge, at ground; the water is on +Z, outside on -Z",
+   "surface": "water",
+   "outside": "paving",
+   "walkable": true,
+   "note": "dressed quay wall",
+   "layer": "ground"
+  },
+  "edge_quay_b": {
+   "slot": "ground_edge",
+   "edge": "quay",
+   "size": [
+    2.5,
+    0.66
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "middle of the tile edge, at ground; the water is on +Z, outside on -Z",
+   "surface": "water",
+   "outside": "paving",
+   "walkable": true,
+   "note": "a bollard, an iron ring, a ladder",
+   "variant_of": "edge_quay_a",
+   "layer": "ground"
+  },
+  "edge_quay_short_a": {
+   "slot": "ground_edge",
+   "edge": "quay",
+   "size": [
+    1.25,
+    0.66
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "middle of the tile edge, at ground; the bordered surface is on +Z, outside on -Z",
+   "surface": "water",
+   "walkable": true,
+   "layer": "ground"
+  },
+  "edge_quay_corner_a": {
+   "slot": "ground_edge_corner",
+   "edge": "quay",
+   "size": [
+    0.5,
+    0.66
+   ],
+   "walkable": true,
+   "origin": "corner of the two edge lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "turns": [
+    "out",
+    "in"
+   ],
+   "legs": {
+    "out": [
+     [
+      -1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "in": [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      -1
+     ]
+    ]
+   },
+   "note": "closes an outside or an inside turn (same shape)",
+   "layer": "ground"
+  },
+  "step_quay_a": {
+   "slot": "ground_step",
+   "size": [
+    2.5,
+    0.66
+   ],
+   "risers": 4,
+   "walkable": true,
+   "replaces": "edge_quay_a",
+   "origin": "the quay edge's origin; four steps down to the water out on +Z, 1.0 out",
+   "layer": "ground"
+  },
+  "bridge_covered_a": {
+   "slot": "ground_bridge",
+   "size": [
+    7.5,
+    3.35
+   ],
+   "width": 2.4,
+   "deck": 0.3,
+   "spans": 5.0,
+   "walkable": true,
+   "covered": true,
+   "origin": "centre of the bridge at ground; crosses along X a river 5.0 wide (banks at x = +-2.5); ramps land at x = +-3.75",
+   "decor": [
+    {
+     "name": "bridge_end",
+     "at": [
+      -3.9,
+      0,
+      0
+     ],
+     "facing": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "bridge_end",
+     "at": [
+      3.9,
+      0,
+      0
+     ],
+     "facing": [
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "bridge_arch_span_a": {
+   "slot": "ground_bridge",
+   "size": [
+    5.0,
+    0.98
+   ],
+   "width": 2.1,
+   "footprint": [
+    5.0,
+    2.4
+   ],
+   "deck": 0.45,
+   "walkable": true,
+   "module": 5.0,
+   "arch": {
+    "width": 3.0,
+    "crown": 0.14,
+    "springing": -0.3
+   },
+   "pier": 2.0,
+   "repeat": 5.0,
+   "fits": "bridge_arch_end_a",
+   "origin": "centre of the span at ground; the bridge runs along X; lay spans end to end every 5.0, each joint a full pier 2.0 wide with cutwaters on both faces",
+   "note": "one segmental arch 3.0 wide between half piers, the deck level at 0.45 (bridge_stone_a's), 2.1 between parapets; for a long road bridge over a river and its mud flats. End a run with bridge_arch_end_a at each end",
+   "slice": "mid",
+   "slice_set": "bridge_arch",
+   "run": 5.0,
+   "layer": "ground"
+  },
+  "bridge_skyway_a": {
+   "slot": "ground_bridge",
+   "size": [
+    5.0,
+    6.59
+   ],
+   "width": 2.34,
+   "footprint": [
+    5.0,
+    2.9
+   ],
+   "deck": 3.5,
+   "spans": 5.0,
+   "jetty": 0.45,
+   "headroom": 3.3,
+   "walkable": true,
+   "covered": true,
+   "fits": "two jettied upper storeys facing across a lane",
+   "origin": "centre of the lane at ground; the gallery crosses along X between ground-storey wall faces at x = +-2.5, its body between the jettied upper faces at +-2.05",
+   "note": "a covered timber gallery between the upper storeys of two houses across a lane 5.0 wide: floor at 3.50 on two beams with knee braces, framed sides with a window each side, a tile gable roof to 6.6; the ends are open, to butt on the upper walls (a door_upper_a or an open bay there). Hides about 4.8 behind it: lanes only (visibility rule 8)",
+   "decor": [
+    {
+     "name": "bridge_end",
+     "at": [
+      -2.05,
+      3.5,
+      0
+     ],
+     "facing": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "bridge_end",
+     "at": [
+      2.05,
+      3.5,
+      0
+     ],
+     "facing": [
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "slice_set": "bridge_skyway",
+   "assembly": [
+    {
+     "piece": "bridge_skyway_l",
+     "at": -1.875
+    },
+    {
+     "piece": "bridge_skyway_mid_a",
+     "at": 0.0
+    },
+    {
+     "piece": "bridge_skyway_r",
+     "at": 1.875
+    }
+   ],
+   "layer": "upper",
+   "occludes": true
+  },
+  "bridge_skyway_s25_a": {
+   "slot": "ground_bridge",
+   "size": [
+    2.5,
+    6.59
+   ],
+   "width": 2.34,
+   "footprint": [
+    2.5,
+    2.9
+   ],
+   "deck": 3.5,
+   "spans": 2.5,
+   "jetty": 0.45,
+   "headroom": 3.3,
+   "walkable": true,
+   "covered": true,
+   "variant_of": "bridge_skyway_a",
+   "fits": "two jettied upper storeys facing across a lane",
+   "origin": "centre of the lane at ground; the gallery crosses along X between ground-storey wall faces at x = +-1.25, its body between the jettied upper faces at +-0.80",
+   "note": "bridge_skyway_a over a lane one cell (2.5) wide: one framed bay a side with its window",
+   "decor": [
+    {
+     "name": "bridge_end",
+     "at": [
+      -0.8,
+      3.5,
+      0
+     ],
+     "facing": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "bridge_end",
+     "at": [
+      0.8,
+      3.5,
+      0
+     ],
+     "facing": [
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "slice_set": "bridge_skyway",
+   "assembly": [
+    {
+     "piece": "bridge_skyway_l",
+     "at": -0.625
+    },
+    {
+     "piece": "bridge_skyway_r",
+     "at": 0.625
+    }
+   ],
+   "layer": "upper",
+   "occludes": true
+  },
+  "bridge_skyway_l": {
+   "slot": "ground_bridge",
+   "size": [
+    1.25,
+    6.59
+   ],
+   "width": 2.34,
+   "footprint": [
+    1.25,
+    2.9
+   ],
+   "deck": 3.5,
+   "jetty": 0.45,
+   "headroom": 3.3,
+   "walkable": true,
+   "covered": true,
+   "fits": "two jettied upper storeys facing across a lane",
+   "open": [
+    "right"
+   ],
+   "origin": "bottom centre of its run, on the lane's centre line (the lane runs along Z under it)",
+   "note": "the left end of a skyway: a post on the ground-storey wall at x = -0.625, knee braces and beam ends, the gallery from the jettied face (x = -0.175) with a braced short bay. l + r spans a 2.5 lane; add bridge_skyway_mid_* for 5.0, 7.5 \u2026",
+   "decor": [
+    {
+     "name": "bridge_end",
+     "at": [
+      -0.175,
+      3.5,
+      0
+     ],
+     "facing": [
+      -1,
+      0,
+      0
+     ]
+    }
+   ],
+   "slice": "l",
+   "slice_set": "bridge_skyway",
+   "module": 2.5,
+   "run": 1.25,
+   "layer": "upper",
+   "occludes": true
+  },
+  "bridge_skyway_r": {
+   "slot": "ground_bridge",
+   "size": [
+    1.25,
+    6.59
+   ],
+   "width": 2.34,
+   "footprint": [
+    1.25,
+    2.9
+   ],
+   "deck": 3.5,
+   "jetty": 0.45,
+   "headroom": 3.3,
+   "walkable": true,
+   "covered": true,
+   "fits": "two jettied upper storeys facing across a lane",
+   "open": [
+    "left"
+   ],
+   "origin": "bottom centre of its run, on the lane's centre line (the lane runs along Z under it)",
+   "note": "the right end of a skyway (bridge_skyway_l mirrored)",
+   "decor": [
+    {
+     "name": "bridge_end",
+     "at": [
+      0.175,
+      3.5,
+      0
+     ],
+     "facing": [
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "slice": "r",
+   "slice_set": "bridge_skyway",
+   "module": 2.5,
+   "run": 1.25,
+   "layer": "upper",
+   "occludes": true
+  },
+  "bridge_skyway_mid_a": {
+   "slot": "ground_bridge",
+   "size": [
+    2.5,
+    6.59
+   ],
+   "width": 2.34,
+   "footprint": [
+    2.5,
+    2.9
+   ],
+   "deck": 3.5,
+   "jetty": 0.45,
+   "headroom": 3.3,
+   "walkable": true,
+   "covered": true,
+   "fits": "two jettied upper storeys facing across a lane",
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "bottom centre of its run, on the lane's centre line (the lane runs along Z under it)",
+   "note": "one 2.5 bay of the skyway's gallery: framed sides, a window each side, the gable roof",
+   "decor": [],
+   "slice": "mid",
+   "slice_set": "bridge_skyway",
+   "module": 2.5,
+   "run": 2.5,
+   "layer": "upper",
+   "occludes": true
+  },
+  "bridge_skyway_mid_b": {
+   "slot": "ground_bridge",
+   "size": [
+    2.5,
+    6.59
+   ],
+   "width": 2.34,
+   "footprint": [
+    2.5,
+    2.9
+   ],
+   "deck": 3.5,
+   "jetty": 0.45,
+   "headroom": 3.3,
+   "walkable": true,
+   "covered": true,
+   "fits": "two jettied upper storeys facing across a lane",
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "bottom centre of its run, on the lane's centre line (the lane runs along Z under it)",
+   "note": "a braced bay of the skyway with no window",
+   "decor": [],
+   "slice": "mid",
+   "slice_set": "bridge_skyway",
+   "module": 2.5,
+   "run": 2.5,
+   "variant_of": "bridge_skyway_mid_a",
+   "layer": "upper",
+   "occludes": true
+  },
+  "bridge_lane_footbridge_a": {
+   "slot": "ground_bridge",
+   "size": [
+    7.5,
+    4.4
+   ],
+   "width": 2.0,
+   "footprint": [
+    7.5,
+    2.5
+   ],
+   "deck": 3.66,
+   "spans": 5.0,
+   "walkable": true,
+   "arch": {
+    "width": 4.8,
+    "crown": 3.28,
+    "springing": 2.58
+   },
+   "headroom": 2.8,
+   "surface": "flag",
+   "origin": "centre of the lane under the bridge, at the lane's ground; crosses along X a lane 5.0 wide between two stacks of three edge_retain_h12 runs (faces at x = +-2.5, terraces at 3.6); its ends lie on the terrace tiles out to x = +-3.75",
+   "note": "a stone footbridge over a sunken lane: walk across it at 3.66 and under it along the lane (2.8+ headroom over the middle 4.0); the imposts sit on the second tier's coping, quoined jambs run down the walls under both faces",
+   "decor": [
+    {
+     "name": "bridge_end",
+     "at": [
+      -3.9,
+      3.6,
+      0
+     ],
+     "facing": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "bridge_end",
+     "at": [
+      3.9,
+      3.6,
+      0
+     ],
+     "facing": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "post_top",
+     "at": [
+      -3.58,
+      4.4,
+      1.13
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "post_top",
+     "at": [
+      -3.58,
+      4.4,
+      -1.13
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "post_top",
+     "at": [
+      3.58,
+      4.4,
+      1.13
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "post_top",
+     "at": [
+      3.58,
+      4.4,
+      -1.13
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "bridge_arch_end_a": {
+   "slot": "ground_bridge",
+   "size": [
+    2.5,
+    0.98
+   ],
+   "width": 2.1,
+   "footprint": [
+    2.5,
+    2.4
+   ],
+   "deck": 0.45,
+   "walkable": true,
+   "module": 5.0,
+   "fits": "bridge_arch_span_a",
+   "origin": "centre of the abutment at ground; its bridge end (+X) meets a span's end 3.75 from that span's origin; the road meets its land end at x = -1.25",
+   "note": "the abutment of bridge_arch_span_a: solid masonry carrying the other half of the last pier's cutwater, the deck ramping from 0.45 down to the road; turn it 180 for the far end. 20 long = end + 3 spans + end",
+   "decor": [
+    {
+     "name": "bridge_end",
+     "at": [
+      -1.35,
+      0,
+      0
+     ],
+     "facing": [
+      -1,
+      0,
+      0
+     ]
+    }
+   ],
+   "slice": "lr",
+   "slice_set": "bridge_arch",
+   "run": 2.5,
+   "layer": "ground"
+  },
+  "dock_boat_row_a": {
+   "slot": "dock_boat",
+   "size": [
+    2.4,
+    0.44
+   ],
+   "walkable": false,
+   "water_surface": -0.3,
+   "origin": "centre of the boat at ground (it floats: hull bottom about -0.47); long axis along X",
+   "loop": {
+    "kind": "bob",
+    "amp": 1,
+    "freq": 0.18
+   },
+   "decor": [
+    {
+     "name": "mooring",
+     "at": [
+      -1.2,
+      -0.08,
+      0.0
+     ],
+     "facing": [
+      -1,
+      0,
+      0
+     ]
+    }
+   ],
+   "in_water": true,
+   "layer": "ground"
+  },
+  "dock_punt_a": {
+   "slot": "dock_boat",
+   "size": [
+    3.2,
+    0.38
+   ],
+   "walkable": false,
+   "water_surface": -0.3,
+   "origin": "centre of the boat at ground (it floats: hull bottom about -0.47); long axis along X",
+   "loop": {
+    "kind": "bob",
+    "amp": 1,
+    "freq": 0.18
+   },
+   "decor": [
+    {
+     "name": "mooring",
+     "at": [
+      -1.5,
+      -0.08,
+      0.0
+     ],
+     "facing": [
+      -1,
+      0,
+      0
+     ]
+    }
+   ],
+   "in_water": true,
+   "layer": "ground"
+  },
+  "dock_rail_rope_a": {
+   "slot": "dock_rail",
+   "size": [
+    2.5,
+    1.0
+   ],
+   "depth": 0.2,
+   "open": [
+    "left",
+    "right"
+   ],
+   "rise": 0.25,
+   "origin": "middle of the deck edge line, at the deck top (z = 0: a stilt deck or boardwalk at ground; on dock_span_a lift it by the deck, 0.20); the deck on +Z, the rail 0.10 in from the edge",
+   "note": "a post 0.15 square, 1.0 tall, at the span start (-X) and a thick rope swagged to the next span's post, 0.25 deep; lay spans end to end along X and close the run with dock_rail_rope_end_a",
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      -1.175,
+      1.0,
+      0.1
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "dock_rail_rope_end_a": {
+   "slot": "dock_rail_end",
+   "size": [
+    0.19,
+    1.0
+   ],
+   "depth": 0.2,
+   "origin": "the run's last joint on the deck edge line (the last span's origin + 1.25 along X), at the deck top; the post stands on +X of it like the next span's would",
+   "note": "the post that closes a rope rail run, the rope's tail hanging from its lashing",
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      0.075,
+      1.0,
+      0.1
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "dock_post_a": {
+   "slot": "dock_post",
+   "size": [
+    0.26,
+    1.0
+   ],
+   "origin": "the post's foot on the water surface line (stands from the bed)",
+   "note": "a mooring pile",
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      0,
+      1.0,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "in_water": true,
+   "layer": "ground"
+  },
+  "dock_dolphin_a": {
+   "slot": "dock_post",
+   "size": [
+    1.0,
+    2.0
+   ],
+   "footprint": [
+    1.0,
+    1.0
+   ],
+   "place": [
+    "harbour",
+    "quay",
+    "bay"
+   ],
+   "water_surface": -0.3,
+   "bed": -0.6,
+   "origin": "the cluster's centre at ground (the water surface 0.30 under it); the piles stand from the bed, 0.60 down; the mooring line runs off along +X (glTF) to x 1.45, at the water",
+   "note": "a mooring dolphin: four timber piles driven together, 1.7-2.0 over ground, lashed round with rope at the top and halfway, weed at the waterline; a mooring line's eye over the tallest pile's head, the line sagging off along +X toward a ship",
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      0.17,
+      2.0,
+      -0.17
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "mooring",
+     "at": [
+      0.17,
+      1.82,
+      -0.17
+     ],
+     "facing": [
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "in_water": true,
+   "layer": "ground"
+  },
+  "dock_dolphin_b": {
+   "slot": "dock_post",
+   "size": [
+    0.5,
+    1.56
+   ],
+   "variant_of": "dock_dolphin_a",
+   "place": [
+    "harbour",
+    "quay",
+    "bay"
+   ],
+   "water_surface": -0.3,
+   "bed": -0.6,
+   "origin": "the pile's foot on the bed, under its origin at ground (the water surface 0.30 under it); it leans along +X (glTF), its head 0.30 over",
+   "note": "a single old pile, leaning, weed at the water, a rope wrap under its weathered head and an iron ring stapled to its face (+Z, glTF) for a boat's painter",
+   "decor": [
+    {
+     "name": "mooring",
+     "at": [
+      0.188,
+      0.66,
+      0.16
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "in_water": true,
+   "layer": "ground"
+  },
+  "path_track_a": {
+   "slot": "ground_tile",
+   "size": [
+    2.5,
+    2.5
+   ],
+   "thickness": 0.06,
+   "top": 0.0,
+   "surface": "path",
+   "walkable": true,
+   "open": [
+    "left",
+    "right",
+    "front",
+    "back"
+   ],
+   "origin": "centre of the top face (y = 0)",
+   "note": "farm track: wheel ruts along X, grass crown; rows of tiles along X",
+   "layer": "ground"
+  },
+  "path_track_b": {
+   "slot": "ground_tile",
+   "size": [
+    2.5,
+    2.5
+   ],
+   "thickness": 0.06,
+   "top": 0.0,
+   "surface": "path",
+   "walkable": true,
+   "open": [
+    "left",
+    "right",
+    "front",
+    "back"
+   ],
+   "origin": "centre of the top face (y = 0)",
+   "note": "farm track: wheel ruts along X, grass crown; rows of tiles along X",
+   "variant_of": "path_track_a",
+   "layer": "ground"
+  },
+  "ground_wear_dirt_a": {
+   "slot": "ground_decal",
+   "size": [
+    1.5,
+    0.006
+   ],
+   "walkable": true,
+   "origin": "centre, at ground; lies 3-10 mm over any tile; turn it freely",
+   "note": "worn earth: in front of a door, at a gateway",
+   "layer": "ground"
+  },
+  "ground_wear_dirt_b": {
+   "slot": "ground_decal",
+   "size": [
+    1.2,
+    0.006
+   ],
+   "walkable": true,
+   "origin": "centre, at ground; lies 3-10 mm over any tile; turn it freely",
+   "note": "worn earth, smaller",
+   "layer": "ground"
+  },
+  "ground_wear_smooth_a": {
+   "slot": "ground_decal",
+   "size": [
+    2.5,
+    0.006
+   ],
+   "walkable": true,
+   "origin": "centre, at ground; lies 3-10 mm over any tile; turn it freely",
+   "note": "setts worn smooth: one 2.5 length of a wheel rut or door path along X, ends join; lay as tracks of 4+, on cell centres with no turn so the setts line up",
+   "layer": "ground"
+  },
+  "ground_joint_grass_a": {
+   "slot": "ground_decal",
+   "size": [
+    2.5,
+    0.055
+   ],
+   "walkable": true,
+   "origin": "centre, at ground; lies 3-10 mm over any tile; turn it freely",
+   "note": "grass in the joints along a wall foot: a row along X",
+   "layer": "ground"
+  },
+  "ground_joint_grass_b": {
+   "slot": "ground_decal",
+   "size": [
+    2.5,
+    0.05
+   ],
+   "walkable": true,
+   "origin": "centre, at ground; lies 3-10 mm over any tile; turn it freely",
+   "note": "grass in the joints, sparser",
+   "layer": "ground"
+  },
+  "ground_mud_a": {
+   "slot": "ground_decal",
+   "size": [
+    1.6,
+    0.009
+   ],
+   "walkable": true,
+   "origin": "centre, at ground; lies 3-10 mm over any tile; turn it freely",
+   "note": "mud with standing water",
+   "layer": "ground"
+  },
+  "ground_straw_a": {
+   "slot": "ground_decal",
+   "size": [
+    1.4,
+    0.01
+   ],
+   "walkable": true,
+   "origin": "centre, at ground; lies 3-10 mm over any tile; turn it freely",
+   "note": "scattered straw: stables, carts, market",
+   "layer": "ground"
+  },
+  "ground_pen_trampled_a": {
+   "slot": "ground_decal",
+   "size": [
+    2.5,
+    0.013
+   ],
+   "walkable": true,
+   "surface": "path",
+   "place": [
+    "island",
+    "pasture",
+    "heath",
+    "farm"
+   ],
+   "origin": "centre of its cell, at ground; lies 3-13 mm over the lawn or a grass tile",
+   "note": "a cattle pen's floor: trampled earth the full cell, mud wallows with hoof pocks and a little standing water, dung pats, wisps of hay, a few scraps of turf; cells join seamlessly, turn them freely",
+   "layer": "ground"
+  },
+  "ground_pen_trampled_b": {
+   "slot": "ground_decal",
+   "size": [
+    2.5,
+    0.013
+   ],
+   "walkable": true,
+   "surface": "path",
+   "place": [
+    "island",
+    "pasture",
+    "heath",
+    "farm"
+   ],
+   "origin": "centre of its cell, at ground; lies 3-13 mm over the lawn or a grass tile",
+   "note": "the pen floor with more mud and dung",
+   "variant_of": "ground_pen_trampled_a",
+   "layer": "ground"
+  },
+  "ground_pen_trampled_edge_a": {
+   "slot": "ground_decal",
+   "size": [
+    2.5,
+    0.013
+   ],
+   "walkable": true,
+   "surface": "path",
+   "place": [
+    "island",
+    "pasture",
+    "heath",
+    "farm"
+   ],
+   "origin": "centre of its cell, at ground; lies 3-13 mm over the lawn or a grass tile",
+   "note": "the pen floor along the fence: earth whole on -Y (glTF +Z), its front wandering about 0.45 in from the +Y edge and worn ragged into the turf, scuffed earth thinning out to about 1.05, tufts under the rails; lay the fence on the +Y cell edge, a row of these inside it and ground_pen_trampled_a/b in the middle. The front comes back to the same depth at both ends, so edges join along X",
+   "variant_of": "ground_pen_trampled_a",
+   "layer": "ground"
+  },
+  "path_puddle_b": {
+   "slot": "ground_decal",
+   "size": [
+    1.6,
+    0.007
+   ],
+   "surface": "water",
+   "walkable": true,
+   "origin": "centre, at ground; lies over a path, track or yard",
+   "variant_of": "path_puddle_a",
+   "layer": "ground"
+  },
+  "path_puddle_c": {
+   "slot": "ground_decal",
+   "size": [
+    1.0,
+    0.007
+   ],
+   "surface": "water",
+   "walkable": true,
+   "origin": "centre, at ground; lies over a path, track or yard",
+   "variant_of": "path_puddle_a",
+   "layer": "ground"
+  },
+  "path_foot_a": {
+   "slot": "ground_decal",
+   "size": [
+    2.5,
+    0.014
+   ],
+   "width": 1.2,
+   "walkable": true,
+   "surface": "path",
+   "open": [
+    "left",
+    "right"
+   ],
+   "place": [
+    "heath",
+    "island",
+    "moor",
+    "pasture"
+   ],
+   "origin": "centre of its cell, at ground; lies 3-14 mm over the lawn or a grass tile and runs along X; the sand meets the cell edge centred, 0.96 wide, so any path_foot piece joins any other (turn them freely in 90s)",
+   "note": "a narrow sandy footpath worn through turf, one person wide: pale dry sand with small stones, turf lapping its soft edges, a broken grass line down the middle; runs straight across the cell",
+   "layer": "ground"
+  },
+  "path_foot_b": {
+   "slot": "ground_decal",
+   "size": [
+    2.5,
+    0.014
+   ],
+   "width": 1.2,
+   "walkable": true,
+   "surface": "path",
+   "open": [
+    "left",
+    "right"
+   ],
+   "place": [
+    "heath",
+    "island",
+    "moor",
+    "pasture"
+   ],
+   "origin": "centre of its cell, at ground; lies 3-14 mm over the lawn or a grass tile and runs along X; the sand meets the cell edge centred, 0.96 wide, so any path_foot piece joins any other (turn them freely in 90s)",
+   "note": "the footpath wobbling within its cell: leaves and enters on the centre line, wanders 0.3 either side between",
+   "variant_of": "path_foot_a",
+   "layer": "ground"
+  },
+  "path_foot_short_a": {
+   "slot": "ground_decal",
+   "size": [
+    1.25,
+    0.014
+   ],
+   "width": 1.2,
+   "walkable": true,
+   "surface": "path",
+   "open": [
+    "left",
+    "right"
+   ],
+   "place": [
+    "heath",
+    "island",
+    "moor",
+    "pasture"
+   ],
+   "origin": "centre of its cell, at ground; lies 3-14 mm over the lawn or a grass tile and runs along X; the sand meets the cell edge centred, 0.96 wide, so any path_foot piece joins any other (turn them freely in 90s)",
+   "note": "a 1.25 length of the footpath, to shift a path half a cell",
+   "variant_of": "path_foot_a",
+   "layer": "ground"
+  },
+  "path_foot_end_a": {
+   "slot": "ground_decal",
+   "size": [
+    2.5,
+    0.014
+   ],
+   "width": 1.2,
+   "walkable": true,
+   "surface": "path",
+   "open": [
+    "left"
+   ],
+   "place": [
+    "heath",
+    "island",
+    "moor",
+    "pasture"
+   ],
+   "origin": "centre of its cell, at ground; lies 3-14 mm over the lawn or a grass tile and runs along X; the sand meets the cell edge centred, 0.96 wide, so any path_foot piece joins any other (turn them freely in 90s)",
+   "note": "where the footpath gives out in the heath: whole from the -X edge to the middle, then patches of sand thinning into turf to about 0.9; no cut edge",
+   "variant_of": "path_foot_a",
+   "layer": "ground"
+  },
+  "path_foot_mouth_a": {
+   "slot": "ground_decal",
+   "size": [
+    2.5,
+    0.014
+   ],
+   "width": 1.2,
+   "walkable": true,
+   "surface": "path",
+   "open": [
+    "left",
+    "right"
+   ],
+   "place": [
+    "heath",
+    "island",
+    "moor",
+    "pasture"
+   ],
+   "origin": "centre of its cell, at ground; lies 3-14 mm over the lawn or a grass tile and runs along X; the sand meets the cell edge centred, 0.96 wide, so any path_foot piece joins any other (turn them freely in 90s)",
+   "note": "path to paving: the footpath comes in at the -X edge and flares into a worn sand-and-earth apron the full 2.5 width of the +X edge, where paving (the quay, the chapel gate) or edge_cobble_fray_a takes over; a few setts kicked loose onto the sand",
+   "variant_of": "path_foot_a",
+   "layer": "ground"
+  },
+  "path_foot_bend_a": {
+   "slot": "ground_decal",
+   "size": [
+    2.5,
+    0.014
+   ],
+   "width": 1.2,
+   "walkable": true,
+   "surface": "path",
+   "open": [
+    "left",
+    "front"
+   ],
+   "place": [
+    "heath",
+    "island",
+    "moor",
+    "pasture"
+   ],
+   "origin": "centre of its cell, at ground; lies 3-14 mm over the lawn or a grass tile like path_foot_a; the sand meets the -X and -Y edge centres 0.96 wide, so it joins any straight path_foot piece; turn it in 90s for the other three turns",
+   "note": "the footpath turning 90\u00b0: a quarter circle (radius 1.25 on its centre line) from the -X edge centre round to the -Y edge centre",
+   "layer": "ground"
+  },
+  "path_foot_diag_a": {
+   "slot": "ground_decal",
+   "size": [
+    2.5,
+    0.014
+   ],
+   "width": 1.2,
+   "walkable": true,
+   "surface": "path",
+   "open": [
+    "left-front corner",
+    "right-back corner"
+   ],
+   "place": [
+    "heath",
+    "island",
+    "moor",
+    "pasture"
+   ],
+   "origin": "centre of its cell, at ground; lies 3-14 mm over the lawn or a grass tile like path_foot_a; the path runs corner to corner from (-1.25, -1.25) to (1.25, 1.25) (Blender x, y); its mouth at each corner is 0.96 wide square to the path, so it overhangs the two side cells by up to 0.34 there",
+   "note": "the footpath running at 45\u00b0 across the grid: corner to corner, lay along a diagonal of cells; ends with path_foot_half_a or _b to rejoin a straight path",
+   "variant_of": "path_foot_bend_a",
+   "layer": "ground"
+  },
+  "path_foot_half_a": {
+   "slot": "ground_decal",
+   "size": [
+    2.5,
+    0.014
+   ],
+   "width": 1.2,
+   "walkable": true,
+   "surface": "path",
+   "open": [
+    "left",
+    "right-back corner"
+   ],
+   "place": [
+    "heath",
+    "island",
+    "moor",
+    "pasture"
+   ],
+   "origin": "centre of its cell, at ground; lies 3-14 mm over the lawn or a grass tile like path_foot_a; from the -X edge centre (0.96 wide, like path_foot_a) to the +X+Y corner (0.96 wide at 45\u00b0, like path_foot_diag_a)",
+   "note": "half a bend: the footpath leaving a straight run and turning 45\u00b0 into a diagonal; the two halves are mirror images, since a decal turns but never flips",
+   "variant_of": "path_foot_bend_a",
+   "layer": "ground"
+  },
+  "path_foot_half_b": {
+   "slot": "ground_decal",
+   "size": [
+    2.5,
+    0.014
+   ],
+   "width": 1.2,
+   "walkable": true,
+   "surface": "path",
+   "open": [
+    "left",
+    "right-front corner"
+   ],
+   "place": [
+    "heath",
+    "island",
+    "moor",
+    "pasture"
+   ],
+   "origin": "centre of its cell, at ground; lies 3-14 mm over the lawn or a grass tile like path_foot_a; from the -X edge centre to the +X-Y corner: path_foot_half_a mirrored",
+   "note": "half a bend the other way: the straight footpath turning 45\u00b0 to the right into a diagonal",
+   "variant_of": "path_foot_bend_a",
+   "layer": "ground"
+  },
+  "path_foot_fork_a": {
+   "slot": "ground_decal",
+   "size": [
+    2.5,
+    0.014
+   ],
+   "width": 1.2,
+   "walkable": true,
+   "surface": "path",
+   "open": [
+    "left",
+    "front",
+    "back"
+   ],
+   "place": [
+    "heath",
+    "island",
+    "moor",
+    "pasture"
+   ],
+   "origin": "centre of its cell, at ground; lies 3-14 mm over the lawn or a grass tile like path_foot_a; the stem meets the -X edge centre, the arms the -Y and +Y edge centres, each 0.96 wide; the +X edge is turf",
+   "note": "the footpath forking: a Y, the stem from -X, the sand worn wide where the arms part with a turf tongue in the crotch, the arms curving out to -Y and +Y",
+   "layer": "ground"
+  },
+  "path_foot_fork_b": {
+   "slot": "ground_decal",
+   "size": [
+    2.5,
+    0.014
+   ],
+   "width": 1.2,
+   "walkable": true,
+   "surface": "path",
+   "open": [
+    "left",
+    "right",
+    "back"
+   ],
+   "place": [
+    "heath",
+    "island",
+    "moor",
+    "pasture"
+   ],
+   "origin": "centre of its cell, at ground; lies 3-14 mm over the lawn or a grass tile like path_foot_a; the main path runs along X edge centre to edge centre; the side path meets the +Y edge centre 0.96 wide",
+   "note": "a T: the footpath straight through with a fainter side path leaving it for +Y, cutting the junction corner, narrower and patchier, no grass line",
+   "variant_of": "path_foot_fork_a",
+   "layer": "ground"
+  },
+  "path_steps_turf_a": {
+   "slot": "ground_tile",
+   "size": [
+    2.5,
+    0.6
+   ],
+   "rise": 0.6,
+   "width": 1.2,
+   "walkable": true,
+   "surface": "path",
+   "open": [
+    "left",
+    "right"
+   ],
+   "place": [
+    "heath",
+    "island",
+    "moor"
+   ],
+   "origin": "centre of its cell, at the lower ground; the turf climbs one rise (0.60) toward +X, to meet a ground_rise_top_a there",
+   "note": "the island footpath climbing a slope in two steps: rough granite risers about 1.2 across set into the turf, sand treads, turf and heather crowding the stones' ends. The sand meets the -X edge centre at ground and the +X edge centre at 0.60, 0.96 wide, so path_foot pieces join it below and on the rise; the turf eases into ground_slope_a's surface at the side edges, so lay ground_slope_a along the same rise either side (its edge line on this cell's +X edge). Risers show when the path climbs away from the camera; the turf banks carry it from the other views",
+   "risers": 2,
+   "riser": 0.3,
+   "steps": [
+    {
+     "at": [
+      -0.4,
+      0.3,
+      0
+     ],
+     "rise": 0.3
+    },
+    {
+     "at": [
+      0.5,
+      0.6,
+      0
+     ],
+     "rise": 0.3
+    }
+   ],
+   "layer": "ground"
+  },
+  "path_steps_turf_b": {
+   "slot": "ground_tile",
+   "size": [
+    2.5,
+    0.6
+   ],
+   "rise": 0.6,
+   "width": 1.2,
+   "walkable": true,
+   "surface": "path",
+   "open": [
+    "left",
+    "right"
+   ],
+   "place": [
+    "heath",
+    "island",
+    "moor"
+   ],
+   "origin": "centre of its cell, at the lower ground; the turf climbs one rise (0.60) toward +X, to meet a ground_rise_top_a there",
+   "note": "one step and a longer tread: a riser at x -0.50 to 0.30, then the sand climbs evenly to 0.60 by the +X edge. Joins and neighbours as path_steps_turf_a",
+   "variant_of": "path_steps_turf_a",
+   "risers": 1,
+   "riser": 0.3,
+   "steps": [
+    {
+     "at": [
+      -0.5,
+      0.3,
+      0
+     ],
+     "rise": 0.3
+    }
+   ],
+   "layer": "ground"
+  },
+  "path_steps_turf_turn_a": {
+   "slot": "ground_tile",
+   "size": [
+    2.5,
+    0.6
+   ],
+   "rise": 0.6,
+   "width": 1.2,
+   "walkable": true,
+   "surface": "path",
+   "open": [
+    "front",
+    "right"
+   ],
+   "place": [
+    "heath",
+    "island",
+    "moor"
+   ],
+   "origin": "centre of its cell, at the lower ground; the turf climbs one rise (0.60) toward +X, to meet a ground_rise_top_a there",
+   "note": "the steps turning as they climb: the path comes in at the -Y edge centre at ground (along the foot of the rise) and bends round a quarter circle (radius 1.25 about the +X-Y corner) to leave at the +X edge centre at 0.60, two risers on the bend. For a turn the other way, mirror it across the path line (scale z -1 in glTF), since turning it would turn the rise too; neighbours as path_steps_turf_a",
+   "variant_of": "path_steps_turf_a",
+   "risers": 2,
+   "riser": 0.3,
+   "layer": "ground"
+  },
+  "path_puddle_a": {
+   "slot": "ground_decal",
+   "size": [
+    1.3,
+    0.007
+   ],
+   "surface": "water",
+   "walkable": true,
+   "origin": "centre, at ground; lies 4-7 mm over a path, track or yard",
+   "note": "a puddle for a field gateway or a yard",
+   "layer": "ground"
+  },
+  "edge_retain_h12_a": {
+   "slot": "ground_edge",
+   "edge": "retain",
+   "size": [
+    2.5,
+    1.24
+   ],
+   "rise": 1.2,
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "middle of the tile edge, at ground; the bordered surface is on +Z, outside on -Z; the upper level's tiles sit at y = 1.20 on +Z",
+   "faces": {
+    "outside": "rubble face (-Z)"
+   },
+   "note": "rubble, dressed base and coping",
+   "decor": [
+    {
+     "name": "line_base",
+     "at": [
+      0,
+      0,
+      -0.12
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "terrace_edge",
+     "at": [
+      0,
+      1.2,
+      0.4
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "edge_retain_h12_b": {
+   "slot": "ground_edge",
+   "edge": "retain",
+   "size": [
+    2.5,
+    1.24
+   ],
+   "rise": 1.2,
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "middle of the tile edge, at ground; the bordered surface is on +Z, outside on -Z; the upper level's tiles sit at y = 1.20 on +Z",
+   "faces": {
+    "outside": "rubble face (-Z)"
+   },
+   "note": "a drain spout and a weep hole",
+   "decor": [
+    {
+     "name": "line_base",
+     "at": [
+      0,
+      0,
+      -0.12
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "terrace_edge",
+     "at": [
+      0,
+      1.2,
+      0.4
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "variant_of": "edge_retain_h12_a",
+   "layer": "ground"
+  },
+  "edge_retain_h12_c": {
+   "slot": "ground_edge",
+   "edge": "retain",
+   "size": [
+    2.5,
+    1.24
+   ],
+   "rise": 1.2,
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "middle of the tile edge, at ground; the bordered surface is on +Z, outside on -Z; the upper level's tiles sit at y = 1.20 on +Z",
+   "faces": {
+    "outside": "rubble face (-Z)"
+   },
+   "note": "moss, grass at the foot",
+   "decor": [
+    {
+     "name": "line_base",
+     "at": [
+      0,
+      0,
+      -0.12
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "terrace_edge",
+     "at": [
+      0,
+      1.2,
+      0.4
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "variant_of": "edge_retain_h12_a",
+   "layer": "ground"
+  },
+  "edge_rock_h12_a": {
+   "slot": "ground_edge",
+   "edge": "rock",
+   "size": [
+    2.5,
+    1.24
+   ],
+   "rise": 1.2,
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "middle of the tile edge, at ground; the bordered surface is on +Z, outside on -Z; the upper level's tiles sit at y = 1.20 on +Z",
+   "faces": {
+    "outside": "turf bank with boulders (-Z)"
+   },
+   "walkable": false,
+   "note": "granite boulders in a turf bank, a grass lip: a wild level edge",
+   "replaces": "edge_retain_h12_a",
+   "decor": [
+    {
+     "name": "terrace_edge",
+     "at": [
+      0,
+      1.2,
+      0.4
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "edge_rock_h12_b": {
+   "slot": "ground_edge",
+   "edge": "rock",
+   "size": [
+    2.5,
+    1.24
+   ],
+   "rise": 1.2,
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "middle of the tile edge, at ground; the bordered surface is on +Z, outside on -Z; the upper level's tiles sit at y = 1.20 on +Z",
+   "faces": {
+    "outside": "turf bank with boulders (-Z)"
+   },
+   "walkable": false,
+   "note": "boulders, lichen",
+   "replaces": "edge_retain_h12_a",
+   "decor": [
+    {
+     "name": "terrace_edge",
+     "at": [
+      0,
+      1.2,
+      0.4
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "variant_of": "edge_rock_h12_a",
+   "layer": "ground"
+  },
+  "edge_rock_h12_c": {
+   "slot": "ground_edge",
+   "edge": "rock",
+   "size": [
+    2.5,
+    1.24
+   ],
+   "rise": 1.2,
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "middle of the tile edge, at ground; the bordered surface is on +Z, outside on -Z; the upper level's tiles sit at y = 1.20 on +Z",
+   "faces": {
+    "outside": "turf bank with boulders (-Z)"
+   },
+   "walkable": false,
+   "note": "one big boulder up to the lip",
+   "replaces": "edge_retain_h12_a",
+   "decor": [
+    {
+     "name": "terrace_edge",
+     "at": [
+      0,
+      1.2,
+      0.4
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "variant_of": "edge_rock_h12_a",
+   "layer": "ground"
+  },
+  "edge_rock_h12_short_a": {
+   "slot": "ground_edge",
+   "edge": "rock",
+   "size": [
+    1.25,
+    1.24
+   ],
+   "rise": 1.2,
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "middle of the tile edge, at ground; the bordered surface is on +Z, outside on -Z",
+   "walkable": false,
+   "replaces": "edge_retain_h12_short_a",
+   "layer": "ground"
+  },
+  "edge_rock_h12_corner_out_a": {
+   "slot": "ground_edge_corner",
+   "edge": "rock",
+   "size": [
+    0.95,
+    1.24
+   ],
+   "rise": 1.2,
+   "walkable": false,
+   "note": "a boulder pile on the corner",
+   "origin": "corner of the two edge lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "legs": [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "turn": "out",
+   "layer": "ground"
+  },
+  "edge_rock_h12_corner_in_a": {
+   "slot": "ground_edge_corner",
+   "edge": "rock",
+   "size": [
+    0.75,
+    1.24
+   ],
+   "rise": 1.2,
+   "walkable": false,
+   "note": "turf fills the notch, a boulder in the valley",
+   "origin": "corner of the two edge lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "legs": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "turn": "in",
+   "layer": "ground"
+  },
+  "cliff_sea_h24_a": {
+   "slot": "ground_edge",
+   "edge": "cliff_sea",
+   "size": [
+    2.5,
+    2.44
+   ],
+   "footprint": [
+    2.5,
+    1.2
+   ],
+   "rise": 2.4,
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "middle of the tile edge, at ground; the bordered surface is on +Z, the sea on -Z; the upper level's tiles sit at y = 2.40 on +Z",
+   "faces": {
+    "outside": "jointed granite face (-Z), its foot in the sea"
+   },
+   "surface": "water",
+   "water_surface": -0.3,
+   "bed": -0.6,
+   "walkable": false,
+   "note": "a granite sea cliff two levels high: columns between vertical joints stepping back in tiers, ledges with sea pinks, lichen, a wet dark foot with weed",
+   "decor": [
+    {
+     "name": "terrace_edge",
+     "at": [
+      0,
+      2.4,
+      0.4
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "cliff_sea_h24_b": {
+   "slot": "ground_edge",
+   "edge": "cliff_sea",
+   "size": [
+    2.5,
+    2.44
+   ],
+   "footprint": [
+    2.5,
+    1.2
+   ],
+   "rise": 2.4,
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "middle of the tile edge, at ground; the bordered surface is on +Z, the sea on -Z; the upper level's tiles sit at y = 2.40 on +Z",
+   "faces": {
+    "outside": "jointed granite face (-Z), its foot in the sea"
+   },
+   "surface": "water",
+   "water_surface": -0.3,
+   "bed": -0.6,
+   "walkable": false,
+   "note": "other columns and ledges, for long runs",
+   "decor": [
+    {
+     "name": "terrace_edge",
+     "at": [
+      0,
+      2.4,
+      0.4
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "variant_of": "cliff_sea_h24_a",
+   "layer": "ground",
+   "occludes": true
+  },
+  "cliff_sea_h24_short_a": {
+   "slot": "ground_edge",
+   "edge": "cliff_sea",
+   "size": [
+    1.25,
+    2.44
+   ],
+   "footprint": [
+    1.25,
+    1.2
+   ],
+   "rise": 2.4,
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "middle of the tile edge, at ground; the bordered surface is on +Z, the sea on -Z; the upper level's tiles sit at y = 2.40 on +Z",
+   "faces": {
+    "outside": "jointed granite face (-Z), its foot in the sea"
+   },
+   "surface": "water",
+   "water_surface": -0.3,
+   "bed": -0.6,
+   "walkable": false,
+   "note": "half a run",
+   "decor": [
+    {
+     "name": "terrace_edge",
+     "at": [
+      0,
+      2.4,
+      0.4
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "cliff_sea_h24_corner_out_a": {
+   "slot": "ground_edge_corner",
+   "edge": "cliff_sea",
+   "size": [
+    1.15,
+    2.44
+   ],
+   "rise": 2.4,
+   "walkable": false,
+   "note": "a headland point: the tiers rounded round the corner",
+   "origin": "corner of the two edge lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "legs": [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "turn": "out",
+   "layer": "ground"
+  },
+  "cliff_sea_h24_corner_in_a": {
+   "slot": "ground_edge_corner",
+   "edge": "cliff_sea",
+   "size": [
+    1.28,
+    2.44
+   ],
+   "rise": 2.4,
+   "walkable": false,
+   "note": "a cove's back: rock and turf fill the notch, a wet fallen block at the foot",
+   "origin": "corner of the two edge lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "legs": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "turn": "in",
+   "layer": "ground"
+  },
+  "edge_retain_h12_short_a": {
+   "slot": "ground_edge",
+   "edge": "retain",
+   "size": [
+    1.25,
+    1.24
+   ],
+   "rise": 1.2,
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "middle of the tile edge, at ground; the bordered surface is on +Z, outside on -Z",
+   "layer": "ground"
+  },
+  "edge_retain_h12_corner_out_a": {
+   "slot": "ground_edge_corner",
+   "edge": "retain",
+   "size": [
+    0.74,
+    1.3599999999999999
+   ],
+   "rise": 1.2,
+   "note": "a dressed pier on the corner",
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      -0.19,
+      1.36,
+      0.19
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "origin": "corner of the two edge lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "legs": [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "turn": "out",
+   "layer": "ground"
+  },
+  "edge_retain_h12_corner_in_a": {
+   "slot": "ground_edge_corner",
+   "edge": "retain",
+   "size": [
+    0.45,
+    1.24
+   ],
+   "rise": 1.2,
+   "note": "fills the notch behind both runs",
+   "origin": "corner of the two edge lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "legs": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "turn": "in",
+   "layer": "ground"
+  },
+  "step_flight8_in_a": {
+   "slot": "ground_step",
+   "size": [
+    2.5,
+    1.24
+   ],
+   "risers": 8,
+   "riser": 0.15,
+   "going": 0.3,
+   "width": 1.6,
+   "walkable": true,
+   "surface": "flag",
+   "replaces": "edge_retain_h12_a",
+   "footprint": [
+    2.5,
+    2.5
+   ],
+   "origin": "the retaining edge's origin; climbs into the upper cell behind it (+Z), which gets no tile",
+   "layer": "ground"
+  },
+  "step_flight8_in_tall_a": {
+   "slot": "ground_step",
+   "size": [
+    2.5,
+    2.44
+   ],
+   "rise": 2.4,
+   "risers": 16,
+   "riser": 0.15,
+   "going": 0.3,
+   "width": 1.6,
+   "walkable": true,
+   "surface": "flag",
+   "replaces": "edge_retain_h12_a",
+   "variant_of": "step_flight8_in_a",
+   "footprint": [
+    2.5,
+    5.0
+   ],
+   "origin": "the lower retaining edge's origin; climbs two levels into the two cells behind it (+Z), which get no tiles: the middle terrace cell and the upper one",
+   "note": "for stacked terraces (edges 2.5 apart): replaces the edge_retain_h12 span at the foot and the one at the second edge; the cheeks are level with the middle terrace through the first cell and with the upper one through the second",
+   "layer": "ground",
+   "occludes": true
+  },
+  "step_flight8_along_l": {
+   "slot": "ground_step",
+   "size": [
+    2.5,
+    1.7
+   ],
+   "risers": 8,
+   "riser": 0.15,
+   "going": 0.3,
+   "width": 1.2,
+   "walkable": true,
+   "surface": "flag",
+   "origin": "the retaining edge's origin; stands on the lower side (-Z), 1.4 out, in front of an edge_retain_h12 span",
+   "rises_toward": [
+    1,
+    0,
+    0
+   ],
+   "layer": "ground"
+  },
+  "step_flight8_along_r": {
+   "slot": "ground_step",
+   "size": [
+    2.5,
+    1.7
+   ],
+   "risers": 8,
+   "riser": 0.15,
+   "going": 0.3,
+   "width": 1.2,
+   "walkable": true,
+   "surface": "flag",
+   "origin": "the retaining edge's origin; stands on the lower side (-Z), 1.4 out, in front of an edge_retain_h12 span",
+   "rises_toward": [
+    -1,
+    0,
+    0
+   ],
+   "layer": "ground"
+  },
+  "step_landing_a": {
+   "slot": "ground_step",
+   "size": [
+    2.5,
+    1.24
+   ],
+   "footprint": [
+    2.5,
+    2.5
+   ],
+   "top": 1.22,
+   "rise": 1.2,
+   "walkable": true,
+   "surface": "flag",
+   "origin": "centre of the cell, at ground (as ground_rise_top_h12_a); stands on the lower level",
+   "faces": {
+    "retain": [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      -1
+     ]
+    ]
+   },
+   "open": [
+    "left",
+    "front"
+   ],
+   "note": "a landing one level up: retaining faces on +X and -Z (as edge_retain_h12_a), open on -X and +Z, where a step_flight8_along arrives and the next leaves. Stand it with its open +Z side against the wall; two stacked make a 2.48 switchback",
+   "decor": [
+    {
+     "name": "landing_corner",
+     "at": [
+      1.04,
+      1.36,
+      -1.04
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "path_ramp_cobble_a": {
+   "slot": "ground_step",
+   "size": [
+    2.5,
+    1.24
+   ],
+   "rise": 1.2,
+   "width": 2.0,
+   "walkable": true,
+   "surface": "cobble",
+   "replaces": "edge_retain_h12_a",
+   "cart": true,
+   "footprint": [
+    2.5,
+    7.5
+   ],
+   "origin": "the retaining edge's origin; rises into the upper level (+Z) over three cells, which get no tiles",
+   "layer": "ground"
+  },
+  "edge_retain_arch_h36_a": {
+   "slot": "ground_step",
+   "edge": "retain",
+   "size": [
+    2.5,
+    3.6399999999999997
+   ],
+   "rise": 3.5999999999999996,
+   "footprint": [
+    2.5,
+    2.5
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "walkable": true,
+   "surface": "cobble",
+   "replaces": "edge_retain_h12_a",
+   "passage": {
+    "width": 1.8,
+    "crown": 2.8,
+    "depth": 2.5
+   },
+   "origin": "the retaining edge's origin on the lowest of three stacked edge_retain_h12 runs; the barrel runs 2.5 into +Z under the upper cell (no tiles there, below or on top) to a second, mirrored face on the far edge line",
+   "note": "an arched passage through a three-level (3.6) retaining wall, so a lower lane runs on under the upper terrace; both mouths finished, floor setts and vault drawn, the top flagged at 3.6. Sides join h12 stacks",
+   "decor": [
+    {
+     "name": "terrace_edge",
+     "at": [
+      0,
+      3.6,
+      0.4
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "passage",
+     "at": [
+      0,
+      0,
+      -0.3
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "passage",
+     "at": [
+      0,
+      0,
+      2.8
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "slice_set": "edge_retain_arch_h36",
+   "assembly": [
+    {
+     "piece": "edge_retain_arch_h36_l",
+     "at": -0.625
+    },
+    {
+     "piece": "edge_retain_arch_h36_r",
+     "at": 0.625
+    }
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "edge_retain_arch_h36_l": {
+   "slot": "ground_step",
+   "edge": "retain",
+   "size": [
+    1.25,
+    3.6399999999999997
+   ],
+   "rise": 3.5999999999999996,
+   "footprint": [
+    1.25,
+    2.5
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "walkable": true,
+   "surface": "cobble",
+   "replaces": "edge_retain_h12_a",
+   "passage": {
+    "crown": 2.8,
+    "depth": 2.5
+   },
+   "origin": "bottom centre of its run on the lowest of three stacked edge_retain_h12 runs; the barrel runs 2.5 into +Z under the upper cell",
+   "note": "the left jamb of the passage through a 3.6 retaining wall: the pier's three tiers, a quarter of the ring and barrel, half the keystone. l + r = edge_retain_arch_h36_a (a 1.8 passage); each mid widens it by 2.5",
+   "decor": [
+    {
+     "name": "terrace_edge",
+     "at": [
+      0,
+      3.6,
+      0.4
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "slice": "l",
+   "slice_set": "edge_retain_arch_h36",
+   "module": 2.5,
+   "run": 1.25,
+   "layer": "whole",
+   "occludes": true
+  },
+  "edge_retain_arch_h36_r": {
+   "slot": "ground_step",
+   "edge": "retain",
+   "size": [
+    1.25,
+    3.6399999999999997
+   ],
+   "rise": 3.5999999999999996,
+   "footprint": [
+    1.25,
+    2.5
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "walkable": true,
+   "surface": "cobble",
+   "replaces": "edge_retain_h12_a",
+   "passage": {
+    "crown": 2.8,
+    "depth": 2.5
+   },
+   "origin": "bottom centre of its run on the lowest of three stacked edge_retain_h12 runs; the barrel runs 2.5 into +Z under the upper cell",
+   "note": "the right jamb of the passage (edge_retain_arch_h36_l mirrored)",
+   "decor": [
+    {
+     "name": "terrace_edge",
+     "at": [
+      0,
+      3.6,
+      0.4
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "slice": "r",
+   "slice_set": "edge_retain_arch_h36",
+   "module": 2.5,
+   "run": 1.25,
+   "layer": "whole",
+   "occludes": true
+  },
+  "edge_retain_arch_h36_mid_a": {
+   "slot": "ground_step",
+   "edge": "retain",
+   "size": [
+    2.5,
+    3.6399999999999997
+   ],
+   "rise": 3.5999999999999996,
+   "footprint": [
+    2.5,
+    2.5
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "walkable": true,
+   "surface": "cobble",
+   "replaces": "edge_retain_h12_a",
+   "passage": {
+    "crown": 2.8,
+    "depth": 2.5
+   },
+   "origin": "bottom centre of its run on the lowest of three stacked edge_retain_h12 runs; the barrel runs 2.5 into +Z under the upper cell",
+   "note": "2.5 of the passage's flat crown: straight voussoirs at 2.78, rubble over them, setts below, the terrace flagged on top; both mouths",
+   "decor": [
+    {
+     "name": "terrace_edge",
+     "at": [
+      0,
+      3.6,
+      0.4
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "slice": "mid",
+   "slice_set": "edge_retain_arch_h36",
+   "module": 2.5,
+   "run": 2.5,
+   "layer": "whole",
+   "occludes": true
+  },
+  "edge_retain_arch_h36_key_a": {
+   "slot": "ground_step",
+   "edge": "retain",
+   "size": [
+    2.5,
+    3.6399999999999997
+   ],
+   "rise": 3.5999999999999996,
+   "footprint": [
+    2.5,
+    2.5
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "walkable": true,
+   "surface": "cobble",
+   "replaces": "edge_retain_h12_a",
+   "passage": {
+    "crown": 2.8,
+    "depth": 2.5
+   },
+   "origin": "bottom centre of its run on the lowest of three stacked edge_retain_h12 runs; the barrel runs 2.5 into +Z under the upper cell",
+   "note": "the flat crown with a keystone: the middle mid of an odd count",
+   "decor": [
+    {
+     "name": "terrace_edge",
+     "at": [
+      0,
+      3.6,
+      0.4
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "slice": "key",
+   "slice_set": "edge_retain_arch_h36",
+   "module": 2.5,
+   "run": 2.5,
+   "variant_of": "edge_retain_arch_h36_mid_a",
+   "layer": "whole",
+   "occludes": true
+  },
+  "edge_retain_planter_a": {
+   "slot": "ground_edge_addon",
+   "fits": "edge_retain_h12",
+   "size": [
+    2.0,
+    0.44
+   ],
+   "origin": "the retaining edge's origin",
+   "note": "a trough on the coping, ivy down the face",
+   "layer": "ground"
+  },
+  "edge_retain_parapet_a": {
+   "slot": "ground_edge_addon",
+   "fits": "edge_retain_h12",
+   "size": [
+    2.5,
+    0.66
+   ],
+   "origin": "the retaining edge's origin",
+   "note": "a low wall on the coping, for drops beside paths",
+   "layer": "ground"
+  },
+  "cistern_rim_a": {
+   "slot": "ground_edge_addon",
+   "fits": "edge_retain_h12",
+   "edge": "cistern_rim",
+   "size": [
+    2.5,
+    0.26
+   ],
+   "footprint": [
+    2.5,
+    0.61
+   ],
+   "top": 1.39,
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "the retaining edge's origin (as edge_retain_parapet_a); lies over its coping, the lip overhanging the drop (-Z) by 0.14",
+   "walkable": false,
+   "note": "a sunk cistern's coping on a 1.2 level edge: dressed slabs with a bull-nosed lip over the basin, one worn down in a saddle by buckets, a lead spout under the lip with a green stain below it. Makes a level edge read as a built cistern",
+   "decor": [
+    {
+     "name": "spout",
+     "at": [
+      -0.55,
+      1.05,
+      -0.44
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "rim_top",
+     "at": [
+      0.0,
+      1.39,
+      0.16
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "cistern_rim_b": {
+   "slot": "ground_edge_addon",
+   "fits": "edge_retain_h12",
+   "edge": "cistern_rim",
+   "size": [
+    2.5,
+    0.26
+   ],
+   "footprint": [
+    2.5,
+    0.61
+   ],
+   "top": 1.39,
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "the retaining edge's origin (as edge_retain_parapet_a); lies over its coping, the lip overhanging the drop (-Z) by 0.14",
+   "walkable": false,
+   "note": "other slabs, two worn saddles, no spout: for the rest of the run",
+   "decor": [
+    {
+     "name": "rim_top",
+     "at": [
+      -0.6,
+      1.39,
+      0.16
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "rim_top",
+     "at": [
+      0.85,
+      1.39,
+      0.16
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "variant_of": "cistern_rim_a",
+   "layer": "ground"
+  },
+  "cistern_rim_short_a": {
+   "slot": "ground_edge_addon",
+   "fits": "edge_retain_h12",
+   "edge": "cistern_rim",
+   "size": [
+    1.25,
+    0.26
+   ],
+   "footprint": [
+    1.25,
+    0.61
+   ],
+   "top": 1.39,
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "the retaining edge's origin (as edge_retain_parapet_a); lies over its coping, the lip overhanging the drop (-Z) by 0.14",
+   "walkable": false,
+   "note": "half a run, on edge_retain_h12_short_a",
+   "decor": [
+    {
+     "name": "rim_top",
+     "at": [
+      0.0,
+      1.39,
+      0.16
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "variant_of": "cistern_rim_a",
+   "layer": "ground"
+  },
+  "cistern_rim_corner_in_a": {
+   "slot": "ground_edge_corner",
+   "fits": "edge_retain_h12_corner_in_a",
+   "edge": "cistern_rim",
+   "size": [
+    0.63,
+    0.27
+   ],
+   "walkable": false,
+   "note": "the basin's corner slab: the lip turns round it, a centimetre over the two runs' ends; with edge_retain_h12_corner_in_a (the basin is the quadrant both legs leave into)",
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      -0.15,
+      1.402,
+      0.15
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "origin": "corner of the two edge lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "legs": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "turn": "in",
+   "layer": "ground"
+  },
+  "edge_retain_balustrade_a": {
+   "slot": "ground_edge_addon",
+   "fits": "edge_retain_h12",
+   "edge": "balustrade",
+   "size": [
+    2.5,
+    1.1
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "the retaining edge's origin (as edge_retain_parapet_a); stands on the coping",
+   "note": "an open stone balustrade on the coping: plinth rail, seven turned balusters, a heavy top rail, a half pier at each end (two spans make a full pier, an urn or a lamp stands on it)",
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      -1.25,
+      2.34,
+      0.17
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "post_top",
+     "at": [
+      1.25,
+      2.34,
+      0.17
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "slice": "mid",
+   "slice_set": "edge_retain_balustrade",
+   "module": 2.5,
+   "run": 2.5,
+   "layer": "ground"
+  },
+  "edge_retain_balustrade_short_a": {
+   "slot": "ground_edge_addon",
+   "fits": "edge_retain_h12",
+   "edge": "balustrade",
+   "size": [
+    1.25,
+    1.1
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "the retaining edge's origin (as edge_retain_parapet_a); stands on the coping",
+   "note": "half span, three balusters",
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      -0.625,
+      2.34,
+      0.17
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "post_top",
+     "at": [
+      0.625,
+      2.34,
+      0.17
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "variant_of": "edge_retain_balustrade_a",
+   "layer": "ground"
+  },
+  "edge_retain_balustrade_corner_a": {
+   "slot": "ground_edge_corner",
+   "fits": "edge_retain_h12_corner_out_a",
+   "edge": "balustrade",
+   "size": [
+    0.58,
+    1.24
+   ],
+   "note": "closes an outside or an inside turn (same shape)",
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      -0.17,
+      2.48,
+      0.17
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "origin": "corner of the two edge lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "turns": [
+    "out",
+    "in"
+   ],
+   "legs": {
+    "out": [
+     [
+      -1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "in": [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      -1
+     ]
+    ]
+   },
+   "layer": "ground"
+  },
+  "step_balustrade_flight8_l": {
+   "slot": "ground_step_addon",
+   "fits": "step_flight8_along_l",
+   "edge": "balustrade",
+   "size": [
+    2.5,
+    2.35
+   ],
+   "origin": "step_flight8_along_l's origin and turn; stands over the flight's stepped parapet on its open side (-Z, 1.3 out)",
+   "rises_toward": [
+    1,
+    0,
+    0
+   ],
+   "note": "the raking balustrade: a plumb turned baluster on each step of the flight's parapet, the rail 1.0 over the nosing line, a pier at the foot and the head; the head pier stands at the terrace balustrade's height. step_flight8_in_a's cheeks are level with the terrace: use edge_retain_balustrade_a turned along them",
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      -1.13,
+      1.37,
+      -1.3
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "post_top",
+     "at": [
+      1.1,
+      2.35,
+      -1.3
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "step_balustrade_flight8_r": {
+   "slot": "ground_step_addon",
+   "fits": "step_flight8_along_r",
+   "edge": "balustrade",
+   "size": [
+    2.5,
+    2.35
+   ],
+   "origin": "step_flight8_along_r's origin and turn; stands over the flight's stepped parapet on its open side (-Z, 1.3 out)",
+   "rises_toward": [
+    -1,
+    0,
+    0
+   ],
+   "note": "the raking balustrade: a plumb turned baluster on each step of the flight's parapet, the rail 1.0 over the nosing line, a pier at the foot and the head; the head pier stands at the terrace balustrade's height. step_flight8_in_a's cheeks are level with the terrace: use edge_retain_balustrade_a turned along them",
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      1.13,
+      1.37,
+      -1.3
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "post_top",
+     "at": [
+      -1.1,
+      2.35,
+      -1.3
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "variant_of": "step_balustrade_flight8_l",
+   "layer": "ground"
+  },
+  "ground_square_border_a": {
+   "slot": "ground_edge",
+   "edge": "border",
+   "size": [
+    2.5,
+    0.009
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "walkable": true,
+   "surface": "flag",
+   "origin": "middle of the square's edge line, at ground; the band lies 0.6 inside it (+Z)",
+   "layer": "ground"
+  },
+  "ground_square_border_corner_a": {
+   "slot": "ground_edge_corner",
+   "edge": "border",
+   "size": [
+    0.6,
+    0.01
+   ],
+   "walkable": true,
+   "origin": "corner of the two edge lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "legs": [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "turn": "out",
+   "layer": "ground"
+  },
+  "ground_gutter_a": {
+   "slot": "ground_decal",
+   "size": [
+    2.5,
+    0.007
+   ],
+   "walkable": true,
+   "origin": "centre, at ground; runs along X down a street's centre line",
+   "open": [
+    "left",
+    "right"
+   ],
+   "layer": "ground"
+  },
+  "ground_drain_a": {
+   "slot": "ground_decal",
+   "size": [
+    0.72,
+    0.011
+   ],
+   "walkable": true,
+   "origin": "centre, at ground; on a gutter or in a yard",
+   "layer": "ground"
+  },
+  "ground_square_paving_a": {
+   "slot": "ground_tile",
+   "size": [
+    2.5,
+    2.5
+   ],
+   "thickness": 0.06,
+   "top": 0.0,
+   "surface": "flag",
+   "walkable": true,
+   "open": [
+    "left",
+    "right",
+    "front",
+    "back"
+   ],
+   "origin": "centre of the top face (y = 0)",
+   "note": "quiet flags in random bond for the body of a big square: two steps of stone, no joint crosses the tile, so 500 tiles make no pattern; turn freely",
+   "layer": "ground"
+  },
+  "ground_square_paving_b": {
+   "slot": "ground_tile",
+   "size": [
+    2.5,
+    2.5
+   ],
+   "thickness": 0.06,
+   "top": 0.0,
+   "surface": "brick",
+   "walkable": true,
+   "open": [
+    "left",
+    "right",
+    "front",
+    "back"
+   ],
+   "origin": "centre of the top face (y = 0)",
+   "variant_of": "ground_square_paving_a",
+   "note": "herringbone brick, as in Siena's Campo: two steps of the roof ramp; turn freely (a quarter turn mirrors the herringbone)",
+   "layer": "ground"
+  },
+  "ground_square_paving_strip_a": {
+   "slot": "ground_decal",
+   "size": [
+    2.5,
+    0.009
+   ],
+   "width": 0.4,
+   "walkable": true,
+   "surface": "flag",
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "centre, at ground; runs along X over the paving, so lines of it cut a square into sections (the Campo's travertine lines)",
+   "layer": "ground"
+  },
+  "ground_square_paving_strip_cross_a": {
+   "slot": "ground_decal",
+   "size": [
+    2.5,
+    0.01
+   ],
+   "width": 0.4,
+   "walkable": true,
+   "surface": "flag",
+   "variant_of": "ground_square_paving_strip_a",
+   "open": [
+    "left",
+    "right",
+    "front",
+    "back"
+   ],
+   "origin": "centre, at ground; where two strips cross, one along X and one along Z",
+   "layer": "ground"
+  },
+  "ground_square_setts_a": {
+   "slot": "ground_tile",
+   "size": [
+    2.5,
+    2.5
+   ],
+   "thickness": 0.06,
+   "top": 0.0,
+   "surface": "cobble",
+   "walkable": true,
+   "open": [
+    "left",
+    "right",
+    "front",
+    "back"
+   ],
+   "origin": "centre of the top face (y = 0)",
+   "note": "banded setts for a square; bands along X: turn tiles so bands run parallel to the nearest side of the square",
+   "layer": "ground"
+  },
+  "ground_square_setts_b": {
+   "slot": "ground_tile",
+   "size": [
+    2.5,
+    2.5
+   ],
+   "thickness": 0.06,
+   "top": 0.0,
+   "surface": "cobble",
+   "walkable": true,
+   "open": [
+    "left",
+    "right",
+    "front",
+    "back"
+   ],
+   "origin": "centre of the top face (y = 0)",
+   "variant_of": "ground_square_setts_a",
+   "note": "with a drain grate in the middle",
+   "layer": "ground"
+  },
+  "ground_square_centre_a": {
+   "slot": "ground_tile",
+   "size": [
+    5.0,
+    5.0
+   ],
+   "thickness": 0.06,
+   "top": 0.0,
+   "surface": "flag",
+   "walkable": true,
+   "open": [
+    "left",
+    "right",
+    "front",
+    "back"
+   ],
+   "origin": "centre of the piece (a grid point), top at y = 0",
+   "footprint_cells": [
+    2,
+    2
+   ],
+   "disc": 2.0,
+   "note": "a flagged disc of radius 2.0 in a dressed ring, radial setts to a dressed border; fits fountain_a (2.8)",
+   "decor": [
+    {
+     "name": "square_centre",
+     "at": [
+      0,
+      0.008,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "ground_square_centre_large_a": {
+   "slot": "ground_tile",
+   "size": [
+    10.0,
+    10.0
+   ],
+   "thickness": 0.06,
+   "top": 0.0,
+   "surface": "flag",
+   "walkable": true,
+   "open": [
+    "left",
+    "right",
+    "front",
+    "back"
+   ],
+   "origin": "centre of the piece (a grid point), top at y = 0",
+   "footprint_cells": [
+    4,
+    4
+   ],
+   "disc": 3.0,
+   "note": "a flagged disc of radius 3.0 in a dressed ring, radial setts to a dressed border; fits a fountain up to 5.6 across",
+   "decor": [
+    {
+     "name": "square_centre",
+     "at": [
+      0,
+      0.008,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "ground_rise_top_a": {
+   "slot": "ground_tile",
+   "size": [
+    2.5,
+    0.6
+   ],
+   "top": 0.6,
+   "surface": "grass",
+   "walkable": true,
+   "origin": "centre at ground; its turf top at 0.60",
+   "open": [
+    "left",
+    "right",
+    "front",
+    "back"
+   ],
+   "layer": "ground"
+  },
+  "ground_rise_top_h12_a": {
+   "slot": "ground_tile",
+   "size": [
+    2.5,
+    1.2
+   ],
+   "top": 1.2,
+   "surface": "grass",
+   "walkable": true,
+   "origin": "centre at ground; its turf top at 1.20 (above a cliff)",
+   "open": [
+    "left",
+    "right",
+    "front",
+    "back"
+   ],
+   "layer": "ground"
+  },
+  "ground_slope_a": {
+   "slot": "ground_edge",
+   "edge": "slope",
+   "size": [
+    2.5,
+    0.6
+   ],
+   "rise": 0.6,
+   "open": [
+    "left",
+    "right"
+   ],
+   "walkable": true,
+   "origin": "the rise's edge line at ground; the rise on +Z, the slope runs down 1.25 onto the lower side (-Z)",
+   "layer": "ground"
+  },
+  "ground_slope_b": {
+   "slot": "ground_edge",
+   "edge": "slope",
+   "size": [
+    2.5,
+    0.6
+   ],
+   "rise": 0.6,
+   "open": [
+    "left",
+    "right"
+   ],
+   "walkable": true,
+   "origin": "the rise's edge line at ground; the rise on +Z, the slope runs down 1.25 onto the lower side (-Z)",
+   "variant_of": "ground_slope_a",
+   "layer": "ground"
+  },
+  "ground_slope_short_a": {
+   "slot": "ground_edge",
+   "edge": "slope",
+   "size": [
+    1.25,
+    0.6
+   ],
+   "rise": 0.6,
+   "open": [
+    "left",
+    "right"
+   ],
+   "walkable": true,
+   "origin": "the rise's edge line at ground; the rise on +Z, the slope runs down 1.25 onto the lower side (-Z)",
+   "layer": "ground"
+  },
+  "ground_slope_corner_out_a": {
+   "slot": "ground_edge_corner",
+   "edge": "slope",
+   "size": [
+    2.44,
+    0.6
+   ],
+   "walkable": true,
+   "note": "a stepped cone round a convex corner of a rise",
+   "origin": "corner of the two edge lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "legs": [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "turn": "out",
+   "layer": "ground"
+  },
+  "ground_slope_corner_in_a": {
+   "slot": "ground_edge_corner",
+   "edge": "slope",
+   "size": [
+    1.0,
+    0.25
+   ],
+   "walkable": true,
+   "note": "the two slopes meet by themselves; this dresses the valley",
+   "origin": "corner of the two edge lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "legs": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "turn": "in",
+   "layer": "ground"
+  },
+  "edge_cliff_a": {
+   "slot": "ground_edge",
+   "edge": "cliff",
+   "size": [
+    2.5,
+    1.24
+   ],
+   "rise": 1.2,
+   "open": [
+    "left",
+    "right"
+   ],
+   "walkable": false,
+   "origin": "the edge line at ground; the high ground (ground_rise_top_h12_a) on +Z, the face toward -Z",
+   "layer": "ground"
+  },
+  "edge_cliff_b": {
+   "slot": "ground_edge",
+   "edge": "cliff",
+   "size": [
+    2.5,
+    1.24
+   ],
+   "rise": 1.2,
+   "open": [
+    "left",
+    "right"
+   ],
+   "walkable": false,
+   "origin": "the edge line at ground; the high ground (ground_rise_top_h12_a) on +Z, the face toward -Z",
+   "variant_of": "edge_cliff_a",
+   "layer": "ground"
+  },
+  "edge_cliff_short_a": {
+   "slot": "ground_edge",
+   "edge": "cliff",
+   "size": [
+    1.25,
+    1.24
+   ],
+   "rise": 1.2,
+   "open": [
+    "left",
+    "right"
+   ],
+   "walkable": false,
+   "origin": "the edge line at ground; the high ground (ground_rise_top_h12_a) on +Z, the face toward -Z",
+   "layer": "ground"
+  },
+  "edge_cliff_corner_out_a": {
+   "slot": "ground_edge_corner",
+   "edge": "cliff",
+   "size": [
+    1.2,
+    1.26
+   ],
+   "walkable": false,
+   "origin": "corner of the two edge lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "legs": [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "turn": "out",
+   "layer": "ground"
+  },
+  "edge_cliff_corner_in_a": {
+   "slot": "ground_edge_corner",
+   "edge": "cliff",
+   "size": [
+    0.56,
+    1.24
+   ],
+   "walkable": false,
+   "origin": "corner of the two edge lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "legs": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "turn": "in",
+   "layer": "ground"
+  },
+  "ground_outcrop_a": {
+   "slot": "ground_feature",
+   "size": [
+    1.6,
+    0.75
+   ],
+   "walkable": false,
+   "origin": "centre at ground; turn freely",
+   "layer": "ground"
+  },
+  "ground_outcrop_b": {
+   "slot": "ground_feature",
+   "size": [
+    1.6,
+    1.1
+   ],
+   "walkable": false,
+   "origin": "centre at ground; turn freely",
+   "variant_of": "ground_outcrop_a",
+   "layer": "ground"
+  },
+  "ground_outcrop_c": {
+   "slot": "ground_feature",
+   "size": [
+    1.6,
+    0.4
+   ],
+   "walkable": false,
+   "origin": "centre at ground; turn freely",
+   "variant_of": "ground_outcrop_a",
+   "layer": "ground"
+  },
+  "path_holloway_a": {
+   "slot": "ground_tile",
+   "size": [
+    2.5,
+    1.1
+   ],
+   "thickness": 0.06,
+   "top": 0.0,
+   "surface": "path",
+   "walkable": true,
+   "open": [
+    "left",
+    "right",
+    "front",
+    "back"
+   ],
+   "origin": "centre of the top face (y = 0)",
+   "note": "a lane sunk between banks 0.9 high with scrub on top; along X; the lane 1.44 wide",
+   "layer": "ground"
+  },
+  "path_holloway_b": {
+   "slot": "ground_tile",
+   "size": [
+    2.5,
+    1.1
+   ],
+   "thickness": 0.06,
+   "top": 0.0,
+   "surface": "path",
+   "walkable": true,
+   "open": [
+    "left",
+    "right",
+    "front",
+    "back"
+   ],
+   "origin": "centre of the top face (y = 0)",
+   "note": "a lane sunk between banks 0.9 high with scrub on top; along X; the lane 1.44 wide",
+   "variant_of": "path_holloway_a",
+   "layer": "ground"
+  },
+  "ground_waystone_a": {
+   "slot": "ground_feature",
+   "size": [
+    0.44,
+    1.05
+   ],
+   "walkable": false,
+   "origin": "centre at ground",
+   "note": "a standing stone by a crossroads",
+   "layer": "ground"
+  },
+  "rubble_heap_a": {
+   "slot": "ground_feature",
+   "size": [
+    2.2,
+    0.8
+   ],
+   "footprint": [
+    2.2,
+    1.6
+   ],
+   "walkable": false,
+   "origin": "centre at ground; turn freely",
+   "place": "the foot of a broken wall or a breach (townwall_*_ruin_*), walk-around clutter",
+   "note": "a heap of fallen dressed blocks on a rubble core",
+   "layer": "ground"
+  },
+  "rubble_heap_b": {
+   "slot": "ground_feature",
+   "size": [
+    2.0,
+    0.52
+   ],
+   "footprint": [
+    2.0,
+    1.1
+   ],
+   "walkable": false,
+   "origin": "centre at ground; turn freely",
+   "place": "the foot of a broken wall or a breach (townwall_*_ruin_*), walk-around clutter",
+   "note": "a long low spill, lies along X at the foot of a wall",
+   "variant_of": "rubble_heap_a",
+   "layer": "ground"
+  },
+  "rubble_heap_c": {
+   "slot": "ground_feature",
+   "size": [
+    1.6,
+    0.42
+   ],
+   "footprint": [
+    1.6,
+    1.2
+   ],
+   "walkable": false,
+   "origin": "centre at ground; turn freely",
+   "place": "the foot of a broken wall or a breach (townwall_*_ruin_*), walk-around clutter",
+   "note": "a few fallen blocks with little core, for a breach floor",
+   "variant_of": "rubble_heap_a",
+   "layer": "ground"
+  },
+  "rubble_block_a": {
+   "slot": "ground_feature",
+   "size": [
+    0.56,
+    0.28
+   ],
+   "walkable": false,
+   "origin": "centre at ground; turn freely",
+   "note": "one fallen dressed block lying flat",
+   "layer": "ground"
+  },
+  "rubble_block_b": {
+   "slot": "ground_feature",
+   "size": [
+    0.56,
+    0.42
+   ],
+   "walkable": false,
+   "origin": "centre at ground; turn freely",
+   "note": "one fallen block tipped up on a stone",
+   "variant_of": "rubble_block_a",
+   "layer": "ground"
+  },
+  "path_ford_a": {
+   "slot": "ground_crossing",
+   "size": [
+    5.0,
+    0.44
+   ],
+   "width": 2.2,
+   "walkable": true,
+   "surface": "cobble",
+   "water_surface": -0.3,
+   "origin": "centre at ground; the road runs along X through a stream 2.5 wide along Z (banks at x = +-1.25); give the stream its water region",
+   "layer": "ground"
+  },
+  "kerb_a": {
+   "slot": "ground_edge",
+   "edge": "kerb",
+   "size": [
+    2.5,
+    0.06
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "middle of the tile edge, at ground; the bordered surface is on +Z, outside on -Z",
+   "surface": "cobble",
+   "walkable": true,
+   "straddles": [
+    -0.12,
+    0.16
+   ],
+   "decor": [
+    {
+     "name": "kerb",
+     "at": [
+      0,
+      0.05,
+      -0.12
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "kerb_b": {
+   "slot": "ground_edge",
+   "edge": "kerb",
+   "size": [
+    2.5,
+    0.06
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "middle of the tile edge, at ground; the bordered surface is on +Z, outside on -Z",
+   "surface": "cobble",
+   "walkable": true,
+   "variant_of": "kerb_a",
+   "note": "one stone sunk, one chipped",
+   "layer": "ground"
+  },
+  "kerb_short_a": {
+   "slot": "ground_edge",
+   "edge": "kerb",
+   "size": [
+    1.25,
+    0.06
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "middle of the tile edge, at ground; the bordered surface is on +Z, outside on -Z",
+   "surface": "cobble",
+   "walkable": true,
+   "layer": "ground"
+  },
+  "kerb_corner_a": {
+   "slot": "ground_edge_corner",
+   "edge": "kerb",
+   "size": [
+    0.32,
+    0.07
+   ],
+   "walkable": true,
+   "origin": "corner of the two edge lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "turns": [
+    "out",
+    "in"
+   ],
+   "legs": {
+    "out": [
+     [
+      -1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "in": [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      -1
+     ]
+    ]
+   },
+   "note": "closes an outside or an inside turn (same shape)",
+   "layer": "ground"
+  },
+  "edge_cobble_grass_a": {
+   "slot": "ground_edge",
+   "edge": "ragged",
+   "size": [
+    2.5,
+    0.07
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "middle of the tile edge, at ground; the bordered surface is on +Z, outside on -Z",
+   "surface": "cobble",
+   "outside": "grass",
+   "walkable": true,
+   "reach": [
+    -0.3,
+    0.3
+   ],
+   "mirror": true,
+   "note": "the boundary wanders up to 0.3 either side of the tile line and meets it at both ends; mirror with scale x -1. gen/edges.ts picks variant and mirror so neighbours differ",
+   "decor": [
+    {
+     "name": "path_edge",
+     "at": [
+      0,
+      0,
+      -0.4
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "edge_cobble_grass_b": {
+   "slot": "ground_edge",
+   "edge": "ragged",
+   "size": [
+    2.5,
+    0.07
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "middle of the tile edge, at ground; the bordered surface is on +Z, outside on -Z",
+   "surface": "cobble",
+   "outside": "grass",
+   "walkable": true,
+   "reach": [
+    -0.3,
+    0.3
+   ],
+   "mirror": true,
+   "note": "the boundary wanders up to 0.3 either side of the tile line and meets it at both ends; mirror with scale x -1. gen/edges.ts picks variant and mirror so neighbours differ",
+   "decor": [
+    {
+     "name": "path_edge",
+     "at": [
+      0,
+      0,
+      -0.4
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "variant_of": "edge_cobble_grass_a",
+   "layer": "ground"
+  },
+  "edge_cobble_grass_c": {
+   "slot": "ground_edge",
+   "edge": "ragged",
+   "size": [
+    2.5,
+    0.07
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "middle of the tile edge, at ground; the bordered surface is on +Z, outside on -Z",
+   "surface": "cobble",
+   "outside": "grass",
+   "walkable": true,
+   "reach": [
+    -0.3,
+    0.3
+   ],
+   "mirror": true,
+   "note": "the boundary wanders up to 0.3 either side of the tile line and meets it at both ends; mirror with scale x -1. gen/edges.ts picks variant and mirror so neighbours differ",
+   "decor": [
+    {
+     "name": "path_edge",
+     "at": [
+      0,
+      0,
+      -0.4
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "variant_of": "edge_cobble_grass_a",
+   "layer": "ground"
+  },
+  "edge_cobble_grass_d": {
+   "slot": "ground_edge",
+   "edge": "ragged",
+   "size": [
+    2.5,
+    0.07
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "middle of the tile edge, at ground; the bordered surface is on +Z, outside on -Z",
+   "surface": "cobble",
+   "outside": "grass",
+   "walkable": true,
+   "reach": [
+    -0.3,
+    0.3
+   ],
+   "mirror": true,
+   "note": "the boundary wanders up to 0.3 either side of the tile line and meets it at both ends; mirror with scale x -1. gen/edges.ts picks variant and mirror so neighbours differ",
+   "decor": [
+    {
+     "name": "path_edge",
+     "at": [
+      0,
+      0,
+      -0.4
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "variant_of": "edge_cobble_grass_a",
+   "layer": "ground"
+  },
+  "edge_path_grass_a": {
+   "slot": "ground_edge",
+   "edge": "ragged",
+   "size": [
+    2.5,
+    0.07
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "middle of the tile edge, at ground; the bordered surface is on +Z, outside on -Z",
+   "surface": "path",
+   "outside": "grass",
+   "walkable": true,
+   "reach": [
+    -0.3,
+    0.3
+   ],
+   "mirror": true,
+   "note": "the boundary wanders up to 0.3 either side of the tile line and meets it at both ends; mirror with scale x -1. gen/edges.ts picks variant and mirror so neighbours differ",
+   "decor": [
+    {
+     "name": "path_edge",
+     "at": [
+      0,
+      0,
+      -0.35
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "edge_path_grass_b": {
+   "slot": "ground_edge",
+   "edge": "ragged",
+   "size": [
+    2.5,
+    0.07
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "middle of the tile edge, at ground; the bordered surface is on +Z, outside on -Z",
+   "surface": "path",
+   "outside": "grass",
+   "walkable": true,
+   "reach": [
+    -0.3,
+    0.3
+   ],
+   "mirror": true,
+   "note": "the boundary wanders up to 0.3 either side of the tile line and meets it at both ends; mirror with scale x -1. gen/edges.ts picks variant and mirror so neighbours differ",
+   "decor": [
+    {
+     "name": "path_edge",
+     "at": [
+      0,
+      0,
+      -0.35
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "variant_of": "edge_path_grass_a",
+   "layer": "ground"
+  },
+  "edge_path_grass_c": {
+   "slot": "ground_edge",
+   "edge": "ragged",
+   "size": [
+    2.5,
+    0.07
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "middle of the tile edge, at ground; the bordered surface is on +Z, outside on -Z",
+   "surface": "path",
+   "outside": "grass",
+   "walkable": true,
+   "reach": [
+    -0.3,
+    0.3
+   ],
+   "mirror": true,
+   "note": "the boundary wanders up to 0.3 either side of the tile line and meets it at both ends; mirror with scale x -1. gen/edges.ts picks variant and mirror so neighbours differ",
+   "decor": [
+    {
+     "name": "path_edge",
+     "at": [
+      0,
+      0,
+      -0.35
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "variant_of": "edge_path_grass_a",
+   "layer": "ground"
+  },
+  "edge_path_grass_d": {
+   "slot": "ground_edge",
+   "edge": "ragged",
+   "size": [
+    2.5,
+    0.07
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "middle of the tile edge, at ground; the bordered surface is on +Z, outside on -Z",
+   "surface": "path",
+   "outside": "grass",
+   "walkable": true,
+   "reach": [
+    -0.3,
+    0.3
+   ],
+   "mirror": true,
+   "note": "the boundary wanders up to 0.3 either side of the tile line and meets it at both ends; mirror with scale x -1. gen/edges.ts picks variant and mirror so neighbours differ",
+   "decor": [
+    {
+     "name": "path_edge",
+     "at": [
+      0,
+      0,
+      -0.35
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "variant_of": "edge_path_grass_a",
+   "layer": "ground"
+  },
+  "edge_sand_grass_a": {
+   "slot": "ground_edge",
+   "edge": "ragged",
+   "size": [
+    2.5,
+    0.07
+   ],
+   "footprint": [
+    2.5,
+    1.0
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "middle of the tile edge, at ground; the bordered surface is on +Z, outside on -Z",
+   "surface": "sand",
+   "outside": "grass",
+   "walkable": true,
+   "reach": [
+    -1.0,
+    0.7
+   ],
+   "mirror": true,
+   "place": "above a beach: ground_sand_tile_a on -Z, the lawn (or machair) on +Z; the transition to the Strand",
+   "note": "grass giving way to dry sand: the boundary wanders up to 0.3 either side of the tile line, tufts of dune grass thin out over the sand to about 0.9 out, scrapes of blown sand in the turf; mirror with scale x -1",
+   "layer": "ground"
+  },
+  "edge_sand_grass_b": {
+   "slot": "ground_edge",
+   "edge": "ragged",
+   "size": [
+    2.5,
+    0.07
+   ],
+   "footprint": [
+    2.5,
+    1.0
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "middle of the tile edge, at ground; the bordered surface is on +Z, outside on -Z",
+   "surface": "sand",
+   "outside": "grass",
+   "walkable": true,
+   "reach": [
+    -1.0,
+    0.7
+   ],
+   "mirror": true,
+   "place": "above a beach: ground_sand_tile_a on -Z, the lawn (or machair) on +Z; the transition to the Strand",
+   "note": "grass giving way to dry sand: the boundary wanders up to 0.3 either side of the tile line, tufts of dune grass thin out over the sand to about 0.9 out, scrapes of blown sand in the turf; mirror with scale x -1",
+   "variant_of": "edge_sand_grass_a",
+   "layer": "ground"
+  },
+  "edge_cobble_fray_a": {
+   "slot": "ground_edge",
+   "edge": "fray",
+   "size": [
+    2.5,
+    0.07
+   ],
+   "footprint": [
+    2.5,
+    1.15
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "middle of the tile edge, at ground; the bordered surface is on +Z, outside on -Z",
+   "surface": "cobble",
+   "outside": "grass",
+   "walkable": true,
+   "reach": [
+    -0.05,
+    1.15
+   ],
+   "mirror": true,
+   "place": [
+    "quay",
+    "island",
+    "chapel gate",
+    "harbour"
+   ],
+   "note": "paving breaking up into turf, no kerb: cobble_tile_a's setts run on 0.3 past the tile line gapped with earth, then bare earth with loose setts and a flag or two thinning out to about 0.8, then turf lobes and lone stones to about 1.15; the bands meet the same depths at both ends, so any fray joins any other; mirror with scale x -1",
+   "layer": "ground"
+  },
+  "edge_cobble_fray_b": {
+   "slot": "ground_edge",
+   "edge": "fray",
+   "size": [
+    2.5,
+    0.07
+   ],
+   "footprint": [
+    2.5,
+    1.15
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "middle of the tile edge, at ground; the bordered surface is on +Z, outside on -Z",
+   "surface": "cobble",
+   "outside": "grass",
+   "walkable": true,
+   "reach": [
+    -0.05,
+    1.15
+   ],
+   "mirror": true,
+   "place": [
+    "quay",
+    "island",
+    "chapel gate",
+    "harbour"
+   ],
+   "note": "the fray with other gaps and stones",
+   "variant_of": "edge_cobble_fray_a",
+   "layer": "ground"
+  },
+  "edge_cobble_fray_c": {
+   "slot": "ground_edge",
+   "edge": "fray",
+   "size": [
+    2.5,
+    0.07
+   ],
+   "footprint": [
+    2.5,
+    1.15
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "middle of the tile edge, at ground; the bordered surface is on +Z, outside on -Z",
+   "surface": "cobble",
+   "outside": "grass",
+   "walkable": true,
+   "reach": [
+    -0.05,
+    1.15
+   ],
+   "mirror": true,
+   "place": [
+    "quay",
+    "island",
+    "chapel gate",
+    "harbour"
+   ],
+   "note": "the fray more broken: more gaps in the setts, three flags tipped out",
+   "variant_of": "edge_cobble_fray_a",
+   "layer": "ground"
+  },
+  "edge_cobble_fray_short_a": {
+   "slot": "ground_edge",
+   "edge": "fray",
+   "size": [
+    1.25,
+    0.07
+   ],
+   "footprint": [
+    1.25,
+    1.15
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "middle of the tile edge, at ground; the bordered surface is on +Z, outside on -Z",
+   "surface": "cobble",
+   "outside": "grass",
+   "walkable": true,
+   "reach": [
+    -0.05,
+    1.15
+   ],
+   "mirror": true,
+   "place": [
+    "quay",
+    "island",
+    "chapel gate",
+    "harbour"
+   ],
+   "note": "a 1.25 length of the fray",
+   "variant_of": "edge_cobble_fray_a",
+   "layer": "ground"
+  },
+  "edge_cobble_fray_corner_out_a": {
+   "slot": "ground_edge_corner",
+   "edge": "fray",
+   "size": [
+    1.15,
+    0.07
+   ],
+   "walkable": true,
+   "note": "the paving turns a convex corner: the setts, earth and loose stones swung round the point",
+   "origin": "corner of the two edge lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "legs": [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "turn": "out",
+   "layer": "ground"
+  },
+  "edge_cobble_fray_corner_in_a": {
+   "slot": "ground_edge_corner",
+   "edge": "fray",
+   "size": [
+    0.95,
+    0.07
+   ],
+   "walkable": true,
+   "note": "the turf notch between two frays: a pad 1.8 cm proud over the square [0, 0.95] where the two runs cross, the setts an L round the point, earth, turf in the far corner",
+   "origin": "corner of the two edge lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "legs": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "turn": "in",
+   "layer": "ground"
+  },
+  "ground_overgrowth_a": {
+   "slot": "ground_decal",
+   "edge": "overgrowth",
+   "size": [
+    2.5,
+    0.13
+   ],
+   "footprint": [
+    2.5,
+    0.8
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "walkable": true,
+   "surface": "paving",
+   "outside": "grass",
+   "reach": [
+    -0.5,
+    0.3
+   ],
+   "place": [
+    "quay",
+    "island",
+    "harbour",
+    "chapel gate",
+    "wall foot"
+   ],
+   "origin": "middle of the tile edge, at ground; the bordered surface is on +Z, outside on -Z; lies 6-30 mm over the paving (tufts to 0.13), so it sits on top of any paving edge, a kerb lip or a fray; laid on a cell centre with no turn at a cobble_tile_a +Z edge, the joint weeds sit in the drawing's own joints",
+   "note": "plants over the paving's edge where it meets turf: verge turf lapping 0.1-0.25 over the setts, moss creeping out in front, grass tufts, sea pinks and flat weeds on the edge, and green running down the sett joints for about 0.5; the turf front comes back to the same depth at both ends, so strips join",
+   "layer": "ground"
+  },
+  "ground_overgrowth_b": {
+   "slot": "ground_decal",
+   "edge": "overgrowth",
+   "size": [
+    2.5,
+    0.12
+   ],
+   "footprint": [
+    2.5,
+    0.8
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "walkable": true,
+   "surface": "paving",
+   "outside": "grass",
+   "reach": [
+    -0.5,
+    0.3
+   ],
+   "place": [
+    "quay",
+    "island",
+    "harbour",
+    "chapel gate",
+    "wall foot"
+   ],
+   "origin": "middle of the tile edge, at ground; the bordered surface is on +Z, outside on -Z; lies 6-30 mm over the paving (tufts to 0.13), so it sits on top of any paving edge, a kerb lip or a fray; laid on a cell centre with no turn at a cobble_tile_a +Z edge, the joint weeds sit in the drawing's own joints",
+   "note": "a sparser strip: fewer tufts, one thrift, less green in the joints",
+   "variant_of": "ground_overgrowth_a",
+   "layer": "ground"
+  },
+  "ground_overgrowth_corner_a": {
+   "slot": "ground_decal",
+   "edge": "overgrowth",
+   "size": [
+    0.4,
+    0.13
+   ],
+   "walkable": true,
+   "variant_of": "ground_overgrowth_a",
+   "note": "the request's c: the paving's convex corner, where two ground_overgrowth strips (laid along the legs, ending at the point) meet; the turf wrapped round the point, moss, a big tuft and two thrift cushions on it",
+   "origin": "corner of the two edge lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "legs": [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "turn": "out",
+   "layer": "ground"
+  },
+  "ground_overgrowth_clump_a": {
+   "slot": "ground_decal",
+   "size": [
+    0.6,
+    0.14
+   ],
+   "walkable": true,
+   "origin": "centre, at ground; stands on any paving away from the edge; turn it freely",
+   "place": [
+    "quay",
+    "island",
+    "harbour",
+    "yard"
+   ],
+   "note": "a free tuft of grass and a thrift cushion rooted in a joint on the paving, a moss collar and sprigs running off down the joints",
+   "layer": "ground"
+  },
+  "ground_overgrowth_clump_b": {
+   "slot": "ground_decal",
+   "size": [
+    0.5,
+    0.07
+   ],
+   "walkable": true,
+   "origin": "centre, at ground; stands on any paving away from the edge; turn it freely",
+   "place": [
+    "quay",
+    "island",
+    "harbour",
+    "yard"
+   ],
+   "note": "a moss cushion on the paving: a low three-tier dome, fingers of moss down the joints, a few blades of grass through it",
+   "variant_of": "ground_overgrowth_clump_a",
+   "layer": "ground"
+  },
+  "edge_cobble_grass_earth_a": {
+   "slot": "ground_edge",
+   "edge": "ragged",
+   "size": [
+    2.5,
+    0.07
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "middle of the tile edge, at ground; the bordered surface is on +Z, outside on -Z",
+   "surface": "cobble",
+   "outside": "grass",
+   "walkable": true,
+   "reach": [
+    -0.1,
+    0.7
+   ],
+   "mirror": true,
+   "variant_of": "edge_cobble_grass_a",
+   "note": "a strip of bare earth 0.3-0.6 wide between the setts and the grass, thinning out at both ends; about a third of a cobble edge",
+   "layer": "ground"
+  },
+  "edge_verge_a": {
+   "slot": "ground_edge",
+   "edge": "verge",
+   "size": [
+    2.5,
+    0.06
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "middle of the tile edge, at ground; the bordered surface is on +Z, outside on -Z",
+   "surface": "paving",
+   "outside": "grass",
+   "walkable": true,
+   "reach": [
+    -0.7,
+    0.45
+   ],
+   "note": "turf over a paving edge, sloping into the lawn shader (groundY -0.08)",
+   "layer": "ground"
+  },
+  "edge_verge_b": {
+   "slot": "ground_edge",
+   "edge": "verge",
+   "size": [
+    2.5,
+    0.06
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "middle of the tile edge, at ground; the bordered surface is on +Z, outside on -Z",
+   "surface": "paving",
+   "outside": "grass",
+   "walkable": true,
+   "reach": [
+    -0.7,
+    0.45
+   ],
+   "note": "turf over a paving edge, sloping into the lawn shader (groundY -0.08)",
+   "variant_of": "edge_verge_a",
+   "layer": "ground"
+  },
+  "edge_verge_c": {
+   "slot": "ground_edge",
+   "edge": "verge",
+   "size": [
+    2.5,
+    0.06
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "middle of the tile edge, at ground; the bordered surface is on +Z, outside on -Z",
+   "surface": "paving",
+   "outside": "grass",
+   "walkable": true,
+   "reach": [
+    -0.7,
+    0.45
+   ],
+   "note": "turf over a paving edge, sloping into the lawn shader (groundY -0.08)",
+   "variant_of": "edge_verge_a",
+   "layer": "ground"
+  },
+  "edge_verge_short_a": {
+   "slot": "ground_edge",
+   "edge": "verge",
+   "size": [
+    1.25,
+    0.05
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "middle of the tile edge, at ground; the bordered surface is on +Z, outside on -Z",
+   "surface": "paving",
+   "outside": "grass",
+   "walkable": true,
+   "layer": "ground"
+  },
+  "edge_verge_corner_a": {
+   "slot": "ground_edge_corner",
+   "edge": "verge",
+   "size": [
+    1.0,
+    0.05
+   ],
+   "walkable": true,
+   "origin": "corner of the two edge lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "turns": [
+    "out",
+    "in"
+   ],
+   "legs": {
+    "out": [
+     [
+      -1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "in": [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      -1
+     ]
+    ]
+   },
+   "note": "closes an outside or an inside turn (same shape)",
+   "layer": "ground"
+  },
+  "edge_retain_a": {
+   "slot": "ground_edge",
+   "edge": "retain",
+   "size": [
+    2.5,
+    0.47000000000000003
+   ],
+   "rise": 0.45,
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "middle of the tile edge, at ground; the bordered surface is on +Z, outside on -Z; the terrace tiles sit at y = 0.45 on +Z",
+   "faces": {
+    "outside": "rubble face (-Z)"
+   },
+   "decor": [
+    {
+     "name": "line_base",
+     "at": [
+      0,
+      0,
+      -0.04
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "terrace_edge",
+     "at": [
+      0,
+      0.45,
+      0.4
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "edge_retain_short_a": {
+   "slot": "ground_edge",
+   "edge": "retain",
+   "size": [
+    1.25,
+    0.47000000000000003
+   ],
+   "rise": 0.45,
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "middle of the tile edge, at ground; the bordered surface is on +Z, outside on -Z",
+   "layer": "ground"
+  },
+  "edge_retain_corner_a": {
+   "slot": "ground_edge_corner",
+   "edge": "retain",
+   "size": [
+    0.36,
+    0.48
+   ],
+   "rise": 0.45,
+   "origin": "corner of the two edge lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "turns": [
+    "out",
+    "in"
+   ],
+   "legs": {
+    "out": [
+     [
+      -1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "in": [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      -1
+     ]
+    ]
+   },
+   "note": "closes an outside or an inside turn (same shape)",
+   "layer": "ground"
+  },
+  "step_perron_a": {
+   "slot": "ground_step",
+   "size": [
+    5.0,
+    1.4
+   ],
+   "footprint": [
+    5.0,
+    2.5
+   ],
+   "risers": 5,
+   "riser": 0.18,
+   "going": 0.3125,
+   "width": 4.4,
+   "top": 0.9,
+   "rise": 0.9,
+   "landing": 1.25,
+   "walkable": true,
+   "surface": "flag",
+   "origin": "the door's origin (bottom centre of the wall's outer face, at the square); the perron stands out 2.5 on -Z",
+   "note": "broad steps up to a raised hall door (a ground floor on a 0.9 plinth): a flagged landing 1.25 deep at 0.90, five 0.18 risers, rubble cheeks with a dressed coping raking with the flight, a ball finial on a pier at each cheek's foot",
+   "decor": [
+    {
+     "name": "landing",
+     "at": [
+      0,
+      0.9,
+      -0.6
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "post_top",
+     "at": [
+      -2.34,
+      1.4,
+      -2.31
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "post_top",
+     "at": [
+      2.34,
+      1.4,
+      -2.31
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "cellar_hatch_a": {
+   "slot": "ground_apron",
+   "size": [
+    1.6,
+    0.022
+   ],
+   "footprint": [
+    1.6,
+    1.2
+   ],
+   "starts": 0.28,
+   "reach": 1.48,
+   "walkable": true,
+   "surface": "wood",
+   "state": "shut",
+   "origin": "the wall line at a bay centre (bottom centre of the wall's outer face), as an apron; the hatch lies on -Z from 0.28 to 1.48",
+   "place": "in front of a house or an inn, on a bay without a door (the plinth stands 0.26 out): a barrel drop, a back way into the cellar",
+   "note": "two plank leaves meeting on the centre line in a dressed stone frame flush with the pavement (top 0.02), iron strap hinges and a ring on each",
+   "decor": [
+    {
+     "name": "hatch",
+     "at": [
+      0,
+      0.02,
+      -0.88
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "cellar_hatch_open_a": {
+   "slot": "ground_apron",
+   "size": [
+    1.6,
+    0.74
+   ],
+   "footprint": [
+    1.6,
+    1.2
+   ],
+   "starts": 0.28,
+   "reach": 1.48,
+   "walkable": false,
+   "surface": "wood",
+   "state": "open",
+   "variant_of": "cellar_hatch_a",
+   "origin": "as cellar_hatch_a",
+   "note": "the leaves thrown up past upright, leaning out, the stair going down from the street side toward the wall into the dark; walk in from -Z (the street side)",
+   "decor": [
+    {
+     "name": "stair_head",
+     "at": [
+      0,
+      0.012,
+      -1.24
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "step_stone_a": {
+   "slot": "ground_step",
+   "size": [
+    2.5,
+    0.15
+   ],
+   "risers": 1,
+   "riser": 0.15,
+   "going": 0.35,
+   "walkable": true,
+   "surface": "flag",
+   "origin": "middle of the upper level's edge, at the lower ground; the step stands out on -Z",
+   "layer": "ground"
+  },
+  "step_stone_b": {
+   "slot": "ground_step",
+   "size": [
+    2.5,
+    0.15
+   ],
+   "risers": 1,
+   "riser": 0.15,
+   "going": 0.35,
+   "walkable": true,
+   "surface": "flag",
+   "variant_of": "step_stone_a",
+   "note": "worn tread, chipped nosing",
+   "layer": "ground"
+  },
+  "step_flight3_a": {
+   "slot": "ground_step",
+   "size": [
+    2.5,
+    0.45
+   ],
+   "risers": 3,
+   "riser": 0.15,
+   "going": 0.3,
+   "walkable": true,
+   "surface": "flag",
+   "replaces": "edge_retain_a",
+   "origin": "the terrace edge (edge_retain_a's origin); the flight stands out 0.94 on -Z",
+   "note": "treads 2.2 wide between stepped cheek walls",
+   "layer": "ground"
+  },
+  "field_furrow_a": {
+   "slot": "field_tile",
+   "size": [
+    2.5,
+    2.5
+   ],
+   "top": 0.0,
+   "surface": "tilled",
+   "walkable": true,
+   "open": [
+    "left",
+    "right",
+    "front",
+    "back"
+   ],
+   "origin": "centre of the base (y = 0)",
+   "rows": 5,
+   "row_axis": [
+    1,
+    0,
+    0
+   ],
+   "row_pitch": 0.5,
+   "row_offsets": [
+    1.0,
+    0.5,
+    -0.0,
+    -0.5,
+    -1.0
+   ],
+   "ridge_top": 0.1,
+   "note": "rows run along local X and continue tile to tile; crops sit on it with the same origin and turn",
+   "layer": "ground"
+  },
+  "field_furrow_b": {
+   "slot": "field_tile",
+   "size": [
+    2.5,
+    2.5
+   ],
+   "top": 0.0,
+   "surface": "tilled",
+   "walkable": true,
+   "open": [
+    "left",
+    "right",
+    "front",
+    "back"
+   ],
+   "origin": "centre of the base (y = 0)",
+   "rows": 5,
+   "row_axis": [
+    1,
+    0,
+    0
+   ],
+   "row_pitch": 0.5,
+   "row_offsets": [
+    1.0,
+    0.5,
+    -0.0,
+    -0.5,
+    -1.0
+   ],
+   "ridge_top": 0.1,
+   "note": "weeds and stones between the rows",
+   "variant_of": "field_furrow_a",
+   "layer": "ground"
+  },
+  "field_edge_a": {
+   "slot": "ground_edge",
+   "edge": "field",
+   "size": [
+    2.5,
+    0.13
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "middle of the tile edge, at ground; the bordered surface is on +Z, outside on -Z",
+   "surface": "tilled",
+   "outside": "grass",
+   "walkable": true,
+   "fits_lines": [
+    "fence_rail",
+    "fence",
+    "lowwall",
+    "hedge"
+   ],
+   "note": "turf margin over the row ends; a line on the same edge line, outer face out, stands on it",
+   "decor": [
+    {
+     "name": "plot_edge",
+     "at": [
+      0,
+      0.13,
+      0.3
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "field_edge_b": {
+   "slot": "ground_edge",
+   "edge": "field",
+   "size": [
+    2.5,
+    0.13
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "middle of the tile edge, at ground; the bordered surface is on +Z, outside on -Z",
+   "surface": "tilled",
+   "outside": "grass",
+   "walkable": true,
+   "variant_of": "field_edge_a",
+   "fits_lines": [
+    "fence_rail",
+    "fence",
+    "lowwall",
+    "hedge"
+   ],
+   "decor": [
+    {
+     "name": "plot_edge",
+     "at": [
+      0,
+      0.13,
+      0.3
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "field_edge_short_a": {
+   "slot": "ground_edge",
+   "edge": "field",
+   "size": [
+    1.25,
+    0.13
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "middle of the tile edge, at ground; the bordered surface is on +Z, outside on -Z",
+   "surface": "tilled",
+   "outside": "grass",
+   "walkable": true,
+   "layer": "ground"
+  },
+  "field_edge_corner_a": {
+   "slot": "ground_edge_corner",
+   "edge": "field",
+   "size": [
+    1.1,
+    0.16
+   ],
+   "walkable": true,
+   "decor": [
+    {
+     "name": "plot_corner",
+     "at": [
+      -0.3,
+      0.13,
+      0.3
+     ],
+     "facing": [
+      0.707,
+      0,
+      -0.707
+     ]
+    }
+   ],
+   "origin": "corner of the two edge lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "turns": [
+    "out",
+    "in"
+   ],
+   "legs": {
+    "out": [
+     [
+      -1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "in": [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      -1
+     ]
+    ]
+   },
+   "note": "closes an outside or an inside turn (same shape)",
+   "layer": "ground"
+  },
+  "crop_cabbage_1": {
+   "slot": "crop",
+   "crop": "cabbage",
+   "stage": 1,
+   "stages": 3,
+   "fits": "field_furrow",
+   "size": [
+    2.5,
+    0.06
+   ],
+   "origin": "the field tile's origin and turn",
+   "walkable": true,
+   "blocks_sight": false,
+   "note": "five heads on each ridge",
+   "layer": "ground"
+  },
+  "crop_cabbage_2": {
+   "slot": "crop",
+   "crop": "cabbage",
+   "stage": 2,
+   "stages": 3,
+   "fits": "field_furrow",
+   "size": [
+    2.5,
+    0.16
+   ],
+   "origin": "the field tile's origin and turn",
+   "walkable": true,
+   "blocks_sight": false,
+   "note": "five heads on each ridge",
+   "layer": "ground"
+  },
+  "crop_cabbage_3": {
+   "slot": "crop",
+   "crop": "cabbage",
+   "stage": 3,
+   "stages": 3,
+   "fits": "field_furrow",
+   "size": [
+    2.5,
+    0.3
+   ],
+   "origin": "the field tile's origin and turn",
+   "walkable": true,
+   "blocks_sight": false,
+   "note": "five heads on each ridge",
+   "layer": "ground"
+  },
+  "crop_wheat_1": {
+   "slot": "crop",
+   "crop": "wheat",
+   "stage": 1,
+   "stages": 3,
+   "fits": "field_furrow",
+   "size": [
+    2.5,
+    0.17
+   ],
+   "origin": "the field tile's origin and turn",
+   "walkable": true,
+   "blocks_sight": false,
+   "note": "a standing row on each ridge",
+   "layer": "ground"
+  },
+  "crop_wheat_2": {
+   "slot": "crop",
+   "crop": "wheat",
+   "stage": 2,
+   "stages": 3,
+   "fits": "field_furrow",
+   "size": [
+    2.5,
+    0.62
+   ],
+   "origin": "the field tile's origin and turn",
+   "walkable": true,
+   "blocks_sight": false,
+   "note": "a standing row on each ridge",
+   "layer": "ground"
+  },
+  "crop_wheat_3": {
+   "slot": "crop",
+   "crop": "wheat",
+   "stage": 3,
+   "stages": 3,
+   "fits": "field_furrow",
+   "size": [
+    2.5,
+    0.9
+   ],
+   "origin": "the field tile's origin and turn",
+   "walkable": true,
+   "blocks_sight": true,
+   "note": "a standing row on each ridge",
+   "layer": "ground"
+  },
+  "crop_vine_1": {
+   "slot": "crop",
+   "crop": "vine",
+   "stage": 1,
+   "stages": 3,
+   "fits": "field_furrow",
+   "size": [
+    2.5,
+    1.2
+   ],
+   "origin": "the field tile's origin and turn",
+   "walkable": false,
+   "blocks_sight": false,
+   "note": "two rows on stakes and wires, 1.25 apart (rows continue tile to tile)",
+   "layer": "ground"
+  },
+  "crop_vine_2": {
+   "slot": "crop",
+   "crop": "vine",
+   "stage": 2,
+   "stages": 3,
+   "fits": "field_furrow",
+   "size": [
+    2.5,
+    1.2
+   ],
+   "origin": "the field tile's origin and turn",
+   "walkable": false,
+   "blocks_sight": false,
+   "note": "two rows on stakes and wires, 1.25 apart (rows continue tile to tile)",
+   "layer": "ground"
+  },
+  "crop_vine_3": {
+   "slot": "crop",
+   "crop": "vine",
+   "stage": 3,
+   "stages": 3,
+   "fits": "field_furrow",
+   "size": [
+    2.5,
+    1.2
+   ],
+   "origin": "the field tile's origin and turn",
+   "walkable": false,
+   "blocks_sight": false,
+   "note": "two rows on stakes and wires, 1.25 apart (rows continue tile to tile)",
+   "layer": "ground"
+  },
+  "field_bed_a": {
+   "slot": "field_bed",
+   "size": [
+    2.5,
+    0.26
+   ],
+   "footprint": [
+    2.5,
+    1.25
+   ],
+   "origin": "centre of the bed, at ground",
+   "walkable": false,
+   "note": "cabbages, herbs, a few flowers",
+   "decor": [
+    {
+     "name": "bed_end",
+     "at": [
+      1.35,
+      0,
+      0
+     ],
+     "facing": [
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "field_bed_b": {
+   "slot": "field_bed",
+   "size": [
+    2.5,
+    0.26
+   ],
+   "footprint": [
+    2.5,
+    1.25
+   ],
+   "origin": "centre of the bed, at ground",
+   "walkable": false,
+   "note": "leeks and young cabbages",
+   "decor": [
+    {
+     "name": "bed_end",
+     "at": [
+      1.35,
+      0,
+      0
+     ],
+     "facing": [
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "variant_of": "field_bed_a",
+   "layer": "ground"
+  },
+  "field_bed_c": {
+   "slot": "field_bed",
+   "size": [
+    2.5,
+    0.26
+   ],
+   "footprint": [
+    2.5,
+    1.25
+   ],
+   "origin": "centre of the bed, at ground",
+   "walkable": false,
+   "note": "seedlings",
+   "decor": [
+    {
+     "name": "bed_end",
+     "at": [
+      1.35,
+      0,
+      0
+     ],
+     "facing": [
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "variant_of": "field_bed_a",
+   "layer": "ground"
+  },
+  "field_bed_flowers_a": {
+   "slot": "flower_bed",
+   "walkable": false,
+   "origin": "centre of the bed, at ground; runs along X, 0.8 deep (glTF X, Z)",
+   "size": [
+    2.5,
+    0.4
+   ],
+   "footprint": [
+    2.5,
+    0.8
+   ],
+   "season": "summer",
+   "note": "A kerbed flower bed: dressed kerb 0.15 high all round, earth, flower clumps 0.26-0.40 in red, yellow and white, a gap near the middle. Lay along a house front, a street edge or a terrace foot; ends are kerbed, so runs butt end to end. Seasons: _spring, _autumn, _winter.",
+   "decor": [
+    {
+     "name": "bed_end",
+     "at": [
+      1.25,
+      0,
+      0
+     ],
+     "facing": [
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "field_bed_flowers_short_a": {
+   "slot": "flower_bed",
+   "walkable": false,
+   "origin": "centre of the bed, at ground; runs along X, 0.8 deep (glTF X, Z)",
+   "size": [
+    1.25,
+    0.36
+   ],
+   "footprint": [
+    1.25,
+    0.8
+   ],
+   "note": "the flower bed at half length, for a gap or a short front",
+   "layer": "ground"
+  },
+  "field_bed_flowers_corner_a": {
+   "slot": "flower_bed",
+   "walkable": false,
+   "origin": "centre of the square, at ground; stand it where two runs' centre lines cross, the runs butting its faces",
+   "size": [
+    0.8,
+    0.38
+   ],
+   "footprint": [
+    0.8,
+    0.8
+   ],
+   "note": "a square bed with one clump, to turn a run round a corner",
+   "layer": "ground"
+  },
+  "field_bed_flowers_a_spring": {
+   "slot": "flower_bed",
+   "walkable": false,
+   "origin": "centre of the bed, at ground; runs along X, 0.8 deep (glTF X, Z)",
+   "size": [
+    2.5,
+    0.24
+   ],
+   "footprint": [
+    2.5,
+    0.8
+   ],
+   "season": "spring",
+   "variant_of": "field_bed_flowers_a",
+   "note": "spring bulbs: low clumps of yellow, white and purple, more earth showing",
+   "layer": "ground"
+  },
+  "field_bed_flowers_a_autumn": {
+   "slot": "flower_bed",
+   "walkable": false,
+   "origin": "centre of the bed, at ground; runs along X, 0.8 deep (glTF X, Z)",
+   "size": [
+    2.5,
+    0.4
+   ],
+   "footprint": [
+    2.5,
+    0.8
+   ],
+   "season": "autumn",
+   "variant_of": "field_bed_flowers_a",
+   "note": "autumn: bronze leaves, dark seed heads on stalks, a few late yellow flowers",
+   "layer": "ground"
+  },
+  "field_bed_flowers_a_winter": {
+   "slot": "flower_bed",
+   "walkable": false,
+   "origin": "centre of the bed, at ground; runs along X, 0.8 deep (glTF X, Z)",
+   "size": [
+    2.5,
+    0.2
+   ],
+   "footprint": [
+    2.5,
+    0.8
+   ],
+   "season": "winter",
+   "variant_of": "field_bed_flowers_a",
+   "note": "winter: cut back to stubs, an evergreen mound here and there",
+   "layer": "ground"
+  },
+  "apron_flag_l": {
+   "slot": "ground_apron",
+   "walkable": true,
+   "origin": "the door slice's origin (bottom centre of the wall's outer face)",
+   "starts": 0.28,
+   "note": "lies in front of the house step (0.30 out, 0.15 high)",
+   "size": [
+    1.25,
+    0.02
+   ],
+   "reach": 1.3,
+   "fits": "door_slice_l",
+   "surface": "flag",
+   "decor": [
+    {
+     "name": "beside_door",
+     "at": [
+      0.4,
+      0.02,
+      -0.7
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "apron_flag_m": {
+   "slot": "ground_apron",
+   "walkable": true,
+   "origin": "the door slice's origin (bottom centre of the wall's outer face)",
+   "starts": 0.28,
+   "note": "lies in front of the house step (0.30 out, 0.15 high)",
+   "size": [
+    1.25,
+    0.02
+   ],
+   "reach": 1.3,
+   "fits": "door_slice_m",
+   "surface": "flag",
+   "decor": [],
+   "layer": "ground"
+  },
+  "apron_flag_r": {
+   "slot": "ground_apron",
+   "walkable": true,
+   "origin": "the door slice's origin (bottom centre of the wall's outer face)",
+   "starts": 0.28,
+   "note": "lies in front of the house step (0.30 out, 0.15 high)",
+   "size": [
+    1.25,
+    0.02
+   ],
+   "reach": 1.3,
+   "fits": "door_slice_r",
+   "surface": "flag",
+   "decor": [
+    {
+     "name": "beside_door",
+     "at": [
+      -0.4,
+      0.02,
+      -0.7
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "apron_path_l": {
+   "slot": "ground_apron",
+   "walkable": true,
+   "origin": "the door slice's origin (bottom centre of the wall's outer face)",
+   "starts": 0.28,
+   "note": "lies in front of the house step (0.30 out, 0.15 high)",
+   "size": [
+    1.25,
+    0.01
+   ],
+   "reach": 1.3,
+   "fits": "door_slice_l",
+   "surface": "path",
+   "decor": [
+    {
+     "name": "beside_door",
+     "at": [
+      0.4,
+      0.01,
+      -0.7
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "apron_path_m": {
+   "slot": "ground_apron",
+   "walkable": true,
+   "origin": "the door slice's origin (bottom centre of the wall's outer face)",
+   "starts": 0.28,
+   "note": "lies in front of the house step (0.30 out, 0.15 high)",
+   "size": [
+    1.25,
+    0.01
+   ],
+   "reach": 1.3,
+   "fits": "door_slice_m",
+   "surface": "path",
+   "decor": [],
+   "layer": "ground"
+  },
+  "apron_path_r": {
+   "slot": "ground_apron",
+   "walkable": true,
+   "origin": "the door slice's origin (bottom centre of the wall's outer face)",
+   "starts": 0.28,
+   "note": "lies in front of the house step (0.30 out, 0.15 high)",
+   "size": [
+    1.25,
+    0.01
+   ],
+   "reach": 1.3,
+   "fits": "door_slice_r",
+   "surface": "path",
+   "decor": [
+    {
+     "name": "beside_door",
+     "at": [
+      -0.4,
+      0.01,
+      -0.7
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "edge_retain_balustrade_l": {
+   "slot": "ground_edge_addon",
+   "fits": "edge_retain_h12",
+   "edge": "balustrade",
+   "size": [
+    1.25,
+    1.62
+   ],
+   "open": [
+    "right"
+   ],
+   "origin": "bottom centre of its run, at the retaining edge's origin (as edge_retain_parapet_a); stands on the coping",
+   "note": "the left end of a balustrade run: a newel pier with a ball finial, three balusters, half a pier at the seam. A run is edge_retain_balustrade_l + n x edge_retain_balustrade_a + _r",
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      -0.445,
+      2.82,
+      0.17
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "slice": "l",
+   "slice_set": "edge_retain_balustrade",
+   "module": 2.5,
+   "run": 1.25,
+   "layer": "ground"
+  },
+  "edge_retain_balustrade_r": {
+   "slot": "ground_edge_addon",
+   "fits": "edge_retain_h12",
+   "edge": "balustrade",
+   "size": [
+    1.25,
+    1.62
+   ],
+   "open": [
+    "left"
+   ],
+   "origin": "bottom centre of its run, at the retaining edge's origin (as edge_retain_parapet_a); stands on the coping",
+   "note": "the right end of a balustrade run: a newel pier with a ball finial, three balusters, half a pier at the seam. A run is edge_retain_balustrade_l + n x edge_retain_balustrade_a + _r",
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      0.445,
+      2.82,
+      0.17
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "slice": "r",
+   "slice_set": "edge_retain_balustrade",
+   "module": 2.5,
+   "run": 1.25,
+   "layer": "ground"
+  },
+  "pier_pile_l": {
+   "slot": "pier",
+   "width": 3.0,
+   "deck": 1.2,
+   "walkable": true,
+   "place": [
+    "harbour",
+    "quay",
+    "bay"
+   ],
+   "origin": "bottom centre of its run, at ground (the water surface 0.30 under it); the pier runs out over the water along +X (glTF), the deck 1.5 over the still water",
+   "size": [
+    2.5,
+    2.3499999999999996
+   ],
+   "open": [
+    "right"
+   ],
+   "slice": "l",
+   "slice_set": "pier_pile",
+   "module": 2.5,
+   "run": 2.5,
+   "note": "The land end: a 3.0 deck span whose -X end rests on a bearer (on dock_abutment_a's sill, a step under edge_quay_h18_a's paving), a pair of tall posts there, a bent of three piles, cleats.",
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      -1.0,
+      2.35,
+      1.52
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "post_top",
+     "at": [
+      -1.0,
+      2.35,
+      -1.52
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "in_water": true,
+   "layer": "ground"
+  },
+  "pier_pile_mid_a": {
+   "slot": "pier",
+   "width": 3.0,
+   "deck": 1.2,
+   "walkable": true,
+   "place": [
+    "harbour",
+    "quay",
+    "bay"
+   ],
+   "origin": "bottom centre of its run, at ground (the water surface 0.30 under it); the pier runs out over the water along +X (glTF), the deck 1.5 over the still water",
+   "size": [
+    2.5,
+    1.54
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "slice": "mid",
+   "slice_set": "pier_pile",
+   "module": 2.5,
+   "run": 2.5,
+   "note": "One 2.5 span: planks across four stringers, a headstock on three piles at its centre, the outer two standing 0.3 proud and rope-wrapped at the water, X-braced. Repeat for length.",
+   "in_water": true,
+   "layer": "ground"
+  },
+  "pier_pile_r": {
+   "slot": "pier",
+   "width": 5.0,
+   "deck": 1.2,
+   "walkable": true,
+   "place": [
+    "harbour",
+    "quay",
+    "bay"
+   ],
+   "origin": "bottom centre of its run, at ground (the water surface 0.30 under it); the pier runs out over the water along +X (glTF), the deck 1.5 over the still water",
+   "size": [
+    5.0,
+    1.94
+   ],
+   "open": [
+    "left"
+   ],
+   "slice": "r",
+   "slice_set": "pier_pile",
+   "module": 2.5,
+   "run": 5.0,
+   "note": "The landing stage at the head, 5.0 x 5.0, for unloading the big ships: three bents of piles (the seaward ones standing 0.7 proud), braced along the sides, two bollards, four cleats, a fascia round the edge, rope-wrapped fender piles and a ladder down to the water on the head (+X), one plank lost. Ships moor along either side or the head.",
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      1.95,
+      1.8,
+      1.85
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "post_top",
+     "at": [
+      1.95,
+      1.8,
+      -1.85
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "mooring",
+     "at": [
+      1.95,
+      1.5,
+      1.85
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "mooring",
+     "at": [
+      1.95,
+      1.5,
+      -1.85
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "in_water": true,
+   "layer": "ground"
+  },
+  "pier_pile_a": {
+   "slot": "pier",
+   "width": 5.0,
+   "deck": 1.2,
+   "walkable": true,
+   "place": [
+    "harbour",
+    "quay",
+    "bay"
+   ],
+   "origin": "centre of its 10.0 run, at ground (the water surface 0.30 under it); runs out along +X (glTF), the land end at x -5.0",
+   "size": [
+    10.0,
+    2.3499999999999996
+   ],
+   "open": [
+    "left"
+   ],
+   "slice_set": "pier_pile",
+   "assembly": [
+    {
+     "piece": "pier_pile_l",
+     "at": -3.75
+    },
+    {
+     "piece": "pier_pile_mid_a",
+     "at": -1.25
+    },
+    {
+     "piece": "pier_pile_r",
+     "at": 2.5
+    }
+   ],
+   "note": "The harbour pier as one piece, 10.0 long: the land end, one span and the 5.0 x 5.0 landing stage. Build longer ones from the slices.",
+   "in_water": true,
+   "layer": "ground"
+  },
+  "edge_quay_h18_a": {
+   "slot": "ground_edge",
+   "edge": "quay_h18",
+   "rise": 1.5,
+   "surface": "water",
+   "outside": "paving",
+   "water_surface": -0.3,
+   "bed": -0.6,
+   "walkable": true,
+   "place": [
+    "harbour",
+    "quay"
+   ],
+   "footprint": [
+    2.5,
+    1.0
+   ],
+   "origin": "bottom centre of its run on the quay's face line, at ground (the water surface 0.30 under it, as dock_abutment_a and pier_pile); the paving 1.50 up on -Z (glTF), the water on +Z",
+   "faces": {
+    "outside": "coursed granite face (+Z), its foot in the water"
+   },
+   "size": [
+    2.5,
+    2.31
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "slice_set": "edge_quay_h18",
+   "assembly": [
+    {
+     "piece": "edge_quay_h18_mid_a",
+     "at": 0.0
+    }
+   ],
+   "note": "The island's big quay wall, one 2.5 span: squared granite in five courses with rounded arrises under a coping of big stones 6 cm over the paving (1.50, 1.80 over the still water), the two lowest courses wet and dark with wrack along the waterline. Butts end to end; dock_abutment_a takes the place of two spans. For ends, a culvert and a bollard, use the edge_quay_h18 slices.",
+   "decor": [
+    {
+     "name": "terrace_edge",
+     "at": [
+      0,
+      1.5,
+      -0.4
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "edge_quay_h18_mid_a": {
+   "slot": "ground_edge",
+   "edge": "quay_h18",
+   "rise": 1.5,
+   "surface": "water",
+   "outside": "paving",
+   "water_surface": -0.3,
+   "bed": -0.6,
+   "walkable": true,
+   "place": [
+    "harbour",
+    "quay"
+   ],
+   "footprint": [
+    2.5,
+    1.0
+   ],
+   "origin": "bottom centre of its run on the quay's face line, at ground (the water surface 0.30 under it, as dock_abutment_a and pier_pile); the paving 1.50 up on -Z (glTF), the water on +Z",
+   "faces": {
+    "outside": "coursed granite face (+Z), its foot in the water"
+   },
+   "size": [
+    2.5,
+    2.31
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "slice": "mid",
+   "slice_set": "edge_quay_h18",
+   "module": 2.5,
+   "run": 2.5,
+   "note": "One 2.5 span of the tall quay (as edge_quay_h18_a). Alternate courses joint at the seam or carry a block across it, so any mids bond.",
+   "decor": [
+    {
+     "name": "terrace_edge",
+     "at": [
+      0,
+      1.5,
+      -0.4
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "edge_quay_h18_mid_b": {
+   "slot": "ground_edge",
+   "edge": "quay_h18",
+   "rise": 1.5,
+   "surface": "water",
+   "outside": "paving",
+   "water_surface": -0.3,
+   "bed": -0.6,
+   "walkable": true,
+   "place": [
+    "harbour",
+    "quay"
+   ],
+   "footprint": [
+    2.5,
+    1.0
+   ],
+   "origin": "bottom centre of its run on the quay's face line, at ground (the water surface 0.30 under it, as dock_abutment_a and pier_pile); the paving 1.50 up on -Z (glTF), the water on +Z",
+   "faces": {
+    "outside": "coursed granite face (+Z), its foot in the water"
+   },
+   "size": [
+    2.5,
+    2.86
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "variant_of": "edge_quay_h18_mid_a",
+   "slice": "mid",
+   "slice_set": "edge_quay_h18",
+   "module": 2.5,
+   "run": 2.5,
+   "note": "Another bond, with a granite bollard on the coping and an iron mooring ring on the face: where a ship ties up.",
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      0.55,
+      2.11,
+      -0.3
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "mooring",
+     "at": [
+      0.55,
+      1.8,
+      -0.3
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "mooring",
+     "at": [
+      -0.7,
+      0.55,
+      0.1
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "edge_quay_h18_mid_culvert_a": {
+   "slot": "ground_edge",
+   "edge": "quay_h18",
+   "rise": 1.5,
+   "surface": "water",
+   "outside": "paving",
+   "water_surface": -0.3,
+   "bed": -0.6,
+   "walkable": true,
+   "place": [
+    "harbour",
+    "quay"
+   ],
+   "footprint": [
+    2.5,
+    1.0
+   ],
+   "origin": "bottom centre of its run on the quay's face line, at ground (the water surface 0.30 under it, as dock_abutment_a and pier_pile); the paving 1.50 up on -Z (glTF), the water on +Z",
+   "faces": {
+    "outside": "coursed granite face (+Z), its foot in the water"
+   },
+   "size": [
+    2.5,
+    2.31
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "variant_of": "edge_quay_h18_mid_a",
+   "slice": "mid",
+   "slice_set": "edge_quay_h18",
+   "module": 2.5,
+   "run": 2.5,
+   "note": "A span with a round-arched culvert at the waterline: 0.84 wide, its crown 0.74 over the water, dressed voussoirs and a proud key, an iron grating set back in the dark mouth, wrack caught in it.",
+   "layer": "ground"
+  },
+  "edge_quay_h18_l": {
+   "slot": "ground_edge",
+   "edge": "quay_h18",
+   "rise": 1.5,
+   "surface": "water",
+   "outside": "paving",
+   "water_surface": -0.3,
+   "bed": -0.6,
+   "walkable": true,
+   "place": [
+    "harbour",
+    "quay"
+   ],
+   "footprint": [
+    2.5,
+    2.1
+   ],
+   "origin": "bottom centre of its run on the quay's face line, at ground (the water surface 0.30 under it, as dock_abutment_a and pier_pile); the paving 1.50 up on -Z (glTF), the water on +Z",
+   "faces": {
+    "outside": "coursed granite face (+Z), its foot in the water"
+   },
+   "size": [
+    2.5,
+    2.31
+   ],
+   "open": [
+    "right"
+   ],
+   "slice": "l",
+   "slice_set": "edge_quay_h18",
+   "module": 2.5,
+   "run": 2.5,
+   "note": "The quay's landward end: the wall dies into the turf. The coping stops short and steps down, a turf bank rises in front of the face from the water to the paving's height at the end, burying the courses, quay blocks half sunk in it, wet rocks at its toe. The heath beyond the end is at the paving's height (1.50).",
+   "layer": "ground"
+  },
+  "edge_quay_h18_r": {
+   "slot": "ground_edge",
+   "edge": "quay_h18",
+   "rise": 1.5,
+   "surface": "water",
+   "outside": "paving",
+   "water_surface": -0.3,
+   "bed": -0.6,
+   "walkable": true,
+   "place": [
+    "harbour",
+    "quay"
+   ],
+   "footprint": [
+    2.5,
+    2.1
+   ],
+   "origin": "bottom centre of its run on the quay's face line, at ground (the water surface 0.30 under it, as dock_abutment_a and pier_pile); the paving 1.50 up on -Z (glTF), the water on +Z",
+   "faces": {
+    "outside": "coursed granite face (+Z), its foot in the water"
+   },
+   "size": [
+    2.5,
+    2.31
+   ],
+   "open": [
+    "left"
+   ],
+   "slice": "r",
+   "slice_set": "edge_quay_h18",
+   "module": 2.5,
+   "run": 2.5,
+   "note": "The quay's other landward end (edge_quay_h18_l mirrored): the wall dies into the turf. The coping stops short and steps down, a turf bank rises in front of the face from the water to the paving's height at the end, burying the courses, quay blocks half sunk in it, wet rocks at its toe. The heath beyond the end is at the paving's height (1.50).",
+   "layer": "ground"
+  },
+  "edge_quay_h18_corner_out_a": {
+   "slot": "ground_edge_corner",
+   "edge": "quay_h18",
+   "size": [
+    0.95,
+    2.31
+   ],
+   "rise": 1.5,
+   "walkable": true,
+   "place": [
+    "harbour",
+    "quay"
+   ],
+   "note": "The pier head's corner: a pilaster of long-and-short quoins standing 0.10 proud of both faces, a big coping stone over it, wrack at the waterline",
+   "origin": "corner of the two edge lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "legs": [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "turn": "out",
+   "layer": "ground"
+  },
+  "edge_quay_h18_corner_in_a": {
+   "slot": "ground_edge_corner",
+   "edge": "quay_h18",
+   "size": [
+    1.0,
+    2.31
+   ],
+   "rise": 1.5,
+   "walkable": true,
+   "place": [
+    "harbour",
+    "quay"
+   ],
+   "note": "fills the notch behind both runs, the coping carried across the angle",
+   "origin": "corner of the two edge lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "legs": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "turn": "in",
+   "layer": "ground"
+  },
+  "step_quay_h18_a": {
+   "slot": "ground_edge",
+   "edge": "quay_h18",
+   "rise": 1.5,
+   "surface": "water",
+   "outside": "paving",
+   "water_surface": -0.3,
+   "bed": -0.6,
+   "walkable": true,
+   "place": [
+    "harbour",
+    "quay",
+    "stairs"
+   ],
+   "footprint": [
+    2.5,
+    1.0
+   ],
+   "origin": "bottom centre of its run on the quay's face line, at ground (the water surface 0.30 under it, as dock_abutment_a and pier_pile); the paving 1.50 up on -Z (glTF), the water on +Z",
+   "faces": {
+    "outside": "coursed granite face (+Z), its foot in the water"
+   },
+   "size": [
+    2.5,
+    2.31
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "variant_of": "edge_quay_h18_mid_a",
+   "slice": "mid",
+   "slice_set": "edge_quay_h18",
+   "module": 2.5,
+   "run": 2.5,
+   "risers": 8,
+   "replaces": "edge_quay_h18_mid_a",
+   "note": "Granite water steps set into one 2.5 span of the tall quay, in place of a mid: a trench 0.80 into the wall between a coursed cheek (-X) and a landing under the coping (+X), eight steps going down along -X from the paving (1.50) to a last tread 0.10 over the water, the low ones wet and slimed, an iron ring in the back wall. Lay it in an edge_quay_h18 run like any mid; leave the paving off the strip 0.80 deep behind the face over the flight, as over dock_abutment_a's notch.",
+   "decor": [
+    {
+     "name": "stair_head",
+     "at": [
+      1.1,
+      1.5,
+      -0.4
+     ],
+     "facing": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "stair_foot",
+     "at": [
+      -0.83,
+      -0.2,
+      -0.4
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "mooring",
+     "at": [
+      -0.62,
+      0.55,
+      -0.7
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "rock_outcrop_mass_a": {
+   "slot": "ground_feature",
+   "walkable": false,
+   "solid": true,
+   "place": [
+    "hillside",
+    "heath",
+    "cliff_top",
+    "path_edge"
+   ],
+   "origin": "centre at ground; turn freely. The bottom course runs on to 0.6 below ground, so sink a mass into terrain up to 0.5 and overlap masses freely",
+   "ref": "a photo of a rocky granite hillside",
+   "size": [
+    8.9,
+    3.7
+   ],
+   "footprint": [
+    8.9,
+    6.6
+   ],
+   "note": "A big granite mass, about 8 x 5 of rock and 3.7 high (the footprint counts the turf round its foot): rounded boulders 1.2-2.9 across piled in four courses, each resting in the hollows of the one below, in two tones of granite. Heather (some in flower) and grass grow in the crevices and turf laps round the foot; small lichen patches on the sides, no caps. Build a steep hill flank or a low cliff from several, sunk and overlapping.",
+   "variants": [
+    "rock_outcrop_mass_a",
+    "rock_outcrop_mass_b",
+    "rock_outcrop_ledge_a",
+    "rock_outcrop_boulder_a",
+    "rock_outcrop_slope_a"
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "rock_outcrop_mass_b": {
+   "slot": "ground_feature",
+   "walkable": false,
+   "solid": true,
+   "place": [
+    "hillside",
+    "heath",
+    "cliff_top",
+    "path_edge"
+   ],
+   "origin": "centre at ground; turn freely. The bottom course runs on to 0.6 below ground, so sink a mass into terrain up to 0.5 and overlap masses freely",
+   "ref": "a photo of a rocky granite hillside",
+   "size": [
+    5.5,
+    2.4
+   ],
+   "footprint": [
+    5.5,
+    3.8
+   ],
+   "note": "The mid cluster, about 4 x 3 of rock and 2.4 high: three courses of rounded boulders, plants in the gaps.",
+   "variant_of": "rock_outcrop_mass_a",
+   "layer": "ground",
+   "occludes": true
+  },
+  "rock_outcrop_ledge_a": {
+   "slot": "ground_feature",
+   "walkable": false,
+   "solid": true,
+   "place": [
+    "hillside",
+    "heath",
+    "cliff_top",
+    "path_edge"
+   ],
+   "origin": "centre at ground; turn freely. The bottom course runs on to 0.6 below ground, so sink a mass into terrain up to 0.5 and overlap masses freely",
+   "ref": "a photo of a rocky granite hillside",
+   "size": [
+    6.7,
+    1.5
+   ],
+   "footprint": [
+    6.7,
+    3.0
+   ],
+   "note": "A long low ledge along X, about 6 x 2 of rock and 1.5 high: a row of rounded boulders with a second course along its middle, for a terrace edge or the lip of a slope.",
+   "variant_of": "rock_outcrop_mass_a",
+   "layer": "ground"
+  },
+  "rock_outcrop_boulder_a": {
+   "slot": "ground_feature",
+   "walkable": false,
+   "solid": true,
+   "place": [
+    "hillside",
+    "heath",
+    "cliff_top",
+    "path_edge"
+   ],
+   "origin": "centre at ground; turn freely. The bottom course runs on to 0.6 below ground, so sink a mass into terrain up to 0.5 and overlap masses freely",
+   "ref": "a photo of a rocky granite hillside",
+   "size": [
+    3.4,
+    1.55
+   ],
+   "footprint": [
+    3.4,
+    2.6
+   ],
+   "note": "A single big boulder about 2.5 across and 1.5 high, two small stones at its foot, turf round it.",
+   "variant_of": "rock_outcrop_mass_a",
+   "layer": "ground"
+  },
+  "rock_outcrop_slope_a": {
+   "slot": "ground_feature",
+   "walkable": false,
+   "solid": true,
+   "place": [
+    "hillside",
+    "heath",
+    "cliff_top",
+    "path_edge"
+   ],
+   "origin": "centre at ground; turn freely. The bottom course runs on to 0.6 below ground, so sink a mass into terrain up to 0.5 and overlap masses freely",
+   "ref": "a photo of a rocky granite hillside",
+   "size": [
+    8.4,
+    3.9
+   ],
+   "footprint": [
+    8.4,
+    6.5
+   ],
+   "note": "The slope-facing mass, about 7 x 5 of rock and 3.9 high: boulders stepping up in three tiers away from the yaw-0 view (low on the glTF +Z side, high on -Z), heather and grass on the ledges between. Lay it with its high side uphill on a slope so it reads as the hillside breaking through, not set on it.",
+   "variant_of": "rock_outcrop_mass_a",
+   "layer": "ground",
+   "occludes": true
+  },
+  "gangway_a": {
+   "slot": "gangway",
+   "walkable": true,
+   "place": [
+    "pier",
+    "quay",
+    "harbour"
+   ],
+   "rise": 1.55,
+   "origin": "the foot: centre of the ramp's lower end, at the surface it rests on (a pier deck's top); the ramp climbs along +X (glTF), its head 1.55 up with two iron hooks to drop over a ship's rail",
+   "size": [
+    5.95,
+    2.55
+   ],
+   "width": 1.2,
+   "length": 6.0,
+   "note": "The cargo gangway: a cleated plank ramp 6.0 long and 1.2 wide on two stringers, climbing 1.55 (15 degrees) from a pier deck (1.5 over the water) to a ship's rail at about 3.0; one plank lost. Three stanchions a side with a rope rail swagged between them and its tail hanging at the head. A whole piece: a slope can't tile by translation, so it isn't sliced.",
+   "layer": "ground",
+   "occludes": true
+  },
+  "gangway_b": {
+   "slot": "gangway",
+   "walkable": true,
+   "place": [
+    "pier",
+    "quay",
+    "harbour"
+   ],
+   "rise": 1.55,
+   "origin": "the foot: centre of the ramp's lower end, at the surface it rests on (a pier deck's top); the ramp climbs along +X (glTF), its head 1.55 up with two iron hooks to drop over a ship's rail",
+   "size": [
+    6.98,
+    2.55
+   ],
+   "width": 2.8,
+   "length": 7.0,
+   "variant_of": "gangway_a",
+   "note": "The wide cargo ramp for oxen and carts: 7.0 long and 2.8 wide on three stringers, climbing 1.55 (13 degrees), cleats every 0.5, kerb boards along both sides to keep wheels and hooves on, four stanchions a side with rope rails, hooks at the head.",
+   "layer": "ground",
+   "occludes": true
+  },
+  "step_path_stone_a": {
+   "slot": "ground_tile",
+   "walkable": true,
+   "surface": "stone",
+   "width": 4.0,
+   "tread": 1.25,
+   "riser": 0.2,
+   "place": [
+    "hillside",
+    "island",
+    "churchyard",
+    "stairs"
+   ],
+   "origin": "the -X end of the path's centre line, at the tread level there (mid-tread); the stair climbs along +X (glTF), 4.0 wide across Z, the turf banks easing to the terrain pad at the side edges (|z| 2.0)",
+   "lamp": "keeper_lamp_a",
+   "size": [
+    2.5,
+    0.43
+   ],
+   "footprint": [
+    2.5,
+    4.0
+   ],
+   "rise": 0.4,
+   "run": 2.5,
+   "risers": 2,
+   "ends": [
+    {
+     "at": [
+      -1.25,
+      0,
+      0
+     ],
+     "facing": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "at": [
+      1.25,
+      0.4,
+      0
+     ],
+     "facing": [
+      1.0,
+      0,
+      -0.0
+     ]
+    }
+   ],
+   "decor": [
+    {
+     "name": "lamp",
+     "at": [
+      0.0,
+      0.2,
+      -2.0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "lamp",
+     "at": [
+      0.0,
+      0.2,
+      2.0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "note": "A broad path of worn granite steps climbing straight up a hillside, two or three abreast (4.0 wide): long shallow treads (1.25) of irregular flags in random bond, worn and sunk in the middle, low risers (0.20) of long rough granite stones whose ends bury in the turf, the edges ragged into grass, heather and small rocks with no retaining sides. Lay it on a terrain pad sloping 0.16 (0.40 per 2.5): each tread is half cut into the slope and half proud of it, so the ground needs no levelling. Chain runs end to end (+2.5 along, +0.40 up); mix _a, _b, _c so the flags and edge rocks don't repeat. Lanterns (keeper_lamp_a) stand at the edge on `lamp` points, alternating sides every run or two.",
+   "layer": "ground"
+  },
+  "step_path_stone_b": {
+   "slot": "ground_tile",
+   "walkable": true,
+   "surface": "stone",
+   "width": 4.0,
+   "tread": 1.25,
+   "riser": 0.2,
+   "place": [
+    "hillside",
+    "island",
+    "churchyard",
+    "stairs"
+   ],
+   "origin": "the -X end of the path's centre line, at the tread level there (mid-tread); the stair climbs along +X (glTF), 4.0 wide across Z, the turf banks easing to the terrain pad at the side edges (|z| 2.0)",
+   "lamp": "keeper_lamp_a",
+   "size": [
+    2.5,
+    0.43
+   ],
+   "footprint": [
+    2.5,
+    4.0
+   ],
+   "rise": 0.4,
+   "run": 2.5,
+   "risers": 2,
+   "ends": [
+    {
+     "at": [
+      -1.25,
+      0,
+      0
+     ],
+     "facing": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "at": [
+      1.25,
+      0.4,
+      0
+     ],
+     "facing": [
+      1.0,
+      0,
+      -0.0
+     ]
+    }
+   ],
+   "variant_of": "step_path_stone_a",
+   "decor": [
+    {
+     "name": "lamp",
+     "at": [
+      0.0,
+      0.2,
+      -2.0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "lamp",
+     "at": [
+      0.0,
+      0.2,
+      2.0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "note": "The stair run with other flags and two boulders shouldering in at the edges. Lay it on a terrain pad sloping 0.16 (0.40 per 2.5): each tread is half cut into the slope and half proud of it, so the ground needs no levelling. Chain runs end to end (+2.5 along, +0.40 up); mix _a, _b, _c so the flags and edge rocks don't repeat. ",
+   "layer": "ground"
+  },
+  "step_path_stone_c": {
+   "slot": "ground_tile",
+   "walkable": true,
+   "surface": "stone",
+   "width": 4.0,
+   "tread": 1.25,
+   "riser": 0.2,
+   "place": [
+    "hillside",
+    "island",
+    "churchyard",
+    "stairs"
+   ],
+   "origin": "the -X end of the path's centre line, at the tread level there (mid-tread); the stair climbs along +X (glTF), 4.0 wide across Z, the turf banks easing to the terrain pad at the side edges (|z| 2.0)",
+   "lamp": "keeper_lamp_a",
+   "size": [
+    2.5,
+    0.45
+   ],
+   "footprint": [
+    2.5,
+    4.0
+   ],
+   "rise": 0.4,
+   "run": 2.5,
+   "risers": 2,
+   "ends": [
+    {
+     "at": [
+      -1.25,
+      0,
+      0
+     ],
+     "facing": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "at": [
+      1.25,
+      0.4,
+      0
+     ],
+     "facing": [
+      1.0,
+      0,
+      -0.0
+     ]
+    }
+   ],
+   "variant_of": "step_path_stone_a",
+   "decor": [
+    {
+     "name": "lamp",
+     "at": [
+      0.0,
+      0.2,
+      -2.0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "lamp",
+     "at": [
+      0.0,
+      0.2,
+      2.0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "note": "The stair run, rockier at the edges, a big boulder on the left. Lay it on a terrain pad sloping 0.16 (0.40 per 2.5): each tread is half cut into the slope and half proud of it, so the ground needs no levelling. Chain runs end to end (+2.5 along, +0.40 up); mix _a, _b, _c so the flags and edge rocks don't repeat. ",
+   "layer": "ground"
+  },
+  "step_path_stone_landing_a": {
+   "slot": "ground_tile",
+   "walkable": true,
+   "surface": "stone",
+   "width": 4.0,
+   "tread": 1.25,
+   "riser": 0.2,
+   "place": [
+    "hillside",
+    "island",
+    "churchyard",
+    "stairs"
+   ],
+   "origin": "the -X end of the path's centre line, at the tread level there (mid-tread); the stair climbs along +X (glTF), 4.0 wide across Z, the turf banks easing to the terrain pad at the side edges (|z| 2.0)",
+   "lamp": "keeper_lamp_a",
+   "size": [
+    4.0,
+    0.3
+   ],
+   "footprint": [
+    4.0,
+    4.0
+   ],
+   "rise": 0.0,
+   "run": 4.0,
+   "risers": 0,
+   "ends": [
+    {
+     "at": [
+      -1.25,
+      0,
+      0
+     ],
+     "facing": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "at": [
+      2.75,
+      0.0,
+      0
+     ],
+     "facing": [
+      1.0,
+      0,
+      -0.0
+     ]
+    }
+   ],
+   "variant_of": "step_path_stone_a",
+   "decor": [
+    {
+     "name": "lamp",
+     "at": [
+      0.75,
+      0.0,
+      -2.0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "lamp",
+     "at": [
+      0.75,
+      0.0,
+      2.0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "note": "A flat landing 4 x 4 between flights, on a level pad: the same worn flags and ragged edges with no risers, so a run's mid-tread end meets it level. A lantern stands at each landing (`lamp` points either side).",
+   "layer": "ground"
+  },
+  "step_path_stone_bend_l_a": {
+   "slot": "ground_tile",
+   "walkable": true,
+   "surface": "stone",
+   "width": 4.0,
+   "tread": 1.25,
+   "riser": 0.2,
+   "place": [
+    "hillside",
+    "island",
+    "churchyard",
+    "stairs"
+   ],
+   "origin": "the -X end of the path's centre line, at the tread level there (mid-tread); the stair climbs along +X (glTF), 4.0 wide across Z, the turf banks easing to the terrain pad at the side edges (|z| 2.0)",
+   "lamp": "keeper_lamp_a",
+   "size": [
+    2.5,
+    0.43
+   ],
+   "footprint": [
+    2.6,
+    4.3
+   ],
+   "rise": 0.4,
+   "run": 2.5,
+   "risers": 2,
+   "turn": 15,
+   "ends": [
+    {
+     "at": [
+      -1.25,
+      0,
+      0
+     ],
+     "facing": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "at": [
+      1.222,
+      0.4,
+      -0.325
+     ],
+     "facing": [
+      0.9659,
+      0,
+      -0.2588
+     ]
+    }
+   ],
+   "variant_of": "step_path_stone_a",
+   "decor": [
+    {
+     "name": "lamp",
+     "at": [
+      0.257,
+      0.2,
+      1.901
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "note": "The stair run bending 15 degrees to the left (toward -Z in glTF) as it climbs, along an arc of radius 9.5; `ends` gives where the next run starts and the way it heads. Same treads and risers, the risers square to the line.",
+   "layer": "ground"
+  },
+  "step_path_stone_bend_r_a": {
+   "slot": "ground_tile",
+   "walkable": true,
+   "surface": "stone",
+   "width": 4.0,
+   "tread": 1.25,
+   "riser": 0.2,
+   "place": [
+    "hillside",
+    "island",
+    "churchyard",
+    "stairs"
+   ],
+   "origin": "the -X end of the path's centre line, at the tread level there (mid-tread); the stair climbs along +X (glTF), 4.0 wide across Z, the turf banks easing to the terrain pad at the side edges (|z| 2.0)",
+   "lamp": "keeper_lamp_a",
+   "size": [
+    2.5,
+    0.43
+   ],
+   "footprint": [
+    2.6,
+    4.3
+   ],
+   "rise": 0.4,
+   "run": 2.5,
+   "risers": 2,
+   "turn": -15,
+   "ends": [
+    {
+     "at": [
+      -1.25,
+      0,
+      0
+     ],
+     "facing": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "at": [
+      1.222,
+      0.4,
+      0.325
+     ],
+     "facing": [
+      0.9659,
+      0,
+      0.2588
+     ]
+    }
+   ],
+   "variant_of": "step_path_stone_a",
+   "decor": [
+    {
+     "name": "lamp",
+     "at": [
+      0.257,
+      0.2,
+      -1.901
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "note": "The stair run bending 15 degrees to the right (toward +Z in glTF) as it climbs; as step_path_stone_bend_l_a mirrored.",
+   "layer": "ground"
+  },
+  "step_path_stone_bottom_a": {
+   "slot": "ground_tile",
+   "walkable": true,
+   "surface": "stone",
+   "width": 4.0,
+   "tread": 1.25,
+   "riser": 0.2,
+   "place": [
+    "hillside",
+    "island",
+    "churchyard",
+    "stairs"
+   ],
+   "origin": "the -X end of the path's centre line, at the tread level there (mid-tread); the stair climbs along +X (glTF), 4.0 wide across Z, the turf banks easing to the terrain pad at the side edges (|z| 2.0)",
+   "lamp": "keeper_lamp_a",
+   "size": [
+    2.5,
+    0.43
+   ],
+   "footprint": [
+    2.5,
+    4.0
+   ],
+   "rise": 0.4,
+   "run": 2.5,
+   "risers": 2,
+   "ends": [
+    {
+     "at": [
+      -1.25,
+      0,
+      0
+     ],
+     "facing": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "at": [
+      1.25,
+      0.4,
+      0
+     ],
+     "facing": [
+      1.0,
+      0,
+      -0.0
+     ]
+    }
+   ],
+   "variant_of": "step_path_stone_a",
+   "decor": [
+    {
+     "name": "lamp",
+     "at": [
+      0.0,
+      0.2,
+      2.0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "note": "The foot of the stairs: the dirt path (1.5 wide at the -X edge, at ground) spreads into a worn earth apron with sunk flags, then the flagged treads start and the two risers climb 0.40, so step_path_stone_a follows on.",
+   "layer": "ground"
+  },
+  "step_path_stone_top_a": {
+   "slot": "ground_tile",
+   "walkable": true,
+   "surface": "stone",
+   "width": 4.0,
+   "tread": 1.25,
+   "riser": 0.2,
+   "place": [
+    "hillside",
+    "island",
+    "churchyard",
+    "stairs"
+   ],
+   "origin": "the -X end of the path's centre line, at the tread level there (mid-tread); the stair climbs along +X (glTF), 4.0 wide across Z, the turf banks easing to the terrain pad at the side edges (|z| 2.0)",
+   "lamp": "keeper_lamp_a",
+   "size": [
+    2.5,
+    0.36
+   ],
+   "footprint": [
+    2.5,
+    4.0
+   ],
+   "rise": 0.2,
+   "run": 2.5,
+   "risers": 1,
+   "ends": [
+    {
+     "at": [
+      -1.25,
+      0,
+      0
+     ],
+     "facing": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "at": [
+      1.25,
+      0.2,
+      0
+     ],
+     "facing": [
+      1.0,
+      0,
+      -0.0
+     ]
+    }
+   ],
+   "variant_of": "step_path_stone_a",
+   "decor": [
+    {
+     "name": "lamp",
+     "at": [
+      0.35,
+      0.2,
+      -2.0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "gateway",
+     "at": [
+      1.25,
+      0.2,
+      0
+     ],
+     "facing": [
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "note": "The head of the stairs at a gateway: one last riser (0.20), then the flags narrow from the stair's width to 1.8 at a sill row of long granite stones on the +X edge, where gate_drystone_piers_a (1.40 clear) stands on the `gateway` point, its line along Z; boulders and turf close in either side under the piers.",
+   "layer": "ground"
+  }
+ },
+ "family": "ground"
+}

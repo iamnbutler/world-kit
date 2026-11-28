@@ -1,0 +1,90 @@
+{
+ "about": "Colourways (CONVENTIONS.md \"Colourways\"): named remaps of a piece's materials onto other ramps, applied by the rig at load (one GLB, no new drawings). Each group: \"pieces\" (names or fnmatch globs within this family) and \"colourways\" (the first is the piece as built, with no ramps). make index merges them into each piece in export/kit.json.",
+ "groups": [
+  {
+   "pieces": [
+    "dock_boat_row_a",
+    "dock_punt_a"
+   ],
+   "colourways": [
+    {
+     "name": "oak",
+     "ramps": {}
+    },
+    {
+     "name": "tarred",
+     "ramps": {
+      "wood": "ink"
+     }
+    },
+    {
+     "name": "painted-blue",
+     "ramps": {
+      "wood": "blue"
+     }
+    },
+    {
+     "name": "painted-green",
+     "ramps": {
+      "wood": "cloth"
+     }
+    },
+    {
+     "name": "painted-red",
+     "ramps": {
+      "wood": "red"
+     }
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "edge_retain_balustrade_*",
+    "step_balustrade_flight8_*"
+   ],
+   "colourways": [
+    {
+     "name": "stone",
+     "ramps": {}
+    },
+    {
+     "name": "bone",
+     "ramps": {
+      "stone.001": "bone"
+     },
+     "note": "pale dressed stone, to match ashlar and limestone districts"
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "dock_rail_rope_*"
+   ],
+   "colourways": [
+    {
+     "name": "oak",
+     "ramps": {}
+    },
+    {
+     "name": "tarred",
+     "ramps": {
+      "wood": "ink"
+     }
+    },
+    {
+     "name": "weathered",
+     "ramps": {
+      "wood": "dirt"
+     }
+    },
+    {
+     "name": "hemp",
+     "ramps": {
+      "bone": "dirt"
+     },
+     "note": "a darker, older rope"
+    }
+   ]
+  }
+ ]
+}

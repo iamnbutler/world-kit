@@ -1,0 +1,104 @@
+{
+ "about": "Colourways (CONVENTIONS.md \"Colourways\"): named remaps of a piece's materials onto other ramps, applied by the rig at load (one GLB, no new drawings). Each group: \"pieces\" (names or fnmatch globs within this family) and \"colourways\" (the first is the piece as built, with no ramps). make index merges them into each piece in export/kit.json.",
+ "groups": [
+  {
+   "pieces": [
+    "chapel_door_a"
+   ],
+   "colourways": [
+    {
+     "name": "oak",
+     "ramps": {}
+    },
+    {
+     "name": "weathered",
+     "ramps": {
+      "wood.001": "dirt"
+     }
+    },
+    {
+     "name": "red",
+     "ramps": {
+      "wood.001": "red"
+     }
+    },
+    {
+     "name": "black",
+     "ramps": {
+      "wood.001": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "barn_doors_a",
+    "barn_doors_open_a",
+    "stable_door_a"
+   ],
+   "colourways": [
+    {
+     "name": "oak",
+     "ramps": {}
+    },
+    {
+     "name": "weathered",
+     "ramps": {
+      "wood": "dirt",
+      "wood.001": "dirt"
+     }
+    },
+    {
+     "name": "red",
+     "ramps": {
+      "wood.001": "red"
+     },
+     "note": "barn red boards in an oak frame"
+    },
+    {
+     "name": "tarred",
+     "ramps": {
+      "wood": "ink",
+      "wood.001": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "lighthouse_a"
+   ],
+   "colourways": [
+    {
+     "name": "red-band",
+     "ramps": {}
+    },
+    {
+     "name": "blue-band",
+     "ramps": {
+      "red.001": "blue"
+     }
+    },
+    {
+     "name": "ochre-band",
+     "ramps": {
+      "red.001": "ochre"
+     }
+    },
+    {
+     "name": "black-band",
+     "ramps": {
+      "red.001": "ink"
+     }
+    },
+    {
+     "name": "plain",
+     "ramps": {
+      "red.001": "bone"
+     },
+     "note": "lime-wash all over, no band"
+    }
+   ]
+  }
+ ]
+}

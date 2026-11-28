@@ -1,0 +1,48 @@
+name: Piece request
+description: Ask for a piece the kit doesn't have yet
+labels: [piece-request]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      description: A proposed piece name, `family_part_variant` in lower case (e.g. `lantern_hooded_a`). See CONVENTIONS "Naming".
+    validations:
+      required: true
+  - type: textarea
+    id: purpose
+    attributes:
+      label: Purpose
+      description: What it is for, and where it would stand in a town or scene.
+    validations:
+      required: true
+  - type: dropdown
+    id: family
+    attributes:
+      label: Family
+      options:
+        - houses
+        - lines
+        - ground
+        - props
+        - attachments
+        - landmarks
+        - vegetation
+        - not sure
+    validations:
+      required: true
+  - type: input
+    id: size
+    attributes:
+      label: Size
+      description: Rough width × depth × height in world units (a wall bay is 2.5 wide, the hero about 2.4 tall), or what it must fit.
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Describe references in words, or link to them. Don't attach copyrighted images.
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Variants, states, colourways, motion, or pieces it goes with.

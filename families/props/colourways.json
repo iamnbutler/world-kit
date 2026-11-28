@@ -1,0 +1,646 @@
+{
+ "about": "Colourways (CONVENTIONS.md \"Colourways\"): named remaps of a piece's materials onto other ramps, applied by the rig at load (one GLB, no new drawings). Each group: \"pieces\" (names or fnmatch globs within this family) and \"colourways\" (the first is the piece as built, with no ramps). make index merges them into each piece in export/kit.json.",
+ "groups": [
+  {
+   "pieces": [
+    "cart_a",
+    "cart_barrow_a"
+   ],
+   "colourways": [
+    {
+     "name": "oak",
+     "ramps": {}
+    },
+    {
+     "name": "weathered",
+     "ramps": {
+      "wood": "dirt"
+     }
+    },
+    {
+     "name": "tarred",
+     "ramps": {
+      "wood": "ink"
+     }
+    },
+    {
+     "name": "painted-blue",
+     "ramps": {
+      "wood": "blue",
+      "wood.001": "red"
+     }
+    },
+    {
+     "name": "painted-red",
+     "ramps": {
+      "wood": "red",
+      "wood.001": "wood"
+     }
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "wheel_spare_*"
+   ],
+   "colourways": [
+    {
+     "name": "oak",
+     "ramps": {}
+    },
+    {
+     "name": "weathered",
+     "ramps": {
+      "wood": "dirt"
+     }
+    },
+    {
+     "name": "silvered",
+     "ramps": {
+      "wood": "stone"
+     }
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "barrel_*",
+    "crate_*",
+    "stall_frame_a",
+    "table_a",
+    "stool_*",
+    "tavern_table_b",
+    "sawhorse_*",
+    "oars_a",
+    "trough_a",
+    "well_cover_a"
+   ],
+   "colourways": [
+    {
+     "name": "oak",
+     "ramps": {}
+    },
+    {
+     "name": "weathered",
+     "ramps": {
+      "wood": "dirt"
+     }
+    },
+    {
+     "name": "silvered",
+     "ramps": {
+      "wood": "stone"
+     }
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "sack_*",
+    "cart_load_sacks_a"
+   ],
+   "colourways": [
+    {
+     "name": "hessian",
+     "ramps": {}
+    },
+    {
+     "name": "bleached",
+     "ramps": {
+      "dirt.301": "bone"
+     }
+    },
+    {
+     "name": "grey",
+     "ramps": {
+      "dirt.301": "stone"
+     }
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "stall_cloth_red_a",
+    "boat_canopy_cloth_a",
+    "stall_trestle_a",
+    "stall_run_l",
+    "stall_run_r",
+    "stall_run_mid_a"
+   ],
+   "colourways": [
+    {
+     "name": "red",
+     "ramps": {}
+    },
+    {
+     "name": "blue",
+     "ramps": {
+      "red.301": "blue"
+     }
+    },
+    {
+     "name": "green",
+     "ramps": {
+      "red.301": "cloth"
+     }
+    },
+    {
+     "name": "gold",
+     "ramps": {
+      "red.301": "gold"
+     }
+    },
+    {
+     "name": "purple",
+     "ramps": {
+      "red.301": "purple"
+     }
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "stall_cloth_blue_a",
+    "stall_trestle_b",
+    "stall_run_mid_b"
+   ],
+   "colourways": [
+    {
+     "name": "blue",
+     "ramps": {}
+    },
+    {
+     "name": "red",
+     "ramps": {
+      "blue.302": "red"
+     }
+    },
+    {
+     "name": "green",
+     "ramps": {
+      "blue.302": "cloth"
+     }
+    },
+    {
+     "name": "gold",
+     "ramps": {
+      "blue.302": "gold"
+     }
+    },
+    {
+     "name": "purple",
+     "ramps": {
+      "blue.302": "purple"
+     }
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "flagpole_a"
+   ],
+   "colourways": [
+    {
+     "name": "red",
+     "ramps": {}
+    },
+    {
+     "name": "blue",
+     "ramps": {
+      "red.301": "blue"
+     }
+    },
+    {
+     "name": "green",
+     "ramps": {
+      "red.301": "cloth"
+     }
+    },
+    {
+     "name": "gold",
+     "ramps": {
+      "red.301": "gold"
+     }
+    },
+    {
+     "name": "purple",
+     "ramps": {
+      "red.301": "purple"
+     }
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "flagpole_b"
+   ],
+   "colourways": [
+    {
+     "name": "blue",
+     "ramps": {}
+    },
+    {
+     "name": "red",
+     "ramps": {
+      "blue.302": "red"
+     }
+    },
+    {
+     "name": "green",
+     "ramps": {
+      "blue.302": "cloth"
+     }
+    },
+    {
+     "name": "gold",
+     "ramps": {
+      "blue.302": "gold"
+     }
+    },
+    {
+     "name": "purple",
+     "ramps": {
+      "blue.302": "purple"
+     }
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "scarecrow_a"
+   ],
+   "colourways": [
+    {
+     "name": "blue",
+     "ramps": {}
+    },
+    {
+     "name": "red",
+     "ramps": {
+      "blue.302": "red"
+     }
+    },
+    {
+     "name": "green",
+     "ramps": {
+      "blue.302": "cloth"
+     }
+    },
+    {
+     "name": "gold",
+     "ramps": {
+      "blue.302": "gold"
+     }
+    },
+    {
+     "name": "purple",
+     "ramps": {
+      "blue.302": "purple"
+     }
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "scarecrow_b"
+   ],
+   "colourways": [
+    {
+     "name": "red",
+     "ramps": {}
+    },
+    {
+     "name": "blue",
+     "ramps": {
+      "red.301": "blue"
+     }
+    },
+    {
+     "name": "green",
+     "ramps": {
+      "red.301": "cloth"
+     }
+    },
+    {
+     "name": "gold",
+     "ramps": {
+      "red.301": "gold"
+     }
+    },
+    {
+     "name": "purple",
+     "ramps": {
+      "red.301": "purple"
+     }
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "chest_a",
+    "chest_open_a"
+   ],
+   "colourways": [
+    {
+     "name": "oak",
+     "ramps": {}
+    },
+    {
+     "name": "weathered",
+     "ramps": {
+      "wood.001": "dirt"
+     }
+    },
+    {
+     "name": "green",
+     "ramps": {
+      "wood.001": "cloth"
+     }
+    },
+    {
+     "name": "blue",
+     "ramps": {
+      "wood.001": "blue"
+     }
+    },
+    {
+     "name": "red",
+     "ramps": {
+      "wood.001": "red"
+     }
+    },
+    {
+     "name": "black",
+     "ramps": {
+      "wood.001": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "horse_a"
+   ],
+   "colourways": [
+    {
+     "name": "bay",
+     "ramps": {}
+    },
+    {
+     "name": "chestnut",
+     "ramps": {
+      "wood.304": "autumn"
+     }
+    },
+    {
+     "name": "grey",
+     "ramps": {
+      "wood.304": "stone"
+     }
+    },
+    {
+     "name": "black",
+     "ramps": {
+      "wood.304": "ink"
+     }
+    },
+    {
+     "name": "dun",
+     "ramps": {
+      "wood.304": "dirt"
+     }
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "cat_lying_a"
+   ],
+   "colourways": [
+    {
+     "name": "grey",
+     "ramps": {}
+    },
+    {
+     "name": "ginger",
+     "ramps": {
+      "steel.301": "autumn"
+     }
+    },
+    {
+     "name": "black",
+     "ramps": {
+      "steel.301": "ink"
+     }
+    },
+    {
+     "name": "brown",
+     "ramps": {
+      "steel.301": "dirt"
+     }
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "cat_sitting_a"
+   ],
+   "colourways": [
+    {
+     "name": "ginger",
+     "ramps": {}
+    },
+    {
+     "name": "grey",
+     "ramps": {
+      "autumn.303": "steel"
+     }
+    },
+    {
+     "name": "black",
+     "ramps": {
+      "autumn.303": "ink"
+     }
+    },
+    {
+     "name": "brown",
+     "ramps": {
+      "autumn.303": "dirt"
+     }
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "dog_lying_a"
+   ],
+   "colourways": [
+    {
+     "name": "brown",
+     "ramps": {}
+    },
+    {
+     "name": "black",
+     "ramps": {
+      "dirt.302": "ink"
+     }
+    },
+    {
+     "name": "ginger",
+     "ramps": {
+      "dirt.302": "autumn"
+     }
+    },
+    {
+     "name": "grey",
+     "ramps": {
+      "dirt.302": "steel"
+     }
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "chickens_a"
+   ],
+   "colourways": [
+    {
+     "name": "white",
+     "ramps": {}
+    },
+    {
+     "name": "brown",
+     "ramps": {
+      "bone": "autumn"
+     }
+    },
+    {
+     "name": "black",
+     "ramps": {
+      "bone": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "geese_a"
+   ],
+   "colourways": [
+    {
+     "name": "white",
+     "ramps": {}
+    },
+    {
+     "name": "grey",
+     "ramps": {
+      "bone.302": "stone"
+     }
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "pot_a",
+    "pot_small_a",
+    "pot_broken_a"
+   ],
+   "colourways": [
+    {
+     "name": "terracotta",
+     "ramps": {}
+    },
+    {
+     "name": "glazed",
+     "ramps": {
+      "roof.301": "cloth"
+     },
+     "note": "green glaze"
+    },
+    {
+     "name": "stoneware",
+     "ramps": {
+      "roof.301": "stone"
+     }
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "tent_*",
+    "mess_fly_*"
+   ],
+   "colourways": [
+    {
+     "name": "canvas",
+     "ramps": {}
+    },
+    {
+     "name": "ochre",
+     "ramps": {
+      "bone.301": "gold"
+     },
+     "note": "Ochre-dyed canvas: one tent in three round a fire, not all of them"
+    },
+    {
+     "name": "weathered",
+     "ramps": {
+      "bone.301": "dirt"
+     }
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "rug_a"
+   ],
+   "colourways": [
+    {
+     "name": "red",
+     "ramps": {}
+    },
+    {
+     "name": "blue",
+     "ramps": {
+      "red.303": "blue"
+     }
+    },
+    {
+     "name": "purple",
+     "ramps": {
+      "red.303": "purple"
+     }
+    },
+    {
+     "name": "gold",
+     "ramps": {
+      "red.303": "gold"
+     }
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "cart_wreck_a"
+   ],
+   "colourways": [
+    {
+     "name": "oak",
+     "ramps": {}
+    },
+    {
+     "name": "weathered",
+     "ramps": {
+      "wood": "dirt"
+     }
+    },
+    {
+     "name": "silvered",
+     "ramps": {
+      "wood": "stone"
+     }
+    }
+   ]
+  }
+ ]
+}

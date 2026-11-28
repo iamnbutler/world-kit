@@ -1,0 +1,8468 @@
+{
+ "pieces": {
+  "fence_span_a": {
+   "slot": "line_span",
+   "line": "fence",
+   "size": [
+    2.5,
+    1.14
+   ],
+   "depth": 0.2,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": {
+    "outside": "pales (-Z)",
+    "inside": "posts and rails (+Z)"
+   },
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.0
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      0.2
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "note": "even pointed pales",
+   "snow": [
+    {
+     "at": [
+      0,
+      0.88,
+      0.06
+     ],
+     "size": [
+      2.5,
+      0.06
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "fence_span_b": {
+   "slot": "line_span",
+   "line": "fence",
+   "size": [
+    2.5,
+    1.14
+   ],
+   "depth": 0.2,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": {
+    "outside": "pales (-Z)",
+    "inside": "posts and rails (+Z)"
+   },
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.0
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      0.2
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "note": "one pale missing, one snapped",
+   "variant_of": "fence_span_a",
+   "snow": [
+    {
+     "at": [
+      0,
+      0.88,
+      0.06
+     ],
+     "size": [
+      2.5,
+      0.06
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "fence_span_c": {
+   "slot": "line_span",
+   "line": "fence",
+   "size": [
+    2.5,
+    1.14
+   ],
+   "depth": 0.2,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": {
+    "outside": "pales (-Z)",
+    "inside": "posts and rails (+Z)"
+   },
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.0
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      0.2
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "note": "pale tops dip to the middle",
+   "variant_of": "fence_span_a",
+   "snow": [
+    {
+     "at": [
+      0,
+      0.88,
+      0.06
+     ],
+     "size": [
+      2.5,
+      0.06
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "fence_span_short_a": {
+   "slot": "line_span",
+   "line": "fence",
+   "size": [
+    1.25,
+    1.14
+   ],
+   "depth": 0.2,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": {
+    "outside": "pales (-Z)",
+    "inside": "posts and rails (+Z)"
+   },
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.0
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      0.2
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "note": "half span: no centre post",
+   "snow": [
+    {
+     "at": [
+      0,
+      0.88,
+      0.06
+     ],
+     "size": [
+      1.25,
+      0.06
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "fence_post_a": {
+   "slot": "line_post",
+   "line": "fence",
+   "size": [
+    0.2,
+    1.4
+   ],
+   "origin": "on the run line at a span joint",
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      0,
+      1.4,
+      0.157
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "snow": [
+    {
+     "at": [
+      0,
+      1.32,
+      0.13
+     ],
+     "size": [
+      0.2,
+      0.2
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "fence_end_a": {
+   "slot": "line_end",
+   "line": "fence",
+   "size": [
+    0.18,
+    1.33
+   ],
+   "origin": "the run end on the outer line; symmetric, closes either end",
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      0,
+      1.33,
+      0.11
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "snow": [
+    {
+     "at": [
+      0,
+      1.25,
+      0.13
+     ],
+     "size": [
+      0.2,
+      0.2
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "fence_corner_a": {
+   "slot": "line_corner",
+   "line": "fence",
+   "size": [
+    0.24,
+    1.35
+   ],
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      -0.1,
+      1.35,
+      0.1
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "origin": "corner of the two outer lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "turns": [
+    "out",
+    "in"
+   ],
+   "legs": {
+    "out": [
+     [
+      -1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "in": [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      -1
+     ]
+    ]
+   },
+   "note": "closes an outside or an inside turn (same shape)",
+   "snow": [
+    {
+     "at": [
+      -0.1,
+      1.27,
+      0.1
+     ],
+     "size": [
+      0.26,
+      0.26
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "gate_fence_a": {
+   "slot": "line_gate",
+   "line": "fence",
+   "size": [
+    2.5,
+    1.39
+   ],
+   "depth": 0.24,
+   "open": [
+    "left",
+    "right"
+   ],
+   "opening": 2.1,
+   "faces": {
+    "outside": "pales (-Z)",
+    "inside": "posts and rails (+Z)"
+   },
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      -1.16,
+      1.39,
+      0.11
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "post_top",
+     "at": [
+      1.16,
+      1.39,
+      0.11
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "note": "replaces one span; two leaves, closed",
+   "layer": "ground"
+  },
+  "gate_fence_wicket_a": {
+   "slot": "line_gate",
+   "line": "fence",
+   "size": [
+    1.25,
+    1.37
+   ],
+   "depth": 0.24,
+   "open": [
+    "left",
+    "right"
+   ],
+   "opening": 0.9,
+   "faces": {
+    "outside": "pales (-Z)",
+    "inside": "posts and rails (+Z)"
+   },
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      -0.55,
+      1.37,
+      0.11
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "post_top",
+     "at": [
+      0.55,
+      1.37,
+      0.11
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "note": "replaces a short span; one leaf",
+   "layer": "ground"
+  },
+  "hurdle_span_a": {
+   "slot": "line_span",
+   "line": "hurdle",
+   "size": [
+    2.5,
+    1.07
+   ],
+   "depth": 0.84,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.0
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      0.84
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "note": "a woven wattle hurdle: hazel rods through upright sails, a twilly hole at the top; sheep pens, kitchen gardens. 0.06 slots at the span ends for hurdle_post_a",
+   "snow": [
+    {
+     "at": [
+      0,
+      0.98,
+      0.075
+     ],
+     "size": [
+      2.44,
+      0.09
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "hurdle_span_b": {
+   "slot": "line_span",
+   "line": "hurdle",
+   "size": [
+    2.5,
+    1.1
+   ],
+   "depth": 0.84,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.0
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      0.84
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "variant_of": "hurdle_span_a",
+   "note": "an older hurdle, nine sails, its top a little out of level",
+   "snow": [
+    {
+     "at": [
+      0,
+      0.98,
+      0.075
+     ],
+     "size": [
+      2.44,
+      0.09
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "hurdle_post_a": {
+   "slot": "line_post",
+   "line": "hurdle",
+   "size": [
+    0.15,
+    1.16
+   ],
+   "origin": "on the run line at a span joint; also closes a run end",
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      0,
+      1.16,
+      0.075
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "snow": [
+    {
+     "at": [
+      0,
+      1.16,
+      0.075
+     ],
+     "size": [
+      0.1,
+      0.1
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "hurdle_gate_a": {
+   "slot": "line_gate",
+   "line": "hurdle",
+   "size": [
+    2.5,
+    1.2
+   ],
+   "depth": 0.2,
+   "open": [
+    "left",
+    "right"
+   ],
+   "opening": 2.0,
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      -1.17,
+      1.2,
+      0.075
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "post_top",
+     "at": [
+      1.17,
+      1.2,
+      0.075
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "note": "replaces one span; a framed gate hurdle of split ash hung on withy rings between two stakes, shut",
+   "layer": "ground"
+  },
+  "hurdle_corner_a": {
+   "slot": "line_corner",
+   "line": "hurdle",
+   "size": [
+    0.17,
+    1.18
+   ],
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      -0.075,
+      1.18,
+      0.075
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "note": "closes an outside or an inside turn (same shape)",
+   "origin": "corner of the two outer lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "turns": [
+    "out",
+    "in"
+   ],
+   "legs": {
+    "out": [
+     [
+      -1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "in": [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      -1
+     ]
+    ]
+   },
+   "snow": [
+    {
+     "at": [
+      -0.075,
+      1.18,
+      0.075
+     ],
+     "size": [
+      0.1,
+      0.1
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "hurdle_pen_a": {
+   "slot": "prop_ground",
+   "line": "hurdle",
+   "origin": "bottom centre of the pen",
+   "size": [
+    5.0,
+    1.2
+   ],
+   "footprint": [
+    5.0,
+    5.0
+   ],
+   "front": true,
+   "attach": [
+    "yard"
+   ],
+   "place": [
+    "farm_yard",
+    "field_edge"
+   ],
+   "trade": "farm",
+   "decor": [
+    {
+     "name": "gate",
+     "at": [
+      1.25,
+      0,
+      -2.5
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "animal",
+     "at": [
+      0.4,
+      0,
+      0.6
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "animal",
+     "at": [
+      -0.6,
+      0,
+      -0.5
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "piece": "hurdle_span_a",
+     "count": 5
+    },
+    {
+     "piece": "hurdle_span_b",
+     "count": 2
+    },
+    {
+     "piece": "hurdle_gate_a",
+     "count": 1
+    },
+    {
+     "piece": "hurdle_post_a",
+     "count": 3
+    },
+    {
+     "piece": "hurdle_corner_a",
+     "count": 4
+    }
+   ],
+   "note": "an ox pen of wattle hurdles 5.0 x 5.0 (two spans a side): the gate in the front (-Z) side's right span, a cratch of hay against the back and a plank water trough along the left side; room for two oxen (ox_a, ox_b at the animal points). Laid from the hurdle line pieces, so a bigger or odd-shaped pen is lineRun of the same",
+   "layer": "ground"
+  },
+  "fence_iron_span_a": {
+   "slot": "line_span",
+   "line": "fence_iron",
+   "size": [
+    2.5,
+    1.3
+   ],
+   "depth": 0.24,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.0
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      0.24
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "note": "wrought-iron railings with spear tops on a dressed-stone kerb; churchyards, good streets",
+   "snow": [
+    {
+     "at": [
+      0,
+      0.27,
+      0.12
+     ],
+     "size": [
+      2.5,
+      0.18
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "fence_iron_post_a": {
+   "slot": "line_post",
+   "line": "fence_iron",
+   "size": [
+    0.3,
+    1.52
+   ],
+   "origin": "on the run line at a span joint; also closes a run end",
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      0,
+      1.52,
+      0.12
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "fence_iron_corner_a": {
+   "slot": "line_corner",
+   "line": "fence_iron",
+   "size": [
+    0.32,
+    1.52
+   ],
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      -0.12,
+      1.52,
+      0.12
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "origin": "corner of the two outer lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "turns": [
+    "out",
+    "in"
+   ],
+   "legs": {
+    "out": [
+     [
+      -1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "in": [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      -1
+     ]
+    ]
+   },
+   "note": "closes an outside or an inside turn (same shape)",
+   "layer": "ground"
+  },
+  "gate_iron_a": {
+   "slot": "line_gate",
+   "line": "fence_iron",
+   "size": [
+    2.5,
+    1.95
+   ],
+   "depth": 0.4,
+   "open": [
+    "left",
+    "right"
+   ],
+   "opening": 1.7,
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      -1.05,
+      1.95,
+      0.12
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "post_top",
+     "at": [
+      1.05,
+      1.95,
+      0.12
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "note": "replaces one span; two iron leaves between stone piers with ball finials, closed",
+   "snow": [
+    {
+     "at": [
+      -1.05,
+      1.55,
+      0.12
+     ],
+     "size": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "at": [
+      1.05,
+      1.55,
+      0.12
+     ],
+     "size": [
+      0.5,
+      0.5
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "fence_rail_span_a": {
+   "slot": "line_span",
+   "line": "fence_rail",
+   "size": [
+    2.5,
+    1.05
+   ],
+   "depth": 0.24,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": {
+    "outside": "rails (-Z)",
+    "inside": "posts (+Z)"
+   },
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.0
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      0.24
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "note": "two straight rails",
+   "snow": [
+    {
+     "at": [
+      0,
+      0.93,
+      0.045
+     ],
+     "size": [
+      2.5,
+      0.06
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "fence_rail_span_b": {
+   "slot": "line_span",
+   "line": "fence_rail",
+   "size": [
+    2.5,
+    1.05
+   ],
+   "depth": 0.24,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": {
+    "outside": "rails (-Z)",
+    "inside": "posts (+Z)"
+   },
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.0
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      0.24
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "note": "the lower rail sagging",
+   "variant_of": "fence_rail_span_a",
+   "snow": [
+    {
+     "at": [
+      0,
+      0.93,
+      0.045
+     ],
+     "size": [
+      2.5,
+      0.06
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "fence_rail_span_c": {
+   "slot": "line_span",
+   "line": "fence_rail",
+   "size": [
+    2.5,
+    1.05
+   ],
+   "depth": 0.24,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": {
+    "outside": "rails (-Z)",
+    "inside": "posts (+Z)"
+   },
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.0
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      0.24
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "note": "the top rail broken, half of it fallen",
+   "variant_of": "fence_rail_span_a",
+   "snow": [
+    {
+     "at": [
+      0,
+      0.93,
+      0.045
+     ],
+     "size": [
+      2.5,
+      0.06
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "fence_rail_span_short_a": {
+   "slot": "line_span",
+   "line": "fence_rail",
+   "size": [
+    1.25,
+    1.05
+   ],
+   "depth": 0.24,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": {
+    "outside": "rails (-Z)",
+    "inside": "posts (+Z)"
+   },
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.0
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      0.24
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "note": "half span",
+   "snow": [
+    {
+     "at": [
+      0,
+      0.93,
+      0.045
+     ],
+     "size": [
+      1.25,
+      0.06
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "fence_rail_post_a": {
+   "slot": "line_post",
+   "line": "fence_rail",
+   "size": [
+    0.2,
+    1.18
+   ],
+   "origin": "on the run line at a span joint",
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      0,
+      1.16,
+      0.135
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "snow": [
+    {
+     "at": [
+      0,
+      1.1,
+      0.13
+     ],
+     "size": [
+      0.2,
+      0.2
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "fence_rail_end_a": {
+   "slot": "line_end",
+   "line": "fence_rail",
+   "size": [
+    0.2,
+    1.15
+   ],
+   "origin": "the run end on the outer line; symmetric",
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      0,
+      1.13,
+      0.11
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "snow": [
+    {
+     "at": [
+      0,
+      1.07,
+      0.13
+     ],
+     "size": [
+      0.2,
+      0.2
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "fence_rail_corner_a": {
+   "slot": "line_corner",
+   "line": "fence_rail",
+   "size": [
+    0.26,
+    1.15
+   ],
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      -0.11,
+      1.12,
+      0.11
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "origin": "corner of the two outer lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "turns": [
+    "out",
+    "in"
+   ],
+   "legs": {
+    "out": [
+     [
+      -1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "in": [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      -1
+     ]
+    ]
+   },
+   "note": "closes an outside or an inside turn (same shape)",
+   "snow": [
+    {
+     "at": [
+      -0.1,
+      1.07,
+      0.1
+     ],
+     "size": [
+      0.26,
+      0.26
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "gate_fence_rail_a": {
+   "slot": "line_gate",
+   "line": "fence_rail",
+   "size": [
+    2.5,
+    1.25
+   ],
+   "depth": 0.26,
+   "open": [
+    "left",
+    "right"
+   ],
+   "opening": 2.1,
+   "faces": {
+    "outside": "rails (-Z)",
+    "inside": "posts (+Z)"
+   },
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      -1.16,
+      1.23,
+      0.11
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "post_top",
+     "at": [
+      1.16,
+      1.23,
+      0.11
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "note": "five-bar field gate, closed",
+   "layer": "ground"
+  },
+  "fence_pole_span_a": {
+   "slot": "line_span",
+   "line": "fence_pole",
+   "size": [
+    2.5,
+    1.19
+   ],
+   "depth": 0.22,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": {
+    "outside": "rails (-Z)",
+    "inside": "posts (+Z)"
+   },
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.0
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      0.22
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "note": "crooked unsawn poles in three rails, withy-tied to round driven posts, grey and weathered; cattle pens; half posts at the ends, one in the middle",
+   "layer": "ground"
+  },
+  "fence_pole_span_b": {
+   "slot": "line_span",
+   "line": "fence_pole",
+   "size": [
+    2.5,
+    1.24
+   ],
+   "depth": 0.22,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": {
+    "outside": "rails (-Z)",
+    "inside": "posts (+Z)"
+   },
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.0
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      0.22
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "variant_of": "fence_pole_span_a",
+   "note": "older: the low and top rails sagging, two ties gone",
+   "layer": "ground"
+  },
+  "fence_pole_curve_a": {
+   "slot": "line_span",
+   "line": "fence_pole",
+   "size": [
+    2.484,
+    1.19
+   ],
+   "depth": 0.22,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": {
+    "outside": "rails (-Z)",
+    "inside": "posts (+Z)"
+   },
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.0
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      0.22
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "turn": 22.5,
+   "turns": "out",
+   "origin": "the chord's centre on the run line: the run line is an arc 2.5 long between ends at x = -+1.242; place it turned to the bisector of the two runs (11.25 degrees each way), like a joint",
+   "ends": [
+    {
+     "at": [
+      -1.242,
+      0,
+      0
+     ],
+     "facing": [
+      -0.9808,
+      0,
+      0.1951
+     ]
+    },
+    {
+     "at": [
+      1.242,
+      0,
+      0
+     ],
+     "facing": [
+      0.9808,
+      0,
+      0.1951
+     ]
+    }
+   ],
+   "note": "bends 22.5 degrees, bulging to the outside (a convex turn); sixteen close a round pen 12.7 across (radius 6.37 to the outer face); `ends` are the run line's ends and the way the run leaves each",
+   "layer": "ground"
+  },
+  "fence_pole_curve_b": {
+   "slot": "line_span",
+   "line": "fence_pole",
+   "size": [
+    2.484,
+    1.19
+   ],
+   "depth": 0.22,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": {
+    "outside": "rails (-Z)",
+    "inside": "posts (+Z)"
+   },
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.0
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      0.22
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "turn": 22.5,
+   "turns": "in",
+   "variant_of": "fence_pole_curve_a",
+   "origin": "the chord's centre on the run line: the run line is an arc 2.5 long between ends at x = -+1.242; place it turned to the bisector of the two runs (11.25 degrees each way), like a joint",
+   "ends": [
+    {
+     "at": [
+      -1.242,
+      0,
+      0
+     ],
+     "facing": [
+      -0.9808,
+      0,
+      -0.1951
+     ]
+    },
+    {
+     "at": [
+      1.242,
+      0,
+      0
+     ],
+     "facing": [
+      0.9808,
+      0,
+      -0.1951
+     ]
+    }
+   ],
+   "note": "bends 22.5 degrees, bowing to the inside (a concave turn); sixteen close a round pen 12.7 across (radius 6.37 to the outer face); `ends` are the run line's ends and the way the run leaves each",
+   "layer": "ground"
+  },
+  "fence_rail_round_a": {
+   "slot": "line_span",
+   "line": "fence_rail_round",
+   "size": [
+    2.5,
+    1.2
+   ],
+   "depth": 0.2,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.0
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      0.2
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "note": "rough split posts every 2.5 with two split rails through them, grey weathered timber; the ox pen; half posts at the ends",
+   "layer": "ground"
+  },
+  "fence_rail_round_b": {
+   "slot": "line_span",
+   "line": "fence_rail_round",
+   "size": [
+    2.5,
+    1.2
+   ],
+   "depth": 0.2,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.0
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      0.2
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "variant_of": "fence_rail_round_a",
+   "note": "the rails sagging a little",
+   "layer": "ground"
+  },
+  "fence_rail_round_curve_a": {
+   "slot": "line_span",
+   "line": "fence_rail_round",
+   "size": [
+    2.493,
+    1.2
+   ],
+   "depth": 0.2,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.0
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      0.2
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "turn": 15.0,
+   "turns": "out",
+   "origin": "the chord's centre on the run line: the run line is an arc 2.5 long between ends at x = -+1.246; place it turned to the bisector of the two runs (7.5 degrees each way), like a joint",
+   "ends": [
+    {
+     "at": [
+      -1.246,
+      0,
+      0
+     ],
+     "facing": [
+      -0.9914,
+      0,
+      0.1305
+     ]
+    },
+    {
+     "at": [
+      1.246,
+      0,
+      0
+     ],
+     "facing": [
+      0.9914,
+      0,
+      0.1305
+     ]
+    }
+   ],
+   "note": "bends 15 degrees, bulging to the outside (a convex turn): 24 close a ring 19.1 across; `ends` are the run line's ends and the way the run leaves each",
+   "layer": "ground"
+  },
+  "fence_rail_round_curve_b": {
+   "slot": "line_span",
+   "line": "fence_rail_round",
+   "size": [
+    2.498,
+    1.2
+   ],
+   "depth": 0.2,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.0
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      0.2
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "turn": 7.5,
+   "turns": "out",
+   "variant_of": "fence_rail_round_curve_a",
+   "origin": "the chord's centre on the run line: the run line is an arc 2.5 long between ends at x = -+1.249; place it turned to the bisector of the two runs (3.75 degrees each way), like a joint",
+   "ends": [
+    {
+     "at": [
+      -1.249,
+      0,
+      0
+     ],
+     "facing": [
+      -0.9979,
+      0,
+      0.0654
+     ]
+    },
+    {
+     "at": [
+      1.249,
+      0,
+      0
+     ],
+     "facing": [
+      0.9979,
+      0,
+      0.0654
+     ]
+    }
+   ],
+   "note": "bends 7.5 degrees, bulging to the outside (a convex turn): 48 close a ring 38.2 across; `ends` are the run line's ends and the way the run leaves each",
+   "layer": "ground"
+  },
+  "fence_rail_round_curve_c": {
+   "slot": "line_span",
+   "line": "fence_rail_round",
+   "size": [
+    2.459,
+    1.2
+   ],
+   "depth": 0.2,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.0
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      0.2
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "turn": 36.0,
+   "turns": "out",
+   "variant_of": "fence_rail_round_curve_a",
+   "origin": "the chord's centre on the run line: the run line is an arc 2.5 long between ends at x = -+1.230; place it turned to the bisector of the two runs (18 degrees each way), like a joint",
+   "ends": [
+    {
+     "at": [
+      -1.23,
+      0,
+      0
+     ],
+     "facing": [
+      -0.9511,
+      0,
+      0.309
+     ]
+    },
+    {
+     "at": [
+      1.23,
+      0,
+      0
+     ],
+     "facing": [
+      0.9511,
+      0,
+      0.309
+     ]
+    }
+   ],
+   "note": "bends 36 degrees, bulging to the outside (a convex turn): 10 close a ring 8.0 across; ten close the ox pen, a ring 8 across; `ends` are the run line's ends and the way the run leaves each",
+   "layer": "ground"
+  },
+  "fence_rail_round_end_a": {
+   "slot": "line_end",
+   "line": "fence_rail_round",
+   "size": [
+    0.21,
+    1.24
+   ],
+   "origin": "the run end on the run line; symmetric",
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      0,
+      1.24,
+      0.1
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "note": "a whole split post closing a run (or standing over a joint); the rails end in its mortises",
+   "layer": "ground"
+  },
+  "gate_fence_rail_round_a": {
+   "slot": "line_gate",
+   "line": "fence_rail_round",
+   "size": [
+    2.5,
+    1.32
+   ],
+   "depth": 0.24000000000000002,
+   "open": [
+    "left",
+    "right"
+   ],
+   "opening": 1.95,
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      -1.1,
+      1.32,
+      0.1
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "post_top",
+     "at": [
+      1.1,
+      1.28,
+      0.1
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "note": "replaces one straight span: a braced gate of split timber on iron straps between two stout split posts, shut",
+   "layer": "ground"
+  },
+  "fence_pole_post_a": {
+   "slot": "line_post",
+   "line": "fence_pole",
+   "size": [
+    0.17,
+    1.3
+   ],
+   "origin": "on the run line at a span joint",
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      0,
+      1.3,
+      0.14
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "note": "a stouter driven post over a joint, the rails withy-tied to it",
+   "layer": "ground"
+  },
+  "fence_pole_end_a": {
+   "slot": "line_end",
+   "line": "fence_pole",
+   "size": [
+    0.17,
+    1.26
+   ],
+   "origin": "the run end on the run line; symmetric",
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      0,
+      1.26,
+      0.14
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "note": "a stout post closing a run; the rail ends bury in it",
+   "layer": "ground"
+  },
+  "gate_fence_pole_a": {
+   "slot": "line_gate",
+   "line": "fence_pole",
+   "size": [
+    2.5,
+    1.3
+   ],
+   "depth": 0.24,
+   "open": [
+    "left",
+    "right"
+   ],
+   "opening": 2.14,
+   "faces": {
+    "outside": "rails (-Z)",
+    "inside": "posts (+Z)"
+   },
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      -1.16,
+      1.3,
+      0.14
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "post_top",
+     "at": [
+      1.16,
+      1.27,
+      0.14
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "note": "replaces one span; a braced gate of the same poles hung on withy rings between two stout posts, shut",
+   "layer": "ground"
+  },
+  "fence_bollard_chain_a": {
+   "slot": "line_span",
+   "line": "fence_bollard_chain",
+   "size": [
+    2.5,
+    0.9
+   ],
+   "depth": 0.3,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.0
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      0.3
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "post_top",
+     "at": [
+      -1.1,
+      0.9,
+      0.15
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "rise": 0.25,
+   "post_at": "start",
+   "note": "a bollard 0.30 square, 0.90 tall, at the span start (-X) and a rope swagged to the next span's bollard, 0.25 deep; terrace, caf\u00e9 or quay edges. Close the run with fence_bollard_chain_end_a",
+   "snow": [
+    {
+     "at": [
+      -1.1,
+      0.85,
+      0.15
+     ],
+     "size": [
+      0.3,
+      0.3
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "fence_bollard_chain_short_a": {
+   "slot": "line_span",
+   "line": "fence_bollard_chain",
+   "size": [
+    1.25,
+    0.9
+   ],
+   "depth": 0.3,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.0
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      0.3
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "post_top",
+     "at": [
+      -0.475,
+      0.9,
+      0.15
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "rise": 0.15,
+   "post_at": "start",
+   "note": "half span, the rope 0.15 deep",
+   "snow": [
+    {
+     "at": [
+      -0.475,
+      0.85,
+      0.15
+     ],
+     "size": [
+      0.3,
+      0.3
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "fence_bollard_chain_end_a": {
+   "slot": "line_end",
+   "line": "fence_bollard_chain",
+   "size": [
+    0.3,
+    0.9
+   ],
+   "origin": "the run end (the last span's +X end) on the outer line; the bollard stands beyond it, on +X",
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      0.15,
+      0.9,
+      0.15
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "note": "the bollard that closes a run; the run's start is closed by its first span's own bollard",
+   "snow": [
+    {
+     "at": [
+      0.15,
+      0.85,
+      0.15
+     ],
+     "size": [
+      0.3,
+      0.3
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "fence_bollard_chain_corner_a": {
+   "slot": "line_corner",
+   "line": "fence_bollard_chain",
+   "size": [
+    0.33,
+    0.9
+   ],
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      -0.135,
+      0.9,
+      0.135
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "origin": "corner of the two outer lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "turns": [
+    "out",
+    "in"
+   ],
+   "legs": {
+    "out": [
+     [
+      -1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "in": [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      -1
+     ]
+    ]
+   },
+   "note": "closes an outside or an inside turn (same shape)",
+   "snow": [
+    {
+     "at": [
+      -0.135,
+      0.85,
+      0.135
+     ],
+     "size": [
+      0.3,
+      0.3
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "lowwall_span_a": {
+   "slot": "line_span",
+   "line": "lowwall",
+   "size": [
+    2.5,
+    1.06
+   ],
+   "depth": 0.45,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.03
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      0.48
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "note": "saddleback coping",
+   "snow": [
+    {
+     "at": [
+      0,
+      1.01,
+      0.225
+     ],
+     "size": [
+      2.5,
+      0.5
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "lowwall_span_b": {
+   "slot": "line_span",
+   "line": "lowwall",
+   "size": [
+    2.5,
+    1.06
+   ],
+   "depth": 0.45,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.03
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      0.48
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "note": "a coping stone missing, moss",
+   "variant_of": "lowwall_span_a",
+   "snow": [
+    {
+     "at": [
+      0,
+      1.01,
+      0.225
+     ],
+     "size": [
+      2.5,
+      0.5
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "lowwall_span_c": {
+   "slot": "line_span",
+   "line": "lowwall",
+   "size": [
+    2.5,
+    1.06
+   ],
+   "depth": 0.45,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.03
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      0.48
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "note": "through-stones, one raised coping stone",
+   "variant_of": "lowwall_span_a",
+   "snow": [
+    {
+     "at": [
+      0,
+      1.01,
+      0.225
+     ],
+     "size": [
+      2.5,
+      0.5
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "lowwall_span_short_a": {
+   "slot": "line_span",
+   "line": "lowwall",
+   "size": [
+    1.25,
+    1.02
+   ],
+   "depth": 0.45,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.03
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      0.48
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "note": "half span",
+   "snow": [
+    {
+     "at": [
+      0,
+      1.01,
+      0.225
+     ],
+     "size": [
+      1.25,
+      0.5
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "lowwall_post_a": {
+   "slot": "line_post",
+   "line": "lowwall",
+   "size": [
+    0.7,
+    1.3
+   ],
+   "origin": "on the run line at a span joint",
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      0,
+      1.3,
+      0.225
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "snow": [
+    {
+     "at": [
+      0,
+      1.3,
+      0.225
+     ],
+     "size": [
+      0.7,
+      0.7
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "lowwall_end_a": {
+   "slot": "line_end",
+   "line": "lowwall",
+   "size": [
+    0.66,
+    1.08
+   ],
+   "origin": "the run end on the outer line; symmetric",
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      0,
+      1.08,
+      0.225
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "snow": [
+    {
+     "at": [
+      0,
+      1.08,
+      0.225
+     ],
+     "size": [
+      0.66,
+      0.66
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "lowwall_corner_a": {
+   "slot": "line_corner",
+   "line": "lowwall",
+   "size": [
+    0.59,
+    1.05
+   ],
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      -0.225,
+      1.05,
+      0.225
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "origin": "corner of the two outer lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "turns": [
+    "out",
+    "in"
+   ],
+   "legs": {
+    "out": [
+     [
+      -1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "in": [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      -1
+     ]
+    ]
+   },
+   "note": "closes an outside or an inside turn (same shape)",
+   "snow": [
+    {
+     "at": [
+      -0.225,
+      1.05,
+      0.225
+     ],
+     "size": [
+      0.59,
+      0.59
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "lowwall_joint_a": {
+   "slot": "line_joint",
+   "line": "lowwall",
+   "faces": "two-sided",
+   "turns": [
+    "out",
+    "in"
+   ],
+   "origin": "on the run line at the span joint, turned to the bisector of the two runs (half the turn each way)",
+   "size": [
+    0.8,
+    1.24
+   ],
+   "depth": 0.73,
+   "turn_max": 15,
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      0,
+      1.24,
+      0.225
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "note": "a dressed pier over a joint where the run turns up to 15 degrees either way, a capstone laid across the wall",
+   "snow": [
+    {
+     "at": [
+      0,
+      1.08,
+      0.225
+     ],
+     "size": [
+      0.8,
+      0.73
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "lowwall_joint_b": {
+   "slot": "line_joint",
+   "line": "lowwall",
+   "faces": "two-sided",
+   "turns": [
+    "out",
+    "in"
+   ],
+   "origin": "on the run line at the span joint, turned to the bisector of the two runs (half the turn each way)",
+   "size": [
+    1.0,
+    1.24
+   ],
+   "depth": 0.85,
+   "turn_max": 30,
+   "variant_of": "lowwall_joint_a",
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      0,
+      1.24,
+      0.225
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "note": "the wider joint, for turns up to 30 degrees either way",
+   "snow": [
+    {
+     "at": [
+      0,
+      1.08,
+      0.225
+     ],
+     "size": [
+      1.0,
+      0.85
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "gate_lowwall_a": {
+   "slot": "line_gate",
+   "line": "lowwall",
+   "size": [
+    2.5,
+    1.85
+   ],
+   "depth": 0.45,
+   "open": [
+    "left",
+    "right"
+   ],
+   "opening": 1.5,
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      -1.0,
+      1.85,
+      0.225
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "post_top",
+     "at": [
+      1.0,
+      1.85,
+      0.225
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "note": "two piers with ball finials, boarded leaves",
+   "snow": [
+    {
+     "at": [
+      -1.0,
+      1.35,
+      0.225
+     ],
+     "size": [
+      0.6,
+      0.6
+     ]
+    },
+    {
+     "at": [
+      1.0,
+      1.35,
+      0.225
+     ],
+     "size": [
+      0.6,
+      0.6
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "drystone_wall_span_a": {
+   "slot": "line_span",
+   "line": "drystone_wall",
+   "size": [
+    2.5,
+    1.1
+   ],
+   "depth": 0.66,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.02
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      0.68
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "note": "rounded granite fieldstones laid dry, no coping or mortar; a lumpy row of top stones, lichen, grass at the foot; even top stones",
+   "snow": [
+    {
+     "at": [
+      0,
+      1.0,
+      0.33
+     ],
+     "size": [
+      2.5,
+      0.48
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "drystone_wall_span_b": {
+   "slot": "line_span",
+   "line": "drystone_wall",
+   "size": [
+    2.5,
+    1.1
+   ],
+   "depth": 0.66,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.02
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      0.68
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "note": "rounded granite fieldstones laid dry, no coping or mortar; a lumpy row of top stones, lichen, grass at the foot; a top stone gone, moss, a cleared field boulder at the foot",
+   "variant_of": "drystone_wall_span_a",
+   "snow": [
+    {
+     "at": [
+      0,
+      1.0,
+      0.33
+     ],
+     "size": [
+      2.5,
+      0.48
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "drystone_wall_span_c": {
+   "slot": "line_span",
+   "line": "drystone_wall",
+   "size": [
+    2.5,
+    1.13
+   ],
+   "depth": 0.66,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.02
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      0.68
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "note": "rounded granite fieldstones laid dry, no coping or mortar; a lumpy row of top stones, lichen, grass at the foot; through-stones out of both faces, one big top stone",
+   "variant_of": "drystone_wall_span_a",
+   "snow": [
+    {
+     "at": [
+      0,
+      1.0,
+      0.33
+     ],
+     "size": [
+      2.5,
+      0.48
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "drystone_wall_span_short_a": {
+   "slot": "line_span",
+   "line": "drystone_wall",
+   "size": [
+    1.25,
+    1.09
+   ],
+   "depth": 0.66,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.02
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      0.68
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "note": "half span",
+   "snow": [
+    {
+     "at": [
+      0,
+      1.0,
+      0.33
+     ],
+     "size": [
+      1.25,
+      0.48
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "drystone_wall_end_a": {
+   "slot": "line_end",
+   "line": "drystone_wall",
+   "size": [
+    0.64,
+    1.14
+   ],
+   "depth": 0.7000000000000001,
+   "origin": "the run end on the outer line; symmetric, closes either end",
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      0,
+      1.14,
+      0.33
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "note": "a squared end of big stones, 0.02 proud of the span it closes",
+   "snow": [
+    {
+     "at": [
+      0,
+      1.06,
+      0.33
+     ],
+     "size": [
+      0.56,
+      0.5
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "drystone_wall_corner_a": {
+   "slot": "line_corner",
+   "line": "drystone_wall",
+   "size": [
+    0.7,
+    1.12
+   ],
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      -0.33,
+      1.12,
+      0.33
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "origin": "corner of the two outer lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "turns": [
+    "out",
+    "in"
+   ],
+   "legs": {
+    "out": [
+     [
+      -1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "in": [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      -1
+     ]
+    ]
+   },
+   "note": "closes an outside or an inside turn (same shape)",
+   "snow": [
+    {
+     "at": [
+      -0.33,
+      1.04,
+      0.33
+     ],
+     "size": [
+      0.56,
+      0.52
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "drystone_wall_curve_a": {
+   "slot": "line_span",
+   "line": "drystone_wall",
+   "size": [
+    2.493,
+    1.09
+   ],
+   "depth": 0.66,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.02
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      0.68
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "turn": 15,
+   "turns": "out",
+   "origin": "the chord's centre on the run line: the run line is an arc 2.5 long between ends at x = -+1.246; place it turned to the bisector of the two runs (7.5 degrees each way), like a joint",
+   "ends": [
+    {
+     "at": [
+      -1.246,
+      0,
+      0
+     ],
+     "facing": [
+      -0.9914,
+      0,
+      0.1305
+     ]
+    },
+    {
+     "at": [
+      1.246,
+      0,
+      0
+     ],
+     "facing": [
+      0.9914,
+      0,
+      0.1305
+     ]
+    }
+   ],
+   "note": "bends 15 degrees, bulging to the outside (a convex turn); chain them to follow the land, one per 15 degrees; `ends` are the run line's ends and the way the run leaves each",
+   "snow": [
+    {
+     "at": [
+      0,
+      1.0,
+      0.33
+     ],
+     "size": [
+      2.493,
+      0.48
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "drystone_wall_curve_b": {
+   "slot": "line_span",
+   "line": "drystone_wall",
+   "size": [
+    2.493,
+    1.09
+   ],
+   "depth": 0.66,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.02
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      0.68
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "turn": 15,
+   "turns": "in",
+   "variant_of": "drystone_wall_curve_a",
+   "origin": "the chord's centre on the run line: the run line is an arc 2.5 long between ends at x = -+1.246; place it turned to the bisector of the two runs (7.5 degrees each way), like a joint",
+   "ends": [
+    {
+     "at": [
+      -1.246,
+      0,
+      0
+     ],
+     "facing": [
+      -0.9914,
+      0,
+      -0.1305
+     ]
+    },
+    {
+     "at": [
+      1.246,
+      0,
+      0
+     ],
+     "facing": [
+      0.9914,
+      0,
+      -0.1305
+     ]
+    }
+   ],
+   "note": "bends 15 degrees, bowing to the inside (a concave turn); chain them to follow the land, one per 15 degrees; `ends` are the run line's ends and the way the run leaves each",
+   "snow": [
+    {
+     "at": [
+      0,
+      1.0,
+      0.33
+     ],
+     "size": [
+      2.493,
+      0.48
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "drystone_wall_curve_gentle_a": {
+   "slot": "line_span",
+   "line": "drystone_wall",
+   "size": [
+    2.498,
+    1.09
+   ],
+   "depth": 0.66,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.02
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      0.68
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "turn": 7.5,
+   "turns": "out",
+   "origin": "the chord's centre on the run line: the run line is an arc 2.5 long between ends at x = -+1.249; place it turned to the bisector of the two runs (3.75 degrees each way), like a joint",
+   "ends": [
+    {
+     "at": [
+      -1.249,
+      0,
+      0
+     ],
+     "facing": [
+      -0.9979,
+      0,
+      0.0654
+     ]
+    },
+    {
+     "at": [
+      1.249,
+      0,
+      0
+     ],
+     "facing": [
+      0.9979,
+      0,
+      0.0654
+     ]
+    }
+   ],
+   "note": "bends 7.5 degrees, bulging to the outside (a convex turn); a ring of them alone is 48 spans, radius 19.1 (mix with the 15-degree curve, radius 9.55, for between); `ends` are the run line's ends and the way the run leaves each",
+   "snow": [
+    {
+     "at": [
+      0,
+      1.0,
+      0.33
+     ],
+     "size": [
+      2.498,
+      0.48
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "drystone_wall_curve_gentle_b": {
+   "slot": "line_span",
+   "line": "drystone_wall",
+   "size": [
+    2.498,
+    1.09
+   ],
+   "depth": 0.66,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.02
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      0.68
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "turn": 7.5,
+   "turns": "in",
+   "variant_of": "drystone_wall_curve_gentle_a",
+   "origin": "the chord's centre on the run line: the run line is an arc 2.5 long between ends at x = -+1.249; place it turned to the bisector of the two runs (3.75 degrees each way), like a joint",
+   "ends": [
+    {
+     "at": [
+      -1.249,
+      0,
+      0
+     ],
+     "facing": [
+      -0.9979,
+      0,
+      -0.0654
+     ]
+    },
+    {
+     "at": [
+      1.249,
+      0,
+      0
+     ],
+     "facing": [
+      0.9979,
+      0,
+      -0.0654
+     ]
+    }
+   ],
+   "note": "bends 7.5 degrees, bowing to the inside (a concave turn); a ring of them alone is 48 spans, radius 19.1 (mix with the 15-degree curve, radius 9.55, for between); `ends` are the run line's ends and the way the run leaves each",
+   "snow": [
+    {
+     "at": [
+      0,
+      1.0,
+      0.33
+     ],
+     "size": [
+      2.498,
+      0.48
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "drystone_wall_curve_gentle_c": {
+   "slot": "line_span",
+   "line": "drystone_wall",
+   "size": [
+    2.499,
+    1.09
+   ],
+   "depth": 0.66,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.02
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      0.68
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "turn": 5.0,
+   "turns": "out",
+   "variant_of": "drystone_wall_curve_gentle_a",
+   "origin": "the chord's centre on the run line: the run line is an arc 2.5 long between ends at x = -+1.250; place it turned to the bisector of the two runs (2.5 degrees each way), like a joint",
+   "ends": [
+    {
+     "at": [
+      -1.25,
+      0,
+      0
+     ],
+     "facing": [
+      -0.999,
+      0,
+      0.0436
+     ]
+    },
+    {
+     "at": [
+      1.25,
+      0,
+      0
+     ],
+     "facing": [
+      0.999,
+      0,
+      0.0436
+     ]
+    }
+   ],
+   "note": "bends 5 degrees, bulging to the outside (a convex turn); a ring of them alone is 72 spans, radius 28.6 (mix with the 15-degree curve, radius 9.55, for between); `ends` are the run line's ends and the way the run leaves each",
+   "snow": [
+    {
+     "at": [
+      0,
+      1.0,
+      0.33
+     ],
+     "size": [
+      2.499,
+      0.48
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "drystone_wall_curve_gentle_d": {
+   "slot": "line_span",
+   "line": "drystone_wall",
+   "size": [
+    2.499,
+    1.09
+   ],
+   "depth": 0.66,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.02
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      0.68
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "turn": 5.0,
+   "turns": "in",
+   "variant_of": "drystone_wall_curve_gentle_a",
+   "origin": "the chord's centre on the run line: the run line is an arc 2.5 long between ends at x = -+1.250; place it turned to the bisector of the two runs (2.5 degrees each way), like a joint",
+   "ends": [
+    {
+     "at": [
+      -1.25,
+      0,
+      0
+     ],
+     "facing": [
+      -0.999,
+      0,
+      -0.0436
+     ]
+    },
+    {
+     "at": [
+      1.25,
+      0,
+      0
+     ],
+     "facing": [
+      0.999,
+      0,
+      -0.0436
+     ]
+    }
+   ],
+   "note": "bends 5 degrees, bowing to the inside (a concave turn); a ring of them alone is 72 spans, radius 28.6 (mix with the 15-degree curve, radius 9.55, for between); `ends` are the run line's ends and the way the run leaves each",
+   "snow": [
+    {
+     "at": [
+      0,
+      1.0,
+      0.33
+     ],
+     "size": [
+      2.499,
+      0.48
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "drystone_wall_tumbled_a": {
+   "slot": "line_span",
+   "line": "drystone_wall",
+   "size": [
+    2.5,
+    0.89
+   ],
+   "depth": 0.66,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.02
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      0.68
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "variant_of": "drystone_wall_span_a",
+   "state": "tumbled",
+   "note": "half height, the top fallen to a ragged line (0.44-0.74), its stones spilled on both sides",
+   "snow": [
+    {
+     "at": [
+      0,
+      0.56,
+      0.33
+     ],
+     "size": [
+      2.5,
+      0.5
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "drystone_wall_gap_a": {
+   "slot": "line_span",
+   "line": "drystone_wall",
+   "size": [
+    2.5,
+    1.1
+   ],
+   "depth": 0.66,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.02
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      0.68
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "variant_of": "drystone_wall_span_a",
+   "state": "gap",
+   "opening": 1.4,
+   "note": "two broken ends 0.55 long standing at the seams, fallen stones on the grass between (1.40 clear)",
+   "snow": [
+    {
+     "at": [
+      -1.07,
+      0.98,
+      0.33
+     ],
+     "size": [
+      0.36,
+      0.48
+     ]
+    },
+    {
+     "at": [
+      1.07,
+      0.98,
+      0.33
+     ],
+     "size": [
+      0.36,
+      0.48
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "drystone_wall_collapsed_a": {
+   "slot": "line_span",
+   "line": "drystone_wall",
+   "size": [
+    2.5,
+    0.36
+   ],
+   "depth": 0.78,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.02
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      0.68
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "variant_of": "drystone_wall_span_a",
+   "state": "collapsed",
+   "note": "a low rubble line in the grass where the wall was",
+   "layer": "ground"
+  },
+  "drystone_wall_stile_a": {
+   "slot": "line_gate",
+   "line": "drystone_wall",
+   "size": [
+    2.5,
+    1.1
+   ],
+   "depth": 1.34,
+   "open": [
+    "left",
+    "right"
+   ],
+   "opening": 0,
+   "crossing": "step stile",
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.02
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      0.68
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "note": "replaces a span: two through-stones as steps out of both faces (treads at 0.30 and 0.58) and a flat crossing stone on top at 0.96",
+   "snow": [
+    {
+     "at": [
+      0,
+      1.0,
+      0.33
+     ],
+     "size": [
+      2.5,
+      0.48
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "drystone_wall_creep_a": {
+   "slot": "line_gate",
+   "line": "drystone_wall",
+   "size": [
+    2.5,
+    1.09
+   ],
+   "depth": 0.93,
+   "open": [
+    "left",
+    "right"
+   ],
+   "opening": 0.5,
+   "clear_height": 0.55,
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.02
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      0.68
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "note": "replaces a span: a sheep creep, a hole 0.50 x 0.55 through the foot under a lintel stone, its blocking slab leant on the outer face",
+   "snow": [
+    {
+     "at": [
+      0,
+      1.0,
+      0.33
+     ],
+     "size": [
+      2.5,
+      0.48
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "gate_drystone_piers_a": {
+   "slot": "line_gate",
+   "line": "drystone_wall",
+   "size": [
+    2.5,
+    1.45
+   ],
+   "depth": 0.88,
+   "open": [
+    "left",
+    "right"
+   ],
+   "opening": 1.4,
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.02
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      0.68
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "post_top",
+     "at": [
+      -0.92,
+      1.45,
+      0.33
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "post_top",
+     "at": [
+      0.92,
+      1.45,
+      0.33
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "note": "replaces a span: the churchyard gate, two square rubble piers (0.44 x 0.78, 1.45 to the cap) with flat granite cap stones, the wall's ends running into their outer sides; open, no leaf. A lamp (keeper_lamp_a) often stands by it",
+   "layer": "ground"
+  },
+  "gate_drystone_piers_b": {
+   "slot": "line_gate",
+   "line": "drystone_wall",
+   "size": [
+    2.5,
+    1.45
+   ],
+   "depth": 0.88,
+   "open": [
+    "left",
+    "right"
+   ],
+   "opening": 1.4,
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.02
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      0.68
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "post_top",
+     "at": [
+      -0.92,
+      1.45,
+      0.33
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "post_top",
+     "at": [
+      0.92,
+      1.45,
+      0.33
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "note": "replaces a span: the same piers with a five-bar timber field gate across the opening, hung on the left pier on iron straps, shut against the right",
+   "variant_of": "gate_drystone_piers_a",
+   "state": "shut",
+   "layer": "ground"
+  },
+  "hedge_span_a": {
+   "slot": "line_span",
+   "line": "hedge",
+   "size": [
+    2.5,
+    1.37
+   ],
+   "depth": 0.84,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.04
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      0.84
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "snow": [
+    {
+     "at": [
+      0,
+      1.3,
+      0.4
+     ],
+     "size": [
+      2.5,
+      0.64
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "hedge_span_b": {
+   "slot": "line_span",
+   "line": "hedge",
+   "size": [
+    2.5,
+    1.37
+   ],
+   "depth": 0.84,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.04
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      0.84
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "variant_of": "hedge_span_a",
+   "snow": [
+    {
+     "at": [
+      0,
+      1.3,
+      0.4
+     ],
+     "size": [
+      2.5,
+      0.64
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "hedge_span_c": {
+   "slot": "line_span",
+   "line": "hedge",
+   "size": [
+    2.5,
+    1.37
+   ],
+   "depth": 0.84,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.04
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      0.84
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "variant_of": "hedge_span_a",
+   "snow": [
+    {
+     "at": [
+      0,
+      1.3,
+      0.4
+     ],
+     "size": [
+      2.5,
+      0.64
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "hedge_span_short_a": {
+   "slot": "line_span",
+   "line": "hedge",
+   "size": [
+    1.25,
+    1.37
+   ],
+   "depth": 0.84,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.04
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      0.84
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "note": "half span",
+   "snow": [
+    {
+     "at": [
+      0,
+      1.3,
+      0.4
+     ],
+     "size": [
+      1.25,
+      0.64
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "hedge_post_a": {
+   "slot": "line_post",
+   "line": "hedge",
+   "size": [
+    1.0,
+    2.06
+   ],
+   "origin": "on the run line at a span joint",
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      0,
+      2.06,
+      0.41
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "note": "clipped pillar with a topiary ball",
+   "snow": [
+    {
+     "at": [
+      0,
+      2.06,
+      0.41
+     ],
+     "size": [
+      0.4,
+      0.4
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "hedge_end_a": {
+   "slot": "line_end",
+   "line": "hedge",
+   "size": [
+    0.88,
+    1.3
+   ],
+   "origin": "the run end on the outer line; symmetric",
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      0,
+      1.3,
+      0.4
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "snow": [
+    {
+     "at": [
+      0,
+      1.3,
+      0.4
+     ],
+     "size": [
+      0.68,
+      0.68
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "hedge_corner_a": {
+   "slot": "line_corner",
+   "line": "hedge",
+   "size": [
+    0.96,
+    1.3
+   ],
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      -0.4,
+      1.3,
+      0.4
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "origin": "corner of the two outer lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "turns": [
+    "out",
+    "in"
+   ],
+   "legs": {
+    "out": [
+     [
+      -1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "in": [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      -1
+     ]
+    ]
+   },
+   "note": "closes an outside or an inside turn (same shape)",
+   "snow": [
+    {
+     "at": [
+      -0.4,
+      1.3,
+      0.4
+     ],
+     "size": [
+      0.76,
+      0.76
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "hedge_joint_a": {
+   "slot": "line_joint",
+   "line": "hedge",
+   "faces": "two-sided",
+   "turns": [
+    "out",
+    "in"
+   ],
+   "origin": "on the run line at the span joint, turned to the bisector of the two runs (half the turn each way)",
+   "size": [
+    0.96,
+    1.46
+   ],
+   "depth": 1.14,
+   "turn_max": 15,
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      0,
+      1.46,
+      0.4
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "note": "a clipped hedge block over a joint where the run turns up to 15 degrees either way, a little taller than the run",
+   "snow": [
+    {
+     "at": [
+      0,
+      1.4,
+      0.4
+     ],
+     "size": [
+      0.76,
+      0.94
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "hedge_joint_b": {
+   "slot": "line_joint",
+   "line": "hedge",
+   "faces": "two-sided",
+   "turns": [
+    "out",
+    "in"
+   ],
+   "origin": "on the run line at the span joint, turned to the bisector of the two runs (half the turn each way)",
+   "size": [
+    1.24,
+    1.46
+   ],
+   "depth": 1.28,
+   "turn_max": 30,
+   "variant_of": "hedge_joint_a",
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      0,
+      1.46,
+      0.4
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "note": "the wider joint, for turns up to 30 degrees either way",
+   "snow": [
+    {
+     "at": [
+      0,
+      1.4,
+      0.4
+     ],
+     "size": [
+      1.04,
+      1.08
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "gate_hedge_a": {
+   "slot": "line_gate",
+   "line": "hedge",
+   "size": [
+    2.5,
+    3.05
+   ],
+   "depth": 0.84,
+   "open": [
+    "left",
+    "right"
+   ],
+   "opening": 1.4,
+   "clear_height": 2.55,
+   "faces": "two-sided",
+   "note": "hedge arch over a two-leaf wicket gate",
+   "layer": "ground"
+  },
+  "townwall_span_a": {
+   "slot": "line_span",
+   "line": "townwall",
+   "size": [
+    2.5,
+    5.85
+   ],
+   "depth": 1.6,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": {
+    "outside": "parapet and merlons (-Z)",
+    "inside": "walk and kerb (+Z)"
+   },
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.25
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      1.7
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "walk",
+     "at": [
+      0.0,
+      4.2,
+      1.0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "walk": 4.2,
+   "note": "put-log holes",
+   "snow": [
+    {
+     "at": [
+      0,
+      5.03,
+      0.2
+     ],
+     "size": [
+      2.5,
+      0.46
+     ]
+    },
+    {
+     "at": [
+      0,
+      4.2,
+      1.0
+     ],
+     "size": [
+      2.5,
+      1.2
+     ]
+    },
+    {
+     "at": [
+      -0.625,
+      5.95,
+      0.2
+     ],
+     "size": [
+      0.74,
+      0.46
+     ]
+    },
+    {
+     "at": [
+      0.625,
+      5.95,
+      0.2
+     ],
+     "size": [
+      0.74,
+      0.46
+     ]
+    }
+   ],
+   "layer": "whole"
+  },
+  "townwall_span_b": {
+   "slot": "line_span",
+   "line": "townwall",
+   "size": [
+    2.5,
+    5.85
+   ],
+   "depth": 1.6,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": {
+    "outside": "parapet and merlons (-Z)",
+    "inside": "walk and kerb (+Z)"
+   },
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.25
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      1.7
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "walk",
+     "at": [
+      0.0,
+      4.2,
+      1.0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "walk": 4.2,
+   "note": "arrow slits",
+   "variant_of": "townwall_span_a",
+   "snow": [
+    {
+     "at": [
+      0,
+      5.03,
+      0.2
+     ],
+     "size": [
+      2.5,
+      0.46
+     ]
+    },
+    {
+     "at": [
+      0,
+      4.2,
+      1.0
+     ],
+     "size": [
+      2.5,
+      1.2
+     ]
+    },
+    {
+     "at": [
+      -0.625,
+      5.95,
+      0.2
+     ],
+     "size": [
+      0.74,
+      0.46
+     ]
+    },
+    {
+     "at": [
+      0.625,
+      5.95,
+      0.2
+     ],
+     "size": [
+      0.74,
+      0.46
+     ]
+    }
+   ],
+   "layer": "whole"
+  },
+  "townwall_span_c": {
+   "slot": "line_span",
+   "line": "townwall",
+   "size": [
+    2.5,
+    5.85
+   ],
+   "depth": 1.6,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": {
+    "outside": "parapet and merlons (-Z)",
+    "inside": "walk and kerb (+Z)"
+   },
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.25
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      1.7
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "walk",
+     "at": [
+      0.0,
+      4.2,
+      1.0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "walk": 4.2,
+   "note": "drain spout and stain, rubble repair",
+   "variant_of": "townwall_span_a",
+   "snow": [
+    {
+     "at": [
+      0,
+      5.03,
+      0.2
+     ],
+     "size": [
+      2.5,
+      0.46
+     ]
+    },
+    {
+     "at": [
+      0,
+      4.2,
+      1.0
+     ],
+     "size": [
+      2.5,
+      1.2
+     ]
+    },
+    {
+     "at": [
+      -0.625,
+      5.95,
+      0.2
+     ],
+     "size": [
+      0.74,
+      0.46
+     ]
+    },
+    {
+     "at": [
+      0.625,
+      5.95,
+      0.2
+     ],
+     "size": [
+      0.74,
+      0.46
+     ]
+    }
+   ],
+   "layer": "whole"
+  },
+  "townwall_span_short_a": {
+   "slot": "line_span",
+   "line": "townwall",
+   "size": [
+    1.25,
+    5.85
+   ],
+   "depth": 1.6,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": {
+    "outside": "parapet and merlons (-Z)",
+    "inside": "walk and kerb (+Z)"
+   },
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.25
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      1.7
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "walk",
+     "at": [
+      0.0,
+      4.2,
+      1.0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "walk": 4.2,
+   "note": "half span: one merlon",
+   "snow": [
+    {
+     "at": [
+      0,
+      5.03,
+      0.2
+     ],
+     "size": [
+      1.25,
+      0.46
+     ]
+    },
+    {
+     "at": [
+      0,
+      4.2,
+      1.0
+     ],
+     "size": [
+      1.25,
+      1.2
+     ]
+    },
+    {
+     "at": [
+      0.0,
+      5.95,
+      0.2
+     ],
+     "size": [
+      0.74,
+      0.46
+     ]
+    }
+   ],
+   "layer": "whole"
+  },
+  "townwall_post_a": {
+   "slot": "line_post",
+   "line": "townwall",
+   "size": [
+    0.92,
+    3.95
+   ],
+   "origin": "on the run line at a span joint",
+   "faces": "outside only (a buttress)",
+   "note": "buttress",
+   "layer": "whole"
+  },
+  "townwall_end_a": {
+   "slot": "line_end",
+   "line": "townwall",
+   "size": [
+    0.9,
+    5.85
+   ],
+   "origin": "the run end on the outer line; symmetric",
+   "faces": {
+    "outside": "parapet and merlons (-Z)",
+    "inside": "walk and kerb (+Z)"
+   },
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      0,
+      5.85,
+      0.15
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "snow": [
+    {
+     "at": [
+      0,
+      5.85,
+      0.15
+     ],
+     "size": [
+      0.9,
+      0.6
+     ]
+    }
+   ],
+   "layer": "whole"
+  },
+  "townwall_joint_a": {
+   "slot": "line_joint",
+   "line": "townwall",
+   "depth": 3.0,
+   "faces": {
+    "outside": "parapet and merlons (-Z)",
+    "inside": "walk and kerb (+Z)"
+   },
+   "walk": 4.2,
+   "turns": [
+    "out",
+    "in"
+   ],
+   "origin": "on the run line at the span joint, turned to the bisector of the two runs (half the turn each way)",
+   "size": [
+    0.9,
+    5.95
+   ],
+   "turn_max": 15,
+   "note": "a pier over a joint where the run turns up to 15 degrees either way: buttress outside with a merlon, raking buttress on the town side",
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      0,
+      5.95,
+      -0.15
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "walk",
+     "at": [
+      0,
+      4.2,
+      1.0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "layer": "whole"
+  },
+  "townwall_joint_b": {
+   "slot": "line_joint",
+   "line": "townwall",
+   "depth": 3.0,
+   "faces": {
+    "outside": "parapet and merlons (-Z)",
+    "inside": "walk and kerb (+Z)"
+   },
+   "walk": 4.2,
+   "turns": [
+    "out",
+    "in"
+   ],
+   "origin": "on the run line at the span joint, turned to the bisector of the two runs (half the turn each way)",
+   "size": [
+    1.4,
+    5.95
+   ],
+   "turn_max": 30,
+   "variant_of": "townwall_joint_a",
+   "note": "the wider joint, for turns up to 30 degrees either way",
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      0,
+      5.95,
+      -0.15
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "walk",
+     "at": [
+      0,
+      4.2,
+      1.0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "layer": "whole"
+  },
+  "townwall_corner_out_a": {
+   "slot": "line_corner",
+   "line": "townwall",
+   "size": [
+    1.25,
+    7.9
+   ],
+   "faces": {
+    "outside": "parapet and merlons (-Z)",
+    "inside": "walk and kerb (+Z)"
+   },
+   "walk": 4.2,
+   "note": "quoin and a corbelled turret (bartizan) on the corner",
+   "origin": "corner of the two outer lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "legs": [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "turn": "out",
+   "layer": "whole"
+  },
+  "townwall_corner_in_a": {
+   "slot": "line_corner",
+   "line": "townwall",
+   "size": [
+    1.7,
+    5.85
+   ],
+   "faces": {
+    "outside": "parapet and merlons (-Z)",
+    "inside": "walk and kerb (+Z)"
+   },
+   "walk": 4.2,
+   "decor": [
+    {
+     "name": "walk",
+     "at": [
+      -1.0,
+      4.2,
+      1.0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "origin": "corner of the two outer lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "legs": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "turn": "in",
+   "snow": [
+    {
+     "at": [
+      -1.0,
+      4.2,
+      1.0
+     ],
+     "size": [
+      1.2,
+      1.2
+     ]
+    }
+   ],
+   "layer": "whole"
+  },
+  "townwall_tower_a": {
+   "slot": "line_tower",
+   "line": "townwall",
+   "size": [
+    3.9,
+    8.7
+   ],
+   "origin": "on the run line, centred on a span joint (covers 1.95 each way)",
+   "faces": {
+    "outside": "parapet and merlons (-Z)",
+    "inside": "walk and kerb (+Z)"
+   },
+   "walk": 4.2,
+   "note": "the walk passes through in a tunnel; door on the town side",
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      1.2,
+      0,
+      2.45
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "tower_top",
+     "at": [
+      0,
+      8.01,
+      0.6
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "snow": [
+    {
+     "at": [
+      0,
+      8.01,
+      0.6
+     ],
+     "size": [
+      3.6,
+      3.4
+     ]
+    }
+   ],
+   "layer": "whole"
+  },
+  "gate_townwall_a": {
+   "slot": "line_gate",
+   "line": "townwall",
+   "size": [
+    5.0,
+    8.2
+   ],
+   "depth": 3.1,
+   "open": [
+    "left",
+    "right"
+   ],
+   "opening": 2.6,
+   "clear_height": 2.6,
+   "faces": {
+    "outside": "parapet and merlons (-Z)",
+    "inside": "walk and kerb (+Z)"
+   },
+   "walk": 4.2,
+   "note": "gatehouse: replaces two spans (5.0), not one; doors are inserts",
+   "decor": [
+    {
+     "name": "gate",
+     "side": "outside",
+     "at": [
+      0,
+      0,
+      -0.85
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "gate",
+     "side": "inside",
+     "at": [
+      0,
+      0,
+      2.25
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "snow": [
+    {
+     "at": [
+      0,
+      7.51,
+      0.7
+     ],
+     "size": [
+      5.0,
+      2.8
+     ]
+    }
+   ],
+   "layer": "whole"
+  },
+  "gate_townwall_water_a": {
+   "slot": "line_gate",
+   "line": "townwall",
+   "size": [
+    7.5,
+    5.95
+   ],
+   "depth": 1.6,
+   "open": [
+    "left",
+    "right"
+   ],
+   "opening": 5.0,
+   "clear_height": 2.0,
+   "water_surface": -0.3,
+   "faces": {
+    "outside": "parapet and merlons (-Z)",
+    "inside": "walk and kerb (+Z)"
+   },
+   "walk": 4.2,
+   "origin": "on the run line over the river's centre line; replaces three spans (7.5) where the wall crosses a river 5.0 wide (banks at x = +-2.5)",
+   "note": "the wall on a stepped arch over the water, a grille part-raised in it",
+   "layer": "whole"
+  },
+  "townwall_moat_edge_a": {
+   "slot": "ground_edge",
+   "edge": "moat",
+   "size": [
+    2.5,
+    0.64
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "water_surface": -0.3,
+   "origin": "middle of the moat's edge line, at ground; the water on +Z (as banks)",
+   "note": "stone revetment for either side of a moat",
+   "layer": "ground"
+  },
+  "townwall_moat_edge_short_a": {
+   "slot": "ground_edge",
+   "edge": "moat",
+   "size": [
+    1.25,
+    0.64
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "as townwall_moat_edge_a",
+   "layer": "ground"
+  },
+  "townwall_moat_edge_corner_a": {
+   "slot": "ground_edge_corner",
+   "edge": "moat",
+   "size": [
+    0.58,
+    0.64
+   ],
+   "origin": "corner of the two outer lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "turns": [
+    "out",
+    "in"
+   ],
+   "legs": {
+    "out": [
+     [
+      -1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "in": [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      -1
+     ]
+    ]
+   },
+   "note": "closes an outside or an inside turn (same shape)",
+   "layer": "ground"
+  },
+  "gate_townwall_drawbridge_a": {
+   "slot": "line_insert",
+   "fits": "gate_townwall_a",
+   "size": [
+    2.6,
+    0.1
+   ],
+   "walkable": true,
+   "origin": "the gate's origin and turn: hinged at the gatehouse's outer face (0.70 out), spanning a moat 5.0 wide that starts 1.25 out",
+   "note": "down",
+   "layer": "ground"
+  },
+  "gate_townwall_drawbridge_up_a": {
+   "slot": "line_insert",
+   "fits": "gate_townwall_a",
+   "size": [
+    2.6,
+    5.7
+   ],
+   "origin": "the gate's origin and turn",
+   "note": "raised against the gate",
+   "layer": "ground"
+  },
+  "gate_townwall_doors_a": {
+   "slot": "line_insert",
+   "fits": "gate_townwall_a",
+   "origin": "the gate's origin",
+   "note": "closed",
+   "layer": "ground"
+  },
+  "townwall_stair_l": {
+   "slot": "line_stair",
+   "line": "townwall",
+   "size": [
+    7.5,
+    4.2
+   ],
+   "risers": 29,
+   "riser": 0.152,
+   "going": 0.231,
+   "width": 1.15,
+   "landing": 4.4,
+   "origin": "on the run line at the middle of three spans; the stair stands against the town-side face (+Z), 1.15 deep",
+   "rises_toward": [
+    1,
+    0,
+    0
+   ],
+   "note": "left as seen from outside: climbs toward +X to a landing at 4.40 (x 2.95..3.75) over the walk kerb; one 0.20 step down onto the walk",
+   "decor": [
+    {
+     "name": "stair_foot",
+     "at": [
+      -3.95,
+      0,
+      2.2
+     ],
+     "facing": [
+      -1,
+      0,
+      0
+     ]
+    }
+   ],
+   "layer": "whole"
+  },
+  "townwall_stair_r": {
+   "slot": "line_stair",
+   "line": "townwall",
+   "size": [
+    7.5,
+    4.2
+   ],
+   "risers": 29,
+   "riser": 0.152,
+   "going": 0.231,
+   "width": 1.15,
+   "landing": 4.4,
+   "origin": "on the run line at the middle of three spans; the stair stands against the town-side face (+Z), 1.15 deep",
+   "rises_toward": [
+    -1,
+    0,
+    0
+   ],
+   "note": "right as seen from outside: climbs toward -X to a landing at 4.40 (x -3.75..-2.95) over the walk kerb; one 0.20 step down onto the walk",
+   "decor": [
+    {
+     "name": "stair_foot",
+     "at": [
+      3.95,
+      0,
+      2.2
+     ],
+     "facing": [
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "layer": "whole"
+  },
+  "townwall_span_ruin_a": {
+   "slot": "line_span",
+   "line": "townwall",
+   "size": [
+    2.5,
+    4.6
+   ],
+   "depth": 1.6,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": {
+    "outside": "face (-Z)",
+    "inside": "face (+Z)"
+   },
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.12
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      1.72
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "state": "ruin",
+   "note": "high: broken top 3.55-4.60, ends at 4.20; no walk, parapet or merlons. A run steps down a > b > c toward a breach, either way",
+   "snow": [
+    {
+     "at": [
+      0,
+      5.03,
+      0.2
+     ],
+     "size": [
+      2.5,
+      0.46
+     ]
+    },
+    {
+     "at": [
+      0,
+      4.2,
+      1.0
+     ],
+     "size": [
+      2.5,
+      1.2
+     ]
+    },
+    {
+     "at": [
+      -0.625,
+      5.95,
+      0.2
+     ],
+     "size": [
+      0.74,
+      0.46
+     ]
+    },
+    {
+     "at": [
+      0.625,
+      5.95,
+      0.2
+     ],
+     "size": [
+      0.74,
+      0.46
+     ]
+    }
+   ],
+   "layer": "whole"
+  },
+  "townwall_span_ruin_b": {
+   "slot": "line_span",
+   "line": "townwall",
+   "size": [
+    2.5,
+    3.55
+   ],
+   "depth": 1.6,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": {
+    "outside": "face (-Z)",
+    "inside": "face (+Z)"
+   },
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.12
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      1.72
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "state": "ruin",
+   "note": "middle: broken top 2.75-3.55, ends at 3.20; no walk, parapet or merlons. A run steps down a > b > c toward a breach, either way",
+   "variant_of": "townwall_span_ruin_a",
+   "snow": [
+    {
+     "at": [
+      0,
+      5.03,
+      0.2
+     ],
+     "size": [
+      2.5,
+      0.46
+     ]
+    },
+    {
+     "at": [
+      0,
+      4.2,
+      1.0
+     ],
+     "size": [
+      2.5,
+      1.2
+     ]
+    },
+    {
+     "at": [
+      -0.625,
+      5.95,
+      0.2
+     ],
+     "size": [
+      0.74,
+      0.46
+     ]
+    },
+    {
+     "at": [
+      0.625,
+      5.95,
+      0.2
+     ],
+     "size": [
+      0.74,
+      0.46
+     ]
+    }
+   ],
+   "layer": "whole"
+  },
+  "townwall_span_ruin_c": {
+   "slot": "line_span",
+   "line": "townwall",
+   "size": [
+    2.5,
+    2.75
+   ],
+   "depth": 1.6,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": {
+    "outside": "face (-Z)",
+    "inside": "face (+Z)"
+   },
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.12
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      1.72
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "state": "ruin",
+   "note": "low: broken top 2.00-2.75, ends at 2.40; no walk, parapet or merlons. A run steps down a > b > c toward a breach, either way",
+   "variant_of": "townwall_span_ruin_a",
+   "snow": [
+    {
+     "at": [
+      0,
+      5.03,
+      0.2
+     ],
+     "size": [
+      2.5,
+      0.46
+     ]
+    },
+    {
+     "at": [
+      0,
+      4.2,
+      1.0
+     ],
+     "size": [
+      2.5,
+      1.2
+     ]
+    },
+    {
+     "at": [
+      -0.625,
+      5.95,
+      0.2
+     ],
+     "size": [
+      0.74,
+      0.46
+     ]
+    },
+    {
+     "at": [
+      0.625,
+      5.95,
+      0.2
+     ],
+     "size": [
+      0.74,
+      0.46
+     ]
+    }
+   ],
+   "layer": "whole"
+  },
+  "townwall_end_ruin_a": {
+   "slot": "line_end",
+   "line": "townwall",
+   "size": [
+    0.9,
+    4.0
+   ],
+   "state": "ruin",
+   "origin": "the run end on the outer line; symmetric, closes either side of a breach",
+   "faces": {
+    "outside": "parapet and merlons (-Z)",
+    "inside": "walk and kerb (+Z)"
+   },
+   "note": "broken end: toothed leaves, rubble core, spill at the foot (townwall_end_a is the built end)",
+   "layer": "whole"
+  },
+  "townwall_tower_ruin_a": {
+   "slot": "line_tower",
+   "line": "townwall",
+   "size": [
+    3.9,
+    5.1
+   ],
+   "state": "ruin",
+   "origin": "as townwall_tower_a: on the run line, centred on a span joint (covers 1.95 each way)",
+   "faces": {
+    "outside": "parapet and merlons (-Z)",
+    "inside": "walk and kerb (+Z)"
+   },
+   "note": "broken off at half height, an open shell: no walk through it, the town-side door a ragged gap; fallen stones round the foot",
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0,
+      0,
+      2.45
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "layer": "whole"
+  },
+  "gate_bricked_a": {
+   "slot": "line_gate",
+   "line": "townwall",
+   "size": [
+    5.0,
+    8.2
+   ],
+   "depth": 3.1,
+   "open": [
+    "left",
+    "right"
+   ],
+   "opening": 0.0,
+   "state": "blocked",
+   "faces": {
+    "outside": "parapet and merlons (-Z)",
+    "inside": "walk and kerb (+Z)"
+   },
+   "walk": 4.2,
+   "variant_of": "gate_townwall_a",
+   "note": "gate_townwall_a with its arch walled up in rough rubble on both faces: no passage, takes no doors. Replaces two spans (5.0) like the gate",
+   "layer": "ground"
+  },
+  "gate_townwall_doors_open_a": {
+   "slot": "line_insert",
+   "fits": "gate_townwall_a",
+   "origin": "the gate's origin",
+   "note": "open, leaves against the passage walls",
+   "layer": "ground"
+  },
+  "gate_arch_lane_a": {
+   "slot": "line_gate",
+   "line": "lane_arch",
+   "size": [
+    5.0,
+    4.6
+   ],
+   "depth": 0.9,
+   "open": [
+    "left",
+    "right"
+   ],
+   "opening": 3.6,
+   "clear_height": 3.2,
+   "faces": "two-sided",
+   "origin": "bottom centre of the outer face; the ends (x = +-2.5) butt against the house walls either side of the lane",
+   "note": "masonry arch over a lane mouth, no house on it; two-sided: its ends butt against the two house walls, which read as its piers",
+   "decor": [
+    {
+     "name": "beside_door",
+     "side": "outside",
+     "at": [
+      -2.15,
+      0.0,
+      -0.05
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "beside_door",
+     "side": "outside",
+     "at": [
+      2.15,
+      0.0,
+      -0.05
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "over_door_lamp",
+     "side": "outside",
+     "at": [
+      0.0,
+      3.45,
+      -0.08
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "beside_door",
+     "side": "inside",
+     "at": [
+      -2.15,
+      0.0,
+      0.95
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "beside_door",
+     "side": "inside",
+     "at": [
+      2.15,
+      0.0,
+      0.95
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "over_door_lamp",
+     "side": "inside",
+     "at": [
+      0.0,
+      3.45,
+      0.98
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "slice_set": "gate_arch_lane",
+   "assembly": [
+    {
+     "piece": "gate_arch_lane_l",
+     "at": -1.25
+    },
+    {
+     "piece": "gate_arch_lane_r",
+     "at": 1.25
+    }
+   ],
+   "snow": [
+    {
+     "at": [
+      0,
+      4.45,
+      0.45
+     ],
+     "size": [
+      5.0,
+      0.9
+     ]
+    }
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "gate_arch_lane_piers_a": {
+   "slot": "line_gate",
+   "line": "lane_arch",
+   "variant_of": "gate_arch_lane_a",
+   "size": [
+    5.0,
+    5.3
+   ],
+   "depth": 1.2,
+   "open": [],
+   "opening": 3.6,
+   "clear_height": 3.2,
+   "faces": "two-sided",
+   "origin": "bottom centre of the outer face (the piers stand 0.15 proud of it)",
+   "note": "the lane arch on its own two piers with ball finials: a free-standing gate at a stair head or terrace edge",
+   "decor": [
+    {
+     "name": "beside_door",
+     "side": "outside",
+     "at": [
+      -2.15,
+      0.0,
+      -0.15
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "beside_door",
+     "side": "outside",
+     "at": [
+      2.15,
+      0.0,
+      -0.15
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "over_door_lamp",
+     "side": "outside",
+     "at": [
+      0.0,
+      3.45,
+      -0.08
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "beside_door",
+     "side": "inside",
+     "at": [
+      -2.15,
+      0.0,
+      1.05
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "beside_door",
+     "side": "inside",
+     "at": [
+      2.15,
+      0.0,
+      1.05
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "over_door_lamp",
+     "side": "inside",
+     "at": [
+      0.0,
+      3.45,
+      0.98
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "slice_set": "gate_arch_lane",
+   "assembly": [
+    {
+     "piece": "gate_arch_lane_piers_l",
+     "at": -1.25
+    },
+    {
+     "piece": "gate_arch_lane_piers_r",
+     "at": 1.25
+    }
+   ],
+   "snow": [
+    {
+     "at": [
+      0,
+      4.45,
+      0.45
+     ],
+     "size": [
+      5.0,
+      0.9
+     ]
+    }
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "gate_arch_lane_narrow_a": {
+   "slot": "line_gate",
+   "line": "lane_arch",
+   "variant_of": "gate_arch_lane_a",
+   "size": [
+    2.5,
+    3.85
+   ],
+   "depth": 0.9,
+   "open": [
+    "left",
+    "right"
+   ],
+   "opening": 1.8,
+   "clear_height": 2.8,
+   "faces": "two-sided",
+   "origin": "bottom centre of the outer face; the ends (x = +-1.25) butt against the walls either side",
+   "note": "masonry arch over a lane mouth, no house on it; two-sided, narrow: for stair heads",
+   "decor": [
+    {
+     "name": "beside_door",
+     "side": "outside",
+     "at": [
+      -1.075,
+      0.0,
+      -0.05
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "beside_door",
+     "side": "outside",
+     "at": [
+      1.075,
+      0.0,
+      -0.05
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "over_door_lamp",
+     "side": "outside",
+     "at": [
+      0.0,
+      3.0,
+      -0.08
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "beside_door",
+     "side": "inside",
+     "at": [
+      -1.075,
+      0.0,
+      0.95
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "beside_door",
+     "side": "inside",
+     "at": [
+      1.075,
+      0.0,
+      0.95
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "over_door_lamp",
+     "side": "inside",
+     "at": [
+      0.0,
+      3.0,
+      0.98
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "slice_set": "gate_arch_lane_narrow",
+   "assembly": [
+    {
+     "piece": "gate_arch_lane_narrow_l",
+     "at": -0.625
+    },
+    {
+     "piece": "gate_arch_lane_narrow_r",
+     "at": 0.625
+    }
+   ],
+   "snow": [
+    {
+     "at": [
+      0,
+      3.7,
+      0.45
+     ],
+     "size": [
+      2.5,
+      0.9
+     ]
+    }
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "gate_arch_lane_l": {
+   "slot": "line_gate",
+   "line": "lane_arch",
+   "depth": 0.9,
+   "clear_height": 3.2,
+   "faces": "two-sided",
+   "slice": "l",
+   "slice_set": "gate_arch_lane",
+   "module": 2.5,
+   "run": 2.5,
+   "size": [
+    2.5,
+    4.6
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "bottom centre of its run on the outer face; the open end, against a house wall, is at x = -1.25, the crown seam at x = +1.25",
+   "note": "the left end of a lane arch: jamb, impost and a quarter of the ring (r 1.8) up to the crown, ending in half the keystone. gate_arch_lane_l + gate_arch_lane_r alone is the round arch (5 wide); add gate_arch_lane_mid_* between them for a wider lane (flat crown at 3.20)",
+   "decor": [
+    {
+     "name": "beside_door",
+     "side": "outside",
+     "at": [
+      0.9,
+      0.0,
+      -0.05
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "beside_door",
+     "side": "inside",
+     "at": [
+      0.9,
+      0.0,
+      0.95
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "snow": [
+    {
+     "at": [
+      0,
+      4.45,
+      0.45
+     ],
+     "size": [
+      2.5,
+      0.9
+     ]
+    }
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "gate_arch_lane_r": {
+   "slot": "line_gate",
+   "line": "lane_arch",
+   "depth": 0.9,
+   "clear_height": 3.2,
+   "faces": "two-sided",
+   "slice": "r",
+   "slice_set": "gate_arch_lane",
+   "module": 2.5,
+   "run": 2.5,
+   "size": [
+    2.5,
+    4.6
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "bottom centre of its run on the outer face; the open end, against a house wall, is at x = +1.25, the crown seam at x = -1.25",
+   "note": "the right end of a lane arch: jamb, impost and a quarter of the ring (r 1.8) up to the crown, ending in half the keystone. gate_arch_lane_l + gate_arch_lane_r alone is the round arch (5 wide); add gate_arch_lane_mid_* between them for a wider lane (flat crown at 3.20)",
+   "decor": [
+    {
+     "name": "beside_door",
+     "side": "outside",
+     "at": [
+      -0.9,
+      0.0,
+      -0.05
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "beside_door",
+     "side": "inside",
+     "at": [
+      -0.9,
+      0.0,
+      0.95
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "snow": [
+    {
+     "at": [
+      0,
+      4.45,
+      0.45
+     ],
+     "size": [
+      2.5,
+      0.9
+     ]
+    }
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "gate_arch_lane_piers_l": {
+   "slot": "line_gate",
+   "line": "lane_arch",
+   "depth": 1.2,
+   "clear_height": 3.2,
+   "faces": "two-sided",
+   "slice": "l",
+   "slice_set": "gate_arch_lane",
+   "module": 2.5,
+   "run": 2.5,
+   "size": [
+    2.5,
+    5.3
+   ],
+   "open": [
+    "right"
+   ],
+   "origin": "bottom centre of its run on the outer face; the pier is at x = -1.25, the crown seam at x = +1.25",
+   "note": "the left end of a lane arch on its own pier with a ball finial: jamb, impost and a quarter of the ring (r 1.8) up to the crown, ending in half the keystone. gate_arch_lane_l + gate_arch_lane_r alone is the round arch (5 wide); add gate_arch_lane_mid_* between them for a wider lane (flat crown at 3.20)",
+   "decor": [
+    {
+     "name": "beside_door",
+     "side": "outside",
+     "at": [
+      0.9,
+      0.0,
+      -0.15
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "beside_door",
+     "side": "inside",
+     "at": [
+      0.9,
+      0.0,
+      1.05
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "snow": [
+    {
+     "at": [
+      0,
+      4.45,
+      0.45
+     ],
+     "size": [
+      2.5,
+      0.9
+     ]
+    }
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "gate_arch_lane_piers_r": {
+   "slot": "line_gate",
+   "line": "lane_arch",
+   "depth": 1.2,
+   "clear_height": 3.2,
+   "faces": "two-sided",
+   "slice": "r",
+   "slice_set": "gate_arch_lane",
+   "module": 2.5,
+   "run": 2.5,
+   "size": [
+    2.5,
+    5.3
+   ],
+   "open": [
+    "left"
+   ],
+   "origin": "bottom centre of its run on the outer face; the pier is at x = +1.25, the crown seam at x = -1.25",
+   "note": "the right end of a lane arch on its own pier with a ball finial: jamb, impost and a quarter of the ring (r 1.8) up to the crown, ending in half the keystone. gate_arch_lane_l + gate_arch_lane_r alone is the round arch (5 wide); add gate_arch_lane_mid_* between them for a wider lane (flat crown at 3.20)",
+   "decor": [
+    {
+     "name": "beside_door",
+     "side": "outside",
+     "at": [
+      -0.9,
+      0.0,
+      -0.15
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "beside_door",
+     "side": "inside",
+     "at": [
+      -0.9,
+      0.0,
+      1.05
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "snow": [
+    {
+     "at": [
+      0,
+      4.45,
+      0.45
+     ],
+     "size": [
+      2.5,
+      0.9
+     ]
+    }
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "gate_arch_lane_mid_a": {
+   "slot": "line_gate",
+   "line": "lane_arch",
+   "depth": 0.9,
+   "clear_height": 3.2,
+   "faces": "two-sided",
+   "slice": "mid",
+   "slice_set": "gate_arch_lane",
+   "module": 2.5,
+   "run": 2.5,
+   "size": [
+    2.5,
+    4.6
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "bottom centre of its run on the outer face (the lane runs under it)",
+   "note": "one 2.5 of the lane arch's flat crown: the ring as a jack arch of straight voussoirs at 3.20, the spandrel and the coping",
+   "decor": [],
+   "snow": [
+    {
+     "at": [
+      0,
+      4.45,
+      0.45
+     ],
+     "size": [
+      2.5,
+      0.9
+     ]
+    }
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "gate_arch_lane_key_a": {
+   "slot": "line_gate",
+   "line": "lane_arch",
+   "depth": 0.9,
+   "clear_height": 3.2,
+   "faces": "two-sided",
+   "slice": "key",
+   "slice_set": "gate_arch_lane",
+   "module": 2.5,
+   "run": 2.5,
+   "size": [
+    2.5,
+    4.6
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "bottom centre of its run on the outer face (the lane runs under it)",
+   "note": "the flat crown with a keystone at its centre: the middle mid of an odd count",
+   "variant_of": "gate_arch_lane_mid_a",
+   "decor": [
+    {
+     "name": "over_door_lamp",
+     "side": "outside",
+     "at": [
+      0.0,
+      3.65,
+      -0.08
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "over_door_lamp",
+     "side": "inside",
+     "at": [
+      0.0,
+      3.65,
+      0.98
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "snow": [
+    {
+     "at": [
+      0,
+      4.45,
+      0.45
+     ],
+     "size": [
+      2.5,
+      0.9
+     ]
+    }
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "gate_arch_lane_mid_b": {
+   "slot": "line_gate",
+   "line": "lane_arch",
+   "depth": 0.9,
+   "clear_height": 3.2,
+   "faces": "two-sided",
+   "slice": "mid",
+   "slice_set": "gate_arch_lane",
+   "module": 2.5,
+   "run": 2.5,
+   "size": [
+    2.5,
+    4.6
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "bottom centre of its run on the outer face (the lane runs under it)",
+   "note": "a worn mid: a voussoir fallen from each face, moss on the coping; mixes with any ends",
+   "variant_of": "gate_arch_lane_mid_a",
+   "decor": [],
+   "snow": [
+    {
+     "at": [
+      0,
+      4.45,
+      0.45
+     ],
+     "size": [
+      2.5,
+      0.9
+     ]
+    }
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "gate_arch_lane_narrow_l": {
+   "slot": "line_gate",
+   "line": "lane_arch",
+   "depth": 0.9,
+   "clear_height": 2.8,
+   "faces": "two-sided",
+   "slice": "l",
+   "slice_set": "gate_arch_lane_narrow",
+   "module": 1.25,
+   "run": 1.25,
+   "size": [
+    1.25,
+    3.8499999999999996
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "bottom centre of its run on the outer face; the open end, against a house wall, is at x = -0.625, the crown seam at x = +0.625",
+   "note": "the left end of a lane arch: jamb, impost and a quarter of the ring (r 0.9) up to the crown, ending in half the keystone. gate_arch_lane_narrow_l + gate_arch_lane_narrow_r alone is the round arch (2.5 wide); add gate_arch_lane_narrow_mid_* between them for a wider lane (flat crown at 2.80)",
+   "decor": [
+    {
+     "name": "beside_door",
+     "side": "outside",
+     "at": [
+      0.45,
+      0.0,
+      -0.05
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "beside_door",
+     "side": "inside",
+     "at": [
+      0.45,
+      0.0,
+      0.95
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "snow": [
+    {
+     "at": [
+      0,
+      3.7,
+      0.45
+     ],
+     "size": [
+      1.25,
+      0.9
+     ]
+    }
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "gate_arch_lane_narrow_r": {
+   "slot": "line_gate",
+   "line": "lane_arch",
+   "depth": 0.9,
+   "clear_height": 2.8,
+   "faces": "two-sided",
+   "slice": "r",
+   "slice_set": "gate_arch_lane_narrow",
+   "module": 1.25,
+   "run": 1.25,
+   "size": [
+    1.25,
+    3.8499999999999996
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "bottom centre of its run on the outer face; the open end, against a house wall, is at x = +0.625, the crown seam at x = -0.625",
+   "note": "the right end of a lane arch: jamb, impost and a quarter of the ring (r 0.9) up to the crown, ending in half the keystone. gate_arch_lane_narrow_l + gate_arch_lane_narrow_r alone is the round arch (2.5 wide); add gate_arch_lane_narrow_mid_* between them for a wider lane (flat crown at 2.80)",
+   "decor": [
+    {
+     "name": "beside_door",
+     "side": "outside",
+     "at": [
+      -0.45,
+      0.0,
+      -0.05
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "beside_door",
+     "side": "inside",
+     "at": [
+      -0.45,
+      0.0,
+      0.95
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "snow": [
+    {
+     "at": [
+      0,
+      3.7,
+      0.45
+     ],
+     "size": [
+      1.25,
+      0.9
+     ]
+    }
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "gate_arch_lane_narrow_mid_a": {
+   "slot": "line_gate",
+   "line": "lane_arch",
+   "depth": 0.9,
+   "clear_height": 2.8,
+   "faces": "two-sided",
+   "slice": "mid",
+   "slice_set": "gate_arch_lane_narrow",
+   "module": 1.25,
+   "run": 1.25,
+   "size": [
+    1.25,
+    3.8499999999999996
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "bottom centre of its run on the outer face (the lane runs under it)",
+   "note": "one 1.25 of the lane arch's flat crown: the ring as a jack arch of straight voussoirs at 2.80, the spandrel and the coping",
+   "decor": [],
+   "snow": [
+    {
+     "at": [
+      0,
+      3.7,
+      0.45
+     ],
+     "size": [
+      1.25,
+      0.9
+     ]
+    }
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "gate_arch_lane_narrow_key_a": {
+   "slot": "line_gate",
+   "line": "lane_arch",
+   "depth": 0.9,
+   "clear_height": 2.8,
+   "faces": "two-sided",
+   "slice": "key",
+   "slice_set": "gate_arch_lane_narrow",
+   "module": 1.25,
+   "run": 1.25,
+   "size": [
+    1.25,
+    3.8499999999999996
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "bottom centre of its run on the outer face (the lane runs under it)",
+   "note": "the flat crown with a keystone at its centre: the middle mid of an odd count",
+   "variant_of": "gate_arch_lane_narrow_mid_a",
+   "decor": [
+    {
+     "name": "over_door_lamp",
+     "side": "outside",
+     "at": [
+      0.0,
+      3.15,
+      -0.08
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "over_door_lamp",
+     "side": "inside",
+     "at": [
+      0.0,
+      3.15,
+      0.98
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "snow": [
+    {
+     "at": [
+      0,
+      3.7,
+      0.45
+     ],
+     "size": [
+      1.25,
+      0.9
+     ]
+    }
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "gate_city_a": {
+   "slot": "line_gate",
+   "line": "townwall_tall",
+   "size": [
+    15.0,
+    14.0
+   ],
+   "depth": 8.0,
+   "open": [
+    "left",
+    "right"
+   ],
+   "opening": 6.0,
+   "clear_height": 6.0,
+   "faces": {
+    "outside": "drum towers, the arch, the crest (-Z)",
+    "inside": "the room's three windows (+Z)"
+   },
+   "walk": 9.35,
+   "origin": "bottom centre of the outer face, on the run line (the tall wall's outer face); the towers stand 3.1 out on the field side, the block 4.9 in on the town side",
+   "joins": {
+    "line": "townwall_tall",
+    "section": {
+     "depth": 3.0,
+     "walk": 9.35,
+     "top": 11.0
+    },
+    "note": "ends at x = +-7.5 carry the tall wall's section, open, for townwall_tall_* to butt against"
+   },
+   "note": "city gatehouse over a 15-wide street: two drum towers (to 14.0), a round arch 6.0 wide and 7.0 to the crown, the portcullis hanging part-raised (6.0 clear under it), the room over the arch with a door from the walk on each side; replaces six spans of 2.5",
+   "decor": [
+    {
+     "name": "gate",
+     "side": "outside",
+     "at": [
+      0,
+      0,
+      0.85
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "gate",
+     "side": "inside",
+     "at": [
+      0,
+      0,
+      5.05
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "over_door_lamp",
+     "side": "outside",
+     "at": [
+      -3.9,
+      3.4,
+      0.94
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "over_door_lamp",
+     "side": "outside",
+     "at": [
+      3.9,
+      3.4,
+      0.94
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "over_door_lamp",
+     "side": "inside",
+     "at": [
+      -3.9,
+      3.4,
+      4.96
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "over_door_lamp",
+     "side": "inside",
+     "at": [
+      3.9,
+      3.4,
+      4.96
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "slice_set": "gate_city",
+   "snow": [
+    {
+     "at": [
+      0,
+      11.7,
+      2.95
+     ],
+     "size": [
+      8.4,
+      3.9
+     ]
+    },
+    {
+     "at": [
+      -5.2,
+      12.9,
+      -0.8
+     ],
+     "size": [
+      3.8,
+      3.8
+     ]
+    },
+    {
+     "at": [
+      5.2,
+      12.9,
+      -0.8
+     ],
+     "size": [
+      3.8,
+      3.8
+     ]
+    },
+    {
+     "at": [
+      -5.9,
+      9.35,
+      1.7
+     ],
+     "size": [
+      3.2,
+      2.6
+     ]
+    },
+    {
+     "at": [
+      5.9,
+      9.35,
+      1.7
+     ],
+     "size": [
+      3.2,
+      2.6
+     ]
+    }
+   ],
+   "layer": "whole"
+  },
+  "gate_city_l": {
+   "slot": "line_gate",
+   "size": [
+    7.5,
+    14.0
+   ],
+   "depth": 8.0,
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "bottom centre of its run on the run line (the tall wall's outer face); the wall stub's end is at x = -3.75, the arch's centre seam at x = +3.75",
+   "note": "the left half of the city gatehouse: a drum tower, the tall wall's stub with a door from the walk into the room, half the block over a quarter of the arch (r 3.0, half the keystone) and half the portcullis. gate_city_l + gate_city_r + gate_city_crest_a = gate_city_a (less the room's middle window); add gate_city_mid_a / key_a for a street 6.0 + n x 2.5 wide",
+   "joins": {
+    "line": "townwall_tall",
+    "section": {
+     "depth": 3.0,
+     "walk": 9.35,
+     "top": 11.0
+    },
+    "note": "ends at x = +-7.5 carry the tall wall's section, open, for townwall_tall_* to butt against"
+   },
+   "decor": [
+    {
+     "name": "over_door_lamp",
+     "side": "outside",
+     "at": [
+      -0.15,
+      3.4,
+      0.94
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "over_door_lamp",
+     "side": "inside",
+     "at": [
+      -0.15,
+      3.4,
+      4.96
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "line": "townwall_tall",
+   "faces": {
+    "outside": "drum towers, the arch, the crest (-Z)",
+    "inside": "the room's three windows (+Z)"
+   },
+   "walk": 9.35,
+   "clear_height": 6.0,
+   "slice": "l",
+   "slice_set": "gate_city",
+   "module": 2.5,
+   "run": 7.5,
+   "layer": "whole"
+  },
+  "gate_city_r": {
+   "slot": "line_gate",
+   "size": [
+    7.5,
+    14.0
+   ],
+   "depth": 8.0,
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "bottom centre of its run on the run line (the tall wall's outer face); the wall stub's end is at x = +3.75, the arch's centre seam at x = -3.75",
+   "note": "the right half of the city gatehouse: a drum tower, the tall wall's stub with a door from the walk into the room, half the block over a quarter of the arch (r 3.0, half the keystone) and half the portcullis. gate_city_l + gate_city_r + gate_city_crest_a = gate_city_a (less the room's middle window); add gate_city_mid_a / key_a for a street 6.0 + n x 2.5 wide",
+   "joins": {
+    "line": "townwall_tall",
+    "section": {
+     "depth": 3.0,
+     "walk": 9.35,
+     "top": 11.0
+    },
+    "note": "ends at x = +-7.5 carry the tall wall's section, open, for townwall_tall_* to butt against"
+   },
+   "decor": [
+    {
+     "name": "over_door_lamp",
+     "side": "outside",
+     "at": [
+      0.15,
+      3.4,
+      0.94
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "over_door_lamp",
+     "side": "inside",
+     "at": [
+      0.15,
+      3.4,
+      4.96
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "line": "townwall_tall",
+   "faces": {
+    "outside": "drum towers, the arch, the crest (-Z)",
+    "inside": "the room's three windows (+Z)"
+   },
+   "walk": 9.35,
+   "clear_height": 6.0,
+   "slice": "r",
+   "slice_set": "gate_city",
+   "module": 2.5,
+   "run": 7.5,
+   "layer": "whole"
+  },
+  "gate_city_mid_a": {
+   "slot": "line_gate",
+   "size": [
+    2.5,
+    12.55
+   ],
+   "depth": 3.9,
+   "open": [
+    "left",
+    "right"
+   ],
+   "opening": 2.5,
+   "origin": "bottom centre of its run on the run line; the block stands 1.0 to 4.9 behind it",
+   "note": "2.5 of the city gate's block over a flat crown at 7.0: straight voussoirs, the portcullis bars, the string course, a window of the room on the town side, battlements",
+   "decor": [
+    {
+     "name": "gate",
+     "side": "outside",
+     "at": [
+      0,
+      0,
+      0.85
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "gate",
+     "side": "inside",
+     "at": [
+      0,
+      0,
+      5.05
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "line": "townwall_tall",
+   "faces": {
+    "outside": "drum towers, the arch, the crest (-Z)",
+    "inside": "the room's three windows (+Z)"
+   },
+   "walk": 9.35,
+   "clear_height": 6.0,
+   "slice": "mid",
+   "slice_set": "gate_city",
+   "module": 2.5,
+   "run": 2.5,
+   "layer": "whole"
+  },
+  "gate_city_key_a": {
+   "slot": "line_gate",
+   "size": [
+    2.5,
+    12.55
+   ],
+   "depth": 3.9,
+   "open": [
+    "left",
+    "right"
+   ],
+   "opening": 2.5,
+   "origin": "bottom centre of its run on the run line; the block stands 1.0 to 4.9 behind it",
+   "note": "the city gate's middle mid: the flat crown with a keystone and the crest panel over it",
+   "decor": [
+    {
+     "name": "gate",
+     "side": "outside",
+     "at": [
+      0,
+      0,
+      0.85
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "gate",
+     "side": "inside",
+     "at": [
+      0,
+      0,
+      5.05
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "variant_of": "gate_city_mid_a",
+   "line": "townwall_tall",
+   "faces": {
+    "outside": "drum towers, the arch, the crest (-Z)",
+    "inside": "the room's three windows (+Z)"
+   },
+   "walk": 9.35,
+   "clear_height": 6.0,
+   "slice": "key",
+   "slice_set": "gate_city",
+   "module": 2.5,
+   "run": 2.5,
+   "layer": "whole"
+  },
+  "gate_city_crest_a": {
+   "slot": "line_insert",
+   "fits": "gate_city_l",
+   "size": [
+    1.24,
+    1.55
+   ],
+   "origin": "the gate's origin: at the seam of gate_city_l and _r (x = 0 of an l + r gate)",
+   "note": "the crest panel over the city gate's keystone, for a gate of l + r only (gate_city_key_a carries its own)",
+   "layer": "whole"
+  },
+  "townwall_tall_span_a": {
+   "slot": "line_span",
+   "line": "townwall_tall",
+   "size": [
+    2.5,
+    12.12
+   ],
+   "depth": 3.0,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": {
+    "outside": "merlons with slits under the walk roof's eave (-Z)",
+    "inside": "blind arches, the walk's posts and roof (+Z)"
+   },
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.12
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      3.12
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "walk",
+     "at": [
+      0.0,
+      9.35,
+      1.6
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "walk": 9.35,
+   "note": "the inner wall of a capital: a covered walk at 9.35 (merlons to 11.0 under a lean-to roof, a slit in each merlon), a blind arch on the town side; put-log holes",
+   "joins": {
+    "piece": "gate_city_a",
+    "note": "same section as the city gate's ends (depth 3.0, walk 9.35): a run butts against them"
+   },
+   "layer": "whole"
+  },
+  "townwall_tall_span_b": {
+   "slot": "line_span",
+   "line": "townwall_tall",
+   "size": [
+    2.5,
+    12.12
+   ],
+   "depth": 3.0,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": {
+    "outside": "merlons with slits under the walk roof's eave (-Z)",
+    "inside": "blind arches, the walk's posts and roof (+Z)"
+   },
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.12
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      3.12
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "walk",
+     "at": [
+      0.0,
+      9.35,
+      1.6
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "walk": 9.35,
+   "note": "the inner wall of a capital: a covered walk at 9.35 (merlons to 11.0 under a lean-to roof, a slit in each merlon), a blind arch on the town side; arrow slits in the face",
+   "joins": {
+    "piece": "gate_city_a",
+    "note": "same section as the city gate's ends (depth 3.0, walk 9.35): a run butts against them"
+   },
+   "variant_of": "townwall_tall_span_a",
+   "layer": "whole"
+  },
+  "townwall_tall_span_c": {
+   "slot": "line_span",
+   "line": "townwall_tall",
+   "size": [
+    2.5,
+    12.12
+   ],
+   "depth": 3.0,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": {
+    "outside": "merlons with slits under the walk roof's eave (-Z)",
+    "inside": "blind arches, the walk's posts and roof (+Z)"
+   },
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.12
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      3.12
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "walk",
+     "at": [
+      0.0,
+      9.35,
+      1.6
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "walk": 9.35,
+   "note": "the inner wall of a capital: a covered walk at 9.35 (merlons to 11.0 under a lean-to roof, a slit in each merlon), a blind arch on the town side; a drain spout from the walk, its stain",
+   "joins": {
+    "piece": "gate_city_a",
+    "note": "same section as the city gate's ends (depth 3.0, walk 9.35): a run butts against them"
+   },
+   "variant_of": "townwall_tall_span_a",
+   "layer": "whole"
+  },
+  "townwall_tall_span_short_a": {
+   "slot": "line_span",
+   "line": "townwall_tall",
+   "size": [
+    1.25,
+    12.12
+   ],
+   "depth": 3.0,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": {
+    "outside": "merlons with slits under the walk roof's eave (-Z)",
+    "inside": "blind arches, the walk's posts and roof (+Z)"
+   },
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.12
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      3.12
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "walk",
+     "at": [
+      0.0,
+      9.35,
+      1.6
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "walk": 9.35,
+   "note": "half span: one merlon, no arch",
+   "joins": {
+    "piece": "gate_city_a",
+    "note": "same section as the city gate's ends (depth 3.0, walk 9.35): a run butts against them"
+   },
+   "layer": "whole"
+  },
+  "townwall_tall_end_a": {
+   "slot": "line_end",
+   "line": "townwall_tall",
+   "size": [
+    0.9,
+    12.42
+   ],
+   "origin": "the run end on the outer line; symmetric",
+   "faces": {
+    "outside": "merlons with slits under the walk roof's eave (-Z)",
+    "inside": "blind arches, the walk's posts and roof (+Z)"
+   },
+   "walk": 9.35,
+   "note": "a quoined pier closing the run, a stone end wall shutting the walk under the roof",
+   "layer": "whole"
+  },
+  "townwall_tall_corner_out_a": {
+   "slot": "line_corner",
+   "line": "townwall_tall",
+   "size": [
+    3.8,
+    13.95
+   ],
+   "faces": {
+    "outside": "merlons with slits under the walk roof's eave (-Z)",
+    "inside": "blind arches, the walk's posts and roof (+Z)"
+   },
+   "walk": 9.35,
+   "note": "a square tower over the corner (0.4 proud of both outer faces, to 13.0 and crenellated); both walks enter it by doors",
+   "decor": [
+    {
+     "name": "tower_top",
+     "at": [
+      -1.5,
+      13.1,
+      1.5
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "origin": "corner of the two outer lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "legs": [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "turn": "out",
+   "snow": [
+    {
+     "at": [
+      -1.5,
+      13.1,
+      1.5
+     ],
+     "size": [
+      3.8,
+      3.8
+     ]
+    }
+   ],
+   "layer": "whole"
+  },
+  "townwall_tall_corner_in_a": {
+   "slot": "line_corner",
+   "line": "townwall_tall",
+   "size": [
+    3.12,
+    12.12
+   ],
+   "faces": {
+    "outside": "merlons with slits under the walk roof's eave (-Z)",
+    "inside": "blind arches, the walk's posts and roof (+Z)"
+   },
+   "walk": 9.35,
+   "note": "fills the square behind both runs; the walk roofs meet in a valley",
+   "decor": [
+    {
+     "name": "walk",
+     "at": [
+      -1.6,
+      9.35,
+      1.6
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "origin": "corner of the two outer lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "legs": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "turn": "in",
+   "layer": "whole"
+  },
+  "townwall_tall_tower_a": {
+   "slot": "line_tower",
+   "line": "townwall_tall",
+   "size": [
+    4.4,
+    13.95
+   ],
+   "origin": "on the run line, centred on a span joint (covers 2.2 each way)",
+   "faces": {
+    "outside": "merlons with slits under the walk roof's eave (-Z)",
+    "inside": "blind arches, the walk's posts and roof (+Z)"
+   },
+   "walk": 9.35,
+   "note": "square, 1.6 out on the field side, to 13.0 and crenellated; the walk passes through by doors in its sides; a door at the foot on the town side",
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0,
+      0,
+      3.52
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "tower_top",
+     "at": [
+      0,
+      13.1,
+      0.9
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "snow": [
+    {
+     "at": [
+      0,
+      13.1,
+      0.9
+     ],
+     "size": [
+      4.4,
+      5.0
+     ]
+    }
+   ],
+   "layer": "whole"
+  },
+  "townwall_tall_post_a": {
+   "slot": "line_post",
+   "line": "townwall_tall",
+   "size": [
+    1.24,
+    8.86
+   ],
+   "origin": "on the run line at a span joint",
+   "faces": "outside only (a buttress)",
+   "note": "a two-stage buttress on the field face: 1.2 out to the string course at 4.4, 0.8 out above, dying into the face under the walk",
+   "layer": "whole"
+  },
+  "townwall_tall_stair_a": {
+   "slot": "line_stair",
+   "line": "townwall_tall",
+   "size": [
+    7.5,
+    9.55
+   ],
+   "depth": 2.4,
+   "risers": 63,
+   "riser": 0.152,
+   "going": 0.195,
+   "width": 1.15,
+   "landing": 9.55,
+   "half_landing": 5.15,
+   "walk": 9.35,
+   "origin": "on the run line at the middle of three spans; the stair stands against the town-side face (+Z), 2.4 deep",
+   "joins": {
+    "piece": "gate_city_a",
+    "note": "same section as the city gate's ends (depth 3.0, walk 9.35): a run butts against them"
+   },
+   "rises_toward": [
+    1,
+    0,
+    0
+   ],
+   "note": "a dog-leg: the outer flight climbs toward +X to a half landing at x 2.70..3.75, the flight against the wall climbs back toward -X to a landing at 9.55 (x -3.66..-2.59, between two of the frame's posts) over the kerb; one 0.20 step down onto the walk",
+   "decor": [
+    {
+     "name": "stair_foot",
+     "at": [
+      -3.95,
+      0,
+      4.75
+     ],
+     "facing": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "walk",
+     "at": [
+      -3.12,
+      9.35,
+      1.6
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "snow": [
+    {
+     "at": [
+      3.12,
+      9.55,
+      3.7
+     ],
+     "size": [
+      1.07,
+      1.4
+     ]
+    }
+   ],
+   "layer": "whole"
+  },
+  "townwall_tall_stair_b": {
+   "slot": "line_stair",
+   "line": "townwall_tall",
+   "size": [
+    7.5,
+    9.55
+   ],
+   "depth": 2.4,
+   "risers": 63,
+   "riser": 0.152,
+   "going": 0.195,
+   "width": 1.15,
+   "landing": 9.55,
+   "half_landing": 5.15,
+   "walk": 9.35,
+   "origin": "on the run line at the middle of three spans; the stair stands against the town-side face (+Z), 2.4 deep",
+   "joins": {
+    "piece": "gate_city_a",
+    "note": "same section as the city gate's ends (depth 3.0, walk 9.35): a run butts against them"
+   },
+   "rises_toward": [
+    -1,
+    0,
+    0
+   ],
+   "variant_of": "townwall_tall_stair_a",
+   "note": "the mirror of townwall_tall_stair_a: the outer flight climbs toward -X, the flight against the wall back toward +X to the landing at x 2.59..3.66",
+   "decor": [
+    {
+     "name": "stair_foot",
+     "at": [
+      3.95,
+      0,
+      4.75
+     ],
+     "facing": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "walk",
+     "at": [
+      3.12,
+      9.35,
+      1.6
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "snow": [
+    {
+     "at": [
+      -3.12,
+      9.55,
+      3.7
+     ],
+     "size": [
+      1.07,
+      1.4
+     ]
+    }
+   ],
+   "layer": "whole"
+  }
+ },
+ "family": "lines"
+}

@@ -1,0 +1,145 @@
+{
+ "about": "Colourways (CONVENTIONS.md \"Colourways\"): named remaps of a piece's materials onto other ramps, applied by the rig at load (one GLB, no new drawings). Each group: \"pieces\" (names or fnmatch globs within this family) and \"colourways\" (the first is the piece as built, with no ramps). make index merges them into each piece in export/kit.json.",
+ "groups": [
+  {
+   "pieces": [
+    "fence_span_*",
+    "fence_post_*",
+    "fence_end_*",
+    "fence_corner_*",
+    "fence_rail_span_*",
+    "fence_rail_post_*",
+    "fence_rail_end_*",
+    "fence_rail_corner_*",
+    "gate_fence_a",
+    "gate_fence_pole_a",
+    "gate_fence_rail_a",
+    "gate_fence_wicket_a"
+   ],
+   "colourways": [
+    {
+     "name": "oak",
+     "ramps": {}
+    },
+    {
+     "name": "weathered",
+     "ramps": {
+      "wood": "dirt"
+     }
+    },
+    {
+     "name": "silvered",
+     "ramps": {
+      "wood": "stone"
+     }
+    },
+    {
+     "name": "whitewashed",
+     "ramps": {
+      "wood": "bone"
+     }
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "hedge_*"
+   ],
+   "colourways": [
+    {
+     "name": "summer",
+     "ramps": {}
+    },
+    {
+     "name": "dark",
+     "ramps": {
+      "grass.101": "pine"
+     },
+     "note": "yew or holly: a darker hedge"
+    },
+    {
+     "name": "beech",
+     "ramps": {
+      "grass.101": "wood"
+     },
+     "note": "a beech hedge keeping its brown leaves"
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "fence_bollard_chain_*"
+   ],
+   "colourways": [
+    {
+     "name": "oak",
+     "ramps": {}
+    },
+    {
+     "name": "stone",
+     "ramps": {
+      "wood": "stone"
+     },
+     "note": "a grey stone bollard"
+    },
+    {
+     "name": "tarred",
+     "ramps": {
+      "wood": "ink"
+     }
+    },
+    {
+     "name": "oak-chain",
+     "ramps": {
+      "bone.105": "steel"
+     },
+     "note": "an iron chain in place of the rope"
+    },
+    {
+     "name": "stone-chain",
+     "ramps": {
+      "wood": "stone",
+      "bone.105": "steel"
+     }
+    },
+    {
+     "name": "tarred-chain",
+     "ramps": {
+      "wood": "ink",
+      "bone.105": "steel"
+     }
+    },
+    {
+     "name": "hemp",
+     "ramps": {
+      "bone.105": "dirt"
+     },
+     "note": "a darker, older rope"
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "gate_hedge_a"
+   ],
+   "colourways": [
+    {
+     "name": "summer",
+     "ramps": {}
+    },
+    {
+     "name": "dark",
+     "ramps": {
+      "grass.101": "pine"
+     }
+    },
+    {
+     "name": "beech",
+     "ramps": {
+      "grass.101": "wood"
+     }
+    }
+   ]
+  }
+ ]
+}

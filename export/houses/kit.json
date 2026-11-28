@@ -1,0 +1,7521 @@
+{
+ "units": "1 = 1 world unit; glTF Y up; wall outer face faces -Z; origin = bottom centre of the outer face",
+ "wall_thickness": 0.3,
+ "timber_proud": 0.14,
+ "texel_density": 32,
+ "storeys": {
+  "ground": 3.3,
+  "upper": 2.8,
+  "jetty_rise": 0.2,
+  "wall_top": [
+   3.3,
+   6.3,
+   9.1
+  ],
+  "wall_top_flush": [
+   3.3,
+   6.1,
+   8.9
+  ]
+ },
+ "roof": {
+  "pitch": 40,
+  "lift": 0.24,
+  "apex_note": "apex = top of the slab at the ridge above the wall-top plane; each roof piece has apex and ridge_cap_top"
+ },
+ "holes": {
+  "window": {
+   "width": 1.0,
+   "height": 1.2,
+   "sill": 1.5,
+   "bottom_centre": [
+    0,
+    1.5,
+    0
+   ]
+  },
+  "door_2slice": {
+   "width": 1.43,
+   "height": 2.6,
+   "sill": 0.15,
+   "note": "door_slice_l + door_slice_r; each door_slice_m adds 1.25"
+  },
+  "door_arched": {
+   "width": 1.2,
+   "height": 2.7,
+   "sill": 0.15,
+   "head": "semicircle r 0.6",
+   "bottom_centre": [
+    0,
+    0.15,
+    0
+   ]
+  },
+  "lancet": {
+   "width": 0.6,
+   "height": 1.6,
+   "sill": 1.3,
+   "head": "pointed (two arcs r 0.6)",
+   "bottom_centre": [
+    0,
+    1.3,
+    0
+   ]
+  },
+  "barn_door": {
+   "width": 3.0,
+   "height": 2.8,
+   "sill": 0.0,
+   "note": "two bays; the piece origin is the join between them",
+   "bottom_centre": [
+    0,
+    0,
+    0
+   ]
+  },
+  "stable_door": {
+   "width": 1.2,
+   "height": 2.2,
+   "sill": 0.0,
+   "note": "in the front of leanto_bay_door_a, 2.40 out from the host wall",
+   "bottom_centre": [
+    0,
+    0,
+    -2.4
+   ]
+  },
+  "window_small": {
+   "width": 0.8,
+   "height": 1.0,
+   "sill": 1.5,
+   "note": "glazing built in, 0.22 back in the wall (a deep reveal)",
+   "bottom_centre": [
+    0,
+    1.5,
+    0
+   ]
+  }
+ },
+ "pieces": {
+  "plinth_rubble_a": {
+   "slot": "plinth",
+   "size": [
+    2.5,
+    0.48
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "decor": [
+    {
+     "name": "wall_base",
+     "at": [
+      0,
+      0.48,
+      -0.26
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "wall_frame_post_a": {
+   "slot": "frame",
+   "size": [
+    2.5,
+    3.3
+   ],
+   "open": [
+    "left",
+    "right",
+    "top"
+   ],
+   "note": "half-posts at both edges; neighbours complete each post",
+   "layer": "ground"
+  },
+  "wall_frame_brace_a": {
+   "slot": "frame_addon",
+   "fits": [
+    "infill_rubble_plaster__solid"
+   ],
+   "size": [
+    2.5,
+    3.3
+   ],
+   "layer": "ground"
+  },
+  "infill_rubble_plaster__solid": {
+   "slot": "infill",
+   "hole": null,
+   "size": [
+    2.5,
+    3.3
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "layer": "ground"
+  },
+  "infill_rubble_plaster__hole_window": {
+   "slot": "infill",
+   "hole": "window",
+   "size": [
+    2.5,
+    3.3
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "layer": "ground"
+  },
+  "hole_window": {
+   "slot": "hole",
+   "hole": "window",
+   "size": [
+    2.3,
+    1.56
+   ],
+   "decor": [
+    {
+     "name": "under_window",
+     "at": [
+      0,
+      1.5,
+      -0.0
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "beside_window_l",
+     "at": [
+      0.88,
+      1.5,
+      -0.14
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "beside_window_r",
+     "at": [
+      -0.88,
+      1.5,
+      -0.14
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "window_grid_a": {
+   "slot": "insert",
+   "fits": "window",
+   "origin": "hole bottom centre",
+   "layer": "ground"
+  },
+  "shutters_open_plank_a": {
+   "slot": "insert_addon",
+   "fits": "window",
+   "origin": "hole bottom centre",
+   "with": "window_grid_a",
+   "layer": "ground"
+  },
+  "shutters_closed_plank_b": {
+   "slot": "insert_addon",
+   "fits": "window",
+   "origin": "hole bottom centre",
+   "with": "window_grid_a",
+   "layer": "ground"
+  },
+  "door_slice_l": {
+   "slot": "wall_slice",
+   "size": [
+    1.25,
+    3.3
+   ],
+   "open": [
+    "right"
+   ],
+   "closed": [],
+   "pair": "door_slice_r",
+   "note": "left as seen from outside; replaces frame+infill+plinth in its span",
+   "decor": [
+    {
+     "name": "beside_door",
+     "at": [
+      0.4,
+      0.0,
+      -0.26
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "over_door_lamp",
+     "at": [
+      0.4,
+      2.6,
+      -0.14
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "door_slice_m": {
+   "slot": "wall_slice",
+   "size": [
+    1.25,
+    3.3
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "repeat": true,
+   "layer": "ground"
+  },
+  "door_slice_r": {
+   "slot": "wall_slice",
+   "size": [
+    1.25,
+    3.3
+   ],
+   "open": [
+    "left"
+   ],
+   "pair": "door_slice_l",
+   "decor": [
+    {
+     "name": "beside_door",
+     "at": [
+      -0.4,
+      0.0,
+      -0.26
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "over_door_lamp",
+     "at": [
+      -0.4,
+      2.6,
+      -0.14
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "door_plank_l": {
+   "slot": "insert",
+   "fits": "door_slice_l",
+   "origin": "slice origin (breaks the hole-origin rule: the hole spans slices)",
+   "layer": "ground"
+  },
+  "door_plank_m": {
+   "slot": "insert",
+   "fits": "door_slice_m",
+   "origin": "slice origin",
+   "layer": "ground"
+  },
+  "door_plank_r": {
+   "slot": "insert",
+   "fits": "door_slice_r",
+   "origin": "slice origin",
+   "layer": "ground"
+  },
+  "wall_end_l": {
+   "slot": "wall_end",
+   "size": [
+    0.26,
+    3.36
+   ],
+   "origin": "the run end line, outer face; extends outward to the viewer's left",
+   "closes": "the left end of a straight run",
+   "layer": "ground"
+  },
+  "wall_end_r": {
+   "slot": "wall_end",
+   "size": [
+    0.26,
+    3.36
+   ],
+   "origin": "the run end line, outer face; extends to the viewer's right",
+   "closes": "the right end of a straight run",
+   "layer": "ground"
+  },
+  "roof_gable40_s75_strip": {
+   "slot": "roof",
+   "size": [
+    2.5,
+    7.5
+   ],
+   "pitch": 40,
+   "span": 7.5,
+   "origin": "ridge line on the wall-top plane (top of the top plates)",
+   "open": [
+    "left",
+    "right"
+   ],
+   "note": "demo cut for a 7.5 span; the generator should build its own slopes with roof_tiles at 32 texels/unit along the slope",
+   "finish": "tile",
+   "apex": 3.595,
+   "ridge_cap_top": 3.711,
+   "decor": [
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      3.75
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      -3.75
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "ridge",
+     "at": [
+      0,
+      3.711,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "roof_edge",
+     "at": [
+      0,
+      0.121,
+      -4.2
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "roof"
+  },
+  "roof_gable40_s75_end": {
+   "slot": "roof_gable",
+   "size": [
+    1.55,
+    7.5
+   ],
+   "pitch": 40,
+   "span": 7.5,
+   "origin": "end wall outer face plane at the ridge line, wall-top height",
+   "open": [
+    "inward (joins a strip at x=-1.25)"
+   ],
+   "note": "gable triangle with king post, collar, struts; verge overhang 0.30 with barge boards",
+   "finish": "tile",
+   "apex": 3.595,
+   "decor": [
+    {
+     "name": "gable_apex",
+     "at": [
+      0.14,
+      2.18,
+      0
+     ],
+     "facing": [
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "layer": "roof"
+  },
+  "wall_frame_post_u": {
+   "slot": "frame",
+   "storey": "upper",
+   "size": [
+    2.5,
+    2.8
+   ],
+   "open": [
+    "left",
+    "right",
+    "top"
+   ],
+   "layer": "upper"
+  },
+  "wall_frame_brace_u": {
+   "slot": "frame_addon",
+   "storey": "upper",
+   "fits": [
+    "infill_plaster_u__solid"
+   ],
+   "size": [
+    2.5,
+    2.8
+   ],
+   "layer": "upper"
+  },
+  "infill_plaster_u__solid": {
+   "slot": "infill",
+   "storey": "upper",
+   "hole": null,
+   "size": [
+    2.5,
+    2.8
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "layer": "upper"
+  },
+  "infill_plaster_u__hole_window": {
+   "slot": "infill",
+   "storey": "upper",
+   "hole": "window",
+   "size": [
+    2.5,
+    2.8
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "layer": "upper"
+  },
+  "hole_window_u": {
+   "slot": "hole",
+   "storey": "upper",
+   "hole": "window",
+   "size": [
+    2.3,
+    1.56
+   ],
+   "note": "window sill at 1.00 on the upper storey",
+   "decor": [
+    {
+     "name": "under_window",
+     "at": [
+      0,
+      1.0,
+      -0.0
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "upper"
+  },
+  "wall_corner_out_u_a": {
+   "slot": "corner_outside",
+   "storey": "upper",
+   "size": [
+    1.25,
+    1.25,
+    2.8
+   ],
+   "origin": "upper footprint outer corner, at the upper floor",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "note": "no jetty: an upper storey standing flush on the one below (terraces); arms 1.25 as wall_corner_out_a",
+   "layer": "upper"
+  },
+  "jetty_joists_a": {
+   "slot": "jetty",
+   "size": [
+    2.5,
+    0.2
+   ],
+   "jetty": 0.45,
+   "origin": "lower wall origin raised to the top of the lower storey (HG)",
+   "note": "upper bay goes at +0.45 outward, +0.20 up from this origin",
+   "layer": "upper"
+  },
+  "jetty_corner_a": {
+   "slot": "jetty_corner",
+   "jetty": 0.45,
+   "origin": "lower footprint outer corner at HG",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "layer": "upper"
+  },
+  "wall_corner_out_u_j45": {
+   "slot": "corner_outside",
+   "storey": "upper",
+   "size": [
+    1.7,
+    1.7,
+    2.8
+   ],
+   "origin": "upper footprint outer corner, at the upper floor",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "note": "arms 1.70 = 1.25 + the 0.45 jetty, so upper bays stay on the 2.5 grid",
+   "layer": "upper"
+  },
+  "roof_gable40_s84_strip": {
+   "slot": "roof",
+   "size": [
+    2.5,
+    8.4
+   ],
+   "pitch": 40,
+   "span": 8.4,
+   "origin": "ridge line on the wall-top plane",
+   "open": [
+    "left",
+    "right"
+   ],
+   "finish": "tile",
+   "apex": 3.973,
+   "ridge_cap_top": 4.089,
+   "decor": [
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      4.2
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      -4.2
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "ridge",
+     "at": [
+      0,
+      4.089,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "roof_edge",
+     "at": [
+      0,
+      0.121,
+      -4.65
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "roof"
+  },
+  "roof_gable40_s84_end": {
+   "slot": "roof_gable",
+   "size": [
+    2.0,
+    8.4
+   ],
+   "pitch": 40,
+   "span": 8.4,
+   "origin": "end wall outer face plane at the ridge line, wall-top height",
+   "open": [
+    "inward (joins a strip at x=-1.70)"
+   ],
+   "finish": "tile",
+   "apex": 3.973,
+   "decor": [
+    {
+     "name": "gable_apex",
+     "at": [
+      0.14,
+      2.36,
+      0
+     ],
+     "facing": [
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "layer": "roof"
+  },
+  "roof_ridge_stone_a": {
+   "slot": "roof_ridge",
+   "size": [
+    2.5,
+    0.4
+   ],
+   "pitch": 40,
+   "span": 7.5,
+   "fits": "roof_gable40_s75_strip",
+   "open": [
+    "left",
+    "right"
+   ],
+   "variants": [
+    "roof_ridge_stone_a",
+    "roof_ridge_stone_b"
+   ],
+   "origin": "ridge line on the wall-top plane, as roof_gable40_s75_strip: lay it at the strip's own position and turn",
+   "note": "A stone ridge for the slate roofs (request roof_ridge_stone_a): five saddle-back granite ridge stones per 2.5, legs down both 40\u00b0 slopes, a rounded back 0.17 over the slates and a small crest on each, weathered (heights a little uneven, one in three darker). Granite, so no style changes it; runs along roof_gable40_s75_strip end to end",
+   "layer": "roof"
+  },
+  "roof_ridge_stone_b": {
+   "slot": "roof_ridge",
+   "variant_of": "roof_ridge_stone_a",
+   "size": [
+    2.5,
+    0.4
+   ],
+   "pitch": 40,
+   "span": 7.5,
+   "fits": "roof_gable40_s75_strip",
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "ridge line on the wall-top plane, as roof_gable40_s75_strip",
+   "note": "the same, its stones weathered differently, so a run doesn't repeat",
+   "layer": "roof"
+  },
+  "roof_ridge_stone_end_a": {
+   "slot": "roof_ridge",
+   "variant_of": "roof_ridge_stone_a",
+   "size": [
+    1.61,
+    0.48
+   ],
+   "pitch": 40,
+   "span": 7.5,
+   "fits": "roof_gable40_s75_end",
+   "open": [
+    "left"
+   ],
+   "origin": "end wall outer face plane at the ridge line, wall-top height, as roof_gable40_s75_end: lay it with the gable end",
+   "note": "the ridge over a gable end: three stones from 1.25 inside the end wall out over the verge, the last a bigger saddle with a taller crest closing the ridge",
+   "layer": "roof"
+  },
+  "chimney_stone_ridge_a": {
+   "slot": "chimney",
+   "size": [
+    1.12,
+    2.76
+   ],
+   "origin": "ridge line, top of the tiles",
+   "fits": "any gable ridge, pitch >= 40",
+   "decor": [
+    {
+     "name": "smoke",
+     "at": [
+      -0.22,
+      1.56,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "smoke",
+     "at": [
+      0.22,
+      1.56,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "layer": "roof"
+  },
+  "wall_frame_post_b": {
+   "slot": "frame",
+   "variant_of": "wall_frame_post_a",
+   "size": [
+    2.5,
+    3.3
+   ],
+   "open": [
+    "left",
+    "right",
+    "top"
+   ],
+   "note": "sagging top plate, pegs",
+   "layer": "ground"
+  },
+  "wall_frame_post_c": {
+   "slot": "frame",
+   "variant_of": "wall_frame_post_a",
+   "size": [
+    2.5,
+    3.3
+   ],
+   "open": [
+    "left",
+    "right",
+    "top"
+   ],
+   "note": "tapered top plate, paired pegs",
+   "layer": "ground"
+  },
+  "wall_frame_brace_b": {
+   "slot": "frame_addon",
+   "variant_of": "wall_frame_brace_a",
+   "fits": [
+    "infill_rubble_plaster__solid"
+   ],
+   "size": [
+    2.5,
+    3.3
+   ],
+   "note": "one long brace",
+   "layer": "ground"
+  },
+  "wall_frame_brace_c": {
+   "slot": "frame_addon",
+   "variant_of": "wall_frame_brace_a",
+   "fits": [
+    "infill_rubble_plaster__solid"
+   ],
+   "size": [
+    2.5,
+    3.3
+   ],
+   "note": "down-brace and knee brace",
+   "layer": "ground"
+  },
+  "roof_gable40_s75_strip_noeave": {
+   "slot": "roof",
+   "variant_of": "roof_gable40_s75_strip",
+   "size": [
+    2.5,
+    7.5
+   ],
+   "pitch": 40,
+   "span": 7.5,
+   "origin": "ridge line on the wall-top plane",
+   "open": [
+    "left",
+    "right"
+   ],
+   "note": "front slope stops at the wall line: use under a cross gable",
+   "finish": "tile",
+   "apex": 3.595,
+   "ridge_cap_top": 3.711,
+   "decor": [
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      3.75
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "ridge",
+     "at": [
+      0,
+      3.711,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "layer": "roof"
+  },
+  "roof_gable40_s50_strip_b": {
+   "slot": "roof",
+   "variant_of": "roof_gable40_s50_strip",
+   "size": [
+    2.5,
+    5.0
+   ],
+   "pitch": 40,
+   "span": 5.0,
+   "origin": "ridge line on the wall-top plane",
+   "open": [
+    "left",
+    "right"
+   ],
+   "note": "tile drawing offset 2.5",
+   "finish": "tile",
+   "apex": 2.547,
+   "ridge_cap_top": 2.663,
+   "decor": [
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      2.5
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      -2.5
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "ridge",
+     "at": [
+      0,
+      2.663,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "roof_edge",
+     "at": [
+      0,
+      0.121,
+      -2.95
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "roof"
+  },
+  "roof_gable40_s50_strip_c": {
+   "slot": "roof",
+   "variant_of": "roof_gable40_s50_strip",
+   "size": [
+    2.5,
+    5.0
+   ],
+   "pitch": 40,
+   "span": 5.0,
+   "origin": "ridge line on the wall-top plane",
+   "open": [
+    "left",
+    "right"
+   ],
+   "note": "tile drawing offset 5.0",
+   "finish": "tile",
+   "apex": 2.547,
+   "ridge_cap_top": 2.663,
+   "decor": [
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      2.5
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      -2.5
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "ridge",
+     "at": [
+      0,
+      2.663,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "roof_edge",
+     "at": [
+      0,
+      0.121,
+      -2.95
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "roof"
+  },
+  "roof_gable40_s50_strip": {
+   "slot": "roof",
+   "size": [
+    2.5,
+    5.0
+   ],
+   "pitch": 40,
+   "span": 5.0,
+   "origin": "ridge line on the wall-top plane",
+   "open": [
+    "left",
+    "right"
+   ],
+   "note": "cross gable: run back from the front wall into the main roof",
+   "finish": "tile",
+   "apex": 2.547,
+   "ridge_cap_top": 2.663,
+   "decor": [
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      2.5
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      -2.5
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "ridge",
+     "at": [
+      0,
+      2.663,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "roof_edge",
+     "at": [
+      0,
+      0.121,
+      -2.95
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "roof"
+  },
+  "roof_gable40_s50_end": {
+   "slot": "roof_gable",
+   "size": [
+    1.55,
+    5.0
+   ],
+   "pitch": 40,
+   "span": 5.0,
+   "origin": "wall outer face plane at the ridge line, wall-top height",
+   "open": [
+    "inward"
+   ],
+   "note": "cross gable front: place on a front wall, ridge perpendicular to the main ridge",
+   "finish": "tile",
+   "apex": 2.547,
+   "decor": [
+    {
+     "name": "gable_apex",
+     "at": [
+      0.14,
+      1.67,
+      0
+     ],
+     "facing": [
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "layer": "roof"
+  },
+  "roof_gable40_s75_strip_b": {
+   "slot": "roof",
+   "variant_of": "roof_gable40_s75_strip",
+   "size": [
+    2.5,
+    7.5
+   ],
+   "pitch": 40,
+   "span": 7.5,
+   "origin": "ridge line on the wall-top plane",
+   "open": [
+    "left",
+    "right"
+   ],
+   "note": "tile drawing offset 2.5",
+   "finish": "tile",
+   "apex": 3.595,
+   "ridge_cap_top": 3.711,
+   "decor": [
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      3.75
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      -3.75
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "ridge",
+     "at": [
+      0,
+      3.711,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "roof_edge",
+     "at": [
+      0,
+      0.121,
+      -4.2
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "roof"
+  },
+  "roof_gable40_s75_strip_c": {
+   "slot": "roof",
+   "variant_of": "roof_gable40_s75_strip",
+   "size": [
+    2.5,
+    7.5
+   ],
+   "pitch": 40,
+   "span": 7.5,
+   "origin": "ridge line on the wall-top plane",
+   "open": [
+    "left",
+    "right"
+   ],
+   "note": "tile drawing offset 5.0",
+   "finish": "tile",
+   "apex": 3.595,
+   "ridge_cap_top": 3.711,
+   "decor": [
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      3.75
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      -3.75
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "ridge",
+     "at": [
+      0,
+      3.711,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "roof_edge",
+     "at": [
+      0,
+      0.121,
+      -4.2
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "roof"
+  },
+  "roof_gable40_s84_strip_b": {
+   "slot": "roof",
+   "variant_of": "roof_gable40_s84_strip",
+   "size": [
+    2.5,
+    8.4
+   ],
+   "pitch": 40,
+   "span": 8.4,
+   "origin": "ridge line on the wall-top plane",
+   "open": [
+    "left",
+    "right"
+   ],
+   "note": "tile drawing offset 2.5",
+   "finish": "tile",
+   "apex": 3.973,
+   "ridge_cap_top": 4.089,
+   "decor": [
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      4.2
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      -4.2
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "ridge",
+     "at": [
+      0,
+      4.089,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "roof_edge",
+     "at": [
+      0,
+      0.121,
+      -4.65
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "roof"
+  },
+  "roof_gable40_s84_strip_c": {
+   "slot": "roof",
+   "variant_of": "roof_gable40_s84_strip",
+   "size": [
+    2.5,
+    8.4
+   ],
+   "pitch": 40,
+   "span": 8.4,
+   "origin": "ridge line on the wall-top plane",
+   "open": [
+    "left",
+    "right"
+   ],
+   "note": "tile drawing offset 5.0",
+   "finish": "tile",
+   "apex": 3.973,
+   "ridge_cap_top": 4.089,
+   "decor": [
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      4.2
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      -4.2
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "ridge",
+     "at": [
+      0,
+      4.089,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "roof_edge",
+     "at": [
+      0,
+      0.121,
+      -4.65
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "roof"
+  },
+  "stain_foot_a": {
+   "slot": "decal",
+   "fits": "ground plaster bay",
+   "origin": "bay bottom centre, outer face",
+   "note": "plaster weathering, one step darker (bone.003)",
+   "layer": "ground"
+  },
+  "stain_foot_b": {
+   "slot": "decal",
+   "fits": "ground plaster bay",
+   "origin": "bay bottom centre, outer face",
+   "note": "plaster weathering, one step darker (bone.003)",
+   "layer": "ground"
+  },
+  "stain_foot_c": {
+   "slot": "decal",
+   "fits": "ground plaster bay",
+   "origin": "bay bottom centre, outer face",
+   "note": "plaster weathering, one step darker (bone.003)",
+   "layer": "ground"
+  },
+  "stain_foot_u_a": {
+   "slot": "decal",
+   "fits": "upper plaster bay",
+   "origin": "bay bottom centre, outer face",
+   "note": "plaster weathering, one step darker (bone.003)",
+   "layer": "upper"
+  },
+  "stain_foot_u_b": {
+   "slot": "decal",
+   "fits": "upper plaster bay",
+   "origin": "bay bottom centre, outer face",
+   "note": "plaster weathering, one step darker (bone.003)",
+   "layer": "upper"
+  },
+  "stain_foot_u_c": {
+   "slot": "decal",
+   "fits": "upper plaster bay",
+   "origin": "bay bottom centre, outer face",
+   "note": "plaster weathering, one step darker (bone.003)",
+   "layer": "upper"
+  },
+  "stain_eave_a": {
+   "slot": "decal",
+   "fits": "ground plaster bay under its top plate",
+   "origin": "bay bottom centre, outer face",
+   "note": "plaster weathering, one step darker (bone.003)",
+   "layer": "ground"
+  },
+  "stain_eave_b": {
+   "slot": "decal",
+   "fits": "ground plaster bay under its top plate",
+   "origin": "bay bottom centre, outer face",
+   "note": "plaster weathering, one step darker (bone.003)",
+   "layer": "ground"
+  },
+  "stain_eave_c": {
+   "slot": "decal",
+   "fits": "ground plaster bay under its top plate",
+   "origin": "bay bottom centre, outer face",
+   "note": "plaster weathering, one step darker (bone.003)",
+   "layer": "ground"
+  },
+  "stain_eave_u_a": {
+   "slot": "decal",
+   "fits": "upper plaster bay under its top plate",
+   "origin": "bay bottom centre, outer face",
+   "note": "plaster weathering, one step darker (bone.003)",
+   "layer": "upper"
+  },
+  "stain_eave_u_b": {
+   "slot": "decal",
+   "fits": "upper plaster bay under its top plate",
+   "origin": "bay bottom centre, outer face",
+   "note": "plaster weathering, one step darker (bone.003)",
+   "layer": "upper"
+  },
+  "stain_eave_u_c": {
+   "slot": "decal",
+   "fits": "upper plaster bay under its top plate",
+   "origin": "bay bottom centre, outer face",
+   "note": "plaster weathering, one step darker (bone.003)",
+   "layer": "upper"
+  },
+  "stain_sill_u_a": {
+   "slot": "decal",
+   "fits": "upper window bay",
+   "origin": "bay bottom centre, outer face",
+   "note": "plaster weathering, one step darker (bone.003)",
+   "layer": "upper"
+  },
+  "stain_sill_u_b": {
+   "slot": "decal",
+   "fits": "upper window bay",
+   "origin": "bay bottom centre, outer face",
+   "note": "plaster weathering, one step darker (bone.003)",
+   "layer": "upper"
+  },
+  "stain_sill_u_c": {
+   "slot": "decal",
+   "fits": "upper window bay",
+   "origin": "bay bottom centre, outer face",
+   "note": "plaster weathering, one step darker (bone.003)",
+   "layer": "upper"
+  },
+  "window_grid_curtain_a": {
+   "slot": "insert",
+   "fits": "window",
+   "origin": "hole bottom centre",
+   "variant_of": "window_grid_a",
+   "when": "day",
+   "note": "curtains drawn to either side behind the glass",
+   "layer": "ground"
+  },
+  "window_grid_shutter_in_a": {
+   "slot": "insert",
+   "fits": "window",
+   "origin": "hole bottom centre",
+   "variant_of": "window_grid_a",
+   "when": "day",
+   "note": "closed inner shutter boards behind the glass",
+   "layer": "ground"
+  },
+  "window_grid_lit_a": {
+   "slot": "insert",
+   "fits": "window",
+   "origin": "hole bottom centre",
+   "variant_of": "window_grid_a",
+   "when": "lights on",
+   "lights": [
+    {
+     "at": [
+      0,
+      0.6,
+      -0.3
+     ],
+     "color": "#ffb468",
+     "intensity": 7,
+     "distance": 4.5
+    }
+   ],
+   "layer": "ground"
+  },
+  "wall_corner_out_a": {
+   "slot": "corner_outside",
+   "size": [
+    1.25,
+    1.25,
+    3.38
+   ],
+   "origin": "outer corner of the footprint, ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "open": [
+    "arm ends (half-posts)"
+   ],
+   "note": "L segment, two half-bay arms; walls start 1.25 from the corner; rotate so the outward axes match the two walls",
+   "decor": [
+    {
+     "name": "corner_base",
+     "at": [
+      0.3,
+      0.0,
+      -0.3
+     ],
+     "facing": [
+      0.707,
+      0,
+      -0.707
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "roof_thatch40_s75_strip": {
+   "slot": "roof",
+   "size": [
+    2.5,
+    7.5
+   ],
+   "pitch": 40,
+   "span": 7.5,
+   "origin": "ridge line on the wall-top plane (top of the top plates)",
+   "open": [
+    "left",
+    "right"
+   ],
+   "note": "demo cut for a 7.5 span; the generator should build its own slopes with roof_tiles at 32 texels/unit along the slope",
+   "finish": "thatch",
+   "thickness": 0.4,
+   "apex": 3.909,
+   "ridge_cap_top": 4.135,
+   "decor": [
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      3.75
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      -3.75
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "ridge",
+     "at": [
+      0,
+      4.135,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "roof_edge",
+     "at": [
+      0,
+      0.411,
+      -4.2
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "roof"
+  },
+  "roof_thatch40_s75_end": {
+   "slot": "roof_gable",
+   "size": [
+    1.55,
+    7.5
+   ],
+   "pitch": 40,
+   "span": 7.5,
+   "origin": "end wall outer face plane at the ridge line, wall-top height",
+   "open": [
+    "inward (joins a strip at x=-1.25)"
+   ],
+   "note": "gable triangle with king post, collar, struts; verge overhang 0.30 with barge boards",
+   "finish": "thatch",
+   "thickness": 0.4,
+   "apex": 3.909,
+   "decor": [
+    {
+     "name": "gable_apex",
+     "at": [
+      0.14,
+      2.18,
+      0
+     ],
+     "facing": [
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "layer": "roof"
+  },
+  "roof_thatch40_s84_strip": {
+   "slot": "roof",
+   "size": [
+    2.5,
+    8.4
+   ],
+   "pitch": 40,
+   "span": 8.4,
+   "origin": "ridge line on the wall-top plane",
+   "open": [
+    "left",
+    "right"
+   ],
+   "finish": "thatch",
+   "thickness": 0.4,
+   "apex": 4.286,
+   "ridge_cap_top": 4.513,
+   "decor": [
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      4.2
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      -4.2
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "ridge",
+     "at": [
+      0,
+      4.513,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "roof_edge",
+     "at": [
+      0,
+      0.411,
+      -4.65
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "roof"
+  },
+  "roof_thatch40_s84_end": {
+   "slot": "roof_gable",
+   "size": [
+    2.0,
+    8.4
+   ],
+   "pitch": 40,
+   "span": 8.4,
+   "origin": "end wall outer face plane at the ridge line, wall-top height",
+   "open": [
+    "inward (joins a strip at x=-1.70)"
+   ],
+   "finish": "thatch",
+   "thickness": 0.4,
+   "apex": 4.286,
+   "decor": [
+    {
+     "name": "gable_apex",
+     "at": [
+      0.14,
+      2.36,
+      0
+     ],
+     "facing": [
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "layer": "roof"
+  },
+  "roof_thatch40_s75_strip_noeave": {
+   "slot": "roof",
+   "variant_of": "roof_gable40_s75_strip",
+   "size": [
+    2.5,
+    7.5
+   ],
+   "pitch": 40,
+   "span": 7.5,
+   "origin": "ridge line on the wall-top plane",
+   "open": [
+    "left",
+    "right"
+   ],
+   "note": "front slope stops at the wall line: use under a cross gable",
+   "finish": "thatch",
+   "thickness": 0.4,
+   "apex": 3.909,
+   "ridge_cap_top": 4.135,
+   "decor": [
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      3.75
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "ridge",
+     "at": [
+      0,
+      4.135,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "layer": "roof"
+  },
+  "roof_thatch40_s50_strip_b": {
+   "slot": "roof",
+   "variant_of": "roof_gable40_s50_strip",
+   "size": [
+    2.5,
+    5.0
+   ],
+   "pitch": 40,
+   "span": 5.0,
+   "origin": "ridge line on the wall-top plane",
+   "open": [
+    "left",
+    "right"
+   ],
+   "note": "tile drawing offset 2.5",
+   "finish": "thatch",
+   "thickness": 0.4,
+   "apex": 2.86,
+   "ridge_cap_top": 3.087,
+   "decor": [
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      2.5
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      -2.5
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "ridge",
+     "at": [
+      0,
+      3.087,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "roof_edge",
+     "at": [
+      0,
+      0.411,
+      -2.95
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "roof"
+  },
+  "roof_thatch40_s50_strip_c": {
+   "slot": "roof",
+   "variant_of": "roof_gable40_s50_strip",
+   "size": [
+    2.5,
+    5.0
+   ],
+   "pitch": 40,
+   "span": 5.0,
+   "origin": "ridge line on the wall-top plane",
+   "open": [
+    "left",
+    "right"
+   ],
+   "note": "tile drawing offset 5.0",
+   "finish": "thatch",
+   "thickness": 0.4,
+   "apex": 2.86,
+   "ridge_cap_top": 3.087,
+   "decor": [
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      2.5
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      -2.5
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "ridge",
+     "at": [
+      0,
+      3.087,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "roof_edge",
+     "at": [
+      0,
+      0.411,
+      -2.95
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "roof"
+  },
+  "roof_thatch40_s50_strip": {
+   "slot": "roof",
+   "size": [
+    2.5,
+    5.0
+   ],
+   "pitch": 40,
+   "span": 5.0,
+   "origin": "ridge line on the wall-top plane",
+   "open": [
+    "left",
+    "right"
+   ],
+   "note": "cross gable: run back from the front wall into the main roof",
+   "finish": "thatch",
+   "thickness": 0.4,
+   "apex": 2.86,
+   "ridge_cap_top": 3.087,
+   "decor": [
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      2.5
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      -2.5
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "ridge",
+     "at": [
+      0,
+      3.087,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "roof_edge",
+     "at": [
+      0,
+      0.411,
+      -2.95
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "roof"
+  },
+  "roof_thatch40_s50_end": {
+   "slot": "roof_gable",
+   "size": [
+    1.55,
+    5.0
+   ],
+   "pitch": 40,
+   "span": 5.0,
+   "origin": "wall outer face plane at the ridge line, wall-top height",
+   "open": [
+    "inward"
+   ],
+   "note": "cross gable front: place on a front wall, ridge perpendicular to the main ridge",
+   "finish": "thatch",
+   "thickness": 0.4,
+   "apex": 2.86,
+   "decor": [
+    {
+     "name": "gable_apex",
+     "at": [
+      0.14,
+      1.67,
+      0
+     ],
+     "facing": [
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "layer": "roof"
+  },
+  "roof_thatch40_s75_strip_b": {
+   "slot": "roof",
+   "variant_of": "roof_gable40_s75_strip",
+   "size": [
+    2.5,
+    7.5
+   ],
+   "pitch": 40,
+   "span": 7.5,
+   "origin": "ridge line on the wall-top plane",
+   "open": [
+    "left",
+    "right"
+   ],
+   "note": "tile drawing offset 2.5",
+   "finish": "thatch",
+   "thickness": 0.4,
+   "apex": 3.909,
+   "ridge_cap_top": 4.135,
+   "decor": [
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      3.75
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      -3.75
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "ridge",
+     "at": [
+      0,
+      4.135,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "roof_edge",
+     "at": [
+      0,
+      0.411,
+      -4.2
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "roof"
+  },
+  "roof_thatch40_s75_strip_c": {
+   "slot": "roof",
+   "variant_of": "roof_gable40_s75_strip",
+   "size": [
+    2.5,
+    7.5
+   ],
+   "pitch": 40,
+   "span": 7.5,
+   "origin": "ridge line on the wall-top plane",
+   "open": [
+    "left",
+    "right"
+   ],
+   "note": "tile drawing offset 5.0",
+   "finish": "thatch",
+   "thickness": 0.4,
+   "apex": 3.909,
+   "ridge_cap_top": 4.135,
+   "decor": [
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      3.75
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      -3.75
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "ridge",
+     "at": [
+      0,
+      4.135,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "roof_edge",
+     "at": [
+      0,
+      0.411,
+      -4.2
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "roof"
+  },
+  "roof_thatch40_s84_strip_b": {
+   "slot": "roof",
+   "variant_of": "roof_gable40_s84_strip",
+   "size": [
+    2.5,
+    8.4
+   ],
+   "pitch": 40,
+   "span": 8.4,
+   "origin": "ridge line on the wall-top plane",
+   "open": [
+    "left",
+    "right"
+   ],
+   "note": "tile drawing offset 2.5",
+   "finish": "thatch",
+   "thickness": 0.4,
+   "apex": 4.286,
+   "ridge_cap_top": 4.513,
+   "decor": [
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      4.2
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      -4.2
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "ridge",
+     "at": [
+      0,
+      4.513,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "roof_edge",
+     "at": [
+      0,
+      0.411,
+      -4.65
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "roof"
+  },
+  "roof_thatch40_s84_strip_c": {
+   "slot": "roof",
+   "variant_of": "roof_gable40_s84_strip",
+   "size": [
+    2.5,
+    8.4
+   ],
+   "pitch": 40,
+   "span": 8.4,
+   "origin": "ridge line on the wall-top plane",
+   "open": [
+    "left",
+    "right"
+   ],
+   "note": "tile drawing offset 5.0",
+   "finish": "thatch",
+   "thickness": 0.4,
+   "apex": 4.286,
+   "ridge_cap_top": 4.513,
+   "decor": [
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      4.2
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      -4.2
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "ridge",
+     "at": [
+      0,
+      4.513,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "roof_edge",
+     "at": [
+      0,
+      0.411,
+      -4.65
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "roof"
+  },
+  "wall_frame_plates_a": {
+   "slot": "frame",
+   "size": [
+    2.5,
+    3.3
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "note": "top plate only: for stone or brick ground floors with no frame",
+   "layer": "ground"
+  },
+  "wall_corner_out_stone_a": {
+   "slot": "corner_outside",
+   "size": [
+    1.25,
+    1.25,
+    3.3
+   ],
+   "origin": "outer corner of the footprint, ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "note": "stone arms (role plaster, so a style maps its ground wall drawing) with dressed quoins",
+   "layer": "ground"
+  },
+  "shopfront_bay_a": {
+   "slot": "wall_bay",
+   "size": [
+    2.5,
+    3.3
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "note": "replaces frame + infill + plinth; opening 2.0 x 1.40 over a counter at 1.0",
+   "decor": [
+    {
+     "name": "over_shop",
+     "at": [
+      0,
+      2.75,
+      -0.2
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "beside_door",
+     "at": [
+      -1.45,
+      0.0,
+      -0.26
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "porch_gable_a": {
+   "slot": "extension",
+   "size": [
+    2.44,
+    4.2
+   ],
+   "reach": 1.88,
+   "origin": "wall outer face at ground, centred on the door",
+   "fits": "door_2slice",
+   "note": "gabled porch, ridge perpendicular to the wall; posts on a stone floor",
+   "layer": "whole"
+  },
+  "porch_stone_a": {
+   "slot": "extension",
+   "size": [
+    2.74,
+    3.2
+   ],
+   "reach": 1.97,
+   "origin": "host wall outer face at ground, bay centre",
+   "fits": "wall_rubble_a",
+   "note": "gabled porch of granite rubble for the keeper's cottage: walls 2.5 x 1.8, a round-arched opening 0.90 x 1.95 with granite voussoirs, jambs, quoins and threshold, a dark inside; 45\u00b0 roof (role roof: slate in stone_slate), eaves 1.62, ridge 3.20 under a one-storey 3.30 eave. Carries its own entrance: stand it in front of a plain rubble bay (wall_rubble_a), not the door slices",
+   "decor": [
+    {
+     "name": "door",
+     "at": [
+      0,
+      0.1,
+      -1.96
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "beside_door",
+     "at": [
+      -0.95,
+      0.0,
+      -1.9
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "gable_apex",
+     "at": [
+      0,
+      2.45,
+      -1.85
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "whole"
+  },
+  "porch_rubble_a": {
+   "slot": "extension",
+   "size": [
+    2.74,
+    3.6
+   ],
+   "reach": 2.36,
+   "origin": "host wall outer face at ground, door bay centre (the middle of wall_rubble_door_m)",
+   "fits": "wall_rubble_door_m",
+   "pitch": 50,
+   "host_pitch": 40,
+   "note": "the croft's front porch: rubble walls 2.5 x 2.0 over a rubble door bay (wall_rubble_door_l/m/r), a steep 50\u00b0 slate roof (role roof) with its ridge running back from the face, sliding under the main 40\u00b0 roof's eave (ridge 3.18, meeting the main eave's edge 0.45 out). The front gable stands up past the slates as a coped parapet: granite coping stepping up both rakes from kneelers to an apex stone, 3.6 at the top. A round-headed doorway 0.90 x 1.95 with granite voussoirs and jambs, quoins up the front corners, a granite step out front and a flagged floor inside at the house door's step (0.14). porch_stone_a is the plain-bay version with slates over its gable",
+   "decor": [
+    {
+     "name": "door",
+     "at": [
+      0,
+      0.1,
+      -2.18
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "beside_door",
+     "at": [
+      -0.95,
+      0.0,
+      -2.1
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "gable_apex",
+     "at": [
+      0,
+      3.1,
+      -2.04
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "whole"
+  },
+  "dormer_gable_a": {
+   "slot": "roof_extension",
+   "size": [
+    2.2,
+    2.75
+   ],
+   "reach_in": 4.2,
+   "origin": "roof wall line: host wall outer face at the wall-top height, dormer centre",
+   "pitch": 45,
+   "host_pitch": 40,
+   "note": "its own little gable is 45\u00b0; sits on a 40\u00b0 roof of this kit with a half span of 4.2 or more (the s84 roof of a two-storey house; place it at wall_top(2)); needs no roof cut",
+   "decor": [
+    {
+     "name": "under_window",
+     "at": [
+      0,
+      1.65,
+      1.0
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "roof"
+  },
+  "dormer_gable_s100_a": {
+   "slot": "roof_extension",
+   "size": [
+    2.2,
+    3.05
+   ],
+   "reach_in": 4.51,
+   "origin": "roof wall line: host wall outer face at the wall-top height, dormer centre",
+   "pitch": 45,
+   "host_pitch": 40,
+   "fits": "roof_gable40_s100_strip",
+   "note": "a taller dormer_gable_a with a two-light window 0.88 x 1.00 under a transom; its own 45\u00b0 gable; front 1.0 behind the wall line; for the 10.0-span roof of a 4- or 5-storey house; needs no roof cut",
+   "decor": [
+    {
+     "name": "under_window",
+     "at": [
+      0,
+      1.65,
+      1.0
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "roof"
+  },
+  "dormer_gable_s75_a": {
+   "slot": "roof_extension",
+   "size": [
+    1.9,
+    2.3
+   ],
+   "reach_in": 3.43,
+   "origin": "roof wall line: host wall outer face at the wall-top height, dormer centre",
+   "pitch": 45,
+   "host_pitch": 40,
+   "fits": "roof_gable40_s75_strip",
+   "note": "a smaller dormer_gable_a (window 0.60 x 0.60) whose ridge stays under the 7.5-span roof's apex; its own 45\u00b0 gable; front 0.8 behind the wall line; needs no roof cut",
+   "decor": [
+    {
+     "name": "under_window",
+     "at": [
+      0,
+      1.35,
+      0.8
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "roof"
+  },
+  "dormer_hoist_a": {
+   "slot": "roof_extension",
+   "variant_of": "dormer_gable_s100_a",
+   "size": [
+    2.2,
+    3.05
+   ],
+   "reach": 1.7,
+   "reach_in": 4.51,
+   "origin": "roof wall line: host wall outer face at the wall-top height, dormer centre",
+   "pitch": 45,
+   "host_pitch": 40,
+   "fits": "roof_gable40_s100_strip",
+   "note": "a merchant's attic loading dormer: the s100 dormer with a two-leaf loading door 0.84 x 1.40 and a hoist beam out of its gable, 1.7 past the front (0.7 past the wall line, clear of the eave), with a pulley block, rope and a crate on the hook; needs no roof cut",
+   "layer": "roof"
+  },
+  "chimney_gable_s75_a": {
+   "slot": "chimney",
+   "size": [
+    1.8,
+    8.0
+   ],
+   "origin": "end wall outer face at ground, centred",
+   "fits": "roof_gable40_s75_end",
+   "decor": [
+    {
+     "name": "smoke",
+     "at": [
+      -0.22,
+      8.005,
+      -0.425
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "smoke",
+     "at": [
+      0.22,
+      8.005,
+      -0.425
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "layer": "roof"
+  },
+  "chimney_gable_s84_a": {
+   "slot": "chimney",
+   "size": [
+    1.8,
+    11.38
+   ],
+   "origin": "lower end wall outer face at ground, centred (stack clears the 0.45 jetty)",
+   "fits": "roof_gable40_s84_end",
+   "decor": [
+    {
+     "name": "smoke",
+     "at": [
+      -0.22,
+      11.383,
+      -0.875
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "smoke",
+     "at": [
+      0.22,
+      11.383,
+      -0.875
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "layer": "roof"
+  },
+  "leanto_bay_a": {
+   "slot": "extension",
+   "size": [
+    2.5,
+    3.0999999999999996
+   ],
+   "reach": 2.85,
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "host wall outer face at ground, bay centre",
+   "note": "single-slope roof from HG - 0.3 at the wall to 2.2 at the eave; runs of bays close with leanto_end_a",
+   "layer": "whole"
+  },
+  "leanto_end_a": {
+   "slot": "extension_end",
+   "size": [
+    2.5,
+    3.1199999999999997
+   ],
+   "origin": "host wall outer face at ground, on the run end line",
+   "layer": "whole"
+  },
+  "stair_ext_wood_a": {
+   "slot": "extension",
+   "size": [
+    4.2,
+    4.7
+   ],
+   "reach": 1.25,
+   "origin": "ground below the landing wall edge, on the upper wall face plane; flight runs down along +X",
+   "note": "landing at HG + 0.40 = 3.70 (upper floor of a two-storey house); reaches door_upper_a",
+   "layer": "whole"
+  },
+  "door_upper_a": {
+   "slot": "insert",
+   "fits": "infill_plaster_u__solid",
+   "storey": "upper",
+   "origin": "upper bay origin",
+   "note": "framed plank door for the external stair",
+   "layer": "upper"
+  },
+  "balcony_u_a": {
+   "slot": "extension",
+   "storey": "upper",
+   "fits": "door_upper_a",
+   "size": [
+    2.24,
+    2.47
+   ],
+   "reach": 1.14,
+   "origin": "upper bay origin (as door_upper_a): bottom centre of the upper wall's outer face, at the upper floor",
+   "note": "timber balcony in front of an upper door: plank deck 2.2 x 0.9 (door role) at the threshold, three joists and two raking brackets, rail 1.1 with balusters 0.12 at 0.30. The brackets run back to 0.50 behind the face: buried in a flush front, they reach the lower wall under a 0.45 jetty",
+   "decor": [
+    {
+     "name": "deck",
+     "at": [
+      -0.75,
+      0.21,
+      -0.8
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "deck",
+     "at": [
+      0.75,
+      0.21,
+      -0.8
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "flag",
+     "at": [
+      -1.05,
+      1.37,
+      -1.12
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "flag",
+     "at": [
+      1.05,
+      1.37,
+      -1.12
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "upper"
+  },
+  "balcony_u_stone_a": {
+   "slot": "extension",
+   "storey": "upper",
+   "variant_of": "balcony_u_a",
+   "fits": "wall_ashlar_u_a",
+   "size": [
+    2.36,
+    2.3
+   ],
+   "reach": 1.07,
+   "origin": "upper bay origin: bottom centre of the upper wall's outer face, at the upper floor",
+   "note": "dressed stone balcony (plinth role) for ashlar fronts: slab 2.3 x 0.9, deck top 0.24 (over the string course), two corbels of three stepped courses into the wall below, balusters 0.12 swelling to 0.18, end piers with caps; rail top 1.1 over the deck. Flush fronts only (no jetty)",
+   "decor": [
+    {
+     "name": "deck",
+     "at": [
+      -0.7,
+      0.24,
+      -0.45
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "deck",
+     "at": [
+      0.7,
+      0.24,
+      -0.45
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "post_top",
+     "at": [
+      -1.03,
+      1.44,
+      -0.85
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "post_top",
+     "at": [
+      1.03,
+      1.44,
+      -0.85
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "layer": "upper"
+  },
+  "roof_gable40_s50_hip": {
+   "slot": "roof_hip",
+   "pitch": 40,
+   "span": 5.0,
+   "finish": "tile",
+   "size": [
+    2.95,
+    5.0
+   ],
+   "origin": "end wall outer face plane at the ridge line, wall-top height (as the gable end)",
+   "replaces": "roof_gable40_s50_end",
+   "covers_inward": 2.5,
+   "note": "hipped end: the strips stop span/2 in from the end wall (a gable end covers 1.25)",
+   "layer": "roof"
+  },
+  "roof_gable40_s75_hip": {
+   "slot": "roof_hip",
+   "pitch": 40,
+   "span": 7.5,
+   "finish": "tile",
+   "size": [
+    4.2,
+    7.5
+   ],
+   "origin": "end wall outer face plane at the ridge line, wall-top height (as the gable end)",
+   "replaces": "roof_gable40_s75_end",
+   "covers_inward": 3.75,
+   "note": "hipped end: the strips stop span/2 in from the end wall (a gable end covers 1.25)",
+   "layer": "roof"
+  },
+  "roof_gable40_s84_hip": {
+   "slot": "roof_hip",
+   "pitch": 40,
+   "span": 8.4,
+   "finish": "tile",
+   "size": [
+    4.65,
+    8.4
+   ],
+   "origin": "end wall outer face plane at the ridge line, wall-top height (as the gable end)",
+   "replaces": "roof_gable40_s84_end",
+   "covers_inward": 4.2,
+   "note": "hipped end: the strips stop span/2 in from the end wall (a gable end covers 1.25)",
+   "layer": "roof"
+  },
+  "roof_gable40_s100_hip": {
+   "slot": "roof_hip",
+   "pitch": 40,
+   "span": 10.0,
+   "finish": "tile",
+   "size": [
+    5.45,
+    10.0
+   ],
+   "origin": "end wall outer face plane at the ridge line, wall-top height (as the gable end)",
+   "replaces": "roof_gable40_s100_end",
+   "covers_inward": 5.0,
+   "note": "hipped end: the strips stop span/2 in from the end wall (a gable end covers 1.25)",
+   "layer": "roof"
+  },
+  "roof_gable40_s50_corner_l": {
+   "slot": "roof_corner",
+   "pitch": 40,
+   "span": 5.0,
+   "finish": "tile",
+   "size": [
+    6.7,
+    6.7
+   ],
+   "origin": "centre of the square where two equal-span ranges cross, wall-top height",
+   "reach": 1.25,
+   "note": "L junction of two ranges of span 5.0: main range from -X, wing toward +Y in Blender (glTF -Z); outer hip on the +X side. It reaches 1.25 past the square along both ranges; strips continue from there.",
+   "layer": "roof"
+  },
+  "roof_gable40_s50_corner_r": {
+   "slot": "roof_corner",
+   "pitch": 40,
+   "span": 5.0,
+   "finish": "tile",
+   "size": [
+    6.7,
+    6.7
+   ],
+   "origin": "centre of the square where two equal-span ranges cross, wall-top height",
+   "reach": 1.25,
+   "note": "L junction of two ranges of span 5.0: mirrored: main range from +X, wing toward glTF -Z; outer hip on the -X side. It reaches 1.25 past the square along both ranges; strips continue from there.",
+   "layer": "roof"
+  },
+  "roof_gable40_s75_corner_l": {
+   "slot": "roof_corner",
+   "pitch": 40,
+   "span": 7.5,
+   "finish": "tile",
+   "size": [
+    9.2,
+    9.2
+   ],
+   "origin": "centre of the square where two equal-span ranges cross, wall-top height",
+   "reach": 1.25,
+   "note": "L junction of two ranges of span 7.5: main range from -X, wing toward +Y in Blender (glTF -Z); outer hip on the +X side. It reaches 1.25 past the square along both ranges; strips continue from there.",
+   "layer": "roof"
+  },
+  "roof_gable40_s75_corner_r": {
+   "slot": "roof_corner",
+   "pitch": 40,
+   "span": 7.5,
+   "finish": "tile",
+   "size": [
+    9.2,
+    9.2
+   ],
+   "origin": "centre of the square where two equal-span ranges cross, wall-top height",
+   "reach": 1.25,
+   "note": "L junction of two ranges of span 7.5: mirrored: main range from +X, wing toward glTF -Z; outer hip on the -X side. It reaches 1.25 past the square along both ranges; strips continue from there.",
+   "layer": "roof"
+  },
+  "roof_gable40_s100_corner_l": {
+   "slot": "roof_corner",
+   "pitch": 40,
+   "span": 10.0,
+   "finish": "tile",
+   "size": [
+    11.7,
+    11.7
+   ],
+   "origin": "centre of the square where two equal-span ranges cross, wall-top height",
+   "reach": 1.25,
+   "note": "L junction of two ranges of span 10.0: main range from -X, wing toward +Y in Blender (glTF -Z); outer hip on the +X side. It reaches 1.25 past the square along both ranges; strips continue from there.",
+   "layer": "roof"
+  },
+  "roof_gable40_s100_corner_r": {
+   "slot": "roof_corner",
+   "pitch": 40,
+   "span": 10.0,
+   "finish": "tile",
+   "size": [
+    11.7,
+    11.7
+   ],
+   "origin": "centre of the square where two equal-span ranges cross, wall-top height",
+   "reach": 1.25,
+   "note": "L junction of two ranges of span 10.0: mirrored: main range from +X, wing toward glTF -Z; outer hip on the -X side. It reaches 1.25 past the square along both ranges; strips continue from there.",
+   "layer": "roof"
+  },
+  "roof_gable40_s100_strip": {
+   "slot": "roof",
+   "size": [
+    2.5,
+    10.0
+   ],
+   "pitch": 40,
+   "span": 10.0,
+   "finish": "tile",
+   "origin": "ridge line on the wall-top plane",
+   "open": [
+    "left",
+    "right"
+   ],
+   "apex": 4.644,
+   "ridge_cap_top": 4.76,
+   "decor": [
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      5.0
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      -5.0
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "ridge",
+     "at": [
+      0,
+      4.76,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "roof_edge",
+     "at": [
+      0,
+      0.121,
+      -5.45
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "roof"
+  },
+  "roof_gable40_s100_strip_b": {
+   "slot": "roof",
+   "variant_of": "roof_gable40_s100_strip",
+   "size": [
+    2.5,
+    10.0
+   ],
+   "pitch": 40,
+   "span": 10.0,
+   "finish": "tile",
+   "origin": "ridge line on the wall-top plane",
+   "open": [
+    "left",
+    "right"
+   ],
+   "note": "tile drawing offset 2.5",
+   "apex": 4.644,
+   "ridge_cap_top": 4.76,
+   "decor": [
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      5.0
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      -5.0
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "ridge",
+     "at": [
+      0,
+      4.76,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "roof_edge",
+     "at": [
+      0,
+      0.121,
+      -5.45
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "roof"
+  },
+  "roof_gable40_s100_strip_c": {
+   "slot": "roof",
+   "variant_of": "roof_gable40_s100_strip",
+   "size": [
+    2.5,
+    10.0
+   ],
+   "pitch": 40,
+   "span": 10.0,
+   "finish": "tile",
+   "origin": "ridge line on the wall-top plane",
+   "open": [
+    "left",
+    "right"
+   ],
+   "note": "tile drawing offset 5.0",
+   "apex": 4.644,
+   "ridge_cap_top": 4.76,
+   "decor": [
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      5.0
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      -5.0
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "ridge",
+     "at": [
+      0,
+      4.76,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "roof_edge",
+     "at": [
+      0,
+      0.121,
+      -5.45
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "roof"
+  },
+  "roof_gable40_s100_end": {
+   "slot": "roof_gable",
+   "size": [
+    1.55,
+    10.0
+   ],
+   "pitch": 40,
+   "span": 10.0,
+   "finish": "tile",
+   "origin": "end wall outer face plane at the ridge line, wall-top height",
+   "apex": 4.644,
+   "decor": [
+    {
+     "name": "gable_apex",
+     "at": [
+      0.14,
+      2.68,
+      0
+     ],
+     "facing": [
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "layer": "roof"
+  },
+  "roof_thatch40_s50_hip": {
+   "slot": "roof_hip",
+   "pitch": 40,
+   "span": 5.0,
+   "finish": "thatch",
+   "size": [
+    2.95,
+    5.0
+   ],
+   "origin": "end wall outer face plane at the ridge line, wall-top height (as the gable end)",
+   "replaces": "roof_thatch40_s50_end",
+   "covers_inward": 2.5,
+   "note": "hipped end: the strips stop span/2 in from the end wall (a gable end covers 1.25)",
+   "layer": "roof"
+  },
+  "roof_thatch40_s75_hip": {
+   "slot": "roof_hip",
+   "pitch": 40,
+   "span": 7.5,
+   "finish": "thatch",
+   "size": [
+    4.2,
+    7.5
+   ],
+   "origin": "end wall outer face plane at the ridge line, wall-top height (as the gable end)",
+   "replaces": "roof_thatch40_s75_end",
+   "covers_inward": 3.75,
+   "note": "hipped end: the strips stop span/2 in from the end wall (a gable end covers 1.25)",
+   "layer": "roof"
+  },
+  "roof_thatch40_s84_hip": {
+   "slot": "roof_hip",
+   "pitch": 40,
+   "span": 8.4,
+   "finish": "thatch",
+   "size": [
+    4.65,
+    8.4
+   ],
+   "origin": "end wall outer face plane at the ridge line, wall-top height (as the gable end)",
+   "replaces": "roof_thatch40_s84_end",
+   "covers_inward": 4.2,
+   "note": "hipped end: the strips stop span/2 in from the end wall (a gable end covers 1.25)",
+   "layer": "roof"
+  },
+  "roof_thatch40_s100_hip": {
+   "slot": "roof_hip",
+   "pitch": 40,
+   "span": 10.0,
+   "finish": "thatch",
+   "size": [
+    5.45,
+    10.0
+   ],
+   "origin": "end wall outer face plane at the ridge line, wall-top height (as the gable end)",
+   "replaces": "roof_thatch40_s100_end",
+   "covers_inward": 5.0,
+   "note": "hipped end: the strips stop span/2 in from the end wall (a gable end covers 1.25)",
+   "layer": "roof"
+  },
+  "roof_thatch40_s50_corner_l": {
+   "slot": "roof_corner",
+   "pitch": 40,
+   "span": 5.0,
+   "finish": "thatch",
+   "size": [
+    6.7,
+    6.7
+   ],
+   "origin": "centre of the square where two equal-span ranges cross, wall-top height",
+   "reach": 1.25,
+   "note": "L junction of two ranges of span 5.0: main range from -X, wing toward +Y in Blender (glTF -Z); outer hip on the +X side. It reaches 1.25 past the square along both ranges; strips continue from there.",
+   "layer": "roof"
+  },
+  "roof_thatch40_s50_corner_r": {
+   "slot": "roof_corner",
+   "pitch": 40,
+   "span": 5.0,
+   "finish": "thatch",
+   "size": [
+    6.7,
+    6.7
+   ],
+   "origin": "centre of the square where two equal-span ranges cross, wall-top height",
+   "reach": 1.25,
+   "note": "L junction of two ranges of span 5.0: mirrored: main range from +X, wing toward glTF -Z; outer hip on the -X side. It reaches 1.25 past the square along both ranges; strips continue from there.",
+   "layer": "roof"
+  },
+  "roof_thatch40_s75_corner_l": {
+   "slot": "roof_corner",
+   "pitch": 40,
+   "span": 7.5,
+   "finish": "thatch",
+   "size": [
+    9.2,
+    9.2
+   ],
+   "origin": "centre of the square where two equal-span ranges cross, wall-top height",
+   "reach": 1.25,
+   "note": "L junction of two ranges of span 7.5: main range from -X, wing toward +Y in Blender (glTF -Z); outer hip on the +X side. It reaches 1.25 past the square along both ranges; strips continue from there.",
+   "layer": "roof"
+  },
+  "roof_thatch40_s75_corner_r": {
+   "slot": "roof_corner",
+   "pitch": 40,
+   "span": 7.5,
+   "finish": "thatch",
+   "size": [
+    9.2,
+    9.2
+   ],
+   "origin": "centre of the square where two equal-span ranges cross, wall-top height",
+   "reach": 1.25,
+   "note": "L junction of two ranges of span 7.5: mirrored: main range from +X, wing toward glTF -Z; outer hip on the -X side. It reaches 1.25 past the square along both ranges; strips continue from there.",
+   "layer": "roof"
+  },
+  "roof_thatch40_s100_corner_l": {
+   "slot": "roof_corner",
+   "pitch": 40,
+   "span": 10.0,
+   "finish": "thatch",
+   "size": [
+    11.7,
+    11.7
+   ],
+   "origin": "centre of the square where two equal-span ranges cross, wall-top height",
+   "reach": 1.25,
+   "note": "L junction of two ranges of span 10.0: main range from -X, wing toward +Y in Blender (glTF -Z); outer hip on the +X side. It reaches 1.25 past the square along both ranges; strips continue from there.",
+   "layer": "roof"
+  },
+  "roof_thatch40_s100_corner_r": {
+   "slot": "roof_corner",
+   "pitch": 40,
+   "span": 10.0,
+   "finish": "thatch",
+   "size": [
+    11.7,
+    11.7
+   ],
+   "origin": "centre of the square where two equal-span ranges cross, wall-top height",
+   "reach": 1.25,
+   "note": "L junction of two ranges of span 10.0: mirrored: main range from +X, wing toward glTF -Z; outer hip on the -X side. It reaches 1.25 past the square along both ranges; strips continue from there.",
+   "layer": "roof"
+  },
+  "roof_thatch40_s100_strip": {
+   "slot": "roof",
+   "size": [
+    2.5,
+    10.0
+   ],
+   "pitch": 40,
+   "span": 10.0,
+   "finish": "thatch",
+   "origin": "ridge line on the wall-top plane",
+   "open": [
+    "left",
+    "right"
+   ],
+   "apex": 4.958,
+   "ridge_cap_top": 5.184,
+   "decor": [
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      5.0
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      -5.0
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "ridge",
+     "at": [
+      0,
+      5.184,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "roof_edge",
+     "at": [
+      0,
+      0.411,
+      -5.45
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "roof"
+  },
+  "roof_thatch40_s100_strip_b": {
+   "slot": "roof",
+   "variant_of": "roof_thatch40_s100_strip",
+   "size": [
+    2.5,
+    10.0
+   ],
+   "pitch": 40,
+   "span": 10.0,
+   "finish": "thatch",
+   "origin": "ridge line on the wall-top plane",
+   "open": [
+    "left",
+    "right"
+   ],
+   "note": "tile drawing offset 2.5",
+   "apex": 4.958,
+   "ridge_cap_top": 5.184,
+   "decor": [
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      5.0
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      -5.0
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "ridge",
+     "at": [
+      0,
+      5.184,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "roof_edge",
+     "at": [
+      0,
+      0.411,
+      -5.45
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "roof"
+  },
+  "roof_thatch40_s100_strip_c": {
+   "slot": "roof",
+   "variant_of": "roof_thatch40_s100_strip",
+   "size": [
+    2.5,
+    10.0
+   ],
+   "pitch": 40,
+   "span": 10.0,
+   "finish": "thatch",
+   "origin": "ridge line on the wall-top plane",
+   "open": [
+    "left",
+    "right"
+   ],
+   "note": "tile drawing offset 5.0",
+   "apex": 4.958,
+   "ridge_cap_top": 5.184,
+   "decor": [
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      5.0
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      -5.0
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "ridge",
+     "at": [
+      0,
+      5.184,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "roof_edge",
+     "at": [
+      0,
+      0.411,
+      -5.45
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "roof"
+  },
+  "roof_thatch40_s100_end": {
+   "slot": "roof_gable",
+   "size": [
+    1.55,
+    10.0
+   ],
+   "pitch": 40,
+   "span": 10.0,
+   "finish": "thatch",
+   "origin": "end wall outer face plane at the ridge line, wall-top height",
+   "apex": 4.958,
+   "decor": [
+    {
+     "name": "gable_apex",
+     "at": [
+      0.14,
+      2.68,
+      0
+     ],
+     "facing": [
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "layer": "roof"
+  },
+  "roof_gable40_s50_firewall": {
+   "slot": "roof_party",
+   "pitch": 40,
+   "span": 5.0,
+   "finish": "tile",
+   "size": [
+    0.48,
+    6.0
+   ],
+   "origin": "the party wall plane at the ridge line, wall-top height",
+   "note": "masonry fin over a party wall between two terraced roofs, 0.35 above the finish, with a coping; a ridge stack may stand on it",
+   "layer": "roof"
+  },
+  "roof_gable40_s75_firewall": {
+   "slot": "roof_party",
+   "pitch": 40,
+   "span": 7.5,
+   "finish": "tile",
+   "size": [
+    0.48,
+    8.5
+   ],
+   "origin": "the party wall plane at the ridge line, wall-top height",
+   "note": "masonry fin over a party wall between two terraced roofs, 0.35 above the finish, with a coping; a ridge stack may stand on it",
+   "layer": "roof"
+  },
+  "roof_gable40_s100_firewall": {
+   "slot": "roof_party",
+   "pitch": 40,
+   "span": 10.0,
+   "finish": "tile",
+   "size": [
+    0.48,
+    11.0
+   ],
+   "origin": "the party wall plane at the ridge line, wall-top height",
+   "note": "masonry fin over a party wall between two terraced roofs, 0.35 above the finish, with a coping; a ridge stack may stand on it",
+   "layer": "roof"
+  },
+  "roof_thatch40_s50_firewall": {
+   "slot": "roof_party",
+   "pitch": 40,
+   "span": 5.0,
+   "finish": "thatch",
+   "size": [
+    0.48,
+    6.0
+   ],
+   "origin": "the party wall plane at the ridge line, wall-top height",
+   "note": "masonry fin over a party wall between two terraced roofs, 0.35 above the finish, with a coping; a ridge stack may stand on it",
+   "layer": "roof"
+  },
+  "roof_thatch40_s75_firewall": {
+   "slot": "roof_party",
+   "pitch": 40,
+   "span": 7.5,
+   "finish": "thatch",
+   "size": [
+    0.48,
+    8.5
+   ],
+   "origin": "the party wall plane at the ridge line, wall-top height",
+   "note": "masonry fin over a party wall between two terraced roofs, 0.35 above the finish, with a coping; a ridge stack may stand on it",
+   "layer": "roof"
+  },
+  "roof_thatch40_s100_firewall": {
+   "slot": "roof_party",
+   "pitch": 40,
+   "span": 10.0,
+   "finish": "thatch",
+   "size": [
+    0.48,
+    11.0
+   ],
+   "origin": "the party wall plane at the ridge line, wall-top height",
+   "note": "masonry fin over a party wall between two terraced roofs, 0.35 above the finish, with a coping; a ridge stack may stand on it",
+   "layer": "roof"
+  },
+  "wall_door_arched_a": {
+   "slot": "wall_slice",
+   "size": [
+    2.5,
+    3.3
+   ],
+   "hole": "door_arched",
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "bay bottom centre, outer face",
+   "note": "masonry bay (role plaster: the style's ground wall), voussoirs and jambs; replaces frame, infill and plinth",
+   "layer": "ground"
+  },
+  "wall_lancet_a": {
+   "slot": "wall_slice",
+   "size": [
+    2.5,
+    3.3
+   ],
+   "hole": "lancet",
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "bay bottom centre, outer face",
+   "layer": "ground"
+  },
+  "wall_ashlar_u_a": {
+   "slot": "wall_slice",
+   "storey": "upper",
+   "size": [
+    2.5,
+    2.8
+   ],
+   "hole": null,
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "bottom centre of the upper wall's outer face, at the upper floor",
+   "note": "masonry upper bay (role plaster: the style's ground wall), string course 0.20 proud at the floor line; replaces wall_frame_post_u + infill_plaster_u__solid",
+   "layer": "upper"
+  },
+  "wall_ashlar_u_window_a": {
+   "slot": "wall_slice",
+   "storey": "upper",
+   "variant_of": "wall_ashlar_u_a",
+   "size": [
+    2.5,
+    2.8
+   ],
+   "hole": "window",
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "bottom centre of the upper wall's outer face, at the upper floor",
+   "note": "window 1.00 x 1.20 at sill 1.00 (as hole_window_u) in a dressed surround; window_grid_a and the shutters fit; replaces wall_frame_post_u + infill_plaster_u__hole_window + hole_window_u",
+   "decor": [
+    {
+     "name": "under_window",
+     "at": [
+      0,
+      1.0,
+      -0.1
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "upper"
+  },
+  "wall_corner_out_ashlar_u_a": {
+   "slot": "corner_outside",
+   "storey": "upper",
+   "size": [
+    1.25,
+    1.25,
+    2.8
+   ],
+   "origin": "upper footprint outer corner, at the upper floor",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "note": "masonry arms (role plaster) with dressed quoins and the string course; arms 1.25: an ashlar storey stands flush, no jetty",
+   "layer": "upper"
+  },
+  "window_lancet_a": {
+   "slot": "insert",
+   "fits": "lancet",
+   "origin": "hole bottom centre",
+   "note": "leaded glass in an iron frame",
+   "layer": "ground"
+  },
+  "wall_passage_a": {
+   "slot": "wall_double",
+   "variant_of": "wall_barn_doorway_a",
+   "size": [
+    5.0,
+    3.3
+   ],
+   "hole": "barn_door",
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "the join between its two bays, outer face, at ground",
+   "note": "a passage through the building (pend, carriage arch): no dark inside; use the same piece front and back",
+   "layer": "ground"
+  },
+  "wall_barn_doorway_a": {
+   "slot": "wall_double",
+   "size": [
+    5.0,
+    3.3
+   ],
+   "hole": "barn_door",
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "the join between its two bays, outer face, at ground",
+   "note": "replaces two bays (frame, infill, plinth); leaves are the landmarks family's barn_doors_a",
+   "layer": "ground"
+  },
+  "leanto_bay_door_a": {
+   "slot": "extension",
+   "variant_of": "leanto_bay_a",
+   "size": [
+    2.5,
+    3.0999999999999996
+   ],
+   "reach": 2.85,
+   "hole": "stable_door",
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "host wall outer face at ground, bay centre",
+   "layer": "whole"
+  },
+  "wall_ashlar_a": {
+   "slot": "wall_bay",
+   "size": [
+    2.5,
+    3.3
+   ],
+   "hole": null,
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "bay bottom centre, outer face",
+   "note": "dressed-stone ground bay (role plinth: ashlar in every style) with its own plinth, a sill course at 1.36-1.48 and a top course 0.12 proud; replaces frame + infill + plinth. Pairs with wall_ashlar_u_a upstairs",
+   "decor": [
+    {
+     "name": "wall_base",
+     "at": [
+      0,
+      0.48,
+      -0.26
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "wall_ashlar_window_a": {
+   "slot": "wall_bay",
+   "variant_of": "wall_ashlar_a",
+   "size": [
+    2.5,
+    3.3
+   ],
+   "hole": "window",
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "bay bottom centre, outer face",
+   "note": "window 1.00 x 1.20 at sill 1.50 (as hole_window) in a dressed surround with a keystone; window_grid_a and shutters_closed_plank_b fit (open shutters stand 0.14 off the stone face); replaces frame + infill + plinth + hole_window",
+   "decor": [
+    {
+     "name": "under_window",
+     "at": [
+      0,
+      1.5,
+      -0.0
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "beside_window_l",
+     "at": [
+      0.88,
+      1.5,
+      -0.06
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "beside_window_r",
+     "at": [
+      -0.88,
+      1.5,
+      -0.06
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "wall_base",
+     "at": [
+      0,
+      0.48,
+      -0.26
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "wall_ashlar_door_l": {
+   "slot": "wall_slice",
+   "size": [
+    1.25,
+    3.3
+   ],
+   "open": [
+    "right"
+   ],
+   "pair": "wall_ashlar_door_r",
+   "origin": "slice bottom centre, outer face",
+   "note": "left as seen from outside; the door_2slice opening (1.43 x 2.60 at 0.15) as door_slice_l, so door_plank_l fits; dressed jamb and lintel",
+   "decor": [
+    {
+     "name": "beside_door",
+     "at": [
+      0.4,
+      0.0,
+      -0.26
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "over_door_lamp",
+     "at": [
+      0.4,
+      2.6,
+      -0.08
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "wall_ashlar_door_m": {
+   "slot": "wall_slice",
+   "size": [
+    1.25,
+    3.3
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "repeat": true,
+   "origin": "slice bottom centre, outer face",
+   "note": "widens an ashlar door by 1.25, as door_slice_m; door_plank_m fits",
+   "layer": "ground"
+  },
+  "wall_ashlar_door_r": {
+   "slot": "wall_slice",
+   "size": [
+    1.25,
+    3.3
+   ],
+   "open": [
+    "left"
+   ],
+   "pair": "wall_ashlar_door_l",
+   "origin": "slice bottom centre, outer face",
+   "note": "right as seen from outside, as door_slice_r; door_plank_r fits",
+   "decor": [
+    {
+     "name": "beside_door",
+     "at": [
+      -0.4,
+      0.0,
+      -0.26
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "over_door_lamp",
+     "at": [
+      -0.4,
+      2.6,
+      -0.08
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "wall_corner_out_ashlar_a": {
+   "slot": "corner_outside",
+   "size": [
+    1.25,
+    1.25,
+    3.3
+   ],
+   "origin": "outer corner of the footprint, ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "note": "dressed-stone arms 1.25 with the plinth, sill and top courses wrapped round and quoins up the corner; the ground match for wall_corner_out_ashlar_u_a",
+   "decor": [
+    {
+     "name": "corner_base",
+     "at": [
+      0.3,
+      0.0,
+      -0.3
+     ],
+     "facing": [
+      0.707,
+      0,
+      -0.707
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "wall_ashlar_end_l": {
+   "slot": "wall_end",
+   "size": [
+    0.34,
+    3.34
+   ],
+   "origin": "the run end line, outer face; extends outward to the viewer's left",
+   "closes": "the left end of a straight ashlar run",
+   "layer": "ground"
+  },
+  "wall_ashlar_end_r": {
+   "slot": "wall_end",
+   "size": [
+    0.34,
+    3.34
+   ],
+   "origin": "the run end line, outer face; extends to the viewer's right",
+   "closes": "the right end of a straight ashlar run",
+   "layer": "ground"
+  },
+  "wall_arcade_a": {
+   "slot": "wall_bay",
+   "size": [
+    2.5,
+    3.3
+   ],
+   "depth": 2.8,
+   "hole": null,
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "bay bottom centre, outer face (the upper storeys stand on it)",
+   "note": "open stone arcade bay: a round arch 2.0 wide (spring 1.95, apex 2.95) between half-piers (0.50 piers between neighbours), a plastered barrel vault running along the run (2.30 at its sides, 3.17 at the crown), a flagged floor 0.12 up and the real wall 2.50 behind the face with a shut shop door; replaces frame + infill + plinth. Ends: wall_arcade_end_l / _r. Pairs with wall_ashlar_u_a upstairs",
+   "decor": [
+    {
+     "name": "stall",
+     "at": [
+      0,
+      0.12,
+      1.4
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "vault_hang",
+     "at": [
+      0,
+      3.17,
+      1.4
+     ],
+     "facing": [
+      0,
+      -1,
+      0
+     ]
+    },
+    {
+     "name": "pier_l",
+     "at": [
+      1.25,
+      0.0,
+      -0.16
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "slice": "mid",
+   "slice_set": "wall_arcade",
+   "module": 2.5,
+   "run": 2.5,
+   "layer": "ground"
+  },
+  "wall_arcade_b": {
+   "slot": "wall_bay",
+   "variant_of": "wall_arcade_a",
+   "size": [
+    2.5,
+    3.3
+   ],
+   "depth": 2.8,
+   "hole": null,
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "bay bottom centre, outer face (the upper storeys stand on it)",
+   "note": "as wall_arcade_a with a pointed arch (two arcs r 1.4, spring 1.70, apex 3.04)",
+   "decor": [
+    {
+     "name": "stall",
+     "at": [
+      0,
+      0.12,
+      1.4
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "vault_hang",
+     "at": [
+      0,
+      3.17,
+      1.4
+     ],
+     "facing": [
+      0,
+      -1,
+      0
+     ]
+    },
+    {
+     "name": "pier_l",
+     "at": [
+      1.25,
+      0.0,
+      -0.16
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "slice": "mid",
+   "slice_set": "wall_arcade",
+   "module": 2.5,
+   "run": 2.5,
+   "layer": "ground"
+  },
+  "wall_arcade_end_l": {
+   "slot": "wall_end",
+   "size": [
+    0.34,
+    3.34
+   ],
+   "depth": 2.8,
+   "origin": "the run end line, outer face; extends outward to the viewer's left",
+   "closes": "the left end of an arcade run: a dressed pier and a solid side wall back to the real wall",
+   "slice": "cap_l",
+   "slice_set": "wall_arcade",
+   "module": 2.5,
+   "run": 0.0,
+   "layer": "ground"
+  },
+  "wall_arcade_end_r": {
+   "slot": "wall_end",
+   "size": [
+    0.34,
+    3.34
+   ],
+   "depth": 2.8,
+   "origin": "the run end line, outer face; extends to the viewer's right",
+   "closes": "the right end of an arcade run: a dressed pier and a solid side wall back to the real wall",
+   "slice": "cap_r",
+   "slice_set": "wall_arcade",
+   "module": 2.5,
+   "run": 0.0,
+   "layer": "ground"
+  },
+  "door_hall_double_a": {
+   "slot": "wall_bay",
+   "size": [
+    2.5,
+    3.6
+   ],
+   "hole": null,
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "bay bottom centre, outer face",
+   "note": "grand double door, leaves built in: opening 2.0 x 2.75 under a round head (springing 1.90) between dressed pilasters, a keystone and a coat-of-arms panel rising to 3.60 in front of an ashlar upper storey's string course (not under a jetty). Replaces frame + infill + plinth in an ashlar ground run (wall_ashlar_a). Pairs with step_perron_a",
+   "decor": [
+    {
+     "name": "beside_door",
+     "at": [
+      -1.12,
+      0.0,
+      -0.34
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "beside_door",
+     "at": [
+      1.12,
+      0.0,
+      -0.34
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "over_door_lamp",
+     "at": [
+      -1.12,
+      2.4,
+      -0.12
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "over_door_lamp",
+     "at": [
+      1.12,
+      2.4,
+      -0.12
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "door_hall_double_tall_a": {
+   "slot": "wall_bay",
+   "variant_of": "door_hall_double_a",
+   "size": [
+    2.5,
+    4.6
+   ],
+   "hole": null,
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "bay bottom centre, outer face",
+   "note": "the Hall of Callings' door, 1.5 storeys: opening 2.0 x 3.20 (springing 2.35) in a frontispiece 0.44 proud, leaves in front of the upper string course; entablature at 3.60-3.80 and an arms panel with scrolls to 4.60, over an ashlar upper bay. Replaces frame + infill + plinth in an ashlar ground run. Pairs with step_perron_a",
+   "decor": [
+    {
+     "name": "beside_door",
+     "at": [
+      -1.12,
+      0.0,
+      -0.64
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "beside_door",
+     "at": [
+      1.12,
+      0.0,
+      -0.64
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "over_door_lamp",
+     "at": [
+      -1.12,
+      2.6,
+      -0.42
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "over_door_lamp",
+     "at": [
+      1.12,
+      2.6,
+      -0.42
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "whole"
+  },
+  "wall_stone_ruin_a": {
+   "slot": "wall_bay",
+   "size": [
+    2.5,
+    3.05
+   ],
+   "hole": "lancet",
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "bay bottom centre, outer face",
+   "ruin": true,
+   "note": "ruined rubble bay for a roofless building: the lancet (as wall_lancet_a) still whole under a hump of masonry, the top broken in steps to 2.55 (left) and 1.80 (right), the sill chipped; no top plate, no glazing. Body role rubble, so stone_slate and unstyled both read as rubble. Replaces wall_lancet_a or a frame + infill + plinth bay",
+   "edges": {
+    "left": 2.55,
+    "right": 1.8
+   },
+   "decor": [
+    {
+     "name": "wall_base",
+     "at": [
+      -0.8,
+      0.48,
+      -0.26
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "wall_stone_ruin_b": {
+   "slot": "wall_bay",
+   "variant_of": "wall_stone_ruin_a",
+   "size": [
+    2.5,
+    2.95
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "bay bottom centre, outer face",
+   "ruin": true,
+   "note": "ruined bay with the ground window hole (1.00 wide, sill 1.50) whose head has fallen: a notch open to the sky between a tall left jamb and a lower right one; chipped sill. Top 2.45 / 2.95 / 2.30 / 2.05",
+   "edges": {
+    "left": 2.45,
+    "right": 2.05
+   },
+   "decor": [
+    {
+     "name": "wall_base",
+     "at": [
+      0,
+      0.48,
+      -0.26
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "wall_stone_ruin_c": {
+   "slot": "wall_bay",
+   "variant_of": "wall_stone_ruin_a",
+   "size": [
+    2.5,
+    2.35
+   ],
+   "hole": null,
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "bay bottom centre, outer face",
+   "ruin": true,
+   "note": "solid ruined bay knocked down further: the top falls from 2.35 to a dip at 1.55 and rises to 2.10, a fallen stone in the dip",
+   "edges": {
+    "left": 2.35,
+    "right": 2.1
+   },
+   "decor": [
+    {
+     "name": "wall_base",
+     "at": [
+      0,
+      0.48,
+      -0.26
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "wall_corner_out_stone_ruin_a": {
+   "slot": "corner_outside",
+   "size": [
+    1.25,
+    1.25,
+    1.88
+   ],
+   "origin": "outer corner of the footprint, ground",
+   "ruin": true,
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "note": "broken outside corner, as wall_corner_out_stone_a knocked down to a low wall: quoins to 1.88 at the angle, the arms stepping down to 1.20 and 0.95 at their ends; plinth round both arms",
+   "decor": [
+    {
+     "name": "corner_base",
+     "at": [
+      0.3,
+      0.0,
+      -0.3
+     ],
+     "facing": [
+      0.707,
+      0,
+      -0.707
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "gable_stepped_s100_a": {
+   "slot": "roof_gable",
+   "pitch": 40,
+   "span": 10.0,
+   "finish": "tile",
+   "size": [
+    1.31,
+    11.0
+   ],
+   "origin": "end wall outer face plane at the ridge line, wall-top height (as the gable end)",
+   "replaces": "roof_gable40_s100_end",
+   "covers_inward": 1.25,
+   "apex": 4.644,
+   "note": "crow steps (6 a side), stone copings, a ball finial on the apex; a loft window pair and one in the apex step. Masonry gable (role plaster: the style's wall), 0.30 thick, standing on the end wall; each step 0.5 above the roof; corbelled kneelers cover the eave. Pairs with wall_ashlar_u_a, or a brick style on timber storeys",
+   "height": 6.394,
+   "layer": "roof"
+  },
+  "gable_stepped_s100_b": {
+   "slot": "roof_gable",
+   "pitch": 40,
+   "span": 10.0,
+   "finish": "tile",
+   "size": [
+    1.31,
+    11.0
+   ],
+   "origin": "end wall outer face plane at the ridge line, wall-top height (as the gable end)",
+   "replaces": "roof_gable40_s100_end",
+   "covers_inward": 1.25,
+   "apex": 4.644,
+   "variant_of": "gable_stepped_s100_a",
+   "note": "crow steps with a loading door in the apex step and a hoist beam over it (merchant houses). Masonry gable (role plaster: the style's wall), 0.30 thick, standing on the end wall; each step 0.5 above the roof; corbelled kneelers cover the eave. Pairs with wall_ashlar_u_a, or a brick style on timber storeys",
+   "height": 5.327,
+   "layer": "roof"
+  },
+  "gable_stepped_s100_c": {
+   "slot": "roof_gable",
+   "pitch": 40,
+   "span": 10.0,
+   "finish": "tile",
+   "size": [
+    1.31,
+    11.0
+   ],
+   "origin": "end wall outer face plane at the ridge line, wall-top height (as the gable end)",
+   "replaces": "roof_gable40_s100_end",
+   "covers_inward": 1.25,
+   "apex": 4.644,
+   "variant_of": "gable_stepped_s100_a",
+   "note": "scrolled (Flemish) outline: two curved tiers with ball finials and a round pediment. Masonry gable (role plaster: the style's wall), 0.30 thick, standing on the end wall; each step 0.5 above the roof; corbelled kneelers cover the eave. Pairs with wall_ashlar_u_a, or a brick style on timber storeys",
+   "height": 6.38,
+   "layer": "roof"
+  },
+  "gable_stepped_s75_a": {
+   "slot": "roof_gable",
+   "pitch": 40,
+   "span": 7.5,
+   "finish": "tile",
+   "size": [
+    1.31,
+    8.5
+   ],
+   "origin": "end wall outer face plane at the ridge line, wall-top height (as the gable end)",
+   "replaces": "roof_gable40_s75_end",
+   "covers_inward": 1.25,
+   "apex": 3.595,
+   "note": "crow steps (5 a side) for a 7.5 span, as gable_stepped_s100_a. Masonry gable (role plaster: the style's wall), 0.30 thick, standing on the end wall; each step 0.5 above the roof; corbelled kneelers cover the eave. Pairs with wall_ashlar_u_a, or a brick style on timber storeys",
+   "height": 5.261,
+   "layer": "roof"
+  },
+  "gable_ruin_a": {
+   "slot": "roof_gable",
+   "pitch": 40,
+   "span": 7.5,
+   "size": [
+    0.42,
+    7.7
+   ],
+   "ruin": true,
+   "origin": "end wall outer face plane at the ridge line, wall-top height (as the gable end)",
+   "replaces": "roof_gable40_s75_end",
+   "note": "a roofless chapel's stone gable: a rubble triangle 0.30 thick whose raking top is the lost 40\u00b0 roof's top surface, standing on the end wall where the roof end was (no roof carried). An empty bell-cote at the apex (piers, a round-headed opening 0.60 wide, a coped cap, the cross broken to a stub), a small lancet below it, kneelers at both feet. The left rake keeps its copings but for one slipped stone; the right has lost a bite of masonry above its middle. Pairs with wall_stone_ruin_a-c and the end wall's lancet bays; 3.3 + its height from the ground on a one-storey end wall",
+   "height": 4.68,
+   "layer": "roof"
+  },
+  "wall_rubble_a": {
+   "slot": "wall_bay",
+   "size": [
+    2.5,
+    3.3
+   ],
+   "hole": null,
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "bay bottom centre, outer face",
+   "note": "granite rubble (role rubble, so a style maps it) with a footing of big flat stones and single fieldstones proud of the face; dressings in granite (stone.216, never restyled), one long granite through-stone; replaces frame + infill + plinth. No timber, no plaster: the island's chapel and keeper's cottage",
+   "decor": [
+    {
+     "name": "wall_base",
+     "at": [
+      0,
+      0.3,
+      -0.05
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "wall_rubble_half_a": {
+   "slot": "wall_bay",
+   "variant_of": "wall_rubble_a",
+   "size": [
+    1.25,
+    3.3
+   ],
+   "hole": null,
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "half-bay bottom centre, outer face",
+   "note": "granite rubble (role rubble, so a style maps it) with a footing of big flat stones and single fieldstones proud of the face; dressings in granite (stone.216, never restyled), half a bay (1.25): with the door slices between two of these a 2.5 doorway sits centred in a 5.0 wall between corners",
+   "decor": [
+    {
+     "name": "wall_base",
+     "at": [
+      0,
+      0.3,
+      -0.05
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "wall_rubble_b": {
+   "slot": "wall_bay",
+   "variant_of": "wall_rubble_a",
+   "size": [
+    2.5,
+    3.3
+   ],
+   "hole": null,
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "bay bottom centre, outer face",
+   "note": "as wall_rubble_a with other stones and two through-stones, so a run doesn't repeat",
+   "decor": [
+    {
+     "name": "wall_base",
+     "at": [
+      0,
+      0.3,
+      -0.05
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "wall_rubble_window_a": {
+   "slot": "wall_bay",
+   "variant_of": "wall_rubble_a",
+   "size": [
+    2.5,
+    3.3
+   ],
+   "hole": "window_small",
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "bay bottom centre, outer face",
+   "note": "a small window 0.80 x 1.00 at sill 1.50, deep set (four-pane glazing 0.22 back) under a long granite lintel, granite sill and jamb stones; the glazing is built in, so window_grid_a doesn't fit",
+   "decor": [
+    {
+     "name": "under_window",
+     "at": [
+      0,
+      1.5,
+      -0.08
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "wall_base",
+     "at": [
+      0,
+      0.3,
+      -0.05
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "wall_rubble_door_l": {
+   "slot": "wall_slice",
+   "size": [
+    1.25,
+    3.3
+   ],
+   "open": [
+    "right"
+   ],
+   "pair": "wall_rubble_door_r",
+   "origin": "slice bottom centre, outer face",
+   "note": "left as seen from outside; the door_2slice opening (1.43 x 2.60 at 0.15) as door_slice_l, so door_plank_l fits; rough granite jamb, step and a long lintel",
+   "decor": [
+    {
+     "name": "beside_door",
+     "at": [
+      0.4,
+      0.0,
+      -0.3
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "over_door_lamp",
+     "at": [
+      0.4,
+      2.6,
+      -0.08
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "wall_rubble_door_m": {
+   "slot": "wall_slice",
+   "size": [
+    1.25,
+    3.3
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "repeat": true,
+   "origin": "slice bottom centre, outer face",
+   "note": "widens a rubble door by 1.25, as door_slice_m; door_plank_m fits",
+   "layer": "ground"
+  },
+  "wall_rubble_door_r": {
+   "slot": "wall_slice",
+   "size": [
+    1.25,
+    3.3
+   ],
+   "open": [
+    "left"
+   ],
+   "pair": "wall_rubble_door_l",
+   "origin": "slice bottom centre, outer face",
+   "note": "right as seen from outside, as door_slice_r; door_plank_r fits",
+   "decor": [
+    {
+     "name": "beside_door",
+     "at": [
+      -0.4,
+      0.0,
+      -0.3
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "over_door_lamp",
+     "at": [
+      -0.4,
+      2.6,
+      -0.08
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "wall_corner_out_rubble_a": {
+   "slot": "corner_outside",
+   "size": [
+    1.25,
+    1.25,
+    3.3
+   ],
+   "origin": "outer corner of the footprint, ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "note": "rubble arms 1.25 with the footing and proud stones, big granite quoins (0.62 / 0.38) up the angle from the ground to the wall top",
+   "decor": [
+    {
+     "name": "corner_base",
+     "at": [
+      0.3,
+      0.0,
+      -0.3
+     ],
+     "facing": [
+      0.707,
+      0,
+      -0.707
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "wall_rubble_end_l": {
+   "slot": "wall_end",
+   "size": [
+    0.35,
+    3.34
+   ],
+   "origin": "the run end line, outer face; extends outward to the viewer's left",
+   "closes": "the left end of a straight rubble run",
+   "layer": "ground"
+  },
+  "wall_rubble_end_r": {
+   "slot": "wall_end",
+   "size": [
+    0.35,
+    3.34
+   ],
+   "origin": "the run end line, outer face; extends to the viewer's right",
+   "closes": "the right end of a straight rubble run",
+   "layer": "ground"
+  },
+  "gable_rubble_s75_a": {
+   "slot": "roof_gable",
+   "pitch": 40,
+   "span": 7.5,
+   "finish": "tile",
+   "size": [
+    1.55,
+    7.5
+   ],
+   "apex": 3.595,
+   "origin": "end wall outer face plane at the ridge line, wall-top height (as the gable end)",
+   "replaces": "roof_gable40_s75_end",
+   "covers_inward": 1.25,
+   "note": "roof_gable40_s75_end with a rubble gable triangle (role rubble) in place of the plaster and timbers, no barge boards, granite kneelers and through-stones. The gable for a wall_rubble_* house",
+   "layer": "roof"
+  },
+  "wall_corner_in_a": {
+   "slot": "corner_in",
+   "size": [
+    1.25,
+    3.3
+   ],
+   "origin": "the inside corner, outer face planes, at ground",
+   "note": "arms 1.25 along both walls; outer faces +X and -Z (glTF), like wall_corner_out_a, but the outside is the quadrant between them",
+   "layer": "ground"
+  },
+  "roof_gable40_s25_strip": {
+   "slot": "roof",
+   "size": [
+    2.5,
+    2.5
+   ],
+   "pitch": 40,
+   "span": 2.5,
+   "finish": "tile",
+   "origin": "ridge line on the wall-top plane",
+   "open": [
+    "left",
+    "right"
+   ],
+   "note": "a 2.5-deep range (shop rows, booths, gatehouse rooms): two corners and no bay between on the end walls",
+   "apex": 1.498,
+   "ridge_cap_top": 1.614,
+   "decor": [
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      1.25
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      -1.25
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "ridge",
+     "at": [
+      0,
+      1.614,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "roof_edge",
+     "at": [
+      0,
+      0.121,
+      -1.7
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "roof"
+  },
+  "roof_gable40_s25_strip_b": {
+   "slot": "roof",
+   "variant_of": "roof_gable40_s25_strip",
+   "size": [
+    2.5,
+    2.5
+   ],
+   "pitch": 40,
+   "span": 2.5,
+   "finish": "tile",
+   "origin": "ridge line on the wall-top plane",
+   "open": [
+    "left",
+    "right"
+   ],
+   "note": "tile drawing offset 2.5",
+   "apex": 1.498,
+   "ridge_cap_top": 1.614,
+   "decor": [
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      1.25
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      -1.25
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "ridge",
+     "at": [
+      0,
+      1.614,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "roof_edge",
+     "at": [
+      0,
+      0.121,
+      -1.7
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "roof"
+  },
+  "roof_gable40_s25_strip_c": {
+   "slot": "roof",
+   "variant_of": "roof_gable40_s25_strip",
+   "size": [
+    2.5,
+    2.5
+   ],
+   "pitch": 40,
+   "span": 2.5,
+   "finish": "tile",
+   "origin": "ridge line on the wall-top plane",
+   "open": [
+    "left",
+    "right"
+   ],
+   "note": "tile drawing offset 5.0",
+   "apex": 1.498,
+   "ridge_cap_top": 1.614,
+   "decor": [
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      1.25
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      -1.25
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "ridge",
+     "at": [
+      0,
+      1.614,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "roof_edge",
+     "at": [
+      0,
+      0.121,
+      -1.7
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "roof"
+  },
+  "roof_gable40_s25_strip_noeave": {
+   "slot": "roof",
+   "variant_of": "roof_gable40_s25_strip",
+   "size": [
+    2.5,
+    2.5
+   ],
+   "pitch": 40,
+   "span": 2.5,
+   "finish": "tile",
+   "origin": "ridge line on the wall-top plane",
+   "open": [
+    "left",
+    "right"
+   ],
+   "note": "front slope stops at the wall line: use under a cross gable or against a taller front",
+   "apex": 1.498,
+   "ridge_cap_top": 1.614,
+   "decor": [
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      1.25
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "ridge",
+     "at": [
+      0,
+      1.614,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "layer": "roof"
+  },
+  "roof_gable40_s25_end": {
+   "slot": "roof_gable",
+   "size": [
+    1.55,
+    2.5
+   ],
+   "pitch": 40,
+   "span": 2.5,
+   "finish": "tile",
+   "origin": "end wall outer face plane at the ridge line, wall-top height",
+   "open": [
+    "inward"
+   ],
+   "note": "king post only (no collar: the gable is too narrow for one)",
+   "apex": 1.498,
+   "decor": [
+    {
+     "name": "gable_apex",
+     "at": [
+      0.14,
+      1.17,
+      0
+     ],
+     "facing": [
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "layer": "roof"
+  },
+  "roof_gable40_s25_hip": {
+   "slot": "roof_hip",
+   "pitch": 40,
+   "span": 2.5,
+   "finish": "tile",
+   "size": [
+    1.7,
+    2.5
+   ],
+   "origin": "end wall outer face plane at the ridge line, wall-top height (as the gable end)",
+   "replaces": "roof_gable40_s25_end",
+   "covers_inward": 1.25,
+   "note": "hipped end: the strips stop span/2 = 1.25 in from the end wall, as for the gable end",
+   "layer": "roof"
+  },
+  "roof_gable40_s25_firewall": {
+   "slot": "roof_party",
+   "pitch": 40,
+   "span": 2.5,
+   "finish": "tile",
+   "size": [
+    0.48,
+    3.5
+   ],
+   "origin": "the party wall plane at the ridge line, wall-top height",
+   "note": "masonry fin over a party wall between two terraced roofs, 0.35 above the finish, with a coping; a ridge stack may stand on it",
+   "layer": "roof"
+  },
+  "roof_pent40_s25_strip": {
+   "slot": "roof",
+   "size": [
+    2.5,
+    2.5
+   ],
+   "pitch": 40,
+   "span": 2.5,
+   "finish": "tile",
+   "shape": "pent",
+   "high_side": "front",
+   "apex": 2.547,
+   "origin": "span centre line on the wall-top plane (front wall outer face at +span/2, the high side)",
+   "open": [
+    "left",
+    "right"
+   ],
+   "decor": [
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      1.25
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "roof_edge",
+     "at": [
+      0,
+      0.121,
+      1.7
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "note": "a single-pitch (pent) main roof for a 2.5-deep range whose back faces a yard or court: the front wall carries on 2.34 above the wall top as a timbered plaster band to a fascia (the roof line), so from the street the slope is never seen; the back is one full slope to a 0.45 eave. Ends: roof_pent40_s25_end_l / _r",
+   "layer": "roof"
+  },
+  "roof_pent40_s25_end_l": {
+   "slot": "roof_gable",
+   "size": [
+    1.61,
+    2.5
+   ],
+   "pitch": 40,
+   "span": 2.5,
+   "finish": "tile",
+   "shape": "pent",
+   "high_side": "front",
+   "apex": 2.547,
+   "side": "l",
+   "origin": "end wall outer face plane at the span centre line, wall-top height; the building in -X",
+   "open": [
+    "inward"
+   ],
+   "note": "left end as seen from the street: the plaster cheek over the end wall (low at the back, high at the front), a corner post, the 0.30 verge and barge board; covers the last 1.25 inward like a gable end",
+   "layer": "roof"
+  },
+  "roof_pent40_s25_end_r": {
+   "slot": "roof_gable",
+   "size": [
+    1.61,
+    2.5
+   ],
+   "pitch": 40,
+   "span": 2.5,
+   "finish": "tile",
+   "shape": "pent",
+   "high_side": "front",
+   "apex": 2.547,
+   "side": "r",
+   "origin": "end wall outer face plane at the span centre line, wall-top height; the building in +X",
+   "open": [
+    "inward"
+   ],
+   "note": "right end as seen from the street: roof_pent40_s25_end_l mirrored",
+   "layer": "roof"
+  },
+  "roof_pent40_s50_strip": {
+   "slot": "roof",
+   "size": [
+    2.5,
+    5.0
+   ],
+   "pitch": 40,
+   "span": 5.0,
+   "finish": "tile",
+   "shape": "pent",
+   "high_side": "front",
+   "apex": 4.644,
+   "origin": "span centre line on the wall-top plane (front wall outer face at +span/2, the high side)",
+   "open": [
+    "left",
+    "right"
+   ],
+   "decor": [
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      2.5
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "roof_edge",
+     "at": [
+      0,
+      0.121,
+      2.95
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "note": "a single-pitch (pent) main roof for a 5.0-deep range whose back faces a yard or court: the front wall carries on 4.44 above the wall top as a timbered plaster band to a fascia (the roof line), so from the street the slope is never seen; the back is one full slope to a 0.45 eave. Ends: roof_pent40_s50_end_l / _r",
+   "layer": "roof"
+  },
+  "roof_pent40_s50_end_l": {
+   "slot": "roof_gable",
+   "size": [
+    1.61,
+    5.0
+   ],
+   "pitch": 40,
+   "span": 5.0,
+   "finish": "tile",
+   "shape": "pent",
+   "high_side": "front",
+   "apex": 4.644,
+   "side": "l",
+   "origin": "end wall outer face plane at the span centre line, wall-top height; the building in -X",
+   "open": [
+    "inward"
+   ],
+   "note": "left end as seen from the street: the plaster cheek over the end wall (low at the back, high at the front), a corner post, the 0.30 verge and barge board; covers the last 1.25 inward like a gable end",
+   "layer": "roof"
+  },
+  "roof_pent40_s50_end_r": {
+   "slot": "roof_gable",
+   "size": [
+    1.61,
+    5.0
+   ],
+   "pitch": 40,
+   "span": 5.0,
+   "finish": "tile",
+   "shape": "pent",
+   "high_side": "front",
+   "apex": 4.644,
+   "side": "r",
+   "origin": "end wall outer face plane at the span centre line, wall-top height; the building in +X",
+   "open": [
+    "inward"
+   ],
+   "note": "right end as seen from the street: roof_pent40_s50_end_l mirrored",
+   "layer": "roof"
+  },
+  "roof_flat_parapet_a": {
+   "slot": "roof_flat",
+   "size": [
+    2.5,
+    2.5
+   ],
+   "origin": "the tile's centre on the wall-top plane",
+   "deck_top": 0.08,
+   "parapet_height": 0.9,
+   "parapet": [
+    "front"
+   ],
+   "open": [
+    "back",
+    "+x",
+    "-x"
+   ],
+   "decor": [
+    {
+     "name": "deck",
+     "at": [
+      0,
+      0.08,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "deck_parapet",
+     "at": [
+      0,
+      0.08,
+      -0.95
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "note": "flat roof terrace tile with a parapet on its front (the wall line): flag deck, plaster parapet 0.30 thick on a dressed cornice, a coping, a lead rain spout. Edges of a flat roof between its corners",
+   "layer": "roof"
+  },
+  "roof_flat_parapet_corner_a": {
+   "slot": "roof_flat",
+   "size": [
+    2.5,
+    2.5
+   ],
+   "origin": "the tile's centre on the wall-top plane",
+   "deck_top": 0.08,
+   "parapet_height": 0.9,
+   "parapet": [
+    "front",
+    "+x"
+   ],
+   "open": [
+    "back",
+    "-x"
+   ],
+   "decor": [
+    {
+     "name": "deck",
+     "at": [
+      0,
+      0.08,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "deck_parapet",
+     "at": [
+      0,
+      0.08,
+      -0.95
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "deck_parapet",
+     "at": [
+      0.95,
+      0.08,
+      0
+     ],
+     "facing": [
+      -1,
+      0,
+      0
+     ]
+    }
+   ],
+   "note": "corner tile: parapets on the front (-Z) and +X, as wall_corner_out_a's outward faces; turn it as that piece",
+   "layer": "roof"
+  },
+  "roof_flat_parapet_end_a": {
+   "slot": "roof_flat",
+   "size": [
+    2.5,
+    2.5
+   ],
+   "origin": "the tile's centre on the wall-top plane",
+   "deck_top": 0.08,
+   "parapet_height": 0.9,
+   "parapet": [
+    "front",
+    "+x",
+    "-x"
+   ],
+   "open": [
+    "back"
+   ],
+   "decor": [
+    {
+     "name": "deck",
+     "at": [
+      0,
+      0.08,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "deck_parapet",
+     "at": [
+      0,
+      0.08,
+      -0.95
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "deck_parapet",
+     "at": [
+      0.95,
+      0.08,
+      0
+     ],
+     "facing": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "deck_parapet",
+     "at": [
+      -0.95,
+      0.08,
+      0
+     ],
+     "facing": [
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "note": "end tile of a 2.5-deep run: parapets on three sides, open at the back (+Z)",
+   "layer": "roof"
+  },
+  "roof_flat_parapet_both_a": {
+   "slot": "roof_flat",
+   "size": [
+    2.5,
+    2.5
+   ],
+   "origin": "the tile's centre on the wall-top plane",
+   "deck_top": 0.08,
+   "parapet_height": 0.9,
+   "parapet": [
+    "front",
+    "back"
+   ],
+   "open": [
+    "+x",
+    "-x"
+   ],
+   "decor": [
+    {
+     "name": "deck",
+     "at": [
+      0,
+      0.08,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "deck_parapet",
+     "at": [
+      0,
+      0.08,
+      -0.95
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "deck_parapet",
+     "at": [
+      0,
+      0.08,
+      0.95
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "note": "middle tile of a 2.5-deep run: parapets front and back, open at +X and -X",
+   "layer": "roof"
+  },
+  "roof_flat_deck_a": {
+   "slot": "roof_flat",
+   "size": [
+    2.5,
+    2.5
+   ],
+   "origin": "the tile's centre on the wall-top plane",
+   "deck_top": 0.08,
+   "parapet": [],
+   "open": [
+    "front",
+    "back",
+    "+x",
+    "-x"
+   ],
+   "decor": [
+    {
+     "name": "deck",
+     "at": [
+      0,
+      0.08,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "note": "deck only: the inside of a flat roof, and its edge along a party wall",
+   "layer": "roof"
+  },
+  "roof_flat_stairhead_a": {
+   "slot": "roof_flat_addon",
+   "fits": [
+    "roof_flat_deck_a",
+    "roof_flat_parapet_a",
+    "roof_flat_parapet_corner_a",
+    "roof_flat_parapet_end_a",
+    "roof_flat_parapet_both_a"
+   ],
+   "size": [
+    1.72,
+    2.92
+   ],
+   "origin": "the tile's origin (centre on the wall-top plane): place it with the tile it stands on",
+   "note": "a roofed hatch where the stair comes up onto the terrace, 1.40 x 1.40 on the deck, clear of a parapet on its back or sides; door on its front (-Z): turn it so the door faces open deck. Plaster walls (role plaster), timber posts, a plank door, a pent roof (role roof)",
+   "decor": [
+    {
+     "name": "over_door_lamp",
+     "at": [
+      -0.61,
+      1.95,
+      -0.52
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "beside_door",
+     "at": [
+      0.95,
+      0.08,
+      -0.8
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "roof"
+  },
+  "wall_turret_corner_u_a": {
+   "slot": "turret",
+   "storey": "upper",
+   "size": [
+    2.19,
+    4.2
+   ],
+   "origin": "upper footprint outer corner, at the upper floor (the jetty line), as wall_corner_out_u_a; turn it as that piece",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "drum": {
+    "centre": [
+     0.25,
+     0,
+     -0.25
+    ],
+    "radius": 1.0
+   },
+   "hangs_below": 1.4,
+   "pairs": "wall_turret_corner_cap_a",
+   "note": "a round turret corbelled out of an upper corner, one storey of drum to the eave (6.30 on a two-storey jettied house): plaster (role plaster) with timber plates and a mid rail, a small casement on each face and a pair on the diagonal. A stepped stone corbel (role plinth) hangs 1.40 below the floor line, tapering into the corner of the storey below (0.45 in on a jettied house). Stands with the corner piece (wall_corner_out_u_j45 or _u_a), whose post it swallows. One accent per few houses, on corners and square fronts. Cap: wall_turret_corner_cap_a at the wall top",
+   "layer": "upper"
+  },
+  "wall_turret_corner_u_tall_a": {
+   "slot": "turret",
+   "storey": "upper",
+   "storeys": 2,
+   "variant_of": "wall_turret_corner_u_a",
+   "size": [
+    2.19,
+    7.0
+   ],
+   "origin": "upper footprint outer corner, at the upper floor (the jetty line), as wall_corner_out_u_a; turn it as that piece",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "drum": {
+    "centre": [
+     0.25,
+     0,
+     -0.25
+    ],
+    "radius": 1.0
+   },
+   "hangs_below": 1.4,
+   "pairs": "wall_turret_corner_cap_a",
+   "note": "wall_turret_corner_u_a with two storeys of drum, for a three-storey house (eave 9.10); a floor ring at the second storey",
+   "layer": "upper"
+  },
+  "wall_turret_corner_cap_a": {
+   "slot": "turret_cap",
+   "size": [
+    2.47,
+    3.01
+   ],
+   "fits": [
+    "wall_turret_corner_u_a",
+    "wall_turret_corner_u_tall_a"
+   ],
+   "origin": "the turret's origin raised to the wall-top plane (the drum's top): place it with the drum",
+   "note": "a conical cap at 55\u00b0 on the roof role with a flared eave 0.24 past the drum and a timber fascia ring; apex 1.65 above the eave, a lead finial with a gilt ball and a red pennant to 2.91. Turns with the drum: the pennant points out on the corner diagonal",
+   "layer": "roof"
+  },
+  "wall_corner_out_60_a": {
+   "slot": "corner_outside",
+   "angle": 60,
+   "outward": [
+    [
+     0,
+     0,
+     -1
+    ],
+    [
+     0.866,
+     0,
+     0.5
+    ]
+   ],
+   "open": [
+    "arm ends (half-posts)"
+   ],
+   "size": [
+    1.25,
+    1.25,
+    3.38
+   ],
+   "origin": "outer corner of the footprint, ground",
+   "decor": [
+    {
+     "name": "corner_base",
+     "at": [
+      0.52,
+      0.0,
+      -0.3
+     ],
+     "facing": [
+      0.866,
+      0,
+      -0.5
+     ]
+    }
+   ],
+   "note": "as wall_corner_out_a, but the footprint's inside angle at the corner is 60\u00b0 (not 90): arm A along -X (outward -Z), arm B leaving at 60\u00b0 (outward [0.866, 0, 0.5]); every course mitred on the bisector, the post a parallelogram 0.22 proud of both faces, its sharp tip and the plinth's cut square 0.34 out. Arms 1.25, so walls start 1.25 from the corner. the kit wedge: eaves 7.5 (front, narrow) and 12.5 (back) on the 2.5 grid, legs 5.0 turned 30\u00b0 off square, 4.33 deep: front corners wall_corner_out_120_a, back corners wall_corner_out_60_a, two roof_gable40_s43_strip and a skewed hip at each leg",
+   "layer": "ground"
+  },
+  "wall_corner_out_60_u_a": {
+   "slot": "corner_outside",
+   "angle": 60,
+   "outward": [
+    [
+     0,
+     0,
+     -1
+    ],
+    [
+     0.866,
+     0,
+     0.5
+    ]
+   ],
+   "open": [
+    "arm ends (half-posts)"
+   ],
+   "storey": "upper",
+   "size": [
+    1.25,
+    1.25,
+    2.8
+   ],
+   "origin": "upper footprint outer corner, at the upper floor",
+   "note": "the 60\u00b0 corner for a flush upper storey (no jetty), as wall_corner_out_u_a; arms 1.25. the kit wedge: eaves 7.5 (front, narrow) and 12.5 (back) on the 2.5 grid, legs 5.0 turned 30\u00b0 off square, 4.33 deep: front corners wall_corner_out_120_a, back corners wall_corner_out_60_a, two roof_gable40_s43_strip and a skewed hip at each leg",
+   "layer": "upper"
+  },
+  "wall_corner_out_120_a": {
+   "slot": "corner_outside",
+   "angle": 120,
+   "outward": [
+    [
+     0,
+     0,
+     -1
+    ],
+    [
+     0.866,
+     0,
+     -0.5
+    ]
+   ],
+   "open": [
+    "arm ends (half-posts)"
+   ],
+   "size": [
+    1.25,
+    1.25,
+    3.38
+   ],
+   "origin": "outer corner of the footprint, ground",
+   "decor": [
+    {
+     "name": "corner_base",
+     "at": [
+      0.173,
+      0.0,
+      -0.3
+     ],
+     "facing": [
+      0.5,
+      0,
+      -0.866
+     ]
+    }
+   ],
+   "note": "as wall_corner_out_a, but the footprint's inside angle at the corner is 120\u00b0 (not 90): arm A along -X (outward -Z), arm B leaving at 120\u00b0 (outward [0.866, 0, -0.5]); every course mitred on the bisector, the post a parallelogram 0.22 proud of both faces. Arms 1.25, so walls start 1.25 from the corner. the kit wedge: eaves 7.5 (front, narrow) and 12.5 (back) on the 2.5 grid, legs 5.0 turned 30\u00b0 off square, 4.33 deep: front corners wall_corner_out_120_a, back corners wall_corner_out_60_a, two roof_gable40_s43_strip and a skewed hip at each leg",
+   "layer": "ground"
+  },
+  "wall_corner_out_120_u_a": {
+   "slot": "corner_outside",
+   "angle": 120,
+   "outward": [
+    [
+     0,
+     0,
+     -1
+    ],
+    [
+     0.866,
+     0,
+     -0.5
+    ]
+   ],
+   "open": [
+    "arm ends (half-posts)"
+   ],
+   "storey": "upper",
+   "size": [
+    1.25,
+    1.25,
+    2.8
+   ],
+   "origin": "upper footprint outer corner, at the upper floor",
+   "note": "the 120\u00b0 corner for a flush upper storey (no jetty), as wall_corner_out_u_a; arms 1.25. the kit wedge: eaves 7.5 (front, narrow) and 12.5 (back) on the 2.5 grid, legs 5.0 turned 30\u00b0 off square, 4.33 deep: front corners wall_corner_out_120_a, back corners wall_corner_out_60_a, two roof_gable40_s43_strip and a skewed hip at each leg",
+   "layer": "upper"
+  },
+  "roof_gable40_s43_strip": {
+   "slot": "roof",
+   "size": [
+    2.5,
+    4.33
+   ],
+   "pitch": 40,
+   "span": 4.33,
+   "finish": "tile",
+   "origin": "ridge line on the wall-top plane",
+   "open": [
+    "left",
+    "right"
+   ],
+   "note": "the gable roof at the wedge's 4.33 span (2.5 * sqrt 3): the kit wedge: eaves 7.5 (front, narrow) and 12.5 (back) on the 2.5 grid, legs 5.0 turned 30\u00b0 off square, 4.33 deep: front corners wall_corner_out_120_a, back corners wall_corner_out_60_a, two roof_gable40_s43_strip and a skewed hip at each leg",
+   "apex": 2.266,
+   "ridge_cap_top": 2.382,
+   "decor": [
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      2.165
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      -2.165
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "ridge",
+     "at": [
+      0,
+      2.382,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "roof_edge",
+     "at": [
+      0,
+      0.121,
+      -2.615
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "roof"
+  },
+  "roof_gable40_s43_strip_b": {
+   "slot": "roof",
+   "variant_of": "roof_gable40_s43_strip",
+   "size": [
+    2.5,
+    4.33
+   ],
+   "pitch": 40,
+   "span": 4.33,
+   "finish": "tile",
+   "origin": "ridge line on the wall-top plane",
+   "open": [
+    "left",
+    "right"
+   ],
+   "note": "tile drawing offset 2.5",
+   "apex": 2.266,
+   "ridge_cap_top": 2.382,
+   "decor": [
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      2.165
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      -2.165
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "ridge",
+     "at": [
+      0,
+      2.382,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "roof_edge",
+     "at": [
+      0,
+      0.121,
+      -2.615
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "roof"
+  },
+  "roof_gable40_s43_hip_skew30_a": {
+   "slot": "roof_hip",
+   "pitch": 40,
+   "span": 4.33,
+   "finish": "tile",
+   "skew": 30.0,
+   "size": [
+    4.53,
+    5.23
+   ],
+   "origin": "where the ridge line crosses the end wall's outer face, wall-top height (the building in -X, as the hip end)",
+   "covers_inward": 2.5,
+   "apex": 2.266,
+   "note": "a hip end over an end wall turned 30\u00b0 off square, leaning in toward the front (glTF -Z): that side's corner is 120\u00b0, the other 60\u00b0. The ridge stops 2.50 in from the origin (strips stop there); the hips run to the eave corners. On the kit wedge the east leg takes _a and the west leg _b turned 180\u00b0. the kit wedge: eaves 7.5 (front, narrow) and 12.5 (back) on the 2.5 grid, legs 5.0 turned 30\u00b0 off square, 4.33 deep: front corners wall_corner_out_120_a, back corners wall_corner_out_60_a, two roof_gable40_s43_strip and a skewed hip at each leg",
+   "layer": "roof"
+  },
+  "roof_gable40_s43_hip_skew30_b": {
+   "slot": "roof_hip",
+   "pitch": 40,
+   "span": 4.33,
+   "finish": "tile",
+   "skew": 30.0,
+   "size": [
+    4.53,
+    5.23
+   ],
+   "origin": "where the ridge line crosses the end wall's outer face, wall-top height (the building in -X, as the hip end)",
+   "covers_inward": 2.5,
+   "apex": 2.266,
+   "note": "a hip end over an end wall turned 30\u00b0 off square, leaning in toward the back (glTF +Z): that side's corner is 120\u00b0, the other 60\u00b0. The ridge stops 2.50 in from the origin (strips stop there); the hips run to the eave corners. Mirror of _a. On the kit wedge the east leg takes _a and the west leg _b turned 180\u00b0. the kit wedge: eaves 7.5 (front, narrow) and 12.5 (back) on the 2.5 grid, legs 5.0 turned 30\u00b0 off square, 4.33 deep: front corners wall_corner_out_120_a, back corners wall_corner_out_60_a, two roof_gable40_s43_strip and a skewed hip at each leg",
+   "layer": "roof"
+  },
+  "oriel_u_a": {
+   "slot": "extension",
+   "storey": "upper",
+   "fits": "hole_window_u",
+   "size": [
+    1.88,
+    2.44
+   ],
+   "reach": 0.96,
+   "origin": "the hole bottom centre, as window_grid_a ((0, 0, 1.00) in the upper bay): place it at hole_window_u's under_window point",
+   "replaces": "window_grid_a",
+   "with": [
+    "wall_frame_post_u",
+    "infill_plaster_u__hole_window",
+    "hole_window_u"
+   ],
+   "note": "a one-bay oriel window for a rich house front: a timber box 1.64 wide and 0.60 out from the timber face, on a corbelled base stepping in three courses, glass on the front (three lights) and both cheeks, its own lead pent roof (with rolls) tucked under the bay's top plate. From 0.22 to 2.66 above the upper floor; the bay keeps its frame, infill and hole, and the box covers the window",
+   "layer": "upper"
+  },
+  "wall_bank_front_a": {
+   "slot": "bank_front",
+   "rise": 3.6,
+   "levels": 3,
+   "top": 3.6,
+   "walkable": false,
+   "roof_share": 0,
+   "origin": "middle of the edge line at the lower ground, as edge_retain_h12_a; the bank (upper level, lawn at 3.60) on +Z, the lower ground on -Z",
+   "faces": {
+    "outside": "a dwelling front (-Z)"
+   },
+   "open": [
+    "left",
+    "right"
+   ],
+   "size": [
+    5.0,
+    1.0,
+    4.43
+   ],
+   "replaces": "two spans of edge_retain_h12_a stacked x3 (levels 0, 1.2, 2.4)",
+   "decor": [
+    {
+     "name": "door",
+     "at": [
+      0,
+      0.17,
+      -0.46
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "smoke",
+     "at": [
+      1.4,
+      4.43,
+      0.25
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "beside_door",
+     "at": [
+      -0.95,
+      0.0,
+      -0.12
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "under_window",
+     "at": [
+      -1.42,
+      1.3,
+      -0.1
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "under_window",
+     "at": [
+      1.42,
+      1.3,
+      -0.1
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "note": "a home dug into a terrace bank, so a dwelling shows a whole front and no roof (visibility.md rule 2: roof share zero) and the slope above stays lawn. Limewashed rubble (role plaster) between dressed piers 0.30 wide whose quoins take the neighbouring runs' copings; the runs' base course carries on across. A round-headed plank door 1.20 x 2.60 (voussoirs, a proud keystone) on a stone step 0.46 out, two small casements with timber lintels. A dressed band at 3.40, then a turf lip 4 cm over the lawn, oversailing 0.16 with grass hanging over it; the lawn behind is ground_rise_top_h12_a on the third level. A short rubble stack with a clay pot stands in the lawn 0.25 behind the face (smoke point on it). Pairs with wall_bank_front_b",
+   "layer": "whole"
+  },
+  "wall_bank_front_b": {
+   "slot": "bank_front",
+   "rise": 3.6,
+   "levels": 3,
+   "top": 3.6,
+   "walkable": false,
+   "roof_share": 0,
+   "origin": "middle of the edge line at the lower ground, as edge_retain_h12_a; the bank (upper level, lawn at 3.60) on +Z, the lower ground on -Z",
+   "faces": {
+    "outside": "a dwelling front (-Z)"
+   },
+   "open": [
+    "left",
+    "right"
+   ],
+   "size": [
+    2.5,
+    1.0,
+    4.43
+   ],
+   "variant_of": "wall_bank_front_a",
+   "replaces": "one span of edge_retain_h12_a stacked x3",
+   "decor": [
+    {
+     "name": "smoke",
+     "at": [
+      -0.55,
+      4.43,
+      0.25
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "under_window",
+     "at": [
+      0,
+      1.2,
+      -0.1
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "note": "one span of a bank home: a single wider window bay (two lights, 1.00 wide) over a plank bench, the same piers, band, turf lip and a stack. Beside wall_bank_front_a for a longer home (the piers meet), or alone as a bank room whose door is elsewhere",
+   "layer": "whole"
+  },
+  "roof_gable32_s100_strip": {
+   "pitch": 32,
+   "span": 10.0,
+   "finish": "tile",
+   "slot": "roof",
+   "size": [
+    2.5,
+    10.0
+   ],
+   "origin": "ridge line on the wall-top plane",
+   "open": [
+    "left",
+    "right"
+   ],
+   "apex": 3.553,
+   "ridge_cap_top": 3.669,
+   "decor": [
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      5.0
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      -5.0
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "ridge",
+     "at": [
+      0,
+      3.669,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "roof_edge",
+     "at": [
+      0,
+      0.197,
+      -5.45
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "note": "low-pitch (32\u00b0) set for deep spans: ridge 1.09 lower than the 40\u00b0 piece of the same span; frames and fits as roof_gable40_s100_strip",
+   "layer": "roof"
+  },
+  "roof_gable32_s100_strip_b": {
+   "pitch": 32,
+   "span": 10.0,
+   "finish": "tile",
+   "slot": "roof",
+   "size": [
+    2.5,
+    10.0
+   ],
+   "origin": "ridge line on the wall-top plane",
+   "open": [
+    "left",
+    "right"
+   ],
+   "variant_of": "roof_gable32_s100_strip",
+   "note": "low-pitch (32\u00b0) set for deep spans: ridge 1.09 lower than the 40\u00b0 piece of the same span; frames and fits as roof_gable40_s100_strip_b. Tile drawing offset 2.5",
+   "apex": 3.553,
+   "ridge_cap_top": 3.669,
+   "decor": [
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      5.0
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      -5.0
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "ridge",
+     "at": [
+      0,
+      3.669,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "roof_edge",
+     "at": [
+      0,
+      0.197,
+      -5.45
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "roof"
+  },
+  "roof_gable32_s100_strip_c": {
+   "pitch": 32,
+   "span": 10.0,
+   "finish": "tile",
+   "slot": "roof",
+   "size": [
+    2.5,
+    10.0
+   ],
+   "origin": "ridge line on the wall-top plane",
+   "open": [
+    "left",
+    "right"
+   ],
+   "variant_of": "roof_gable32_s100_strip",
+   "note": "low-pitch (32\u00b0) set for deep spans: ridge 1.09 lower than the 40\u00b0 piece of the same span; frames and fits as roof_gable40_s100_strip_c. Tile drawing offset 5.0",
+   "apex": 3.553,
+   "ridge_cap_top": 3.669,
+   "decor": [
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      5.0
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      -5.0
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "ridge",
+     "at": [
+      0,
+      3.669,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "roof_edge",
+     "at": [
+      0,
+      0.197,
+      -5.45
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "roof"
+  },
+  "roof_gable32_s100_end": {
+   "pitch": 32,
+   "span": 10.0,
+   "finish": "tile",
+   "slot": "roof_gable",
+   "size": [
+    1.55,
+    10.0
+   ],
+   "origin": "end wall outer face plane at the ridge line, wall-top height",
+   "apex": 3.553,
+   "decor": [
+    {
+     "name": "gable_apex",
+     "at": [
+      0.14,
+      2.16,
+      0
+     ],
+     "facing": [
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "note": "low-pitch (32\u00b0) set for deep spans: ridge 1.09 lower than the 40\u00b0 piece of the same span; frames and fits as roof_gable40_s100_end",
+   "layer": "roof"
+  },
+  "roof_gable32_s100_hip": {
+   "pitch": 32,
+   "span": 10.0,
+   "finish": "tile",
+   "slot": "roof_hip",
+   "size": [
+    5.45,
+    10.0
+   ],
+   "origin": "end wall outer face plane at the ridge line, wall-top height (as the gable end)",
+   "replaces": "roof_gable32_s100_end",
+   "covers_inward": 5.0,
+   "apex": 3.553,
+   "note": "low-pitch (32\u00b0) set for deep spans: ridge 1.09 lower than the 40\u00b0 piece of the same span; frames and fits as roof_gable40_s100_hip. Hipped end: the strips stop span/2 in from the end wall (a gable end covers 1.25)",
+   "layer": "roof"
+  },
+  "roof_gable32_s100_firewall": {
+   "pitch": 32,
+   "span": 10.0,
+   "finish": "tile",
+   "slot": "roof_party",
+   "size": [
+    0.48,
+    11.0
+   ],
+   "origin": "the party wall plane at the ridge line, wall-top height",
+   "note": "low-pitch (32\u00b0) set for deep spans: ridge 1.09 lower than the 40\u00b0 piece of the same span; frames and fits as roof_gable40_s100_firewall. Masonry fin over a party wall between two terraced roofs, 0.35 above the finish, with a coping; a ridge stack may stand on it",
+   "layer": "roof"
+  },
+  "roof_gable32_s100_corner_l": {
+   "pitch": 32,
+   "span": 10.0,
+   "finish": "tile",
+   "slot": "roof_corner",
+   "size": [
+    11.7,
+    11.7
+   ],
+   "origin": "centre of the square where two equal-span ranges cross, wall-top height",
+   "reach": 1.25,
+   "apex": 3.553,
+   "note": "low-pitch (32\u00b0) set for deep spans: ridge 1.09 lower than the 40\u00b0 piece of the same span; frames and fits as roof_gable40_s100_corner_l. L junction of two ranges of span 10.0: main range from -X, wing toward +Y in Blender (glTF -Z); outer hip on the +X side. It reaches 1.25 past the square along both ranges; strips continue from there.",
+   "layer": "roof"
+  },
+  "roof_gable32_s100_corner_r": {
+   "pitch": 32,
+   "span": 10.0,
+   "finish": "tile",
+   "slot": "roof_corner",
+   "size": [
+    11.7,
+    11.7
+   ],
+   "origin": "centre of the square where two equal-span ranges cross, wall-top height",
+   "reach": 1.25,
+   "apex": 3.553,
+   "note": "low-pitch (32\u00b0) set for deep spans: ridge 1.09 lower than the 40\u00b0 piece of the same span; frames and fits as roof_gable40_s100_corner_r. L junction of two ranges of span 10.0: mirrored: main range from +X, wing toward glTF -Z; outer hip on the -X side. It reaches 1.25 past the square along both ranges; strips continue from there.",
+   "layer": "roof"
+  },
+  "roof_gable32_s84_strip": {
+   "pitch": 32,
+   "span": 8.4,
+   "finish": "tile",
+   "slot": "roof",
+   "size": [
+    2.5,
+    8.4
+   ],
+   "origin": "ridge line on the wall-top plane",
+   "open": [
+    "left",
+    "right"
+   ],
+   "apex": 3.053,
+   "ridge_cap_top": 3.169,
+   "decor": [
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      4.2
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      -4.2
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "ridge",
+     "at": [
+      0,
+      3.169,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "roof_edge",
+     "at": [
+      0,
+      0.197,
+      -4.65
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "note": "low-pitch (32\u00b0) set for deep spans: ridge 0.92 lower than the 40\u00b0 piece of the same span; frames and fits as roof_gable40_s84_strip",
+   "layer": "roof"
+  },
+  "roof_gable32_s84_strip_b": {
+   "pitch": 32,
+   "span": 8.4,
+   "finish": "tile",
+   "slot": "roof",
+   "size": [
+    2.5,
+    8.4
+   ],
+   "origin": "ridge line on the wall-top plane",
+   "open": [
+    "left",
+    "right"
+   ],
+   "variant_of": "roof_gable32_s84_strip",
+   "note": "low-pitch (32\u00b0) set for deep spans: ridge 0.92 lower than the 40\u00b0 piece of the same span; frames and fits as roof_gable40_s84_strip_b. Tile drawing offset 2.5",
+   "apex": 3.053,
+   "ridge_cap_top": 3.169,
+   "decor": [
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      4.2
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      -4.2
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "ridge",
+     "at": [
+      0,
+      3.169,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "roof_edge",
+     "at": [
+      0,
+      0.197,
+      -4.65
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "roof"
+  },
+  "roof_gable32_s84_strip_c": {
+   "pitch": 32,
+   "span": 8.4,
+   "finish": "tile",
+   "slot": "roof",
+   "size": [
+    2.5,
+    8.4
+   ],
+   "origin": "ridge line on the wall-top plane",
+   "open": [
+    "left",
+    "right"
+   ],
+   "variant_of": "roof_gable32_s84_strip",
+   "note": "low-pitch (32\u00b0) set for deep spans: ridge 0.92 lower than the 40\u00b0 piece of the same span; frames and fits as roof_gable40_s84_strip_c. Tile drawing offset 5.0",
+   "apex": 3.053,
+   "ridge_cap_top": 3.169,
+   "decor": [
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      4.2
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "under_eave",
+     "at": [
+      0,
+      -0.45,
+      -4.2
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "ridge",
+     "at": [
+      0,
+      3.169,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "roof_edge",
+     "at": [
+      0,
+      0.197,
+      -4.65
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "roof"
+  },
+  "roof_gable32_s84_end": {
+   "pitch": 32,
+   "span": 8.4,
+   "finish": "tile",
+   "slot": "roof_gable",
+   "size": [
+    2.0,
+    8.4
+   ],
+   "origin": "end wall outer face plane at the ridge line, wall-top height",
+   "apex": 3.053,
+   "decor": [
+    {
+     "name": "gable_apex",
+     "at": [
+      0.14,
+      1.92,
+      0
+     ],
+     "facing": [
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "note": "low-pitch (32\u00b0) set for deep spans: ridge 0.92 lower than the 40\u00b0 piece of the same span; frames and fits as roof_gable40_s84_end",
+   "layer": "roof"
+  },
+  "roof_gable32_s84_hip": {
+   "pitch": 32,
+   "span": 8.4,
+   "finish": "tile",
+   "slot": "roof_hip",
+   "size": [
+    4.65,
+    8.4
+   ],
+   "origin": "end wall outer face plane at the ridge line, wall-top height (as the gable end)",
+   "replaces": "roof_gable32_s84_end",
+   "covers_inward": 4.2,
+   "apex": 3.053,
+   "note": "low-pitch (32\u00b0) set for deep spans: ridge 0.92 lower than the 40\u00b0 piece of the same span; frames and fits as roof_gable40_s84_hip. Hipped end: the strips stop span/2 in from the end wall (a gable end covers 1.25)",
+   "layer": "roof"
+  },
+  "roof_gable32_s84_firewall": {
+   "pitch": 32,
+   "span": 8.4,
+   "finish": "tile",
+   "slot": "roof_party",
+   "size": [
+    0.48,
+    9.4
+   ],
+   "origin": "the party wall plane at the ridge line, wall-top height",
+   "note": "low-pitch (32\u00b0) set for deep spans: ridge 0.92 lower than the 40\u00b0 piece of the same span; frames and fits as roof_gable40_s84_firewall. Masonry fin over a party wall between two terraced roofs, 0.35 above the finish, with a coping; a ridge stack may stand on it",
+   "layer": "roof"
+  }
+ },
+ "roles": {
+  "wood": "timber",
+  "wood.001": "door",
+  "bone": "plaster",
+  "stone": "rubble",
+  "stone.001": "plinth",
+  "roof": "roof",
+  "blue": "shutter_open",
+  "red": "shutter_closed"
+ },
+ "styles": {
+  "oak_limewash": {
+   "timber": [
+    "wood",
+    "timber"
+   ],
+   "plaster": {
+    "ground": [
+     "bone",
+     "plaster3"
+    ],
+    "upper": [
+     "bone",
+     "plaster3"
+    ]
+   },
+   "rubble": [
+    "stone",
+    "rubble"
+   ],
+   "plinth": [
+    "stone",
+    "ashlar"
+   ],
+   "roof": [
+    "clay",
+    "tiles"
+   ],
+   "door": [
+    "wood",
+    "planks"
+   ],
+   "shutter_open": [
+    "cloth",
+    "planks"
+   ],
+   "shutter_closed": [
+    "cloth",
+    "planks"
+   ],
+   "frame": "post",
+   "braces": true,
+   "roof_finish": "tile",
+   "note": "dark oak frame, warm white limewash, quiet terracotta, green shutters",
+   "swatch": {
+    "plaster": [
+     "bone",
+     "skin:plaster2",
+     "dirt"
+    ],
+    "paint": [
+     "cloth",
+     "red",
+     "blue",
+     "pine"
+    ],
+    "door": [
+     "wood",
+     "pine",
+     "red"
+    ]
+   }
+  },
+  "stone_slate": {
+   "timber": [
+    "stone",
+    "timber"
+   ],
+   "plaster": {
+    "ground": [
+     "stone",
+     "rubble"
+    ],
+    "upper": [
+     "bone",
+     "plaster3"
+    ]
+   },
+   "rubble": [
+    "stone",
+    "rubble"
+   ],
+   "plinth": [
+    "stone",
+    "ashlar"
+   ],
+   "roof": [
+    "steel",
+    "slate"
+   ],
+   "door": [
+    "wood",
+    "planks"
+   ],
+   "shutter_open": [
+    "blue",
+    "planks"
+   ],
+   "shutter_closed": [
+    "blue",
+    "planks"
+   ],
+   "frame": "plates",
+   "braces": false,
+   "roof_finish": "tile",
+   "note": "rubble stone ground floor, weathered grey timber above, slate roof, blue shutters",
+   "swatch": {
+    "plaster": [
+     "bone",
+     "steel:plaster2",
+     "skin:plaster2"
+    ],
+    "paint": [
+     "blue",
+     "steel",
+     "pine",
+     "red"
+    ],
+    "door": [
+     "wood",
+     "blue"
+    ]
+   }
+  },
+  "brick_tar": {
+   "timber": [
+    "ink",
+    "timber"
+   ],
+   "plaster": {
+    "ground": [
+     "roof",
+     "brick"
+    ],
+    "upper": [
+     "dirt",
+     "plaster3"
+    ]
+   },
+   "rubble": [
+    "stone",
+    "rubble"
+   ],
+   "plinth": [
+    "stone",
+    "ashlar"
+   ],
+   "roof": [
+    "clay",
+    "tiles_dark"
+   ],
+   "door": [
+    "pine",
+    "planks"
+   ],
+   "shutter_open": [
+    "pine",
+    "planks"
+   ],
+   "shutter_closed": [
+    "pine",
+    "planks"
+   ],
+   "frame": "post",
+   "braces": true,
+   "roof_finish": "tile",
+   "note": "near-black frame with brick nogging below, ochre wash above, quiet dark terracotta, pine-green paint",
+   "swatch": {
+    "plaster": [
+     "dirt",
+     "bone",
+     "skin:plaster2"
+    ],
+    "paint": [
+     "pine",
+     "red",
+     "cloth"
+    ],
+    "door": [
+     "pine",
+     "wood",
+     "red"
+    ]
+   }
+  },
+  "thatch_pink": {
+   "timber": [
+    "wood",
+    "timber"
+   ],
+   "plaster": {
+    "ground": [
+     "skin",
+     "plaster2"
+    ],
+    "upper": [
+     "skin",
+     "plaster2"
+    ]
+   },
+   "rubble": [
+    "stone",
+    "rubble"
+   ],
+   "plinth": [
+    "stone",
+    "ashlar"
+   ],
+   "roof": [
+    "dirt",
+    "thatch"
+   ],
+   "door": [
+    "wood",
+    "planks"
+   ],
+   "shutter_open": [
+    "blue",
+    "planks"
+   ],
+   "shutter_closed": [
+    "blue",
+    "planks"
+   ],
+   "frame": "post",
+   "braces": false,
+   "roof_finish": "thatch",
+   "note": "pink-washed cottage, few braces, straw thatch",
+   "swatch": {
+    "plaster": [
+     "skin:plaster2",
+     "bone",
+     "steel:plaster2"
+    ],
+    "paint": [
+     "blue",
+     "cloth",
+     "purple"
+    ],
+    "door": [
+     "wood",
+     "blue"
+    ]
+   }
+  },
+  "boarded_shingle": {
+   "timber": [
+    "wood",
+    "timber"
+   ],
+   "plaster": {
+    "ground": [
+     "wood",
+     "boards"
+    ],
+    "upper": [
+     "dirt",
+     "plaster3"
+    ]
+   },
+   "rubble": [
+    "wood",
+    "boards"
+   ],
+   "plinth": [
+    "stone",
+    "ashlar"
+   ],
+   "roof": [
+    "wood",
+    "shingle"
+   ],
+   "door": [
+    "wood",
+    "planks"
+   ],
+   "shutter_open": [
+    "gold",
+    "planks"
+   ],
+   "shutter_closed": [
+    "gold",
+    "planks"
+   ],
+   "frame": "post",
+   "braces": true,
+   "roof_finish": "tile",
+   "note": "vertical boarding below, ochre above, wood shingle roof, yellow paint",
+   "swatch": {
+    "plaster": [
+     "dirt",
+     "bone",
+     "steel:plaster2"
+    ],
+    "paint": [
+     "gold",
+     "red",
+     "pine"
+    ],
+    "door": [
+     "wood",
+     "red"
+    ]
+   }
+  },
+  "redtile_ochre": {
+   "timber": [
+    "dirt",
+    "timber"
+   ],
+   "plaster": {
+    "ground": [
+     "dirt",
+     "plaster3"
+    ],
+    "upper": [
+     "dirt",
+     "plaster3"
+    ]
+   },
+   "rubble": [
+    "stone",
+    "rubble"
+   ],
+   "plinth": [
+    "stone",
+    "ashlar"
+   ],
+   "roof": [
+    "terra",
+    "tiles"
+   ],
+   "door": [
+    "red",
+    "planks"
+   ],
+   "shutter_open": [
+    "red",
+    "planks"
+   ],
+   "shutter_closed": [
+    "red",
+    "planks"
+   ],
+   "frame": "post",
+   "braces": true,
+   "roof_finish": "tile",
+   "note": "light-brown frame, ochre wash, quiet red tiles, red paint",
+   "swatch": {
+    "plaster": [
+     "dirt",
+     "skin:plaster2",
+     "bone"
+    ],
+    "paint": [
+     "red",
+     "blue",
+     "pine"
+    ],
+    "door": [
+     "red",
+     "wood",
+     "blue"
+    ]
+   }
+  }
+ },
+ "family": "houses"
+}
