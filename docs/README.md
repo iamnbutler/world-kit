@@ -26,4 +26,5 @@ Why the kit looks the way it does, and how to judge it.
 
 ## Tools
 
+- [Recipes](../recipes/README.md): common compositions (a house, a shop front, a terrace, a market, a bridge, a town gate…), each a scene that shows how the pieces go together.
 - [The rig](../rig/README.md): the preview renderer, and how a scene asks for a piece.

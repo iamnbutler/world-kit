@@ -1,7 +1,7 @@
 // Scenes for the rig: the types every scene file uses, and a registry that finds a scene by name.
 // Scene files export `scenes`: a map of name -> SceneDesc, or name -> () => SceneDesc for scenes that cost
 // something to build (the town); a maker runs only when its scene is opened. The rig looks in
-// families/*/scenes.ts and gen/scenes.ts; an exploration adds its own with registerScenes() before it boots
+// families/*/scenes.ts, gen/scenes.ts and recipes/scenes.ts; an exploration adds its own with registerScenes() before it boots
 // the rig (see registerScenes()).
 import type { Region, Mat } from './ground';
 import type { ActorDesc } from './actors';
@@ -38,8 +38,8 @@ const extra: SceneMap[] = [];
 /** An exploration's own scenes; they win over the kit's on a name clash. Call before importing rig/src/main. */
 export function registerScenes(map: SceneMap) { extra.unshift(map); }
 
-// families first, then the generator; each file is imported only when the registry is first asked
-const files = import.meta.glob<{ scenes?: SceneMap }>(['../../families/*/scenes.ts', '../../gen/scenes.ts']);
+// families first, then the generator and the recipes; each file is imported only when the registry is first asked
+const files = import.meta.glob<{ scenes?: SceneMap }>(['../../families/*/scenes.ts', '../../gen/scenes.ts', '../../recipes/scenes.ts']);
 let maps: Promise<SceneMap[]> | null = null;
 const allMaps = () => (maps ??= Promise.all(Object.values(files).map((load) => load().then((m) => m.scenes ?? {}))));
 

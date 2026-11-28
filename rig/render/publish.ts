@@ -8,6 +8,9 @@
 //                                                            pull request's before/after; prints their URLs; PREVIEW_KEY
 //   ... --dir <dir>                                          where render.ts wrote (default renders/)
 //
+// With --index, the recipes render.ts --recipes wrote (<dir>/recipes/) go in the same index under `recipes`: each
+// one's text, pieces and scene, and its images, uploaded the same way.
+//
 // Writes go through the gallery's media API (WK_MEDIA_API, default https://world-kit.nate.rip) with the key in
 // WK_MEDIA_KEY. CI holds the keys; nobody else needs this.
 import { createHash } from 'node:crypto';
@@ -56,14 +59,30 @@ for (const [piece, e] of Object.entries(rendered)) {
     jobs.push(async () => { (await put(key, body, 'image/png')).exists ? kept++ : sent++; });
   }
 }
+// the recipes (render.ts --recipes), in the order they're listed in; with --index only
+const recipesFile = join(DIR, 'recipes', 'index.json');
+const recipes: Record<string, any> = {};
+if (kitSha && existsSync(recipesFile)) {
+  for (const [name, e] of Object.entries(JSON.parse(readFileSync(recipesFile, 'utf8')) as Record<string, any>)) {
+    const views: Record<string, { sha256: string; w: number; h: number }> = {};
+    for (const [view, [w, h]] of Object.entries(e.views as Record<string, [number, number]>)) {
+      const file = join(DIR, 'recipes', name, `${view}.png`);
+      if (!existsSync(file)) continue;
+      const body = readFileSync(file), sha = createHash('sha256').update(body).digest('hex');
+      views[view] = { sha256: sha, w, h };
+      jobs.push(async () => { (await put(`cas/sha256/${sha.slice(0, 2)}/${sha}.png`, body, 'image/png')).exists ? kept++ : sent++; });
+    }
+    recipes[name] = { ...e, views };
+  }
+}
 const queue = [...jobs];
 await Promise.all(Array.from({ length: 8 }, async () => { for (let j = queue.shift(); j; j = queue.shift()) await j(); }));
 
 if (kitSha) {
-  const index = JSON.stringify({ kit: kitSha, made: new Date().toISOString(), base: `${PUB}/cas/sha256/`, pieces: out }, null, 1) + '\n';
+  const index = JSON.stringify({ kit: kitSha, made: new Date().toISOString(), base: `${PUB}/cas/sha256/`, pieces: out, recipes }, null, 1) + '\n';
   await put(`renders/index/${kitSha}.json`, index, 'application/json');
   if (argv.includes('--main')) await put('renders/index/main.json', index, 'application/json');   // last, once everything it names is there
-  console.log(`${Object.keys(out).length} pieces: ${sent} images uploaded, ${kept} already there; renders/index/${kitSha}.json${argv.includes('--main') ? ' and main.json' : ''}`);
+  console.log(`${Object.keys(out).length} pieces and ${Object.keys(recipes).length} recipes: ${sent} images uploaded, ${kept} already there; renders/index/${kitSha}.json${argv.includes('--main') ? ' and main.json' : ''}`);
 } else {
   console.log(links.join('\n'));
   console.log(`${sent + kept} images under previews/${preview}/`);
