@@ -24,8 +24,10 @@ export type Recipe = {
   title: string;
   /** One line for a grid tile. */
   blurb: string;
-  /** How and why the pieces go together: the slots, holes and decoration points it uses. */
+  /** What it is, in a sentence or two. */
   about: string;
+  /** How the pieces go together, a few short points: the builder, the slots, holes and decoration points it uses. */
+  notes: string[];
   /** The plot, [width, depth], centred on the origin. Keep it tight: it is drawn at the game's 34 px per unit. */
   size: V2;
   build: (kit: Kit) => Built;
@@ -71,14 +73,13 @@ export const RECIPES: Recipe[] = [
     name: 'timber-house',
     title: 'A half-timbered house',
     blurb: 'Two jettied storeys of oak frame and limewash, dressed from its decoration points.',
-    about: 'The house is wall bays on the 2.5 grid: each ground bay is a plinth, a post frame and an infill that either ' +
-      'stays solid (with a brace) or has a window hole, and the hole takes a window insert at its sill and shutters at the ' +
-      'same origin. Two door slices (left and right) make one door hole with their plank leaves. Corner pieces close the ' +
-      'footprint, jetty joists carry the upper storey 0.45 out, and roof strips run between two gable ends on the wall-top ' +
-      'plane, with the chimney on the ridge. Everything after that hangs off decoration points the pieces carry in kit.json: ' +
-      'window boxes at under_window, a lantern at over_door_lamp, a barrel and a pot at the beside_door points, a bench and ' +
-      'firewood at wall_base, a jetty downpipe at a corner_base. Path aprons take the door slices\' own origins, so the path ' +
-      'meets the step. Built with house2() in families/houses/builders.ts.',
+    about: 'A two-storey house from wall bays, dressed entirely from the decoration points its pieces carry.',
+    notes: [
+      'house2() lays the walls: per 2.5 bay a plinth, a post frame and an infill, solid or with a window hole',
+      'Holes take inserts at their own origin: windows at the sill, shutters, two door slices with their leaves',
+      'Jetty joists carry the upper storey 0.45 out; roof strips run between gable ends on the wall-top plane',
+      'Decoration points: window boxes at under_window, a lantern at over_door_lamp, a bench at wall_base, a downpipe at corner_base',
+    ],
     size: [17, 15],
     build: (kit) => {
       const house = house2(0, -1, {
@@ -112,12 +113,12 @@ export const RECIPES: Recipe[] = [
     name: 'shop-front',
     title: 'A shop front on a cobbled street',
     blurb: 'A brick-and-tar house with a shop bay, its awning, sign board and goods out on the street.',
-    about: 'A shop is a house whose ground-storey bay is a shopfront_bay_a instead of a plinth, frame and infill: the bay ' +
-      'is one 2.5 slot of the wall run (a "shop" segment in wallRun), with its counter opening at 1.0. Its over_shop point ' +
-      'takes the awning and, 0.55 above, the sign board; the door beside it takes a lantern at one over_door_lamp and a ' +
-      'hanging sign at the other. Goods stand at the beside_door points and on a trestle out front. The street is cobble ' +
-      'tiles (never turned, variants mixed), finished against the grass by an edge piece with the cobble on its +Z side, ' +
-      'and flag aprons under the door slices. The scene drops its procedural ground 0.08 so kit tiles never z-fight it.',
+    about: 'A house whose ground bay is a shop front, with its street.',
+    notes: [
+      'A "shop" segment in the wall run puts shopfront_bay_a in place of plinth, frame and infill',
+      'Its over_shop point takes the awning, and the sign board 0.55 above it',
+      'Cobble tiles, never turned; an edge piece against the grass; flag aprons at the door slices\' origins',
+    ],
     size: [20, 15],
     build: (kit) => {
       const house = house2(0, -2.5, {
@@ -149,15 +150,12 @@ export const RECIPES: Recipe[] = [
     name: 'terrace-row',
     title: 'A row of terraced houses',
     blurb: 'Three two-storey houses sharing party walls, one frame in three plaster colours, the middle one gabled.',
-    about: 'houseRow() lays houses side by side along one front: each unit lists its own front and back segments and ' +
-      'carries its own style suffix (#style~swatch on every piece): here one frame with its own plaster and shutter ' +
-      'colours each (p= and s= in the swatch), so the row reads as three houses of one street. The middle one turns a ' +
-      'gable to the street (a cross gable over a 7.5 unit on the 7.5 span). At each joint a ' +
-      'solid bay closes the fronts, a firewall piece stands on the party wall over the roof, and a ridge stack can sit on ' +
-      'it; only the end units get side walls and gable ends. Upper storeys stand flush on the ground storey, their walls ' +
-      'the ground walls with each door turned to a window, under one s75 roof (the depth cap for two storeys is 7.5). The ' +
-      'pavement is a strip of flag aprons at the doors over cobble tiles, with lanterns and window boxes from each ' +
-      'house\'s decoration points.',
+    about: 'Three houses in a row sharing party walls, one frame in three plaster colours.',
+    notes: [
+      'houseRow(): each unit has its own front, back and style suffix (#oak_limewash~p=…,s=…)',
+      'At each joint: a solid bay, a firewall over the roof, a ridge stack on it',
+      'Only the end units get side walls and gables; the middle unit turns a cross gable to the street',
+    ],
     size: [25, 15],
     build: (kit) => {
       const units = [
@@ -186,12 +184,12 @@ export const RECIPES: Recipe[] = [
     name: 'market-corner',
     title: 'A market stall corner',
     blurb: 'A stall row built from slices, single stalls with cloths and goods, a trestle and a cart on banded setts.',
-    about: 'Market stalls compose two ways. The stall row is a spanning piece built as slices: a left end, any number of ' +
-      'middles (each exactly one 2.5 module, variants mixed) and a right end, each at the centre of its own bay along the ' +
-      'run, so any length is l + n × mid + r. A single stall is a set at one origin and turn: stall_frame_a, a cloth that ' +
-      'fits it (red or blue) and a goods piece for its trade on the counter. A trestle takes shallow crates and baskets on ' +
-      'its table top (0.815), and a free-standing pole awning shades it; a cart takes its load piece at its own origin. The square is banded setts tiles, turned ' +
-      'so the bands run along the nearest side.',
+    about: 'Market stalls two ways: a row built from slices, and single stalls as sets.',
+    notes: [
+      'The row is l + mid + mid + r, each slice centred on its own 2.5 bay',
+      'A single stall is a set at one origin: frame, a cloth that fits it, goods for its trade',
+      'Goods sit on a trestle\'s top (0.815); a cart takes its load at its own origin',
+    ],
     size: [15, 12.5],
     build: () => ({
       props: [
@@ -213,12 +211,12 @@ export const RECIPES: Recipe[] = [
     name: 'farmyard',
     title: 'A fenced yard with a cottage',
     blurb: 'A boarded cottage with a picket-fenced front yard: a gate, a coop and hens, a woodshed and a pig pen.',
-    about: 'Fences, low walls and hedges are lines: lineRun() walks a path in 2.5 slots, a span centred in each (a short ' +
-      'span for a 1.25 remainder), a corner piece at every turn, an end piece at each open end, and a gate in place of ' +
-      'one span. Outside is on the left of travel, so the run goes clockwise seen from above to face its good side out. ' +
-      'This one leaves the cottage\'s front corners and comes back to them, closing the yard against the house wall. Yard ' +
-      'props stand loose inside it, each square to the fence or the wall within a few degrees: the woodshed\'s back can ' +
-      'stand against a house wall, the coop\'s door faces out, hens scatter near it.',
+    about: 'A cottage with a picket-fenced front yard, closed against the house wall.',
+    notes: [
+      'lineRun() walks the fence in 2.5 slots: spans, a corner at each turn, end pieces, a gate in place of one span',
+      'Clockwise seen from above, so the fence\'s good side faces out',
+      'Yard props stand square to the fence or wall: woodshed, coop and hens, pig pen, trough',
+    ],
     size: [17, 16],
     build: (kit) => {
       const house = house4(0, -3.75, {
@@ -244,11 +242,12 @@ export const RECIPES: Recipe[] = [
     name: 'well-square',
     title: 'A well in a small square',
     blurb: 'An open well on a flagged centre piece, ringed by setts, a dressed border, benches and lamps.',
-    about: 'A well is a set at one origin and turn: well_base_a, then either well_frame_a with well_bucket_a (open) or ' +
-      'well_cover_a (closed). The square is ground tiles on the 2.5 grid: a 5.0 centre piece (a flagged disc in a dressed ' +
-      'ring, made to hold a fountain or a well) on a grid point, banded setts round it, turned so the bands run with the ' +
-      'nearest side, and a border edge piece along each side (its band 0.6 inside the edge line) with a border corner at ' +
-      'each turn. Benches face the well; a trough and a bucket stand beside it, and paired tub trees mark the corners.',
+    about: 'A well on a flagged centre piece, in a small square of setts.',
+    notes: [
+      'The well is a set at one origin: base, then frame and bucket (or a cover)',
+      'The 5.0 centre piece sits on a grid point; setts round it, bands along the nearest side',
+      'Border edges on every side, a border corner at each turn',
+    ],
     size: [15, 15],
     build: () => {
       const xs = cells(-6.25, 6.25);
@@ -272,11 +271,12 @@ export const RECIPES: Recipe[] = [
     name: 'chapel',
     title: 'A small chapel and its yard',
     blurb: 'A stone chapel with lancet windows, a bellcote and a cross, a walled churchyard and a lychgate.',
-    about: 'Landmark buildings are house pieces with some bays swapped: chapel() builds a stone_slate house (plate frames, ' +
-      'no braces) and replaces a front bay with the arched door wall and its door insert, and other bays with lancet walls ' +
-      'and their windows. The bellcote and the ridge cross stand on the ridge, at the roof\'s apex height over the wall-top ' +
-      'plane. The churchyard wall is a low-wall line run (clockwise, good face out) with one slot skipped, where the ' +
-      'lychgate stands with its path running through it; headstones face the path.',
+    about: 'A stone chapel in its walled churchyard.',
+    notes: [
+      'chapel(): a stone_slate house with bays swapped for the arched door and lancet walls',
+      'Bellcote and cross stand on the ridge at the roof\'s apex height',
+      'The churchyard wall is a low-wall run with one slot skipped for the lychgate',
+    ],
     size: [16, 17],
     build: () => {
       const ch = chapel([0, -3], 0, rng(5)).filter((p) => !/^own:(tree_|lychgate|lamppost)/.test(p.m));
@@ -294,11 +294,12 @@ export const RECIPES: Recipe[] = [
     name: 'stream-bridge',
     title: 'A bridge over a stream',
     blurb: 'A stone footbridge on a path across a stream between earth banks, with reeds, lilies and rocks.',
-    about: 'Water is a region of the scene (its surface at -0.30), and its edges are ground_edge pieces: each bank piece ' +
-      'sits on the middle of a 2.5 tile edge with the water on its +Z, so the left bank turns 90 and the right -90. ' +
-      'Variants of the bank mix along the run. The bridge crosses along its own X a channel 2.5 wide, so it stands at ' +
-      'the channel\'s centre with its ramps landing on the path either side. Things in the water (reeds, lily pads, ' +
-      'a mossy rock) stand on the bed or float, away from the bridge, never more than a few to a bank.',
+    about: 'A footbridge on a path across a stream.',
+    notes: [
+      'Water is a scene region (surface -0.30); banks are edge pieces with the water on their +Z',
+      'The bridge crosses a 2.5 channel along its own X, centred on it',
+      'Reeds, lilies and a rock in the water, away from the bridge',
+    ],
     size: [16, 15],
     build: () => {
       const banks = cells(-6.25, 6.25).flatMap((z, k) => [own(`edge_bank_${'abcab'[k % 5]}`, -1.25, z, 90), own(`edge_bank_${'cabba'[k % 5]}`, 1.25, z, -90)]);
@@ -319,12 +320,12 @@ export const RECIPES: Recipe[] = [
     name: 'town-gate',
     title: 'A gate in the town wall',
     blurb: 'The gatehouse in a town wall run between two towers, its doors open on a cobbled road.',
-    about: 'The town wall is a line like a fence, at a bigger scale: spans in 2.5 slots, end pieces on open ends, and ' +
-      'outside on the left of travel (here the far side). The gatehouse is a gate that takes two slots (5.0) instead of one, ' +
-      'and its doors are inserts at the gate\'s own origin and turn (open, closed, or a drawbridge over a moat). Towers ' +
-      'stand on the run line centred on a span joint, covering 1.95 each way. The spans carry line_base points on both ' +
-      'faces: a weapon rack and a barrel stand at two on the town side. Inside the gate a brazier and a lamp; outside, a ' +
-      'cart waits on the road.',
+    about: 'A gatehouse in a town wall run, between two towers.',
+    notes: [
+      'The wall is a line: 2.5 spans, end pieces, outside on the left of travel',
+      'The gatehouse takes two slots (5.0); its doors are inserts at its origin',
+      'Towers sit on span joints; things stand at the spans\' line_base points on the town side',
+    ],
     size: [21, 14],
     build: (kit) => {
       // ten slots from -10 to 10: the gatehouse takes slots 3 and 4, centred on x = 0; towers on the joints at ±5
@@ -348,10 +349,12 @@ export const RECIPES: Recipe[] = [
     name: 'smithy',
     title: 'A smithy',
     blurb: 'A small boarded workshop with its forge, anvil and quench tub in the yard, a horse at the rail.',
-    about: 'A trade is a house plus a yard set. The workshop is a one-storey house4() with a ridge chimney; its door\'s ' +
-      'over_door_lamp points take a lantern and the trade sign (an anvil cut-out, hung edge-on so it reads along the ' +
-      'street). The forge stands with its own back wall to the yard edge, the anvil and quench tub in front of it, the ' +
-      'grindstone and a spare wheel to one side; the horse stands alongside the hitching rail, head toward the rail\'s end.',
+    about: 'A small workshop and its forge yard.',
+    notes: [
+      'house4() with a ridge chimney; a lantern and the anvil sign at the door\'s over_door_lamp points',
+      'The forge stands on its own back wall, the anvil and quench tub in front of it',
+      'The horse stands alongside the hitching rail',
+    ],
     size: [16, 14],
     build: (kit) => {
       const house = house4(-3.75, -2.5, {
@@ -376,11 +379,12 @@ export const RECIPES: Recipe[] = [
     name: 'harbour-quay',
     title: 'A quay with a jetty',
     blurb: 'A dressed quay edge with a timber jetty out over the water, a fishing boat moored alongside.',
-    about: 'A quay is a water edge like a bank, its pieces on the tile edges with the water on their +Z. A jetty runs ' +
-      'out from the edge line: dock spans along their own +X, the first starting on the bank line (an end piece can ' +
-      'close the last span). A boat floats at its origin (its keel under the -0.30 surface) and is moored with its side ' +
-      'about 0.2 off the dock or quay. The quay crane stands at the edge with its jib out over the water; bollards, ' +
-      'creels, nets and crates stand on the flags behind the edge.',
+    about: 'A quay edge with a timber jetty and boats.',
+    notes: [
+      'Quay edges sit on tile edges with the water on their +Z, like banks',
+      'Dock spans run out along their +X, the first starting on the edge line',
+      'Boats float at their origin, moored 0.2 off the dock; the crane\'s jib goes over the water',
+    ],
     size: [17.5, 12.5],
     build: () => {
       const edge = cells(-7.5, 7.5).map((x, i) => own(i % 3 === 1 ? 'edge_quay_b' : 'edge_quay_a', x, -1.25, 180));
@@ -403,10 +407,12 @@ export const RECIPES: Recipe[] = [
     name: 'field-plot',
     title: 'A field with a scarecrow',
     blurb: 'Furrow tiles with crops on them, a turf margin, a rail fence with a field gate, and the harvest at the edge.',
-    about: 'A field is field_tile pieces on the 2.5 grid, rows running along their X and continuing tile to tile; each ' +
-      'crop piece stands on a tile at the same origin and turn, its stage (1 to 3) picked per row so the field ripens ' +
-      'unevenly. A field edge piece runs along each side of the tiled area (the field on its +Z), with a corner piece at ' +
-      'each turn, and a fence stands on the same edge line, outer face out. A field gate replaces one span.',
+    about: 'A field of furrow tiles with crops, fenced, with its harvest at the gate.',
+    notes: [
+      'Field tiles on the 2.5 grid; each crop stands on a tile at the same origin and turn',
+      'Field edges along the sides, corners at the turns',
+      'The fence stands on the same edge line; a field gate replaces one span',
+    ],
     size: [16, 14],
     build: () => {
       const xs = cells(-3.75, 3.75), zs = cells(-3.75, 1.25);
@@ -433,10 +439,12 @@ export const RECIPES: Recipe[] = [
     name: 'campsite',
     title: 'A camp in a clearing',
     blurb: 'Tents round a cooking fire, the officers\' tent at the head, kit laid out, under tall pines.',
-    about: 'A camp is a set laid round its hearth: camp_hearth_a at the centre with about 1.5 clear round it, the ' +
-      'officers\' wall tent at the head with its door toward the fire, ridge tents round it, and the camp kit pieces ' +
-      '(bedrolls, bags, shields on a log, a spear tripod, an armour stand, the cook\'s table, a water butt, the standard) ' +
-      'between them, the bread oven beside the big tent with its mouth to the camp. Tall pines and rocks close the clearing.',
+    about: 'Tents round a cooking fire in a clearing.',
+    notes: [
+      'camp_hearth_a at the centre with about 1.5 clear round it',
+      'The officers\' tent at the head, its door to the fire; ridge tents round it',
+      'Camp kit between them; the bread oven beside the big tent',
+    ],
     size: [16, 15],
     build: () => ({
       props: [
@@ -454,10 +462,12 @@ export const RECIPES: Recipe[] = [
     name: 'windmill',
     title: 'A windmill on its rise',
     blurb: 'A stone tower mill with cap, sails and reefing stage, sacks and a cart at its door.',
-    about: 'A windmill is a set of landmark pieces that all share one origin, the bottom centre of the tower: the tower, ' +
-      'the cap, the sails (they turn about the windshaft, from their rotor metadata) and an optional reefing stage. ' +
-      'windmill() in gen/landmarks.ts adds what stands at the door (the tower\'s front is its −Z): a heap of sacks, an ' +
-      'open sack, a cart with a sack load. Keep about 8 × 8 clear round it; the sails sweep 5.3 from the centre.',
+    about: 'A tower mill and what stands at its door.',
+    notes: [
+      'Tower, cap, sails and reefing stage all share one origin, the tower\'s bottom centre',
+      'The sails turn from their rotor metadata; keep about 8 × 8 clear',
+      'windmill() adds sacks and a cart at the door',
+    ],
     size: [15, 15],
     build: () => ({
       props: [

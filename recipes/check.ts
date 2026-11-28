@@ -14,7 +14,7 @@ const fail = (s: string) => { console.error(`  ✗ ${s}`); bad++; };
 for (const r of RECIPES) {
   if (!/^[a-z0-9-]+$/.test(r.name)) fail(`${r.name}: a recipe's name is lower-case letters, digits and -`);
   if (names.has(r.name)) fail(`${r.name}: two recipes have this name`); names.add(r.name);
-  if (!r.title || !r.blurb || !r.about) fail(`${r.name}: needs a title, a blurb and an about`);
+  if (!r.title || !r.blurb || !r.about || !r.notes?.length) fail(`${r.name}: needs a title, a blurb, an about and notes`);
   const built = r.build(kit);
   const missing = recipePieces(r, kit).filter((p) => !kit.pieces[p.piece]);
   if (missing.length) fail(`${r.name}: not in the kit: ${missing.map((p) => p.piece).join(', ')}`);

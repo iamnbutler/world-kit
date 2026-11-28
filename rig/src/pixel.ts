@@ -269,7 +269,7 @@ export class PixelPipeline {
     r.clear();
     r.setViewport(viewport.x, viewport.y, viewport.w, viewport.h);
     r.render(quadScene, quadCam);
-    r.setViewport(0, 0, r.domElement.width, r.domElement.height);
+    r.setViewport(0, 0, r.domElement.width / r.getPixelRatio(), r.domElement.height / r.getPixelRatio());   // CSS pixels, as setViewport takes them
     this.mark('blit', t0);
   }
 

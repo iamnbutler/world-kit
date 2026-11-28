@@ -242,7 +242,7 @@ function ridgeUV(o: THREE.Object3D, p: { m: string; p: [number, number]; r?: num
       const c = new THREE.Color().setStyle(entry('bone', 3).hex);
       geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(n * 3).map((_, i) => [c.r, c.g, c.b][i % 3]), 3));
       geo.setAttribute('aRamp', new THREE.BufferAttribute(new Float32Array(n).fill(rampId('bone')), 1));
-      const m = new THREE.Mesh(geo, litMaterial); m.userData.oid = 0;
+      const m = new THREE.Mesh(geo, litMaterial); m.userData.oid = 0; m.userData.smoke = true;
       scene.add(m); smoke.push({ m, base: new THREE.Vector3(d.x, d.y, d.z), phase: k / 3 + (Math.abs(d.x * 3.1 + d.z * 1.7) % 1) * 0.2 });
     }
   }
@@ -345,6 +345,9 @@ let forcedScale = 0;
 function resize() {
   const W = innerWidth, H = innerHeight;
   canvas.width = W; canvas.height = H;
+  // a forced scale under 1 (the gallery viewer zoomed out on a whole recipe) draws on device pixels, so an art pixel
+  // is still at least one real pixel: 0.5 on a 2x screen. Layout stays in CSS pixels; three scales the viewport.
+  renderer.setPixelRatio(forcedScale && forcedScale < 1 ? devicePixelRatio : 1);
   renderer.setSize(W, H, false);
   let s: number, aw: number, ah: number;
   if (forcedScale) { s = forcedScale; aw = Math.floor(W / s); ah = Math.floor(H / s); }   // __api.set({ scale }): the gallery viewer's zoom

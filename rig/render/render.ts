@@ -106,7 +106,7 @@ for (const name of names) {
   manifest[name] = { v: h.digest('hex').slice(0, 10), views };
   if (recipes) {   // what the gallery shows beside the picture, and the scene itself, so a live view needs no code
     const r = RECIPES.find((x) => x.name === name)!;
-    manifest[name] = { ...manifest[name], title: r.title, blurb: r.blurb, about: r.about, size: r.size, pieces: recipePieces(r, kit), scene: recipeScene(r, kit) };
+    manifest[name] = { ...manifest[name], title: r.title, blurb: r.blurb, about: r.about, notes: r.notes, size: r.size, pieces: recipePieces(r, kit), scene: recipeScene(r, kit) };
   }
   console.log(`${name}: ${Object.entries(views).map(([k, s]) => `${k} ${s[0]}x${s[1]}`).join(', ')}`);
 }

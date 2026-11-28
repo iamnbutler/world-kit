@@ -8,7 +8,7 @@ First public release: a modular 3D pixel-art building kit of 1,143 pieces in sev
 
 ### Added
 
-- Recipes (`recipes/`): fourteen common compositions of kit pieces, each a rig scene (`recipe:<name>`) with a paragraph on how its pieces go together. CI renders their thumbnails with the pieces' for the gallery's Recipes tab.
+- Recipes (`recipes/`): fourteen common compositions of kit pieces, each a rig scene (`recipe:<name>`) with a few points on how its pieces go together. CI renders their thumbnails with the pieces' for the gallery's Recipes tab.
 
 ### Removed
 
