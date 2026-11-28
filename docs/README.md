@@ -13,6 +13,7 @@ Why the kit looks the way it does, and how to judge it.
 - [Camera and visibility](design/camera-and-visibility.md): what the 32° camera sees, and the rules for houses, roofs and towns that follow.
 - [Slices](design/slices.md): why spanning pieces are built as ends and a tiling middle.
 - [Trees](design/trees.md): how trees should read at the kit camera.
+- [Wishlist](design/wishlist.md): pieces we want next, grouped by theme, with the packs studied for ideas.
 
 ## Guides
 
