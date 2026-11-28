@@ -438,6 +438,15 @@ def tag_layers(pieces, layer, occluders):
         else: m.pop('occludes', None)
     if bad: print('META bad layer', bad)
 
+def _round(v, places=6):
+    """Floats to 6 decimals: metadata computed with trig (an axis, a turned point) can differ in its last digit
+    between platforms' maths libraries, and kit.json must build the same everywhere."""
+    if isinstance(v, float): return round(v, places) + 0.0   # + 0.0 turns -0.0 into 0.0
+    if isinstance(v, dict): return {k: _round(x, places) for k, x in v.items()}
+    if isinstance(v, (list, tuple)): return [_round(x, places) for x in v]
+    return v
+
+
 def run(family, build, meta, layer=None, occluders=False):
     """Build a family: blend/<family>.blend, export/<family>/*.glb, export/<family>/kit.json.
     Families never write each other's files, so two families can build at the same time.
@@ -459,7 +468,7 @@ def run(family, build, meta, layer=None, occluders=False):
     export(ps)
     if layer: tag_layers(meta.get('pieces', {}), layer, occluders)
     meta = dict(meta, family=family)
-    json.dump(meta, open(os.path.join(OUT, 'kit.json'), 'w'), indent=1)
+    json.dump(_round(meta), open(os.path.join(OUT, 'kit.json'), 'w'), indent=1)
     missing = [p.name for p in ps if p.name not in meta.get('pieces', {})]
     print('META missing', missing)
     print('BUILT', family, [p.name for p in ps])
