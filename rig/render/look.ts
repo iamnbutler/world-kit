@@ -4,6 +4,7 @@
 // (the stand-in, the pieces it sits beside) in the same call to judge the new piece against them at true size.
 //
 //   bun rig/render/look.ts <out.png> piece_a [neighbour_b …] [--scale 2]
+//   bun rig/render/look.ts <out.png> recipe:timber-house     a whole scene (any name with a colon), on a bigger frame
 //
 // Nothing in the repo is written (unlike render.ts). It starts its own Vite server for rig/render/ on a free
 // port (or PORT), so several can run at once.
@@ -23,7 +24,8 @@ const [outArg, ...names] = argv;
 if (!outArg || !names.length) { console.error('usage: bun rig/render/look.ts <out.png> piece [piece …] [--scale 2]'); process.exit(1); }
 const OUT = resolve(outArg);
 const kit = JSON.parse(readFileSync(join(REPO, 'export/kit.json'), 'utf8'));
-const unknown = names.filter((n) => !kit.pieces[n]);
+const isScene = (n: string) => n.includes(':');
+const unknown = names.filter((n) => !isScene(n) && !kit.pieces[n]);
 if (unknown.length) { console.error('not in export/kit.json (run make index):', unknown.join(', ')); process.exit(1); }
 
 // The rig fetches /manifest.json (the KayKit characters). Off the Mac there are none: an empty one will do.
@@ -34,7 +36,8 @@ const PORT = process.env.PORT ? Number(process.env.PORT) : await freePort();
 const VIEWS = [
   { yaw: 0, time: 'day' }, { yaw: 90, time: 'day' }, { yaw: 180, time: 'day' }, { yaw: 270, time: 'day' }, { yaw: 45, time: 'dusk' },
 ] as const;
-const [W, H] = [1024, 768];
+// a scene (a recipe's plot) is far bigger than a piece at the same 34 px per unit
+const [W, H] = names.some(isScene) ? [2048, 1536] : [1024, 768];
 const PAD = 4;
 
 const vite = spawn(join(REPO, 'node_modules/.bin/vite'), ['--port', String(PORT), '--strictPort'], { cwd: join(REPO, 'rig/render'), stdio: ['ignore', 'ignore', 'ignore'] });
@@ -48,13 +51,13 @@ const gpu = process.platform === 'darwin' ? ['--use-angle=metal'] : ['--use-angl
 const browser = await chromium.launch({ channel: 'chromium', headless: true, args: [...gpu, '--enable-gpu', '--ignore-gpu-blocklist'] });
 const page = await browser.newPage({ viewport: { width: W, height: H } });
 page.on('pageerror', (e) => console.log('[pageerror]', e.message));
-await page.goto(`${base}?scene=piece:${names[0]}&art=${W}x${H}&manual&noui&nochars&merge=0`);
+await page.goto(`${base}?scene=${isScene(names[0]) ? names[0] : 'piece:' + names[0]}&art=${W}x${H}&manual&noui&nochars&merge=0`);
 await page.waitForFunction(() => (window as any).__api?.ready, null, { timeout: 120000 });
 
 type Cell = { buf: Buffer; w: number; h: number };
 const rows: Cell[][] = [];
 for (const name of names) {
-  await set(page, { scene: `piece:${name}`, time: 'day' });
+  await set(page, { scene: isScene(name) ? name : `piece:${name}`, time: 'day' });
   await advance(page, 1 / 30, 1);
   const box = await page.evaluate(() => (window as any).__pieceBox());
   if (!box) { console.log(`${name}: nothing in the scene`); continue; }

@@ -52,8 +52,9 @@ registerScenes(new Proxy({}, { has: (_, k) => !!runOf(k), get: (_, k) => {
 
 const isWater = (o: THREE.Object3D) => !!o.userData.water || o.children.some((c) => c.userData.water);
 /** The world bounds of what the piece put in the scene. In water, only what shows: the box stops at the surface
- *  (unless the piece is wholly under it). `whole` gives the full box, under the water too. */
-(window as any).__pieceBox = (whole = false) => {
+ *  (unless the piece is wholly under it). `whole` gives the full box, under the water too; `noSmoke` leaves out
+ *  chimney smoke, which rises well over a house (the gallery fits a recipe without it). */
+(window as any).__pieceBox = (whole = false, noSmoke = false) => {
   const w = (window as any).__world?.(); if (!w) return null;
   const box = new THREE.Box3();
   // everything the piece put in the scene: its own object, plus parts the rig moves out of it (a rotor's turning
@@ -61,7 +62,7 @@ const isWater = (o: THREE.Object3D) => !!o.userData.water || o.children.some((c)
   let wet = false;
   for (const o of w.scene.children) {
     if (isWater(o)) { wet = o.visible; continue; }
-    if (o.visible && !(o as any).isLight && !o.userData.ground) box.expandByObject(o, true);
+    if (o.visible && !(o as any).isLight && !o.userData.ground && !(noSmoke && o.userData.smoke)) box.expandByObject(o, true);
   }
   if (box.isEmpty()) return null;
   if (wet && !whole && box.max.y > WATER_Y) box.min.y = Math.max(box.min.y, WATER_Y);

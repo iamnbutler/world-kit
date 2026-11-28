@@ -30,7 +30,7 @@ The rig serves the repo's own `export/` and `textures/` with no cache, so a rebu
 
 ## Scenes
 
-A scene file exports `scenes`: a map of name to `SceneDesc`, or to a function returning one when the scene is costly to build. The rig finds `families/*/scenes.ts` and opens `?scene=<name>`. A family's sheet uses `sheet()` from `kitscene.ts`:
+A scene file exports `scenes`: a map of name to `SceneDesc`, or to a function returning one when the scene is costly to build. The rig finds `families/*/scenes.ts`, `gen/scenes.ts` and `recipes/scenes.ts` (the [recipes](../recipes/README.md), `recipe:<name>`) and opens `?scene=<name>`. A family's sheet uses `sheet()` from `kitscene.ts`:
 
 ```ts
 sheet('props', [['barrel_a', 'barrel_open_a', 'barrel_lying_a'], ['crate_a', 'crate_small_a']])

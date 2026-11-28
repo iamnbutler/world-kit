@@ -52,7 +52,11 @@ serve: node_modules index     ## the rig without opening a browser: make serve P
 render: chromium index    ## thumbnails into renders/: make render PIECES="barrel_a cart_a" (or ALL=1)
 	bun rig/render/render.ts $(if $(ALL),--all,$(PIECES))
 
-look: chromium index      ## a review sheet of pieces from every yaw, day and dusk: make look PIECES="cart_a" OUT=look.png
+recipes: chromium index  ## check the recipes (recipes/recipes.ts) and render their thumbnails into renders/recipes/: make recipes (or NAMES="chapel")
+	bun recipes/check.ts
+	bun rig/render/render.ts --recipes $(NAMES)
+
+look: chromium index      ## a review sheet of pieces (or scenes) from every yaw, day and dusk: make look PIECES="cart_a recipe:chapel" OUT=look.png
 	bun rig/render/look.ts $(or $(OUT),look.png) $(PIECES)
 
 SEEDS ?= 1-60
@@ -67,4 +71,4 @@ release:          ## after bumping shared/VERSION: rebuild everything (with the 
 	mkdir -p releases && cp export/kit.json releases/kit-$(VERSION).json
 	@echo "now commit export/ textures/ blend/ releases/, tag v$(VERSION) and push with --tags"
 
-.PHONY: build build-all textures index check chromium preview serve render look qa release
+.PHONY: build build-all textures index check chromium preview serve render recipes look qa release

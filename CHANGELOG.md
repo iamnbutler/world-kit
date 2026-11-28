@@ -6,6 +6,10 @@ All notable changes to the kit are written here. The format follows [Keep a Chan
 
 First public release: a modular 3D pixel-art building kit of 1,143 pieces in seven families (houses 222, lines 143, ground 287, props 221, attachments 120, landmarks 72, vegetation 78), each built from hand-placed parts by a Python script run in Blender 5.3.0, exported as GLB with per-piece metadata. The pieces are drawn at 32 texels per unit on a palette of five-step ramps for an orthographic camera at 32° and 34 px per unit with a pixel pass. Metadata covers slots, sizes, holes and fits, open sides, decoration points, layers for cutaways, slices for spanning pieces, colourways and ambient motion. `make check` enforces the conventions, including a quiet budget for large surfaces. A slim preview renderer (`rig/`) shows any piece or family at the game camera. Code is MIT; the models, drawings and Blender files are CC0 1.0.
 
+### Added
+
+- Recipes (`recipes/`): fourteen common compositions of kit pieces, each a rig scene (`recipe:<name>`) with a few points on how its pieces go together. CI renders their thumbnails with the pieces' for the gallery's Recipes tab.
+
 ### Removed
 
 - The broadleaf trees, saplings, most pines, the tree stump and planter, and `tuft_flowers_a` are not in this release. They will be rebuilt under the same names.

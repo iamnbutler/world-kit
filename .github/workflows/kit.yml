@@ -48,6 +48,8 @@ jobs:
         with: { bun-version: 1.4.4 }
       - run: bun install --frozen-lockfile
       - run: make qa SEEDS=1-20
+      - name: Every recipe uses only pieces in the kit
+        run: bun recipes/check.ts
 
   render:
     needs: build
@@ -69,6 +71,9 @@ jobs:
       - name: Render every piece (main)
         if: github.event_name != 'pull_request'
         run: bun rig/render/render.ts --all --out renders
+      - name: Render the recipes (main)
+        if: github.event_name != 'pull_request'
+        run: bun rig/render/render.ts --recipes --out renders
       - name: Upload to the media store (main)
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && env.WK_MEDIA_KEY != ''
         run: bun rig/render/publish.ts --dir renders --index ${{ github.sha }} --main

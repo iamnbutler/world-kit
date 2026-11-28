@@ -50,6 +50,10 @@ make preview               # open the rig at the game camera on a family sheet (
 
 Then read [adding a piece](docs/guides/adding-a-piece.md).
 
+### C. See how pieces compose
+
+[Recipes](recipes/README.md) are common compositions built from kit pieces: a half-timbered house, a shop front, a terrace, a market corner, a fenced yard, a well square, a chapel, a bridge over a stream, a town gate and a few small scenes. Open one with `make preview SCENE=recipe:timber-house`, or browse them on the gallery's Recipes tab.
+
 ## Using the GLBs in your own engine
 
 The GLBs work in any glTF loader (Godot, Unity, three.js and others).
