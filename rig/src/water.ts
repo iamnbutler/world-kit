@@ -160,6 +160,25 @@ export function pieceWater(props: Placed[], kit: { pieces: Record<string, any> }
   return out;
 }
 
+/** Each placed kit piece's `lawn_cut` (kit.json: regions `{poly, y}` in its glTF frame, y over its origin), moved
+ *  into the world with the prop like its water: the lawn a cliff or hill piece replaces with its own turf, cut out
+ *  of whichever lawn (the ground's, or a raised level's) lies at that height. */
+export function pieceLawnCuts(props: Placed[], kit: { pieces: Record<string, any> }): { poly: P2[]; y: number }[] {
+  const out: { poly: P2[]; y: number }[] = [];
+  for (const p of props) {
+    if (!p.m.startsWith('own:')) continue;
+    const pc = kit.pieces[p.m.slice(4).split('#')[0].split('@')[0].split('!')[0]];
+    if (!pc?.lawn_cut) continue;
+    const a = THREE.MathUtils.degToRad(p.r ?? 0), c = Math.cos(a), s = Math.sin(a);
+    const sc = Array.isArray(p.s) ? p.s : [p.s ?? 1, p.s ?? 1, p.s ?? 1];
+    const at = ([x, z]: P2): P2 => { const u = x * sc[0], v = z * sc[2]; return [p.p[0] + u * c + v * s, p.p[1] - u * s + v * c]; };
+    for (const r of pc.lawn_cut as { poly: P2[]; y: number }[]) out.push({ poly: r.poly.map(at), y: r.y * sc[1] + (p.y ?? 0) });
+  }
+  return out;
+}
+/** The cuts that fall on a lawn at height `top`. */
+export const lawnHoles = (cuts: { poly: P2[]; y: number }[], top = 0): P2[][] => cuts.filter((c) => Math.abs(c.y - top) < 0.3).map((c) => c.poly);
+
 /** A flat mesh at height y from outlines in (x, z). Shape works in (x, y), so z goes in as -y and
  *  rotateX(-90°) brings it back to +z. */
 export function flatShape(outline: P2[], y: number, holes: P2[][] = []): THREE.BufferGeometry {

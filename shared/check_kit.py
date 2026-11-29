@@ -143,6 +143,11 @@ for name in sorted(glbs & set(pieces)):
                 if to not in RAMPS or to == 'glow': fail(name, f'colourway "{c.get("name")}": "{to}" is not a palette ramp')
     for lp in m.get('lights', []):
         if len(lp.get('at', [])) != 3: fail(name, f'light point {lp} needs at[3]')
+    for c in m.get('lawn_cut', []):   # the lawn a land piece replaces with its own turf (CONVENTIONS "Land")
+        poly = c.get('poly') or []
+        if len(poly) < 3 or any(len(q) != 2 for q in poly) or not isinstance(c.get('y'), (int, float)):
+            fail(name, f'lawn_cut needs a poly of 3+ [x, z] points and a y'); continue
+        if lo[1] - EPS > c['y'] or c['y'] > hi[1] + 0.3: fail(name, f'lawn_cut at y {c["y"]} is outside the piece ({lo[1]:.2f}..{hi[1]:.2f})')
 
 # slices (kit 1.5; CONVENTIONS "Spanning pieces: slices"): every slice names its set, module and run; a mid
 # covers exactly one module; a set has a mid and both ends; an assembly is made of its own set's slices

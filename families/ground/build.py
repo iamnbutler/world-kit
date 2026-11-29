@@ -348,6 +348,8 @@ def build():
     P += step_path_stone()
     P += outcrops()
     P += inland_water()
+    P += land()
+    land_meta()
     P.append(piece('bridge_lane_footbridge_a', lane_footbridge()))
     P.append(piece('bridge_skyway_a', skyway(5.0)))
     P.append(piece('bridge_skyway_s25_a', skyway(2.5)))
@@ -4591,6 +4593,8 @@ def iw_meta():
     })
     for n, mm in IW_META.items():                # the restyled bank set keeps its own entries in META
         META['pieces'][n] = dict(notes.get(n) or META['pieces'][n], **{k: v for k, v in mm.items() if v is not None and k != 'note'})
+
+exec(open(os.path.join(HERE, 'land.py')).read())     # inland cliffs, hills, scree
 
 # ================================================================ metadata
 UP = [0, 1, 0]

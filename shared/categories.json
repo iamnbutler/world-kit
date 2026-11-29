@@ -362,7 +362,10 @@
       "townwall_moat_*",
       "dock_abutment_*",
       "edge_quay_*",
-      "step_quay_*"
+      "step_quay_*",
+      "cliff_rock_*",
+      "cliff_earth_*",
+      "hill_slope_*"
      ]
     },
     {
@@ -548,7 +551,18 @@
       "cliff_sea_*",
       "standing_stone_*",
       "cairn_*",
-      "sea_arch_*"
+      "sea_arch_*",
+      "cliff_rock_*",
+      "cliff_earth_*",
+      "scree_*"
+     ]
+    },
+    {
+     "id": "hills",
+     "label": "Hills",
+     "match": [
+      "hill_*",
+      "scree_*"
      ]
     }
    ]

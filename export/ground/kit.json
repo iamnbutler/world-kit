@@ -39709,6 +39709,5791 @@
     }
    ],
    "layer": "ground"
+  },
+  "cliff_rock_h12_reach_a": {
+   "slot": "ground_edge",
+   "edge": "cliff_rock",
+   "rise": 1.2,
+   "walkable": false,
+   "size": [
+    7.5,
+    1.2
+   ],
+   "footprint": [
+    7.5,
+    3.0
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "the edge line at the lower ground; the upper level on +Z, the face toward -Z; the upper level at y 1.20; 3 cells along X",
+   "note": "A h12 cliff, 3 cells along: stratified granite in broad tiers, its crest swinging out and back across the edge line and straight on it for the last 0.75 at each end, so it joins any cliff_rock_h12_* piece (and at h12 edge_rock_h12_* and edge_cliff_*)",
+   "lawn_cut": [
+    {
+     "poly": [
+      [
+       -3.75,
+       0.0
+      ],
+      [
+       -3.5,
+       0.0
+      ],
+      [
+       -3.252,
+       0.012
+      ],
+      [
+       -3.006,
+       0.002
+      ],
+      [
+       -2.773,
+       -0.088
+      ],
+      [
+       -2.546,
+       -0.191
+      ],
+      [
+       -2.32,
+       -0.296
+      ],
+      [
+       -2.094,
+       -0.403
+      ],
+      [
+       -1.879,
+       -0.528
+      ],
+      [
+       -1.661,
+       -0.65
+      ],
+      [
+       -1.428,
+       -0.737
+      ],
+      [
+       -1.182,
+       -0.729
+      ],
+      [
+       -0.956,
+       -0.626
+      ],
+      [
+       -0.755,
+       -0.478
+      ],
+      [
+       -0.568,
+       -0.313
+      ],
+      [
+       -0.394,
+       -0.134
+      ],
+      [
+       -0.246,
+       0.066
+      ],
+      [
+       -0.107,
+       0.274
+      ],
+      [
+       0.037,
+       0.477
+      ],
+      [
+       0.209,
+       0.657
+      ],
+      [
+       0.42,
+       0.79
+      ],
+      [
+       0.657,
+       0.863
+      ],
+      [
+       0.905,
+       0.848
+      ],
+      [
+       1.125,
+       0.735
+      ],
+      [
+       1.316,
+       0.574
+      ],
+      [
+       1.495,
+       0.401
+      ],
+      [
+       1.672,
+       0.225
+      ],
+      [
+       1.827,
+       0.029
+      ],
+      [
+       1.976,
+       -0.171
+      ],
+      [
+       2.142,
+       -0.356
+      ],
+      [
+       2.364,
+       -0.451
+      ],
+      [
+       2.585,
+       -0.343
+      ],
+      [
+       2.773,
+       -0.179
+      ],
+      [
+       2.965,
+       -0.02
+      ],
+      [
+       3.204,
+       0.026
+      ],
+      [
+       3.451,
+       0.0
+      ],
+      [
+       3.7,
+       0.0
+      ],
+      [
+       3.75,
+       0.0
+      ],
+      [
+       3.75,
+       -1.35
+      ],
+      [
+       -3.75,
+       -1.35
+      ]
+     ],
+     "y": 1.2
+    }
+   ],
+   "layer": "ground"
+  },
+  "cliff_rock_h12_reach_b": {
+   "slot": "ground_edge",
+   "edge": "cliff_rock",
+   "rise": 1.2,
+   "walkable": false,
+   "size": [
+    7.5,
+    1.2
+   ],
+   "footprint": [
+    7.5,
+    3.0
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "the edge line at the lower ground; the upper level on +Z, the face toward -Z; the upper level at y 1.20; 3 cells along X",
+   "note": "A h12 cliff, 3 cells along: stratified granite in broad tiers, its crest swinging out and back across the edge line and straight on it for the last 0.75 at each end, so it joins any cliff_rock_h12_* piece (and at h12 edge_rock_h12_* and edge_cliff_*)",
+   "lawn_cut": [
+    {
+     "poly": [
+      [
+       -3.75,
+       0.0
+      ],
+      [
+       -3.5,
+       0.0
+      ],
+      [
+       -3.251,
+       0.016
+      ],
+      [
+       -3.009,
+       0.004
+      ],
+      [
+       -2.81,
+       -0.147
+      ],
+      [
+       -2.625,
+       -0.315
+      ],
+      [
+       -2.421,
+       -0.458
+      ],
+      [
+       -2.178,
+       -0.501
+      ],
+      [
+       -1.936,
+       -0.442
+      ],
+      [
+       -1.711,
+       -0.334
+      ],
+      [
+       -1.5,
+       -0.2
+      ],
+      [
+       -1.323,
+       -0.025
+      ],
+      [
+       -1.171,
+       0.174
+      ],
+      [
+       -1.018,
+       0.372
+      ],
+      [
+       -0.829,
+       0.534
+      ],
+      [
+       -0.588,
+       0.588
+      ],
+      [
+       -0.342,
+       0.549
+      ],
+      [
+       -0.109,
+       0.457
+      ],
+      [
+       0.103,
+       0.327
+      ],
+      [
+       0.283,
+       0.154
+      ],
+      [
+       0.448,
+       -0.035
+      ],
+      [
+       0.616,
+       -0.22
+      ],
+      [
+       0.798,
+       -0.391
+      ],
+      [
+       0.976,
+       -0.567
+      ],
+      [
+       1.169,
+       -0.725
+      ],
+      [
+       1.404,
+       -0.799
+      ],
+      [
+       1.641,
+       -0.727
+      ],
+      [
+       1.855,
+       -0.597
+      ],
+      [
+       2.059,
+       -0.452
+      ],
+      [
+       2.269,
+       -0.317
+      ],
+      [
+       2.493,
+       -0.206
+      ],
+      [
+       2.722,
+       -0.103
+      ],
+      [
+       2.955,
+       -0.014
+      ],
+      [
+       3.201,
+       0.018
+      ],
+      [
+       3.45,
+       0.0
+      ],
+      [
+       3.7,
+       0.0
+      ],
+      [
+       3.75,
+       0.0
+      ],
+      [
+       3.75,
+       -1.4
+      ],
+      [
+       -3.75,
+       -1.4
+      ]
+     ],
+     "y": 1.2
+    }
+   ],
+   "layer": "ground"
+  },
+  "cliff_rock_h12_a": {
+   "slot": "ground_edge",
+   "edge": "cliff_rock",
+   "rise": 1.2,
+   "walkable": false,
+   "size": [
+    2.5,
+    1.2
+   ],
+   "footprint": [
+    2.5,
+    2.0
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "the edge line at the lower ground; the upper level on +Z, the face toward -Z; the upper level at y 1.20",
+   "note": "One cell of the h12 rock cliff, its crest bowing a little: for filling between reaches and corners",
+   "lawn_cut": [
+    {
+     "poly": [
+      [
+       -1.25,
+       0.0
+      ],
+      [
+       -1.0,
+       0.0
+      ],
+      [
+       -0.75,
+       0.008
+      ],
+      [
+       -0.503,
+       0.001
+      ],
+      [
+       -0.367,
+       -0.204
+      ],
+      [
+       -0.157,
+       -0.3
+      ],
+      [
+       0.087,
+       -0.244
+      ],
+      [
+       0.323,
+       -0.161
+      ],
+      [
+       0.501,
+       0.0
+      ],
+      [
+       0.75,
+       0.004
+      ],
+      [
+       1.0,
+       0.0
+      ],
+      [
+       1.25,
+       0.0
+      ],
+      [
+       1.25,
+       0.0
+      ],
+      [
+       1.25,
+       -1.0
+      ],
+      [
+       -1.25,
+       -1.0
+      ]
+     ],
+     "y": 1.2
+    }
+   ],
+   "layer": "ground"
+  },
+  "cliff_rock_h12_corner_out_a": {
+   "slot": "ground_edge_corner",
+   "edge": "cliff_rock",
+   "rise": 1.2,
+   "walkable": false,
+   "size": [
+    2.9,
+    1.2
+   ],
+   "footprint": [
+    2.9,
+    2.9
+   ],
+   "origin": "corner of the two edge lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "legs": [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "turn": "out",
+   "note": "The h12 rock cliff turning a corner, legs 2.5 along both edge lines: a rounded headland round the corner point",
+   "lawn_cut": [
+    {
+     "poly": [
+      [
+       -2.5,
+       0.0
+      ],
+      [
+       -2.249,
+       0.0
+      ],
+      [
+       -1.999,
+       0.008
+      ],
+      [
+       -1.75,
+       0.0
+      ],
+      [
+       -1.507,
+       -0.061
+      ],
+      [
+       -1.266,
+       -0.13
+      ],
+      [
+       -1.025,
+       -0.2
+      ],
+      [
+       -0.786,
+       -0.273
+      ],
+      [
+       -0.551,
+       -0.36
+      ],
+      [
+       -0.309,
+       -0.424
+      ],
+      [
+       -0.064,
+       -0.391
+      ],
+      [
+       0.147,
+       -0.258
+      ],
+      [
+       0.315,
+       -0.073
+      ],
+      [
+       0.411,
+       0.156
+      ],
+      [
+       0.397,
+       0.405
+      ],
+      [
+       0.336,
+       0.648
+      ],
+      [
+       0.266,
+       0.889
+      ],
+      [
+       0.199,
+       1.13
+      ],
+      [
+       0.12,
+       1.368
+      ],
+      [
+       0.04,
+       1.606
+      ],
+      [
+       -0.016,
+       1.849
+      ],
+      [
+       0.0,
+       2.099
+      ],
+      [
+       0.0,
+       2.35
+      ],
+      [
+       0.0,
+       2.5
+      ],
+      [
+       1.5,
+       2.5
+      ],
+      [
+       1.5,
+       -1.5
+      ],
+      [
+       -2.5,
+       -1.5
+      ]
+     ],
+     "y": 1.2
+    }
+   ],
+   "layer": "ground"
+  },
+  "cliff_rock_h12_corner_in_a": {
+   "slot": "ground_edge_corner",
+   "edge": "cliff_rock",
+   "rise": 1.2,
+   "walkable": false,
+   "size": [
+    2.9,
+    1.2
+   ],
+   "footprint": [
+    2.9,
+    2.9
+   ],
+   "origin": "corner of the two edge lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "legs": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "turn": "in",
+   "note": "The h12 rock cliff turning a corner, legs 2.5 along both edge lines: a cove drawn back behind the corner point",
+   "lawn_cut": [
+    {
+     "poly": [
+      [
+       0.0,
+       -2.5
+      ],
+      [
+       0.0,
+       -2.251
+      ],
+      [
+       0.008,
+       -2.002
+      ],
+      [
+       0.001,
+       -1.754
+      ],
+      [
+       -0.065,
+       -1.514
+      ],
+      [
+       -0.142,
+       -1.276
+      ],
+      [
+       -0.221,
+       -1.04
+      ],
+      [
+       -0.306,
+       -0.806
+      ],
+      [
+       -0.41,
+       -0.579
+      ],
+      [
+       -0.506,
+       -0.349
+      ],
+      [
+       -0.555,
+       -0.106
+      ],
+      [
+       -0.472,
+       0.125
+      ],
+      [
+       -0.308,
+       0.311
+      ],
+      [
+       -0.1,
+       0.448
+      ],
+      [
+       0.14,
+       0.507
+      ],
+      [
+       0.384,
+       0.46
+      ],
+      [
+       0.618,
+       0.374
+      ],
+      [
+       0.85,
+       0.283
+      ],
+      [
+       1.088,
+       0.207
+      ],
+      [
+       1.325,
+       0.129
+      ],
+      [
+       1.562,
+       0.052
+      ],
+      [
+       1.803,
+       -0.01
+      ],
+      [
+       2.051,
+       -0.002
+      ],
+      [
+       2.3,
+       0.0
+      ],
+      [
+       2.5,
+       0.0
+      ],
+      [
+       2.5,
+       -2.5
+      ]
+     ],
+     "y": 1.2
+    }
+   ],
+   "layer": "ground"
+  },
+  "cliff_earth_h12_reach_a": {
+   "slot": "ground_edge",
+   "edge": "cliff_earth",
+   "rise": 1.2,
+   "walkable": false,
+   "size": [
+    7.5,
+    1.2
+   ],
+   "footprint": [
+    7.5,
+    3.0
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "the edge line at the lower ground; the upper level on +Z, the face toward -Z; the upper level at y 1.20; 3 cells along X",
+   "note": "A h12 cliff, 3 cells along: an earth bank in broad steps, stones bedded in it, its crest swinging out and back across the edge line and straight on it for the last 0.75 at each end, so it joins any cliff_earth_h12_* piece (and at h12 edge_rock_h12_* and edge_cliff_*)",
+   "lawn_cut": [
+    {
+     "poly": [
+      [
+       -3.75,
+       0.0
+      ],
+      [
+       -3.5,
+       0.0
+      ],
+      [
+       -3.251,
+       -0.009
+      ],
+      [
+       -3.005,
+       -0.001
+      ],
+      [
+       -2.774,
+       0.093
+      ],
+      [
+       -2.553,
+       0.209
+      ],
+      [
+       -2.341,
+       0.341
+      ],
+      [
+       -2.154,
+       0.506
+      ],
+      [
+       -1.967,
+       0.671
+      ],
+      [
+       -1.75,
+       0.789
+      ],
+      [
+       -1.503,
+       0.783
+      ],
+      [
+       -1.271,
+       0.694
+      ],
+      [
+       -1.056,
+       0.566
+      ],
+      [
+       -0.859,
+       0.413
+      ],
+      [
+       -0.692,
+       0.229
+      ],
+      [
+       -0.545,
+       0.027
+      ],
+      [
+       -0.399,
+       -0.175
+      ],
+      [
+       -0.236,
+       -0.364
+      ],
+      [
+       -0.052,
+       -0.532
+      ],
+      [
+       0.141,
+       -0.69
+      ],
+      [
+       0.351,
+       -0.824
+      ],
+      [
+       0.588,
+       -0.898
+      ],
+      [
+       0.835,
+       -0.876
+      ],
+      [
+       1.069,
+       -0.791
+      ],
+      [
+       1.291,
+       -0.675
+      ],
+      [
+       1.504,
+       -0.547
+      ],
+      [
+       1.698,
+       -0.39
+      ],
+      [
+       1.872,
+       -0.212
+      ],
+      [
+       2.046,
+       -0.032
+      ],
+      [
+       2.242,
+       0.121
+      ],
+      [
+       2.482,
+       0.168
+      ],
+      [
+       2.721,
+       0.101
+      ],
+      [
+       2.954,
+       0.011
+      ],
+      [
+       3.201,
+       -0.009
+      ],
+      [
+       3.451,
+       0.0
+      ],
+      [
+       3.7,
+       0.0
+      ],
+      [
+       3.75,
+       0.0
+      ],
+      [
+       3.75,
+       -1.5
+      ],
+      [
+       -3.75,
+       -1.5
+      ]
+     ],
+     "y": 1.2
+    }
+   ],
+   "layer": "ground"
+  },
+  "cliff_earth_h12_a": {
+   "slot": "ground_edge",
+   "edge": "cliff_earth",
+   "rise": 1.2,
+   "walkable": false,
+   "size": [
+    2.5,
+    1.2
+   ],
+   "footprint": [
+    2.5,
+    2.0
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "the edge line at the lower ground; the upper level on +Z, the face toward -Z; the upper level at y 1.20",
+   "note": "One cell of the h12 earth cliff, its crest bowing a little: for filling between reaches and corners",
+   "lawn_cut": [
+    {
+     "poly": [
+      [
+       -1.25,
+       0.0
+      ],
+      [
+       -1.001,
+       0.0
+      ],
+      [
+       -0.753,
+       -0.006
+      ],
+      [
+       -0.507,
+       -0.002
+      ],
+      [
+       -0.378,
+       0.204
+      ],
+      [
+       -0.146,
+       0.235
+      ],
+      [
+       0.093,
+       0.168
+      ],
+      [
+       0.329,
+       0.09
+      ],
+      [
+       0.554,
+       -0.006
+      ],
+      [
+       0.802,
+       -0.001
+      ],
+      [
+       1.051,
+       0.0
+      ],
+      [
+       1.25,
+       0.0
+      ],
+      [
+       1.25,
+       -1.0
+      ],
+      [
+       -1.25,
+       -1.0
+      ]
+     ],
+     "y": 1.2
+    }
+   ],
+   "layer": "ground"
+  },
+  "cliff_earth_h12_corner_out_a": {
+   "slot": "ground_edge_corner",
+   "edge": "cliff_earth",
+   "rise": 1.2,
+   "walkable": false,
+   "size": [
+    2.9,
+    1.2
+   ],
+   "footprint": [
+    2.9,
+    2.9
+   ],
+   "origin": "corner of the two edge lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "legs": [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "turn": "out",
+   "note": "The h12 earth cliff turning a corner, legs 2.5 along both edge lines: a rounded headland round the corner point",
+   "lawn_cut": [
+    {
+     "poly": [
+      [
+       -2.5,
+       0.0
+      ],
+      [
+       -2.249,
+       0.0
+      ],
+      [
+       -1.999,
+       0.008
+      ],
+      [
+       -1.75,
+       0.0
+      ],
+      [
+       -1.507,
+       -0.061
+      ],
+      [
+       -1.266,
+       -0.13
+      ],
+      [
+       -1.025,
+       -0.2
+      ],
+      [
+       -0.786,
+       -0.273
+      ],
+      [
+       -0.551,
+       -0.36
+      ],
+      [
+       -0.309,
+       -0.424
+      ],
+      [
+       -0.064,
+       -0.391
+      ],
+      [
+       0.147,
+       -0.258
+      ],
+      [
+       0.315,
+       -0.073
+      ],
+      [
+       0.411,
+       0.156
+      ],
+      [
+       0.397,
+       0.405
+      ],
+      [
+       0.336,
+       0.648
+      ],
+      [
+       0.266,
+       0.889
+      ],
+      [
+       0.199,
+       1.13
+      ],
+      [
+       0.12,
+       1.368
+      ],
+      [
+       0.04,
+       1.606
+      ],
+      [
+       -0.016,
+       1.849
+      ],
+      [
+       0.0,
+       2.099
+      ],
+      [
+       0.0,
+       2.35
+      ],
+      [
+       0.0,
+       2.5
+      ],
+      [
+       1.5,
+       2.5
+      ],
+      [
+       1.5,
+       -1.5
+      ],
+      [
+       -2.5,
+       -1.5
+      ]
+     ],
+     "y": 1.2
+    }
+   ],
+   "layer": "ground"
+  },
+  "cliff_earth_h12_corner_in_a": {
+   "slot": "ground_edge_corner",
+   "edge": "cliff_earth",
+   "rise": 1.2,
+   "walkable": false,
+   "size": [
+    2.9,
+    1.2
+   ],
+   "footprint": [
+    2.9,
+    2.9
+   ],
+   "origin": "corner of the two edge lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "legs": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "turn": "in",
+   "note": "The h12 earth cliff turning a corner, legs 2.5 along both edge lines: a cove drawn back behind the corner point",
+   "lawn_cut": [
+    {
+     "poly": [
+      [
+       0.0,
+       -2.5
+      ],
+      [
+       0.0,
+       -2.251
+      ],
+      [
+       0.008,
+       -2.002
+      ],
+      [
+       0.001,
+       -1.754
+      ],
+      [
+       -0.065,
+       -1.514
+      ],
+      [
+       -0.142,
+       -1.276
+      ],
+      [
+       -0.221,
+       -1.04
+      ],
+      [
+       -0.306,
+       -0.806
+      ],
+      [
+       -0.41,
+       -0.579
+      ],
+      [
+       -0.506,
+       -0.349
+      ],
+      [
+       -0.555,
+       -0.106
+      ],
+      [
+       -0.472,
+       0.125
+      ],
+      [
+       -0.308,
+       0.311
+      ],
+      [
+       -0.1,
+       0.448
+      ],
+      [
+       0.14,
+       0.507
+      ],
+      [
+       0.384,
+       0.46
+      ],
+      [
+       0.618,
+       0.374
+      ],
+      [
+       0.85,
+       0.283
+      ],
+      [
+       1.088,
+       0.207
+      ],
+      [
+       1.325,
+       0.129
+      ],
+      [
+       1.562,
+       0.052
+      ],
+      [
+       1.803,
+       -0.01
+      ],
+      [
+       2.051,
+       -0.002
+      ],
+      [
+       2.3,
+       0.0
+      ],
+      [
+       2.5,
+       0.0
+      ],
+      [
+       2.5,
+       -2.5
+      ]
+     ],
+     "y": 1.2
+    }
+   ],
+   "layer": "ground"
+  },
+  "cliff_rock_h24_reach_a": {
+   "slot": "ground_edge",
+   "edge": "cliff_rock",
+   "rise": 2.4,
+   "walkable": false,
+   "size": [
+    7.5,
+    2.4
+   ],
+   "footprint": [
+    7.5,
+    3.0
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "the edge line at the lower ground; the upper level on +Z, the face toward -Z; the upper level at y 2.40; 3 cells along X",
+   "note": "A h24 cliff, 3 cells along: stratified granite in broad tiers, its crest swinging out and back across the edge line and straight on it for the last 0.75 at each end, so it joins any cliff_rock_h24_* piece (and at h12 edge_rock_h12_* and edge_cliff_*)",
+   "lawn_cut": [
+    {
+     "poly": [
+      [
+       -3.75,
+       0.0
+      ],
+      [
+       -3.5,
+       0.0
+      ],
+      [
+       -3.251,
+       -0.009
+      ],
+      [
+       -3.005,
+       -0.001
+      ],
+      [
+       -2.774,
+       0.093
+      ],
+      [
+       -2.553,
+       0.209
+      ],
+      [
+       -2.341,
+       0.341
+      ],
+      [
+       -2.154,
+       0.506
+      ],
+      [
+       -1.967,
+       0.671
+      ],
+      [
+       -1.75,
+       0.789
+      ],
+      [
+       -1.503,
+       0.783
+      ],
+      [
+       -1.271,
+       0.694
+      ],
+      [
+       -1.056,
+       0.566
+      ],
+      [
+       -0.859,
+       0.413
+      ],
+      [
+       -0.692,
+       0.229
+      ],
+      [
+       -0.545,
+       0.027
+      ],
+      [
+       -0.399,
+       -0.175
+      ],
+      [
+       -0.236,
+       -0.364
+      ],
+      [
+       -0.052,
+       -0.532
+      ],
+      [
+       0.141,
+       -0.69
+      ],
+      [
+       0.351,
+       -0.824
+      ],
+      [
+       0.588,
+       -0.898
+      ],
+      [
+       0.835,
+       -0.876
+      ],
+      [
+       1.069,
+       -0.791
+      ],
+      [
+       1.291,
+       -0.675
+      ],
+      [
+       1.504,
+       -0.547
+      ],
+      [
+       1.698,
+       -0.39
+      ],
+      [
+       1.872,
+       -0.212
+      ],
+      [
+       2.046,
+       -0.032
+      ],
+      [
+       2.242,
+       0.121
+      ],
+      [
+       2.482,
+       0.168
+      ],
+      [
+       2.721,
+       0.101
+      ],
+      [
+       2.954,
+       0.011
+      ],
+      [
+       3.201,
+       -0.009
+      ],
+      [
+       3.451,
+       0.0
+      ],
+      [
+       3.7,
+       0.0
+      ],
+      [
+       3.75,
+       0.0
+      ],
+      [
+       3.75,
+       -1.5
+      ],
+      [
+       -3.75,
+       -1.5
+      ]
+     ],
+     "y": 2.4
+    }
+   ],
+   "layer": "ground"
+  },
+  "cliff_rock_h24_reach_b": {
+   "slot": "ground_edge",
+   "edge": "cliff_rock",
+   "rise": 2.4,
+   "walkable": false,
+   "size": [
+    7.5,
+    2.4
+   ],
+   "footprint": [
+    7.5,
+    3.0
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "the edge line at the lower ground; the upper level on +Z, the face toward -Z; the upper level at y 2.40; 3 cells along X",
+   "note": "A h24 cliff, 3 cells along: stratified granite in broad tiers, its crest swinging out and back across the edge line and straight on it for the last 0.75 at each end, so it joins any cliff_rock_h24_* piece (and at h12 edge_rock_h12_* and edge_cliff_*)",
+   "lawn_cut": [
+    {
+     "poly": [
+      [
+       -3.75,
+       0.0
+      ],
+      [
+       -3.5,
+       0.0
+      ],
+      [
+       -3.252,
+       0.012
+      ],
+      [
+       -3.006,
+       0.002
+      ],
+      [
+       -2.773,
+       -0.088
+      ],
+      [
+       -2.546,
+       -0.191
+      ],
+      [
+       -2.32,
+       -0.296
+      ],
+      [
+       -2.094,
+       -0.403
+      ],
+      [
+       -1.879,
+       -0.528
+      ],
+      [
+       -1.661,
+       -0.65
+      ],
+      [
+       -1.428,
+       -0.737
+      ],
+      [
+       -1.182,
+       -0.729
+      ],
+      [
+       -0.956,
+       -0.626
+      ],
+      [
+       -0.755,
+       -0.478
+      ],
+      [
+       -0.568,
+       -0.313
+      ],
+      [
+       -0.394,
+       -0.134
+      ],
+      [
+       -0.246,
+       0.066
+      ],
+      [
+       -0.107,
+       0.274
+      ],
+      [
+       0.037,
+       0.477
+      ],
+      [
+       0.209,
+       0.657
+      ],
+      [
+       0.42,
+       0.79
+      ],
+      [
+       0.657,
+       0.863
+      ],
+      [
+       0.905,
+       0.848
+      ],
+      [
+       1.125,
+       0.735
+      ],
+      [
+       1.316,
+       0.574
+      ],
+      [
+       1.495,
+       0.401
+      ],
+      [
+       1.672,
+       0.225
+      ],
+      [
+       1.827,
+       0.029
+      ],
+      [
+       1.976,
+       -0.171
+      ],
+      [
+       2.142,
+       -0.356
+      ],
+      [
+       2.364,
+       -0.451
+      ],
+      [
+       2.585,
+       -0.343
+      ],
+      [
+       2.773,
+       -0.179
+      ],
+      [
+       2.965,
+       -0.02
+      ],
+      [
+       3.204,
+       0.026
+      ],
+      [
+       3.451,
+       0.0
+      ],
+      [
+       3.7,
+       0.0
+      ],
+      [
+       3.75,
+       0.0
+      ],
+      [
+       3.75,
+       -1.35
+      ],
+      [
+       -3.75,
+       -1.35
+      ]
+     ],
+     "y": 2.4
+    }
+   ],
+   "layer": "ground"
+  },
+  "cliff_rock_h24_a": {
+   "slot": "ground_edge",
+   "edge": "cliff_rock",
+   "rise": 2.4,
+   "walkable": false,
+   "size": [
+    2.5,
+    2.4
+   ],
+   "footprint": [
+    2.5,
+    2.0
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "the edge line at the lower ground; the upper level on +Z, the face toward -Z; the upper level at y 2.40",
+   "note": "One cell of the h24 rock cliff, its crest bowing a little: for filling between reaches and corners",
+   "lawn_cut": [
+    {
+     "poly": [
+      [
+       -1.25,
+       0.0
+      ],
+      [
+       -1.0,
+       0.0
+      ],
+      [
+       -0.75,
+       0.008
+      ],
+      [
+       -0.503,
+       0.001
+      ],
+      [
+       -0.367,
+       -0.204
+      ],
+      [
+       -0.157,
+       -0.3
+      ],
+      [
+       0.087,
+       -0.244
+      ],
+      [
+       0.323,
+       -0.161
+      ],
+      [
+       0.501,
+       0.0
+      ],
+      [
+       0.75,
+       0.004
+      ],
+      [
+       1.0,
+       0.0
+      ],
+      [
+       1.25,
+       0.0
+      ],
+      [
+       1.25,
+       0.0
+      ],
+      [
+       1.25,
+       -1.0
+      ],
+      [
+       -1.25,
+       -1.0
+      ]
+     ],
+     "y": 2.4
+    }
+   ],
+   "layer": "ground"
+  },
+  "cliff_rock_h24_corner_out_a": {
+   "slot": "ground_edge_corner",
+   "edge": "cliff_rock",
+   "rise": 2.4,
+   "walkable": false,
+   "size": [
+    2.9,
+    2.4
+   ],
+   "footprint": [
+    2.9,
+    2.9
+   ],
+   "origin": "corner of the two edge lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "legs": [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "turn": "out",
+   "note": "The h24 rock cliff turning a corner, legs 2.5 along both edge lines: a rounded headland round the corner point",
+   "lawn_cut": [
+    {
+     "poly": [
+      [
+       -2.5,
+       0.0
+      ],
+      [
+       -2.249,
+       0.0
+      ],
+      [
+       -1.999,
+       0.008
+      ],
+      [
+       -1.75,
+       0.0
+      ],
+      [
+       -1.507,
+       -0.061
+      ],
+      [
+       -1.266,
+       -0.13
+      ],
+      [
+       -1.025,
+       -0.2
+      ],
+      [
+       -0.786,
+       -0.273
+      ],
+      [
+       -0.551,
+       -0.36
+      ],
+      [
+       -0.309,
+       -0.424
+      ],
+      [
+       -0.064,
+       -0.391
+      ],
+      [
+       0.147,
+       -0.258
+      ],
+      [
+       0.315,
+       -0.073
+      ],
+      [
+       0.411,
+       0.156
+      ],
+      [
+       0.397,
+       0.405
+      ],
+      [
+       0.336,
+       0.648
+      ],
+      [
+       0.266,
+       0.889
+      ],
+      [
+       0.199,
+       1.13
+      ],
+      [
+       0.12,
+       1.368
+      ],
+      [
+       0.04,
+       1.606
+      ],
+      [
+       -0.016,
+       1.849
+      ],
+      [
+       0.0,
+       2.099
+      ],
+      [
+       0.0,
+       2.35
+      ],
+      [
+       0.0,
+       2.5
+      ],
+      [
+       1.5,
+       2.5
+      ],
+      [
+       1.5,
+       -1.5
+      ],
+      [
+       -2.5,
+       -1.5
+      ]
+     ],
+     "y": 2.4
+    }
+   ],
+   "layer": "ground"
+  },
+  "cliff_rock_h24_corner_in_a": {
+   "slot": "ground_edge_corner",
+   "edge": "cliff_rock",
+   "rise": 2.4,
+   "walkable": false,
+   "size": [
+    2.9,
+    2.4
+   ],
+   "footprint": [
+    2.9,
+    2.9
+   ],
+   "origin": "corner of the two edge lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "legs": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "turn": "in",
+   "note": "The h24 rock cliff turning a corner, legs 2.5 along both edge lines: a cove drawn back behind the corner point",
+   "lawn_cut": [
+    {
+     "poly": [
+      [
+       0.0,
+       -2.5
+      ],
+      [
+       0.0,
+       -2.251
+      ],
+      [
+       0.008,
+       -2.002
+      ],
+      [
+       0.001,
+       -1.754
+      ],
+      [
+       -0.065,
+       -1.514
+      ],
+      [
+       -0.142,
+       -1.276
+      ],
+      [
+       -0.221,
+       -1.04
+      ],
+      [
+       -0.306,
+       -0.806
+      ],
+      [
+       -0.41,
+       -0.579
+      ],
+      [
+       -0.506,
+       -0.349
+      ],
+      [
+       -0.555,
+       -0.106
+      ],
+      [
+       -0.472,
+       0.125
+      ],
+      [
+       -0.308,
+       0.311
+      ],
+      [
+       -0.1,
+       0.448
+      ],
+      [
+       0.14,
+       0.507
+      ],
+      [
+       0.384,
+       0.46
+      ],
+      [
+       0.618,
+       0.374
+      ],
+      [
+       0.85,
+       0.283
+      ],
+      [
+       1.088,
+       0.207
+      ],
+      [
+       1.325,
+       0.129
+      ],
+      [
+       1.562,
+       0.052
+      ],
+      [
+       1.803,
+       -0.01
+      ],
+      [
+       2.051,
+       -0.002
+      ],
+      [
+       2.3,
+       0.0
+      ],
+      [
+       2.5,
+       0.0
+      ],
+      [
+       2.5,
+       -2.5
+      ]
+     ],
+     "y": 2.4
+    }
+   ],
+   "layer": "ground"
+  },
+  "cliff_earth_h24_reach_a": {
+   "slot": "ground_edge",
+   "edge": "cliff_earth",
+   "rise": 2.4,
+   "walkable": false,
+   "size": [
+    7.5,
+    2.4
+   ],
+   "footprint": [
+    7.5,
+    3.0
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "the edge line at the lower ground; the upper level on +Z, the face toward -Z; the upper level at y 2.40; 3 cells along X",
+   "note": "A h24 cliff, 3 cells along: an earth bank in broad steps, stones bedded in it, its crest swinging out and back across the edge line and straight on it for the last 0.75 at each end, so it joins any cliff_earth_h24_* piece (and at h12 edge_rock_h12_* and edge_cliff_*)",
+   "lawn_cut": [
+    {
+     "poly": [
+      [
+       -3.75,
+       0.0
+      ],
+      [
+       -3.5,
+       0.0
+      ],
+      [
+       -3.251,
+       0.016
+      ],
+      [
+       -3.009,
+       0.004
+      ],
+      [
+       -2.81,
+       -0.147
+      ],
+      [
+       -2.625,
+       -0.315
+      ],
+      [
+       -2.421,
+       -0.458
+      ],
+      [
+       -2.178,
+       -0.501
+      ],
+      [
+       -1.936,
+       -0.442
+      ],
+      [
+       -1.711,
+       -0.334
+      ],
+      [
+       -1.5,
+       -0.2
+      ],
+      [
+       -1.323,
+       -0.025
+      ],
+      [
+       -1.171,
+       0.174
+      ],
+      [
+       -1.018,
+       0.372
+      ],
+      [
+       -0.829,
+       0.534
+      ],
+      [
+       -0.588,
+       0.588
+      ],
+      [
+       -0.342,
+       0.549
+      ],
+      [
+       -0.109,
+       0.457
+      ],
+      [
+       0.103,
+       0.327
+      ],
+      [
+       0.283,
+       0.154
+      ],
+      [
+       0.448,
+       -0.035
+      ],
+      [
+       0.616,
+       -0.22
+      ],
+      [
+       0.798,
+       -0.391
+      ],
+      [
+       0.976,
+       -0.567
+      ],
+      [
+       1.169,
+       -0.725
+      ],
+      [
+       1.404,
+       -0.799
+      ],
+      [
+       1.641,
+       -0.727
+      ],
+      [
+       1.855,
+       -0.597
+      ],
+      [
+       2.059,
+       -0.452
+      ],
+      [
+       2.269,
+       -0.317
+      ],
+      [
+       2.493,
+       -0.206
+      ],
+      [
+       2.722,
+       -0.103
+      ],
+      [
+       2.955,
+       -0.014
+      ],
+      [
+       3.201,
+       0.018
+      ],
+      [
+       3.45,
+       0.0
+      ],
+      [
+       3.7,
+       0.0
+      ],
+      [
+       3.75,
+       0.0
+      ],
+      [
+       3.75,
+       -1.4
+      ],
+      [
+       -3.75,
+       -1.4
+      ]
+     ],
+     "y": 2.4
+    }
+   ],
+   "layer": "ground"
+  },
+  "cliff_earth_h24_a": {
+   "slot": "ground_edge",
+   "edge": "cliff_earth",
+   "rise": 2.4,
+   "walkable": false,
+   "size": [
+    2.5,
+    2.4
+   ],
+   "footprint": [
+    2.5,
+    2.0
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "the edge line at the lower ground; the upper level on +Z, the face toward -Z; the upper level at y 2.40",
+   "note": "One cell of the h24 earth cliff, its crest bowing a little: for filling between reaches and corners",
+   "lawn_cut": [
+    {
+     "poly": [
+      [
+       -1.25,
+       0.0
+      ],
+      [
+       -1.001,
+       0.0
+      ],
+      [
+       -0.753,
+       -0.006
+      ],
+      [
+       -0.507,
+       -0.002
+      ],
+      [
+       -0.378,
+       0.204
+      ],
+      [
+       -0.146,
+       0.235
+      ],
+      [
+       0.093,
+       0.168
+      ],
+      [
+       0.329,
+       0.09
+      ],
+      [
+       0.554,
+       -0.006
+      ],
+      [
+       0.802,
+       -0.001
+      ],
+      [
+       1.051,
+       0.0
+      ],
+      [
+       1.25,
+       0.0
+      ],
+      [
+       1.25,
+       -1.0
+      ],
+      [
+       -1.25,
+       -1.0
+      ]
+     ],
+     "y": 2.4
+    }
+   ],
+   "layer": "ground"
+  },
+  "cliff_earth_h24_corner_out_a": {
+   "slot": "ground_edge_corner",
+   "edge": "cliff_earth",
+   "rise": 2.4,
+   "walkable": false,
+   "size": [
+    2.9,
+    2.4
+   ],
+   "footprint": [
+    2.9,
+    2.9
+   ],
+   "origin": "corner of the two edge lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "legs": [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "turn": "out",
+   "note": "The h24 earth cliff turning a corner, legs 2.5 along both edge lines: a rounded headland round the corner point",
+   "lawn_cut": [
+    {
+     "poly": [
+      [
+       -2.5,
+       0.0
+      ],
+      [
+       -2.249,
+       0.0
+      ],
+      [
+       -1.999,
+       0.008
+      ],
+      [
+       -1.75,
+       0.0
+      ],
+      [
+       -1.507,
+       -0.061
+      ],
+      [
+       -1.266,
+       -0.13
+      ],
+      [
+       -1.025,
+       -0.2
+      ],
+      [
+       -0.786,
+       -0.273
+      ],
+      [
+       -0.551,
+       -0.36
+      ],
+      [
+       -0.309,
+       -0.424
+      ],
+      [
+       -0.064,
+       -0.391
+      ],
+      [
+       0.147,
+       -0.258
+      ],
+      [
+       0.315,
+       -0.073
+      ],
+      [
+       0.411,
+       0.156
+      ],
+      [
+       0.397,
+       0.405
+      ],
+      [
+       0.336,
+       0.648
+      ],
+      [
+       0.266,
+       0.889
+      ],
+      [
+       0.199,
+       1.13
+      ],
+      [
+       0.12,
+       1.368
+      ],
+      [
+       0.04,
+       1.606
+      ],
+      [
+       -0.016,
+       1.849
+      ],
+      [
+       0.0,
+       2.099
+      ],
+      [
+       0.0,
+       2.35
+      ],
+      [
+       0.0,
+       2.5
+      ],
+      [
+       1.5,
+       2.5
+      ],
+      [
+       1.5,
+       -1.5
+      ],
+      [
+       -2.5,
+       -1.5
+      ]
+     ],
+     "y": 2.4
+    }
+   ],
+   "layer": "ground"
+  },
+  "cliff_earth_h24_corner_in_a": {
+   "slot": "ground_edge_corner",
+   "edge": "cliff_earth",
+   "rise": 2.4,
+   "walkable": false,
+   "size": [
+    2.9,
+    2.4
+   ],
+   "footprint": [
+    2.9,
+    2.9
+   ],
+   "origin": "corner of the two edge lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "legs": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "turn": "in",
+   "note": "The h24 earth cliff turning a corner, legs 2.5 along both edge lines: a cove drawn back behind the corner point",
+   "lawn_cut": [
+    {
+     "poly": [
+      [
+       0.0,
+       -2.5
+      ],
+      [
+       0.0,
+       -2.251
+      ],
+      [
+       0.008,
+       -2.002
+      ],
+      [
+       0.001,
+       -1.754
+      ],
+      [
+       -0.065,
+       -1.514
+      ],
+      [
+       -0.142,
+       -1.276
+      ],
+      [
+       -0.221,
+       -1.04
+      ],
+      [
+       -0.306,
+       -0.806
+      ],
+      [
+       -0.41,
+       -0.579
+      ],
+      [
+       -0.506,
+       -0.349
+      ],
+      [
+       -0.555,
+       -0.106
+      ],
+      [
+       -0.472,
+       0.125
+      ],
+      [
+       -0.308,
+       0.311
+      ],
+      [
+       -0.1,
+       0.448
+      ],
+      [
+       0.14,
+       0.507
+      ],
+      [
+       0.384,
+       0.46
+      ],
+      [
+       0.618,
+       0.374
+      ],
+      [
+       0.85,
+       0.283
+      ],
+      [
+       1.088,
+       0.207
+      ],
+      [
+       1.325,
+       0.129
+      ],
+      [
+       1.562,
+       0.052
+      ],
+      [
+       1.803,
+       -0.01
+      ],
+      [
+       2.051,
+       -0.002
+      ],
+      [
+       2.3,
+       0.0
+      ],
+      [
+       2.5,
+       0.0
+      ],
+      [
+       2.5,
+       -2.5
+      ]
+     ],
+     "y": 2.4
+    }
+   ],
+   "layer": "ground"
+  },
+  "cliff_rock_h36_reach_a": {
+   "slot": "ground_edge",
+   "edge": "cliff_rock",
+   "rise": 3.6,
+   "walkable": false,
+   "size": [
+    7.5,
+    3.6
+   ],
+   "footprint": [
+    7.5,
+    3.0
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "the edge line at the lower ground; the upper level on +Z, the face toward -Z; the upper level at y 3.60; 3 cells along X",
+   "note": "A h36 cliff, 3 cells along: stratified granite in broad tiers, its crest swinging out and back across the edge line and straight on it for the last 0.75 at each end, so it joins any cliff_rock_h36_* piece (and at h12 edge_rock_h12_* and edge_cliff_*)",
+   "lawn_cut": [
+    {
+     "poly": [
+      [
+       -3.75,
+       0.0
+      ],
+      [
+       -3.5,
+       0.0
+      ],
+      [
+       -3.251,
+       0.016
+      ],
+      [
+       -3.009,
+       0.004
+      ],
+      [
+       -2.81,
+       -0.147
+      ],
+      [
+       -2.625,
+       -0.315
+      ],
+      [
+       -2.421,
+       -0.458
+      ],
+      [
+       -2.178,
+       -0.501
+      ],
+      [
+       -1.936,
+       -0.442
+      ],
+      [
+       -1.711,
+       -0.334
+      ],
+      [
+       -1.5,
+       -0.2
+      ],
+      [
+       -1.323,
+       -0.025
+      ],
+      [
+       -1.171,
+       0.174
+      ],
+      [
+       -1.018,
+       0.372
+      ],
+      [
+       -0.829,
+       0.534
+      ],
+      [
+       -0.588,
+       0.588
+      ],
+      [
+       -0.342,
+       0.549
+      ],
+      [
+       -0.109,
+       0.457
+      ],
+      [
+       0.103,
+       0.327
+      ],
+      [
+       0.283,
+       0.154
+      ],
+      [
+       0.448,
+       -0.035
+      ],
+      [
+       0.616,
+       -0.22
+      ],
+      [
+       0.798,
+       -0.391
+      ],
+      [
+       0.976,
+       -0.567
+      ],
+      [
+       1.169,
+       -0.725
+      ],
+      [
+       1.404,
+       -0.799
+      ],
+      [
+       1.641,
+       -0.727
+      ],
+      [
+       1.855,
+       -0.597
+      ],
+      [
+       2.059,
+       -0.452
+      ],
+      [
+       2.269,
+       -0.317
+      ],
+      [
+       2.493,
+       -0.206
+      ],
+      [
+       2.722,
+       -0.103
+      ],
+      [
+       2.955,
+       -0.014
+      ],
+      [
+       3.201,
+       0.018
+      ],
+      [
+       3.45,
+       0.0
+      ],
+      [
+       3.7,
+       0.0
+      ],
+      [
+       3.75,
+       0.0
+      ],
+      [
+       3.75,
+       -1.4
+      ],
+      [
+       -3.75,
+       -1.4
+      ]
+     ],
+     "y": 3.6
+    }
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "cliff_rock_h36_reach_b": {
+   "slot": "ground_edge",
+   "edge": "cliff_rock",
+   "rise": 3.6,
+   "walkable": false,
+   "size": [
+    7.5,
+    3.6
+   ],
+   "footprint": [
+    7.5,
+    3.0
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "the edge line at the lower ground; the upper level on +Z, the face toward -Z; the upper level at y 3.60; 3 cells along X",
+   "note": "A h36 cliff, 3 cells along: stratified granite in broad tiers, its crest swinging out and back across the edge line and straight on it for the last 0.75 at each end, so it joins any cliff_rock_h36_* piece (and at h12 edge_rock_h12_* and edge_cliff_*)",
+   "lawn_cut": [
+    {
+     "poly": [
+      [
+       -3.75,
+       0.0
+      ],
+      [
+       -3.5,
+       0.0
+      ],
+      [
+       -3.252,
+       0.012
+      ],
+      [
+       -3.006,
+       0.002
+      ],
+      [
+       -2.773,
+       -0.088
+      ],
+      [
+       -2.546,
+       -0.191
+      ],
+      [
+       -2.32,
+       -0.296
+      ],
+      [
+       -2.094,
+       -0.403
+      ],
+      [
+       -1.879,
+       -0.528
+      ],
+      [
+       -1.661,
+       -0.65
+      ],
+      [
+       -1.428,
+       -0.737
+      ],
+      [
+       -1.182,
+       -0.729
+      ],
+      [
+       -0.956,
+       -0.626
+      ],
+      [
+       -0.755,
+       -0.478
+      ],
+      [
+       -0.568,
+       -0.313
+      ],
+      [
+       -0.394,
+       -0.134
+      ],
+      [
+       -0.246,
+       0.066
+      ],
+      [
+       -0.107,
+       0.274
+      ],
+      [
+       0.037,
+       0.477
+      ],
+      [
+       0.209,
+       0.657
+      ],
+      [
+       0.42,
+       0.79
+      ],
+      [
+       0.657,
+       0.863
+      ],
+      [
+       0.905,
+       0.848
+      ],
+      [
+       1.125,
+       0.735
+      ],
+      [
+       1.316,
+       0.574
+      ],
+      [
+       1.495,
+       0.401
+      ],
+      [
+       1.672,
+       0.225
+      ],
+      [
+       1.827,
+       0.029
+      ],
+      [
+       1.976,
+       -0.171
+      ],
+      [
+       2.142,
+       -0.356
+      ],
+      [
+       2.364,
+       -0.451
+      ],
+      [
+       2.585,
+       -0.343
+      ],
+      [
+       2.773,
+       -0.179
+      ],
+      [
+       2.965,
+       -0.02
+      ],
+      [
+       3.204,
+       0.026
+      ],
+      [
+       3.451,
+       0.0
+      ],
+      [
+       3.7,
+       0.0
+      ],
+      [
+       3.75,
+       0.0
+      ],
+      [
+       3.75,
+       -1.35
+      ],
+      [
+       -3.75,
+       -1.35
+      ]
+     ],
+     "y": 3.6
+    }
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "cliff_rock_h36_a": {
+   "slot": "ground_edge",
+   "edge": "cliff_rock",
+   "rise": 3.6,
+   "walkable": false,
+   "size": [
+    2.5,
+    3.6
+   ],
+   "footprint": [
+    2.5,
+    2.0
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "the edge line at the lower ground; the upper level on +Z, the face toward -Z; the upper level at y 3.60",
+   "note": "One cell of the h36 rock cliff, its crest bowing a little: for filling between reaches and corners",
+   "lawn_cut": [
+    {
+     "poly": [
+      [
+       -1.25,
+       0.0
+      ],
+      [
+       -1.0,
+       0.0
+      ],
+      [
+       -0.75,
+       0.008
+      ],
+      [
+       -0.503,
+       0.001
+      ],
+      [
+       -0.367,
+       -0.204
+      ],
+      [
+       -0.157,
+       -0.3
+      ],
+      [
+       0.087,
+       -0.244
+      ],
+      [
+       0.323,
+       -0.161
+      ],
+      [
+       0.501,
+       0.0
+      ],
+      [
+       0.75,
+       0.004
+      ],
+      [
+       1.0,
+       0.0
+      ],
+      [
+       1.25,
+       0.0
+      ],
+      [
+       1.25,
+       0.0
+      ],
+      [
+       1.25,
+       -1.0
+      ],
+      [
+       -1.25,
+       -1.0
+      ]
+     ],
+     "y": 3.6
+    }
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "cliff_rock_h36_corner_out_a": {
+   "slot": "ground_edge_corner",
+   "edge": "cliff_rock",
+   "rise": 3.6,
+   "walkable": false,
+   "size": [
+    2.9,
+    3.6
+   ],
+   "footprint": [
+    2.9,
+    2.9
+   ],
+   "origin": "corner of the two edge lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "legs": [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "turn": "out",
+   "note": "The h36 rock cliff turning a corner, legs 2.5 along both edge lines: a rounded headland round the corner point",
+   "lawn_cut": [
+    {
+     "poly": [
+      [
+       -2.5,
+       0.0
+      ],
+      [
+       -2.249,
+       0.0
+      ],
+      [
+       -1.999,
+       0.008
+      ],
+      [
+       -1.75,
+       0.0
+      ],
+      [
+       -1.507,
+       -0.061
+      ],
+      [
+       -1.266,
+       -0.13
+      ],
+      [
+       -1.025,
+       -0.2
+      ],
+      [
+       -0.786,
+       -0.273
+      ],
+      [
+       -0.551,
+       -0.36
+      ],
+      [
+       -0.309,
+       -0.424
+      ],
+      [
+       -0.064,
+       -0.391
+      ],
+      [
+       0.147,
+       -0.258
+      ],
+      [
+       0.315,
+       -0.073
+      ],
+      [
+       0.411,
+       0.156
+      ],
+      [
+       0.397,
+       0.405
+      ],
+      [
+       0.336,
+       0.648
+      ],
+      [
+       0.266,
+       0.889
+      ],
+      [
+       0.199,
+       1.13
+      ],
+      [
+       0.12,
+       1.368
+      ],
+      [
+       0.04,
+       1.606
+      ],
+      [
+       -0.016,
+       1.849
+      ],
+      [
+       0.0,
+       2.099
+      ],
+      [
+       0.0,
+       2.35
+      ],
+      [
+       0.0,
+       2.5
+      ],
+      [
+       1.5,
+       2.5
+      ],
+      [
+       1.5,
+       -1.5
+      ],
+      [
+       -2.5,
+       -1.5
+      ]
+     ],
+     "y": 3.6
+    }
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "cliff_rock_h36_corner_in_a": {
+   "slot": "ground_edge_corner",
+   "edge": "cliff_rock",
+   "rise": 3.6,
+   "walkable": false,
+   "size": [
+    2.9,
+    3.6
+   ],
+   "footprint": [
+    2.9,
+    2.9
+   ],
+   "origin": "corner of the two edge lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "legs": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "turn": "in",
+   "note": "The h36 rock cliff turning a corner, legs 2.5 along both edge lines: a cove drawn back behind the corner point",
+   "lawn_cut": [
+    {
+     "poly": [
+      [
+       0.0,
+       -2.5
+      ],
+      [
+       0.0,
+       -2.251
+      ],
+      [
+       0.008,
+       -2.002
+      ],
+      [
+       0.001,
+       -1.754
+      ],
+      [
+       -0.065,
+       -1.514
+      ],
+      [
+       -0.142,
+       -1.276
+      ],
+      [
+       -0.221,
+       -1.04
+      ],
+      [
+       -0.306,
+       -0.806
+      ],
+      [
+       -0.41,
+       -0.579
+      ],
+      [
+       -0.506,
+       -0.349
+      ],
+      [
+       -0.555,
+       -0.106
+      ],
+      [
+       -0.472,
+       0.125
+      ],
+      [
+       -0.308,
+       0.311
+      ],
+      [
+       -0.1,
+       0.448
+      ],
+      [
+       0.14,
+       0.507
+      ],
+      [
+       0.384,
+       0.46
+      ],
+      [
+       0.618,
+       0.374
+      ],
+      [
+       0.85,
+       0.283
+      ],
+      [
+       1.088,
+       0.207
+      ],
+      [
+       1.325,
+       0.129
+      ],
+      [
+       1.562,
+       0.052
+      ],
+      [
+       1.803,
+       -0.01
+      ],
+      [
+       2.051,
+       -0.002
+      ],
+      [
+       2.3,
+       0.0
+      ],
+      [
+       2.5,
+       0.0
+      ],
+      [
+       2.5,
+       -2.5
+      ]
+     ],
+     "y": 3.6
+    }
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "cliff_earth_h36_reach_a": {
+   "slot": "ground_edge",
+   "edge": "cliff_earth",
+   "rise": 3.6,
+   "walkable": false,
+   "size": [
+    7.5,
+    3.6
+   ],
+   "footprint": [
+    7.5,
+    3.0
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "the edge line at the lower ground; the upper level on +Z, the face toward -Z; the upper level at y 3.60; 3 cells along X",
+   "note": "A h36 cliff, 3 cells along: an earth bank in broad steps, stones bedded in it, its crest swinging out and back across the edge line and straight on it for the last 0.75 at each end, so it joins any cliff_earth_h36_* piece (and at h12 edge_rock_h12_* and edge_cliff_*)",
+   "lawn_cut": [
+    {
+     "poly": [
+      [
+       -3.75,
+       0.0
+      ],
+      [
+       -3.5,
+       0.0
+      ],
+      [
+       -3.252,
+       0.012
+      ],
+      [
+       -3.006,
+       0.002
+      ],
+      [
+       -2.773,
+       -0.088
+      ],
+      [
+       -2.546,
+       -0.191
+      ],
+      [
+       -2.32,
+       -0.296
+      ],
+      [
+       -2.094,
+       -0.403
+      ],
+      [
+       -1.879,
+       -0.528
+      ],
+      [
+       -1.661,
+       -0.65
+      ],
+      [
+       -1.428,
+       -0.737
+      ],
+      [
+       -1.182,
+       -0.729
+      ],
+      [
+       -0.956,
+       -0.626
+      ],
+      [
+       -0.755,
+       -0.478
+      ],
+      [
+       -0.568,
+       -0.313
+      ],
+      [
+       -0.394,
+       -0.134
+      ],
+      [
+       -0.246,
+       0.066
+      ],
+      [
+       -0.107,
+       0.274
+      ],
+      [
+       0.037,
+       0.477
+      ],
+      [
+       0.209,
+       0.657
+      ],
+      [
+       0.42,
+       0.79
+      ],
+      [
+       0.657,
+       0.863
+      ],
+      [
+       0.905,
+       0.848
+      ],
+      [
+       1.125,
+       0.735
+      ],
+      [
+       1.316,
+       0.574
+      ],
+      [
+       1.495,
+       0.401
+      ],
+      [
+       1.672,
+       0.225
+      ],
+      [
+       1.827,
+       0.029
+      ],
+      [
+       1.976,
+       -0.171
+      ],
+      [
+       2.142,
+       -0.356
+      ],
+      [
+       2.364,
+       -0.451
+      ],
+      [
+       2.585,
+       -0.343
+      ],
+      [
+       2.773,
+       -0.179
+      ],
+      [
+       2.965,
+       -0.02
+      ],
+      [
+       3.204,
+       0.026
+      ],
+      [
+       3.451,
+       0.0
+      ],
+      [
+       3.7,
+       0.0
+      ],
+      [
+       3.75,
+       0.0
+      ],
+      [
+       3.75,
+       -1.35
+      ],
+      [
+       -3.75,
+       -1.35
+      ]
+     ],
+     "y": 3.6
+    }
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "cliff_earth_h36_a": {
+   "slot": "ground_edge",
+   "edge": "cliff_earth",
+   "rise": 3.6,
+   "walkable": false,
+   "size": [
+    2.5,
+    3.6
+   ],
+   "footprint": [
+    2.5,
+    2.0
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "the edge line at the lower ground; the upper level on +Z, the face toward -Z; the upper level at y 3.60",
+   "note": "One cell of the h36 earth cliff, its crest bowing a little: for filling between reaches and corners",
+   "lawn_cut": [
+    {
+     "poly": [
+      [
+       -1.25,
+       0.0
+      ],
+      [
+       -1.001,
+       0.0
+      ],
+      [
+       -0.753,
+       -0.006
+      ],
+      [
+       -0.507,
+       -0.002
+      ],
+      [
+       -0.378,
+       0.204
+      ],
+      [
+       -0.146,
+       0.235
+      ],
+      [
+       0.093,
+       0.168
+      ],
+      [
+       0.329,
+       0.09
+      ],
+      [
+       0.554,
+       -0.006
+      ],
+      [
+       0.802,
+       -0.001
+      ],
+      [
+       1.051,
+       0.0
+      ],
+      [
+       1.25,
+       0.0
+      ],
+      [
+       1.25,
+       -1.0
+      ],
+      [
+       -1.25,
+       -1.0
+      ]
+     ],
+     "y": 3.6
+    }
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "cliff_earth_h36_corner_out_a": {
+   "slot": "ground_edge_corner",
+   "edge": "cliff_earth",
+   "rise": 3.6,
+   "walkable": false,
+   "size": [
+    2.9,
+    3.6
+   ],
+   "footprint": [
+    2.9,
+    2.9
+   ],
+   "origin": "corner of the two edge lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "legs": [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "turn": "out",
+   "note": "The h36 earth cliff turning a corner, legs 2.5 along both edge lines: a rounded headland round the corner point",
+   "lawn_cut": [
+    {
+     "poly": [
+      [
+       -2.5,
+       0.0
+      ],
+      [
+       -2.249,
+       0.0
+      ],
+      [
+       -1.999,
+       0.008
+      ],
+      [
+       -1.75,
+       0.0
+      ],
+      [
+       -1.507,
+       -0.061
+      ],
+      [
+       -1.266,
+       -0.13
+      ],
+      [
+       -1.025,
+       -0.2
+      ],
+      [
+       -0.786,
+       -0.273
+      ],
+      [
+       -0.551,
+       -0.36
+      ],
+      [
+       -0.309,
+       -0.424
+      ],
+      [
+       -0.064,
+       -0.391
+      ],
+      [
+       0.147,
+       -0.258
+      ],
+      [
+       0.315,
+       -0.073
+      ],
+      [
+       0.411,
+       0.156
+      ],
+      [
+       0.397,
+       0.405
+      ],
+      [
+       0.336,
+       0.648
+      ],
+      [
+       0.266,
+       0.889
+      ],
+      [
+       0.199,
+       1.13
+      ],
+      [
+       0.12,
+       1.368
+      ],
+      [
+       0.04,
+       1.606
+      ],
+      [
+       -0.016,
+       1.849
+      ],
+      [
+       0.0,
+       2.099
+      ],
+      [
+       0.0,
+       2.35
+      ],
+      [
+       0.0,
+       2.5
+      ],
+      [
+       1.5,
+       2.5
+      ],
+      [
+       1.5,
+       -1.5
+      ],
+      [
+       -2.5,
+       -1.5
+      ]
+     ],
+     "y": 3.6
+    }
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "cliff_earth_h36_corner_in_a": {
+   "slot": "ground_edge_corner",
+   "edge": "cliff_earth",
+   "rise": 3.6,
+   "walkable": false,
+   "size": [
+    2.9,
+    3.6
+   ],
+   "footprint": [
+    2.9,
+    2.9
+   ],
+   "origin": "corner of the two edge lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "legs": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "turn": "in",
+   "note": "The h36 earth cliff turning a corner, legs 2.5 along both edge lines: a cove drawn back behind the corner point",
+   "lawn_cut": [
+    {
+     "poly": [
+      [
+       0.0,
+       -2.5
+      ],
+      [
+       0.0,
+       -2.251
+      ],
+      [
+       0.008,
+       -2.002
+      ],
+      [
+       0.001,
+       -1.754
+      ],
+      [
+       -0.065,
+       -1.514
+      ],
+      [
+       -0.142,
+       -1.276
+      ],
+      [
+       -0.221,
+       -1.04
+      ],
+      [
+       -0.306,
+       -0.806
+      ],
+      [
+       -0.41,
+       -0.579
+      ],
+      [
+       -0.506,
+       -0.349
+      ],
+      [
+       -0.555,
+       -0.106
+      ],
+      [
+       -0.472,
+       0.125
+      ],
+      [
+       -0.308,
+       0.311
+      ],
+      [
+       -0.1,
+       0.448
+      ],
+      [
+       0.14,
+       0.507
+      ],
+      [
+       0.384,
+       0.46
+      ],
+      [
+       0.618,
+       0.374
+      ],
+      [
+       0.85,
+       0.283
+      ],
+      [
+       1.088,
+       0.207
+      ],
+      [
+       1.325,
+       0.129
+      ],
+      [
+       1.562,
+       0.052
+      ],
+      [
+       1.803,
+       -0.01
+      ],
+      [
+       2.051,
+       -0.002
+      ],
+      [
+       2.3,
+       0.0
+      ],
+      [
+       2.5,
+       0.0
+      ],
+      [
+       2.5,
+       -2.5
+      ]
+     ],
+     "y": 3.6
+    }
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "cliff_rock_h24_cave_a": {
+   "slot": "ground_edge",
+   "edge": "cliff_rock",
+   "rise": 2.4,
+   "walkable": false,
+   "size": [
+    5.0,
+    2.4
+   ],
+   "footprint": [
+    5.0,
+    3.0
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "the edge line at the lower ground; the upper level on +Z, the face toward -Z; the upper level at y 2.40; 2 cells along X",
+   "note": "Two cells of the h24 rock cliff with a cave mouth 1.4 wide and 1.7 high at its middle: dark inside (a mouth only, no interior), boulders at its jambs, a tongue of trodden earth out of it",
+   "lawn_cut": [
+    {
+     "poly": [
+      [
+       -2.5,
+       0.0
+      ],
+      [
+       -2.249,
+       0.0
+      ],
+      [
+       -1.998,
+       0.007
+      ],
+      [
+       -1.75,
+       0.0
+      ],
+      [
+       -1.667,
+       -0.218
+      ],
+      [
+       -1.43,
+       -0.298
+      ],
+      [
+       -1.185,
+       -0.352
+      ],
+      [
+       -0.938,
+       -0.396
+      ],
+      [
+       -0.689,
+       -0.429
+      ],
+      [
+       -0.439,
+       -0.448
+      ],
+      [
+       -0.188,
+       -0.445
+      ],
+      [
+       0.062,
+       -0.422
+      ],
+      [
+       0.311,
+       -0.386
+      ],
+      [
+       0.559,
+       -0.344
+      ],
+      [
+       0.806,
+       -0.299
+      ],
+      [
+       1.052,
+       -0.249
+      ],
+      [
+       1.296,
+       -0.189
+      ],
+      [
+       1.537,
+       -0.12
+      ],
+      [
+       1.747,
+       -0.001
+      ],
+      [
+       1.998,
+       0.003
+      ],
+      [
+       2.249,
+       0.0
+      ],
+      [
+       2.5,
+       0.0
+      ],
+      [
+       2.5,
+       0.0
+      ],
+      [
+       2.5,
+       -1.2
+      ],
+      [
+       -2.5,
+       -1.2
+      ]
+     ],
+     "y": 2.4
+    }
+   ],
+   "layer": "ground"
+  },
+  "cliff_rock_h24_ivy_a": {
+   "slot": "ground_edge",
+   "edge": "cliff_rock",
+   "rise": 2.4,
+   "walkable": false,
+   "size": [
+    2.5,
+    2.4
+   ],
+   "footprint": [
+    2.5,
+    2.0
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "variant_of": "cliff_rock_h24_a",
+   "origin": "the edge line at the lower ground; the upper level on +Z, the face toward -Z; the upper level at y 2.40",
+   "note": "cliff_rock_h24_a with a seam of ivy hanging from the lip two thirds of the way down the face",
+   "lawn_cut": [
+    {
+     "poly": [
+      [
+       -1.25,
+       0.0
+      ],
+      [
+       -1.0,
+       0.0
+      ],
+      [
+       -0.75,
+       0.008
+      ],
+      [
+       -0.503,
+       0.001
+      ],
+      [
+       -0.367,
+       -0.204
+      ],
+      [
+       -0.157,
+       -0.3
+      ],
+      [
+       0.087,
+       -0.244
+      ],
+      [
+       0.323,
+       -0.161
+      ],
+      [
+       0.501,
+       0.0
+      ],
+      [
+       0.75,
+       0.004
+      ],
+      [
+       1.0,
+       0.0
+      ],
+      [
+       1.25,
+       0.0
+      ],
+      [
+       1.25,
+       0.0
+      ],
+      [
+       1.25,
+       -1.0
+      ],
+      [
+       -1.25,
+       -1.0
+      ]
+     ],
+     "y": 2.4
+    }
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "cliff_rock_h36_ledge_a": {
+   "slot": "ground_edge",
+   "edge": "cliff_rock",
+   "rise": 3.6,
+   "walkable": false,
+   "size": [
+    7.5,
+    3.6
+   ],
+   "footprint": [
+    7.5,
+    3.5
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "ledge": 1.08,
+   "origin": "the edge line at the lower ground; the upper level on +Z, the face toward -Z; the upper level at y 3.60; 3 cells along X",
+   "note": "Three cells of the h36 rock cliff with a rock shelf about 0.75 deep along it at 1.08, the face above set back: a ledge path, a perch for a lookout or a goat",
+   "lawn_cut": [
+    {
+     "poly": [
+      [
+       -3.75,
+       0.0
+      ],
+      [
+       -3.5,
+       0.0
+      ],
+      [
+       -3.251,
+       -0.009
+      ],
+      [
+       -3.005,
+       -0.001
+      ],
+      [
+       -2.774,
+       0.093
+      ],
+      [
+       -2.553,
+       0.209
+      ],
+      [
+       -2.341,
+       0.341
+      ],
+      [
+       -2.154,
+       0.506
+      ],
+      [
+       -1.967,
+       0.671
+      ],
+      [
+       -1.75,
+       0.789
+      ],
+      [
+       -1.503,
+       0.783
+      ],
+      [
+       -1.271,
+       0.694
+      ],
+      [
+       -1.056,
+       0.566
+      ],
+      [
+       -0.859,
+       0.413
+      ],
+      [
+       -0.692,
+       0.229
+      ],
+      [
+       -0.545,
+       0.027
+      ],
+      [
+       -0.399,
+       -0.175
+      ],
+      [
+       -0.236,
+       -0.364
+      ],
+      [
+       -0.052,
+       -0.532
+      ],
+      [
+       0.141,
+       -0.69
+      ],
+      [
+       0.351,
+       -0.824
+      ],
+      [
+       0.588,
+       -0.898
+      ],
+      [
+       0.835,
+       -0.876
+      ],
+      [
+       1.069,
+       -0.791
+      ],
+      [
+       1.291,
+       -0.675
+      ],
+      [
+       1.504,
+       -0.547
+      ],
+      [
+       1.698,
+       -0.39
+      ],
+      [
+       1.872,
+       -0.212
+      ],
+      [
+       2.046,
+       -0.032
+      ],
+      [
+       2.242,
+       0.121
+      ],
+      [
+       2.482,
+       0.168
+      ],
+      [
+       2.721,
+       0.101
+      ],
+      [
+       2.954,
+       0.011
+      ],
+      [
+       3.201,
+       -0.009
+      ],
+      [
+       3.451,
+       0.0
+      ],
+      [
+       3.7,
+       0.0
+      ],
+      [
+       3.75,
+       0.0
+      ],
+      [
+       3.75,
+       -1.5
+      ],
+      [
+       -3.75,
+       -1.5
+      ]
+     ],
+     "y": 3.6
+    }
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "cliff_rock_h12_ramp_a": {
+   "slot": "ground_edge",
+   "edge": "cliff_rock",
+   "rise": 1.2,
+   "walkable": true,
+   "size": [
+    7.5,
+    1.2
+   ],
+   "footprint": [
+    7.5,
+    4.5
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "the edge line at the lower ground; the upper level on +Z, the face toward -Z; the upper level at y 1.20; 3 cells along X",
+   "note": "Three cells of the h12 rock cliff with an earth cart ramp built against it, climbing along +X from the lower ground to the top, where its head meets the level; a turf bank falls off its outer edge, kerb stones along it",
+   "lawn_cut": [
+    {
+     "poly": [
+      [
+       -3.75,
+       0.0
+      ],
+      [
+       -3.5,
+       0.0
+      ],
+      [
+       -3.249,
+       0.002
+      ],
+      [
+       -2.999,
+       0.0
+      ],
+      [
+       -2.749,
+       -0.015
+      ],
+      [
+       -2.499,
+       -0.033
+      ],
+      [
+       -2.249,
+       -0.046
+      ],
+      [
+       -1.999,
+       -0.051
+      ],
+      [
+       -1.749,
+       -0.045
+      ],
+      [
+       -1.499,
+       -0.028
+      ],
+      [
+       -1.249,
+       -0.006
+      ],
+      [
+       -1.0,
+       0.015
+      ],
+      [
+       -0.75,
+       0.032
+      ],
+      [
+       -0.5,
+       0.043
+      ],
+      [
+       -0.25,
+       0.049
+      ],
+      [
+       0.001,
+       0.051
+      ],
+      [
+       0.251,
+       0.05
+      ],
+      [
+       0.502,
+       0.047
+      ],
+      [
+       0.752,
+       0.044
+      ],
+      [
+       1.002,
+       0.04
+      ],
+      [
+       1.253,
+       0.036
+      ],
+      [
+       1.503,
+       0.031
+      ],
+      [
+       1.753,
+       0.026
+      ],
+      [
+       2.004,
+       0.02
+      ],
+      [
+       2.254,
+       0.015
+      ],
+      [
+       2.504,
+       0.009
+      ],
+      [
+       2.755,
+       0.004
+      ],
+      [
+       3.005,
+       0.0
+      ],
+      [
+       3.255,
+       -0.003
+      ],
+      [
+       3.45,
+       0.0
+      ],
+      [
+       3.7,
+       0.0
+      ],
+      [
+       3.75,
+       0.0
+      ],
+      [
+       3.75,
+       -1.0
+      ],
+      [
+       -3.75,
+       -1.0
+      ]
+     ],
+     "y": 1.2
+    }
+   ],
+   "ramp": {
+    "from": [
+     -3.15,
+     0.0,
+     -0.98
+    ],
+    "to": [
+     1.05,
+     1.09,
+     -0.98
+    ],
+    "width": 1.46
+   },
+   "layer": "ground"
+  },
+  "cliff_rock_h24_ramp_a": {
+   "slot": "ground_edge",
+   "edge": "cliff_rock",
+   "rise": 2.4,
+   "walkable": true,
+   "size": [
+    10.0,
+    2.4
+   ],
+   "footprint": [
+    10.0,
+    5.5
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "the edge line at the lower ground; the upper level on +Z, the face toward -Z; the upper level at y 2.40; 4 cells along X",
+   "note": "Four cells of the h24 rock cliff with an earth ramp climbing 2.4 along it (about 20 degrees), its head meeting the level",
+   "lawn_cut": [
+    {
+     "poly": [
+      [
+       -5.0,
+       0.0
+      ],
+      [
+       -4.75,
+       0.0
+      ],
+      [
+       -4.499,
+       0.003
+      ],
+      [
+       -4.249,
+       0.0
+      ],
+      [
+       -3.998,
+       -0.009
+      ],
+      [
+       -3.748,
+       -0.021
+      ],
+      [
+       -3.498,
+       -0.031
+      ],
+      [
+       -3.248,
+       -0.04
+      ],
+      [
+       -2.997,
+       -0.047
+      ],
+      [
+       -2.747,
+       -0.05
+      ],
+      [
+       -2.496,
+       -0.05
+      ],
+      [
+       -2.246,
+       -0.045
+      ],
+      [
+       -1.996,
+       -0.035
+      ],
+      [
+       -1.746,
+       -0.022
+      ],
+      [
+       -1.496,
+       -0.008
+      ],
+      [
+       -1.245,
+       0.006
+      ],
+      [
+       -0.995,
+       0.018
+      ],
+      [
+       -0.745,
+       0.03
+      ],
+      [
+       -0.495,
+       0.039
+      ],
+      [
+       -0.244,
+       0.045
+      ],
+      [
+       0.006,
+       0.049
+      ],
+      [
+       0.256,
+       0.05
+      ],
+      [
+       0.507,
+       0.051
+      ],
+      [
+       0.757,
+       0.049
+      ],
+      [
+       1.008,
+       0.048
+      ],
+      [
+       1.258,
+       0.045
+      ],
+      [
+       1.509,
+       0.042
+      ],
+      [
+       1.759,
+       0.039
+      ],
+      [
+       2.01,
+       0.036
+      ],
+      [
+       2.26,
+       0.032
+      ],
+      [
+       2.51,
+       0.028
+      ],
+      [
+       2.761,
+       0.024
+      ],
+      [
+       3.011,
+       0.02
+      ],
+      [
+       3.262,
+       0.015
+      ],
+      [
+       3.512,
+       0.011
+      ],
+      [
+       3.763,
+       0.007
+      ],
+      [
+       4.013,
+       0.003
+      ],
+      [
+       4.263,
+       0.0
+      ],
+      [
+       4.514,
+       -0.003
+      ],
+      [
+       4.599,
+       0.0
+      ],
+      [
+       4.85,
+       0.0
+      ],
+      [
+       5.0,
+       0.0
+      ],
+      [
+       5.0,
+       -1.0
+      ],
+      [
+       -5.0,
+       -1.0
+      ]
+     ],
+     "y": 2.4
+    }
+   ],
+   "ramp": {
+    "from": [
+     -4.4,
+     0.0,
+     -1.16
+    ],
+    "to": [
+     2.0,
+     2.29,
+     -1.16
+    ],
+    "width": 1.82
+   },
+   "layer": "ground"
+  },
+  "hill_slope_h12_reach_a": {
+   "slot": "ground_edge",
+   "edge": "slope",
+   "rise": 1.2,
+   "walkable": true,
+   "size": [
+    7.5,
+    1.2
+   ],
+   "footprint": [
+    7.5,
+    4.8
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "the edge line at the lower ground; the upper level on +Z, the face toward -Z; the upper level at y 1.20; 3 cells along X",
+   "note": "A level's edge 1.20 high as a grassy slope, 3 cells along: the crest wandering across the edge line, the fall widening and narrowing (1.6-3.0 out), clumps of rough grass and a stone or two on it; the crest on the line and the fall 1.6 at both ends, so slopes join",
+   "lawn_cut": [
+    {
+     "poly": [
+      [
+       -3.75,
+       0.0
+      ],
+      [
+       -3.5,
+       0.0
+      ],
+      [
+       -3.251,
+       0.01
+      ],
+      [
+       -3.004,
+       0.001
+      ],
+      [
+       -2.766,
+       -0.073
+      ],
+      [
+       -2.531,
+       -0.158
+      ],
+      [
+       -2.297,
+       -0.245
+      ],
+      [
+       -2.064,
+       -0.335
+      ],
+      [
+       -1.838,
+       -0.441
+      ],
+      [
+       -1.609,
+       -0.54
+      ],
+      [
+       -1.367,
+       -0.598
+      ],
+      [
+       -1.121,
+       -0.567
+      ],
+      [
+       -0.893,
+       -0.468
+      ],
+      [
+       -0.682,
+       -0.333
+      ],
+      [
+       -0.482,
+       -0.185
+      ],
+      [
+       -0.303,
+       -0.012
+      ],
+      [
+       -0.141,
+       0.178
+      ],
+      [
+       0.023,
+       0.367
+      ],
+      [
+       0.213,
+       0.528
+      ],
+      [
+       0.436,
+       0.638
+      ],
+      [
+       0.679,
+       0.693
+      ],
+      [
+       0.927,
+       0.673
+      ],
+      [
+       1.153,
+       0.571
+      ],
+      [
+       1.358,
+       0.427
+      ],
+      [
+       1.555,
+       0.274
+      ],
+      [
+       1.743,
+       0.111
+      ],
+      [
+       1.914,
+       -0.071
+      ],
+      [
+       2.091,
+       -0.246
+      ],
+      [
+       2.31,
+       -0.36
+      ],
+      [
+       2.547,
+       -0.297
+      ],
+      [
+       2.754,
+       -0.158
+      ],
+      [
+       2.96,
+       -0.018
+      ],
+      [
+       3.203,
+       0.021
+      ],
+      [
+       3.45,
+       0.0
+      ],
+      [
+       3.7,
+       0.0
+      ],
+      [
+       3.75,
+       0.0
+      ],
+      [
+       3.75,
+       -1.4
+      ],
+      [
+       -3.75,
+       -1.4
+      ]
+     ],
+     "y": 1.2
+    }
+   ],
+   "layer": "ground"
+  },
+  "hill_slope_h12_reach_b": {
+   "slot": "ground_edge",
+   "edge": "slope",
+   "rise": 1.2,
+   "walkable": true,
+   "size": [
+    7.5,
+    1.2
+   ],
+   "footprint": [
+    7.5,
+    4.8
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "the edge line at the lower ground; the upper level on +Z, the face toward -Z; the upper level at y 1.20; 3 cells along X",
+   "note": "A level's edge 1.20 high as a grassy slope, 3 cells along: the crest wandering across the edge line, the fall widening and narrowing (1.6-3.0 out), clumps of rough grass and a stone or two on it; the crest on the line and the fall 1.6 at both ends, so slopes join",
+   "lawn_cut": [
+    {
+     "poly": [
+      [
+       -3.75,
+       0.0
+      ],
+      [
+       -3.501,
+       0.0
+      ],
+      [
+       -3.252,
+       0.013
+      ],
+      [
+       -3.008,
+       0.003
+      ],
+      [
+       -2.796,
+       -0.128
+      ],
+      [
+       -2.594,
+       -0.273
+      ],
+      [
+       -2.372,
+       -0.385
+      ],
+      [
+       -2.125,
+       -0.396
+      ],
+      [
+       -1.883,
+       -0.336
+      ],
+      [
+       -1.653,
+       -0.24
+      ],
+      [
+       -1.436,
+       -0.118
+      ],
+      [
+       -1.253,
+       0.051
+      ],
+      [
+       -1.083,
+       0.234
+      ],
+      [
+       -0.894,
+       0.394
+      ],
+      [
+       -0.658,
+       0.467
+      ],
+      [
+       -0.41,
+       0.454
+      ],
+      [
+       -0.17,
+       0.389
+      ],
+      [
+       0.059,
+       0.289
+      ],
+      [
+       0.26,
+       0.143
+      ],
+      [
+       0.445,
+       -0.025
+      ],
+      [
+       0.632,
+       -0.189
+      ],
+      [
+       0.831,
+       -0.339
+      ],
+      [
+       1.028,
+       -0.493
+      ],
+      [
+       1.245,
+       -0.613
+      ],
+      [
+       1.491,
+       -0.63
+      ],
+      [
+       1.724,
+       -0.544
+      ],
+      [
+       1.944,
+       -0.427
+      ],
+      [
+       2.162,
+       -0.306
+      ],
+      [
+       2.39,
+       -0.204
+      ],
+      [
+       2.623,
+       -0.117
+      ],
+      [
+       2.86,
+       -0.038
+      ],
+      [
+       3.103,
+       0.016
+      ],
+      [
+       3.351,
+       0.0
+      ],
+      [
+       3.6,
+       0.0
+      ],
+      [
+       3.75,
+       0.0
+      ],
+      [
+       3.75,
+       -1.4
+      ],
+      [
+       -3.75,
+       -1.4
+      ]
+     ],
+     "y": 1.2
+    }
+   ],
+   "layer": "ground"
+  },
+  "hill_slope_h12_scree_a": {
+   "slot": "ground_edge",
+   "edge": "slope",
+   "rise": 1.2,
+   "walkable": true,
+   "size": [
+    7.5,
+    1.2
+   ],
+   "footprint": [
+    7.5,
+    4.8
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "variant_of": "hill_slope_h12_reach_a",
+   "origin": "the edge line at the lower ground; the upper level on +Z, the face toward -Z; the upper level at y 1.20; 3 cells along X",
+   "note": "The slope as scree: loose stone down the middle of the fall, the stones bigger toward its foot, turf at the crest and the toe",
+   "lawn_cut": [
+    {
+     "poly": [
+      [
+       -3.75,
+       0.0
+      ],
+      [
+       -3.5,
+       0.0
+      ],
+      [
+       -3.25,
+       -0.006
+      ],
+      [
+       -3.001,
+       0.0
+      ],
+      [
+       -2.758,
+       0.061
+      ],
+      [
+       -2.52,
+       0.137
+      ],
+      [
+       -2.288,
+       0.231
+      ],
+      [
+       -2.068,
+       0.351
+      ],
+      [
+       -1.84,
+       0.453
+      ],
+      [
+       -1.593,
+       0.479
+      ],
+      [
+       -1.346,
+       0.438
+      ],
+      [
+       -1.109,
+       0.36
+      ],
+      [
+       -0.88,
+       0.259
+      ],
+      [
+       -0.672,
+       0.121
+      ],
+      [
+       -0.479,
+       -0.039
+      ],
+      [
+       -0.281,
+       -0.191
+      ],
+      [
+       -0.063,
+       -0.314
+      ],
+      [
+       0.162,
+       -0.424
+      ],
+      [
+       0.398,
+       -0.507
+      ],
+      [
+       0.645,
+       -0.54
+      ],
+      [
+       0.894,
+       -0.516
+      ],
+      [
+       1.137,
+       -0.455
+      ],
+      [
+       1.374,
+       -0.376
+      ],
+      [
+       1.606,
+       -0.283
+      ],
+      [
+       1.823,
+       -0.158
+      ],
+      [
+       2.035,
+       -0.026
+      ],
+      [
+       2.262,
+       0.079
+      ],
+      [
+       2.509,
+       0.099
+      ],
+      [
+       2.755,
+       0.053
+      ],
+      [
+       2.999,
+       0.0
+      ],
+      [
+       3.249,
+       -0.003
+      ],
+      [
+       3.5,
+       0.0
+      ],
+      [
+       3.75,
+       0.0
+      ],
+      [
+       3.75,
+       0.0
+      ],
+      [
+       3.75,
+       -1.4
+      ],
+      [
+       -3.75,
+       -1.4
+      ]
+     ],
+     "y": 1.2
+    }
+   ],
+   "layer": "ground"
+  },
+  "hill_slope_h12_corner_out_a": {
+   "slot": "ground_edge_corner",
+   "edge": "slope",
+   "rise": 1.2,
+   "walkable": true,
+   "size": [
+    3.4,
+    1.2
+   ],
+   "footprint": [
+    5.9,
+    5.9
+   ],
+   "origin": "corner of the two edge lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "legs": [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "turn": "out",
+   "note": "The slope round an outer corner: a rounded shoulder",
+   "lawn_cut": [
+    {
+     "poly": [
+      [
+       -2.5,
+       0.0
+      ],
+      [
+       -2.25,
+       0.0
+      ],
+      [
+       -2.001,
+       0.007
+      ],
+      [
+       -1.752,
+       0.0
+      ],
+      [
+       -1.509,
+       -0.056
+      ],
+      [
+       -1.267,
+       -0.12
+      ],
+      [
+       -1.025,
+       -0.183
+      ],
+      [
+       -0.783,
+       -0.243
+      ],
+      [
+       -0.543,
+       -0.312
+      ],
+      [
+       -0.298,
+       -0.358
+      ],
+      [
+       -0.054,
+       -0.318
+      ],
+      [
+       0.158,
+       -0.188
+      ],
+      [
+       0.312,
+       0.006
+      ],
+      [
+       0.362,
+       0.247
+      ],
+      [
+       0.321,
+       0.494
+      ],
+      [
+       0.255,
+       0.735
+      ],
+      [
+       0.194,
+       0.977
+      ],
+      [
+       0.134,
+       1.219
+      ],
+      [
+       0.069,
+       1.461
+      ],
+      [
+       0.009,
+       1.703
+      ],
+      [
+       -0.012,
+       1.951
+      ],
+      [
+       0.0,
+       2.2
+      ],
+      [
+       0.0,
+       2.45
+      ],
+      [
+       0.0,
+       2.5
+      ],
+      [
+       1.5,
+       2.5
+      ],
+      [
+       1.5,
+       -1.5
+      ],
+      [
+       -2.5,
+       -1.5
+      ]
+     ],
+     "y": 1.2
+    }
+   ],
+   "layer": "ground"
+  },
+  "hill_slope_h12_corner_in_a": {
+   "slot": "ground_edge_corner",
+   "edge": "slope",
+   "rise": 1.2,
+   "walkable": true,
+   "size": [
+    3.0,
+    1.2
+   ],
+   "footprint": [
+    3.75,
+    3.75
+   ],
+   "origin": "corner of the two edge lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "legs": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "turn": "in",
+   "note": "The slope round an inner corner: a hollow",
+   "lawn_cut": [
+    {
+     "poly": [
+      [
+       0.0,
+       -2.5
+      ],
+      [
+       0.0,
+       -2.251
+      ],
+      [
+       0.007,
+       -2.002
+      ],
+      [
+       0.001,
+       -1.754
+      ],
+      [
+       -0.053,
+       -1.51
+      ],
+      [
+       -0.115,
+       -1.269
+      ],
+      [
+       -0.179,
+       -1.028
+      ],
+      [
+       -0.252,
+       -0.789
+      ],
+      [
+       -0.34,
+       -0.556
+      ],
+      [
+       -0.42,
+       -0.32
+      ],
+      [
+       -0.452,
+       -0.075
+      ],
+      [
+       -0.357,
+       0.152
+      ],
+      [
+       -0.171,
+       0.316
+      ],
+      [
+       0.061,
+       0.401
+      ],
+      [
+       0.309,
+       0.384
+      ],
+      [
+       0.55,
+       0.32
+      ],
+      [
+       0.787,
+       0.245
+      ],
+      [
+       1.028,
+       0.181
+      ],
+      [
+       1.27,
+       0.118
+      ],
+      [
+       1.511,
+       0.054
+      ],
+      [
+       1.754,
+       -0.001
+      ],
+      [
+       2.002,
+       -0.007
+      ],
+      [
+       2.251,
+       0.0
+      ],
+      [
+       2.5,
+       0.0
+      ],
+      [
+       2.5,
+       0.0
+      ],
+      [
+       2.5,
+       -2.5
+      ]
+     ],
+     "y": 1.2
+    }
+   ],
+   "layer": "ground"
+  },
+  "scree_fan_a": {
+   "slot": "ground_decal",
+   "walkable": false,
+   "size": [
+    5.2,
+    1.5
+   ],
+   "footprint": [
+    5.2,
+    2.7
+   ],
+   "origin": "on the edge line at a cliff's foot, the fan spreading on -Z",
+   "note": "A fan of fallen stone at a cliff's foot, grit at the top grading to boulders at its toe; set it under a gully of an h12 or h24 face",
+   "layer": "ground"
+  },
+  "scree_fan_b": {
+   "slot": "ground_decal",
+   "walkable": false,
+   "size": [
+    4.0,
+    2.4
+   ],
+   "footprint": [
+    4.0,
+    2.3
+   ],
+   "origin": "on the edge line at a cliff's foot, the fan spreading on -Z",
+   "variant_of": "scree_fan_a",
+   "note": "A narrower, steeper fan, its apex 2.4 up: for an h24 or h36 face",
+   "layer": "ground"
+  },
+  "hill_round_a": {
+   "slot": "hill",
+   "walkable": true,
+   "origin": "centre of its footprint, at the ground it stands on (the lawn, or a raised level at its height)",
+   "size": [
+    10.0,
+    1.28
+   ],
+   "footprint": [
+    10.0,
+    7.5
+   ],
+   "note": "A rounded hill, 4 x 3 cells, with two lower shoulders; stones crop out of its flank",
+   "layer": "ground"
+  },
+  "hill_long_a": {
+   "slot": "hill",
+   "walkable": true,
+   "origin": "centre of its footprint, at the ground it stands on (the lawn, or a raised level at its height)",
+   "size": [
+    15.0,
+    1.13
+   ],
+   "footprint": [
+    15.0,
+    7.5
+   ],
+   "note": "A long low ridge, 6 x 3 cells, two broad flat-topped swells",
+   "layer": "ground"
+  },
+  "hill_knoll_a": {
+   "slot": "hill",
+   "walkable": true,
+   "origin": "centre of its footprint, at the ground it stands on (the lawn, or a raised level at its height)",
+   "size": [
+    7.5,
+    0.8
+   ],
+   "footprint": [
+    7.5,
+    7.5
+   ],
+   "note": "A small knoll, 3 x 3 cells, rock breaking through its crown: a spot for a cairn, a lookout or a lone tree",
+   "layer": "ground"
+  },
+  "hill_twin_a": {
+   "slot": "hill",
+   "walkable": true,
+   "origin": "centre of its footprint, at the ground it stands on (the lawn, or a raised level at its height)",
+   "size": [
+    12.5,
+    1.49
+   ],
+   "footprint": [
+    12.5,
+    10.0
+   ],
+   "note": "A hill with two summits and a saddle between, 5 x 4 cells",
+   "layer": "ground"
   }
  },
  "family": "ground"

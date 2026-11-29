@@ -564,6 +564,48 @@ export const RECIPES: Recipe[] = [
       };
     },
   },
+  {
+    name: 'valley-falls',
+    title: 'A valley under a waterfall',
+    blurb: 'A brook drops off a two-level crag into a rock pool and wanders down a valley of hills, past a cave and a cart ramp up the cliff.',
+    about: 'Inland cliffs, hills and a scree fan laid with the stream pieces: the high ground a raised level, its edge shaped cliff pieces whose crests swing in and out across the edge line.',
+    notes: [
+      'The high ground is a raised level at 2.40; cliff pieces stand on its edge line at the lower ground, turned so their face looks out (r 180 for an edge on the level\'s south side)',
+      'Cliff pieces join only at their ends, where the crest runs straight on the line: reaches are 3 cells, cave 2, ramp 4, spans 1; their `lawn_cut` cuts the level\'s lawn where a crest swings back behind the line',
+      'The fall takes one cell of the edge: waterfall_lip_* on the level, two waterfall_sheet_* (one per 1.20 of drop) and waterfall_pool_* at the foot, on the mouths of the stream above and below',
+      'Hills stand on any lawn or level and take its height: their foot dips under the lawn, so the lawn draws their outline',
+    ],
+    size: [30, 22.5],
+    build: () => {
+      const T = 2.4, E = -3.75, X = -1.25;   // the level's height, its edge line, the brook's line
+      const w = (m: string, x: number, z: number, r = 0, y = 0): Prop => ({ m: `own:${m}`, p: [x, z], r, y, g: 'valley' });
+      const edge = [
+        w('cliff_rock_h24_reach_a', -11.25, E, 180), w('cliff_rock_h24_cave_a', -5.0, E, 180), w('cliff_rock_h24_ivy_a', 1.25, E, 180),
+        w('cliff_rock_h24_ramp_a', 7.5, E, 180), w('cliff_rock_h24_a', 13.75, E, 180),
+      ];
+      const fall = [
+        w('waterfall_lip_l', X + 0.625, E, 180, T), w('waterfall_lip_r', X - 0.625, E, 180, T),
+        w('waterfall_sheet_l', X + 0.625, E, 180), w('waterfall_sheet_r', X - 0.625, E, 180),
+        w('waterfall_sheet_l', X + 0.625, E, 180, 1.2), w('waterfall_sheet_r', X - 0.625, E, 180, 1.2),
+        w('waterfall_pool_l', X + 0.625, E, 180), w('waterfall_pool_r', X - 0.625, E, 180),
+      ];
+      const brook = [w('stream_reach_b', X, -7.5, 90, T), w('stream_reach_a', X, 0, 90), w('stream_reach_c', X, 7.5, 90), w('path_stepstones_a', X, 7.5, 180)];
+      return {
+        props: [
+          ...edge, ...fall, ...brook,
+          w('scree_fan_b', -13.2, E, 180), w('hill_round_a', 9.0, 5.0, 20), w('hill_knoll_a', -10.5, 6.0, 0),
+          own('tree_pine_scots_tall_a', -12.6, -8.0, 0, T), own('tree_pine_scots_tall_b', -8.4, -9.6, 0, T), own('tree_pine_scots_tall_c', 4.4, -9.8, 0, T),
+          own('tree_birch_a', -5.6, -6.6, 0, T), own('rock_tor_b', 11.6, -8.6, 30, T), own('gorse_drift_a', 2.6, -6.2, 0, T), own('heather_drift_a', -10.6, -5.8, 0, T),
+          own('tree_oak_a', -13.0, 1.2), own('tree_birch_a', 3.2, -1.2), own('tree_birch_a', 4.4, 9.8), own('tree_oak_a', -6.0, 9.6), own('tree_willow_a', 1.8, 4.4),
+          own('fern_a', -3.4, -2.0), own('fern_b', 0.8, -2.2), own('bush_round_a', -8.2, 2.6), own('bramble_a', 13.2, -1.4), own('rock_halfburied_a', -6.6, -1.4),
+          own('tree_oak_a', 9.6, 5.6, 0, 1.1), own('heather_drift_b', -10.0, 5.8, 0, 0.6), own('tuft_grass_a', 6.4, 0.6), own('grass_tall_a', -3.2, 4.4),
+        ],
+        regions: [{ mat: 'path', line: [[13.2, -1.6], [8.0, 0.4], [3.0, 5.2], [X + 1.4, 7.5]], width: 1.1, jitter: 0.3 }, { mat: 'path', line: [[X - 1.4, 7.5], [-6.0, 9.0], [-15, 10.4]], width: 1.1, jitter: 0.3 }],
+        levels: [{ rect: [-15, -11.25, 15, E], y: T }],
+        groundY: -0.08,
+      };
+    },
+  },
 ];
 
 /** A recipe as a rig scene: its plot of grass and what build() placed, at the game camera by day. Pieces the
