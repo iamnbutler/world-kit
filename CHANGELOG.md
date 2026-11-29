@@ -24,6 +24,7 @@ First public release: a modular 3D pixel-art building kit of 1,143 pieces in sev
 
 ### Changed
 
+- The thatch drawing (`thatch@dirt`, `@gold`, `@autumn`) is redrawn as combed straw: short streaks a step darker down the slope and a few light strands, scattered at random. Its four big soft patches read as the same dark stamp on every thatched roof. Same budget, same sizes and fits.
 - `ground_square_paving_b` (herringbone) is redrawn on the dirt ramp, old brick weathered brown, so a square's brick sits back behind its fronts; `red` and `grey` are colourways on it and the new brick tiles.
 - **Breaking:** inland water moved to the new style. The bank set (`edge_bank_a/b/c`, `_short_a`, `_corner_out_a`, `_corner_in_a`, `_curve_out_a`, `_curve_in_a`, `_ragged_a`) is rebuilt as low turf banks for water at −0.16 (same names, frames and origins); `edge_weir_a` sits on −0.16, and `edge_millrace_a` carries its own water. The town generator's river and stream, ponds, the moat, the village pond and the scenes and recipes with inland water draw it with `inland()` at −0.16; floating pieces placed at height 0 ride up to it. The sea and harbours are unchanged at −0.30.
 
