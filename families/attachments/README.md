@@ -39,3 +39,9 @@ Things fixed to a building: one GLB each in `export/attachments/`, listed in `ex
 ## Dressing a house automatically
 
 `decorate(props)` in `families/attachments/scenes.ts` is a working example: it walks a house's wall pieces, reads their decoration points, and places window boxes, lanterns, signs, awnings, downpipes, ivy, firewood, benches, bird boxes, dovecotes and roof clutter by a hash of each point's position, so a house always dresses the same way. Roof patch and moss decals: at most one per four ridge pieces on a house.
+
+## Castle fittings
+
+- `torch_sconce_a` (an upright torch in an iron cup) and `torch_sconce_b` (leaning out of a ring over a drip pan): lit, with a flickering light. Mount them at 2.4 on castle walls, either side of a gate passage or a door.
+- `shields_wall_a`: three painted shields on a peg board, 2.2 wide, for a barracks or guardhouse front (an `under_eave` point, dropped about 0.5).
+- `hoist_hayloft_a`: a hoist beam with a pulley and a hanging bale, for a stable's or barn's gable (`gable_apex`, dropped to the loft door).

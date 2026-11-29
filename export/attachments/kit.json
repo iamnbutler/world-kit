@@ -4686,6 +4686,125 @@
     1.77
    ],
    "layer": "upper"
+  },
+  "torch_sconce_a": {
+   "slot": "prop_attached",
+   "kind": "torch",
+   "attach": [
+    "wall",
+    "over_door_lamp",
+    "gate"
+   ],
+   "variants": [
+    "torch_sconce_a",
+    "torch_sconce_b"
+   ],
+   "origin": "wall face at the mounting plate",
+   "mount_height": 2.4,
+   "note": "A lit torch on an iron sconce: for castle walls, gateways and towers, in pairs either side of a door or arch.",
+   "lights": [
+    {
+     "at": [
+      0,
+      0.55,
+      -0.33
+     ],
+     "color": "#ff9a48",
+     "intensity": 9,
+     "distance": 6,
+     "flicker": 0.35
+    }
+   ],
+   "size": [
+    0.18,
+    0.98
+   ],
+   "footprint": [
+    0.18,
+    0.41
+   ],
+   "layer": "ground"
+  },
+  "torch_sconce_b": {
+   "slot": "prop_attached",
+   "kind": "torch",
+   "attach": [
+    "wall",
+    "over_door_lamp",
+    "gate"
+   ],
+   "variant_of": "torch_sconce_a",
+   "origin": "wall face at the mounting plate",
+   "mount_height": 2.4,
+   "note": "A torch leaning out of a ring sconce over a drip pan, on a scrolled bracket.",
+   "lights": [
+    {
+     "at": [
+      0,
+      0.52,
+      -0.42
+     ],
+     "color": "#ff9a48",
+     "intensity": 9,
+     "distance": 6,
+     "flicker": 0.35
+    }
+   ],
+   "size": [
+    0.18,
+    1.02
+   ],
+   "footprint": [
+    0.18,
+    0.49
+   ],
+   "layer": "ground"
+  },
+  "shields_wall_a": {
+   "slot": "prop_attached",
+   "kind": "shields",
+   "attach": [
+    "wall",
+    "under_eave"
+   ],
+   "variants": [
+    "shields_wall_a"
+   ],
+   "origin": "wall face at the peg board's centre",
+   "mount_height": 2.6,
+   "note": "Three painted heater shields on pegs, 2.2 wide: a barracks or guardhouse front, a hall wall.",
+   "size": [
+    2.2,
+    0.69
+   ],
+   "footprint": [
+    2.2,
+    0.21
+   ],
+   "layer": "ground"
+  },
+  "hoist_hayloft_a": {
+   "slot": "prop_attached",
+   "kind": "hoist",
+   "attach": [
+    "gable_apex",
+    "wall"
+   ],
+   "variants": [
+    "hoist_hayloft_a"
+   ],
+   "origin": "wall face at the beam's root",
+   "mount_height": 4.6,
+   "note": "A hayloft hoist: a beam 1.25 out under a pent hood, a pulley, a bale hanging 1.6 below it. On a stable's or barn's gable over its loft door.",
+   "size": [
+    0.62,
+    2.16
+   ],
+   "footprint": [
+    0.62,
+    1.5
+   ],
+   "layer": "roof"
   }
  },
  "family": "attachments"

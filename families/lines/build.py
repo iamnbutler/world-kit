@@ -19,6 +19,7 @@ import sys, os
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', '..', 'shared'))
+sys.path.insert(0, os.path.join(HERE, '..', 'props'))
 from kitlib import *
 import kitlib
 exec(open(os.path.join(HERE, 'draw.py')).read(), {'__file__': os.path.join(HERE, 'draw.py'), '__name__': 'lines_draw'})
@@ -2070,6 +2071,7 @@ def build():
     P.append(piece('townwall_tall_post_a', tt_post()))
     P.append(piece('townwall_tall_stair_a', tt_stair(1)))
     P.append(piece('townwall_tall_stair_b', tt_stair(-1)))
+    P += castle_line_pieces()
     return P
 
 # ================================================================ metadata
@@ -2467,9 +2469,13 @@ for k, m in M.items():
         cx, cy, w, d = (0, -0.9, 4.4, 5.0) if 'tower' in k else (-1.5, -1.5, 3.8, 3.8)
         m['snow'] = [snow(cx, cy, 13.10, w, d)]
 
+exec(open(os.path.join(HERE, 'castle.py')).read())   # the castle's curtain, hoarding, portcullis, barbican and round towers
+castle_line_meta(M)
+
 def layer(name, m, lo, hi):
     """kit.json `layer`: the town wall's own pieces (spans, posts, corners, ends, towers, gatehouses, stairs) are
     one structure from the ground to the wall walk, `whole`; fences, hedges, low walls, gate leaves, moat edges `ground`."""
+    if name in CASTLE_LINE_LAYER: return CASTLE_LINE_LAYER[name]
     if name.startswith('gate_arch_lane'): return 'whole'   # a lane arch: ground to coping, one structure
     if name.startswith('gate_city'): return 'whole'       # the city gatehouse, like gate_townwall_a
     if name.startswith(('townwall_', 'gate_townwall')) and m.get('slot') not in ('line_insert', 'ground_edge', 'ground_edge_corner'): return 'whole'

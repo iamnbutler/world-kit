@@ -4165,6 +4165,7 @@ def build():
     B('peat_stack_a', peat_stack())
     B('cargo_luggage_a', cargo_luggage()); B('cargo_luggage_b', cargo_net()); B('cargo_luggage_c', cargo_barrels()); B('cargo_luggage_d', cargo_crates())
     B('cargo_stack_large_a', cargo_stack_crates()); B('cargo_stack_large_b', cargo_stack_barrels()); B('cargo_stack_large_c', cargo_stack_sacks()); B('cargo_stack_large_d', cargo_stack_chests())
+    castle_props(B)
     return ps
 
 # ---------------------------------------------------------------- metadata
@@ -4716,7 +4717,9 @@ def meta():
     for k, f in (('boat_fishing_a', 0.16), ('boat_landing_a', 0.2), ('boat_canopy_a', 0.14), ('boat_canopy_cloth_a', 0.14)):
         M[k]['loop'] = dict(kind='bob', amp=1, freq=f)
     M['boat_canopy_cloth_a']['in_water'] = False   # it stands on its boat: alone it's staged dry (CONVENTIONS "Pieces in water")
+    castle_props_meta(add_t, add_q, M)
     return M
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'castle.py')).read())   # the castle's yard and siege props
 META['pieces'] = meta()
 
 def layer(name, m, lo, hi):

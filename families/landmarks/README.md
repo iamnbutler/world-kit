@@ -15,8 +15,10 @@ One-off structures that give a town a centre or a skyline. Each landmark is a `s
 | Sheds | `shed_open_bay_a/_b`, `shed_open_end_a` | Open bays 2.5, for rope walks, cart sheds and net lofts |
 | Ruins | `cottage_ruin_*`, `cottage_ruin_gable_*`, `net_loft_ruin_a` | An abandoned hamlet |
 | Stones | `standing_stone_*`, `cairn_*` | Old roads, moors, hilltops |
+| Guard box | `guardbox_a` (timber), `guardbox_b` (stone) | 1.8 x 1.6 and 2.0 across, open to the front |
 | Coast and harbour | `lighthouse_a`, `crane_derrick_a/_b`, `sea_arch_a`, ships and hulls | Ships stand in water (the water frame: surface at y −0.30) |
 
 Tall and thin reads best at the kit camera: a landmark about 3× the houses' ridge or more, on a footprint of 4–6 square, different on each face so the views can be told apart ([camera and visibility](../../docs/design/camera-and-visibility.md), rule 8).
 
 **Rotors:** a piece with `rotor: {axis, centre, rpm}` (glTF frame) is turned by the renderer about that axis, through that centre, on the sim clock.
+

@@ -1302,6 +1302,7 @@ def build():
     B('flag_bracket_a', flag_pole() + flag_cloth(FLAG_SPLIT))
     B('flag_bracket_b', flag_pole() + flag_cloth(FLAG_STRIPE))
     B('flag_bracket_pennant_a', flag_pole() + pennant_cloth())
+    castle_attachments(B)
     return ps
 
 # ---------------------------------------------------------------- metadata
@@ -1545,7 +1546,9 @@ def meta():
                                      box=[-0.2, -0.8, -1.9, 0.2, 1.4, -0.45])
     if 'basket_hanging_a' in M: M['basket_hanging_a']['sway'] = dict(pivot=[0, 0.06, -0.34], axis=[0, 0, 1], amp=3, freq=0.4, box=[-0.4, -0.7, -0.75, 0.4, 0.04, -0.05])
     if 'weathervane_a' in M: M['weathervane_a']['loop'] = dict(kind='vane', pivot=[0, 0, 0], axis=[0, 1, 0], amp=40, freq=0.1, box=[-0.5, 1.1, -0.5, 0.5, 1.7, 0.5])
+    castle_attachments_meta(add, M)
     return M
+exec(open(os.path.join(HERE, 'castle.py')).read())   # the castle's torches, shields and hoist
 META['pieces'] = meta()
 
 def layer(name, m, lo, hi):
