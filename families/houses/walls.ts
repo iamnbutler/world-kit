@@ -58,3 +58,23 @@ export function leanTo(at: V2, r: number, walls: Walls, opt: { storeys?: number;
   local.push({ m: `own:roof_pent40_${S}_end_l`, p: [w / 2, d / 2 - 0.02], y: RT, r: 0, g }, { m: `own:roof_pent40_${S}_end_r`, p: [-w / 2, d / 2 - 0.02], y: RT, r: 0, g });
   return placeProps(styled(local, opt.style), at[0], at[1], r).map((p) => ({ ...p, g: opt.g ?? `leanto@${at[0]},${at[1]}` }));
 }
+
+/**
+ * wallHouse() turned: the house's ridge runs into the town and its gable faces out over the wall (a house end-on to
+ * the wall, its gable jettied over the face). walls are house2's own (front, right, back, left); its LEFT side stands
+ * in the wall, on the slots (as many as its depth: 3 for the 7.5-deep jettied house), and its front faces along the
+ * wall to the left as seen from the town. lowerLeft is dropped (the wall is that storey).
+ */
+export function wallHouseGable(at: V2, r: number, lower: Omit<Walls, 'left'>, upper: Walls, opt: { base?: string[]; storeys?: 2 | 3; style?: string; vary?: number; lit?: boolean; chimney?: number; g?: string; curtain?: boolean; y?: number } = {}): Prop[] {
+  const w = segW(lower.front) + 2.5, d = segW(lower.right) + 2.5;
+  if (segW(upper.front) !== w - 2.5 || segW(upper.back) !== w - 2.5 || segW(upper.right) !== d - 2.5 || segW(upper.left) !== d - 2.5) throw new Error('wallHouseGable: upper walls must run as long as the lower ones');
+  const left = Array(Math.round((d - 2.5) / 2.5)).fill('solid');
+  // built with its left wall on x = 0, then turned -90: the left wall lies on the run line, the house reaching inward
+  const built = placeProps(house2(w / 2, 0, { ...lower, left }, upper, opt.chimney ?? 0, { vary: opt.vary, lit: opt.lit ?? true, style: opt.style, storeys: opt.storeys }), 0, 0, -90);
+  const kept = built.filter((p) => !((p.y ?? 0) < 0.05 && Math.abs(p.p[1]) < 0.05 && p.m.startsWith('own:') && !/^jetty_/.test(pieceOf(p.m))));
+  const n = Math.round(d / 2.5), vs = opt.base ?? Array.from({ length: n }, (_, k) => (k === Math.floor(n / 2) && !opt.curtain ? 'door_a' : 'abcb'[k % 4]));
+  const set = opt.curtain ? 'townwall_curtain_house_base_' : 'townwall_house_base_';
+  const bases: Prop[] = vs.map((v, k) => ({ m: `own:${set}${v}`, p: [-d / 2 + 1.25 + 2.5 * k, 0] as V2, r: 0 }));
+  const g = opt.g ?? `wallhouse@${at[0]},${at[1]}`, Y = opt.y ?? 0;
+  return placeProps([...kept, ...bases], at[0], at[1], r).map((p) => ({ ...p, g, y: (p.y ?? 0) + Y, ...(p.pl ? { pl: [p.pl[0], p.pl[1] + Y, p.pl[2]] as [number, number, number] } : {}) }));
+}

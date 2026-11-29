@@ -29,7 +29,8 @@ Common compositions of kit pieces: a house, a shop front, a terrace, a market co
 | `campsite` | A camp in a clearing |
 | `windmill` | A windmill on its rise |
 | `castle` | A castle yard: curtain, towers, barbican, barracks and stable |
-| `wall-houses` | Houses built into the town wall, and half-gable lean-tos against a taller wall |
+| `wall-houses` | Houses built into the town wall (along it and end-on), a tower with a timber room, half-gable lean-tos against a taller wall |
+| `stepped-lane` | A stair street down a steep slope: roofs stepping down, an arch over the stair, houses hanging over the hillside on struts |
 | `wall-lane` | A town on a terrace behind its wall: houses built into the wall over the drop, a lane climbing a level, a pend stepping down to a lower street, undercrofts |
 | `hillside-terrace` | A terrace of houses stepping down a hillside a level at a time, a split-level house among them, to a stream |
 
