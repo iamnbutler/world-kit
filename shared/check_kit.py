@@ -143,6 +143,16 @@ for name in sorted(glbs & set(pieces)):
                 if to not in RAMPS or to == 'glow': fail(name, f'colourway "{c.get("name")}": "{to}" is not a palette ramp')
     for lp in m.get('lights', []):
         if len(lp.get('at', [])) != 3: fail(name, f'light point {lp} needs at[3]')
+    wr = m.get('water')   # the water a piece carries: a list of regions (CONVENTIONS "Inland water"); a lone surface height is `water_surface`
+    if wr is not None:
+        if not isinstance(wr, list) or not wr: fail(name, f'water must be a list of regions {{poly, y, ...}}, not {type(wr).__name__} (a surface height is water_surface)')
+        else:
+            for r in wr:
+                poly = r.get('poly') if isinstance(r, dict) else None
+                if not poly or len(poly) < 3 or any(len(q) != 2 for q in poly) or not isinstance(r.get('y'), (int, float)):
+                    fail(name, 'water: each region needs a poly of 3+ [x, z] points and a y'); continue
+                if 'flow' in r and (not isinstance(r['flow'], list) or len(r['flow']) != 2): fail(name, f'water: flow {r["flow"]!r} must be [x, z]')
+    if 'water_surface' in m and not isinstance(m['water_surface'], (int, float)): fail(name, f'water_surface {m["water_surface"]!r} must be a number')
     for c in m.get('lawn_cut', []):   # the lawn a land piece replaces with its own turf (CONVENTIONS "Land")
         poly = c.get('poly') or []
         if len(poly) < 3 or any(len(q) != 2 for q in poly) or not isinstance(c.get('y'), (int, float)):

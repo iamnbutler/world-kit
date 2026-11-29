@@ -77,7 +77,7 @@ def box(bm, lo, hi, mat_index, grain=None):
 def orient_out(faces):
     """Every part built here is convex: turn each face so its normal points away from the
     part's centre. Makes winding correct by construction, whatever order the verts came in."""
-    vs = {v for f in faces for v in f.verts}
+    vs = list(dict.fromkeys(v for f in faces for v in f.verts))   # in build order: a set of BMVerts iterates by address, so the float sum (and a near edge-on face's flip) changed run to run
     c = sum((v.co for v in vs), Vector()) / len(vs)
     for f in faces:
         f.normal_update()
