@@ -7612,6 +7612,40 @@
    "variant_of": "plinth_found_h36_a",
    "layer": "ground"
   },
+  "plinth_overhang_a": {
+   "slot": "foundation",
+   "size": [
+    2.5,
+    1.9
+   ],
+   "reach": 1.25,
+   "origin": "bottom centre of the wall bay's outer face, at the house's floor; it hangs below",
+   "note": "a house's wall hanging out 1.25 past a terrace's edge on a timber platform: a sole beam, joists running back into the terrace, planks under them, long raking struts down to stone pads on the retaining wall's face (1.70 down). Origin: the wall's at the HOUSE's floor; the edge line is 1.25 in. onGround(..., { overhang: true }) places it: one bay, two struts",
+   "layer": "ground"
+  },
+  "plinth_overhang_corner_a": {
+   "slot": "foundation_corner",
+   "size": [
+    1.47,
+    1.47,
+    1.9
+   ],
+   "origin": "the footprint's outer corner at the house's floor, as wall_corner_out_a; turn it as that piece",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "note": "a house's wall hanging out 1.25 past a terrace's edge on a timber platform: a sole beam, joists running back into the terrace, planks under them, long raking struts down to stone pads on the retaining wall's face (1.70 down). Origin: the wall's at the HOUSE's floor; the edge line is 1.25 in. onGround(..., { overhang: true }) places it: the corner, both arms on beams, a strut under the corner post",
+   "layer": "ground"
+  },
   "stair_ext_stone_a": {
    "slot": "extension",
    "size": [

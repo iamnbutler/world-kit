@@ -37,10 +37,12 @@ const BAY = /^(plinth_rubble_a|shopfront_bay_a|shopfront_shutter_[a-z_]+)$/, SLI
 
 /**
  * Lift a house's pieces by y and stand its ground storey on foundations down to ground(x, z).
+ * overhang: the outward direction [x, z] of a wall that stands 1.25 past a terrace's edge: its bays and corners over the
+ * drop hang on plinth_overhang_* (timber platforms on struts down to the edge's face) instead of standing on foundations.
  * pick chooses a whole bay's foundation (its rise, h12/h24/h36, and a count); `pick` returning e.g. 'door_a' on an
  * h36 bay makes an undercroft door. style is carried onto the foundations (#style, so their rubble follows the house).
  */
-export function onGround(props: Prop[], y: number, ground: (x: number, z: number) => number, opt: { pick?: BayPick; style?: string; g?: string } = {}): Prop[] {
+export function onGround(props: Prop[], y: number, ground: (x: number, z: number) => number, opt: { pick?: BayPick; style?: string; g?: string; overhang?: V2 } = {}): Prop[] {
   const pick = opt.pick ?? defaultPick;
   const out: Prop[] = [];
   const rise = (x: number, z: number) => {
@@ -60,6 +62,14 @@ export function onGround(props: Prop[], y: number, ground: (x: number, z: number
       out.push({ m: sty(`own:plinth_found_${s.tag}_half_a`), p: [p.p[0] + ax[0] * t, p.p[1] + ax[1] * t], r: p.r, y: s.at, g });
       low = Math.min(low, s.at);
     };
+    const out2 = opt.overhang, faces = (v: V2) => !!out2 && v[0] * out2[0] + v[1] * out2[1] > 0.7;
+    if (out2 && ((BAY.test(name) && faces(n)) || (CORNER.test(name) && (faces(n) || faces(ax))))) {
+      // hanging out past a terrace's edge: a timber platform at the floor, struts down to the edge's face 1.25 in
+      // any drop will do: the struts reach the edge's face, not the ground
+      const q: V2 = BAY.test(name) ? [p.p[0] + n[0] * 0.4, p.p[1] + n[1] * 0.4] : [p.p[0] + (ax[0] + n[0]) * 0.4, p.p[1] + (ax[1] + n[1]) * 0.4];
+      if (y - ground(q[0], q[1]) > 0.05) out.push({ m: sty(`own:plinth_overhang_${BAY.test(name) ? 'a' : 'corner_a'}`), p: p.p, r: p.r, y, g });
+      continue;
+    }
     if (BAY.test(name)) {
       const a = sample(-0.625), b = sample(0.625);
       if (a && b && a.tag === b.tag) {

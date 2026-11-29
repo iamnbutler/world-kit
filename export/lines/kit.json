@@ -9321,6 +9321,29 @@
    "note": "a spiked slate pyramid on a curb inside the merlons, lead hips, a lucarne on its outer slope and an iron spike to 14.8",
    "layer": "roof"
   },
+  "townwall_tower_room_a": {
+   "slot": "line_tower_cap",
+   "fits": "townwall_tower_a",
+   "origin": "the tower's origin",
+   "size": [
+    4.8,
+    13.55
+   ],
+   "note": "a tower built over as a dwelling: a half-timbered room on townwall_tower_a's battlements (its floor on the merlon caps at 7.35), jettied 0.30 on joists and stone corbels, casements on all four faces; a steep hipped roof with an iron finial",
+   "layer": "roof"
+  },
+  "townwall_tower_room_b": {
+   "slot": "line_tower_cap",
+   "fits": "townwall_tower_a",
+   "origin": "the tower's origin",
+   "size": [
+    4.8,
+    12.45
+   ],
+   "variant_of": "townwall_tower_room_a",
+   "note": "a tower built over as a dwelling: a half-timbered room on townwall_tower_a's battlements (its floor on the merlon caps at 7.35), jettied 0.30 on joists and stone corbels, casements on all four faces; a gable roof, the gables along the wall, a hoist beam out of each",
+   "layer": "roof"
+  },
   "townwall_house_base_a": {
    "slot": "line_span",
    "line": "townwall",

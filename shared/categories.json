@@ -15,6 +15,7 @@
       "slot:infill",
       "slot:plinth",
       "plinth_found_*",
+      "plinth_overhang_*",
       "slot:jetty*",
       "slot:bank_front",
       "slot:turret*"
@@ -419,7 +420,8 @@
       "cliff_rock_*",
       "cliff_earth_*",
       "hill_slope_*",
-      "plinth_found_*"
+      "plinth_found_*",
+      "plinth_overhang_*"
      ]
     },
     {

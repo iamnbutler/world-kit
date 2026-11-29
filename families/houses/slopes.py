@@ -156,6 +156,23 @@ def bridge_upper(kind):
         p += [('wood', (a - 0.01, 0.06, D + 0.88), (b + 0.01, L, D + 0.98), 'y'), ('wood', (a, 0.06, D + 0.42), (b, L, D + 0.48), 'y')]
     return p
 
+# ---------------------------------------------------------------- hanging out over a terrace's edge
+# A house on a terrace whose wall stands 1.25 out past the edge, over the drop, on a timber platform: a sole beam under
+# the bay, joists running back into the terrace, planks under them, and two long raking struts down to stone pads on
+# the retaining wall's face. Origin: the bay's at the HOUSE's floor (it hangs below it); the edge line is 1.25 in.
+OV_EDGE = -1.25
+def overhang_bay(x0, x1, struts):
+    p = [('wood', (x0, -0.30, -0.22), (x1, 0.22, -0.005), 'x')]                                        # the sole beam the wall stands on
+    n = max(2, int(round((x1 - x0) / 0.62)))
+    for k in range(n):
+        x = x0 + (k + 0.5) * (x1 - x0) / n
+        p.append(('wood', (x - 0.08, OV_EDGE - 0.15, -0.42), (x + 0.08, 0.26, -0.22), 'y'))         # joists, their ends out past the beam
+    p.append(('wood.001', (x0, OV_EDGE, -0.45), (x1, 0.16, -0.42), 'x'))                              # planks under them
+    for x in struts:
+        p += [('beam_y', 'wood', (OV_EDGE + 0.06, -1.70), (0.08, -0.42), 0.15, (x - 0.08, x + 0.08)),
+              ('stone.001', (x - 0.20, OV_EDGE - 0.10, -1.90), (x + 0.20, OV_EDGE + 0.10, -1.66), None)]   # a pad on the wall's face
+    return p
+
 def found_pieces():
     P = []
     for H, tag in ((1.20, 'h12'), (2.40, 'h24'), (3.60, 'h36')):
@@ -187,6 +204,12 @@ def found_pieces():
     P.append(piece('plinth_found_h36_door_a', fd_body(-1.25, 1.25, 3.60, holes=[arch_hole(0.0, 0.60, 2.20)]) + fd_arch(0.0, 0.60, 2.20, depth=0.30, fill='stone') + fd_door(0.0)))
     P.append(piece('plinth_found_h36_arch_a', fd_body(-1.25, 1.25, 3.60, holes=[arch_hole(0.0, 0.95, 1.95)]) + fd_arch(0.0, 0.95, 1.95, depth=1.10)
                    + [('stone.001', (-0.95, -1.10, -0.02), (0.95, FD_FOOT, 0.04), 'x')]))          # a sill of setts through the arch
+    P.append(piece('plinth_overhang_a', overhang_bay(-1.25, 1.25, (-0.62, 0.62))))
+    P.append(piece('plinth_overhang_corner_a', overhang_bay(-1.25, 0.22, (-0.62,)) + [
+        ('wood', (-0.30, -1.25, -0.22), (0.22, -0.30, -0.005), 'y'),                                    # the side's sole beam
+        ('wood', (-0.06, -1.40, -0.42), (0.10, 0.26, -0.22), 'y'),
+        ('beam_y', 'wood', (OV_EDGE + 0.06, -1.70), (0.10, -0.42), 0.15, (-0.04, 0.12)),
+        ('stone.001', (-0.16, OV_EDGE - 0.10, -1.90), (0.24, OV_EDGE + 0.10, -1.66), None)]))
     P.append(piece('stair_ext_stone_a', stair_stone()))
     P.append(piece('stair_bridge_stone_a', bridge_upper('stone')))
     P.append(piece('stair_bridge_wood_a', bridge_upper('wood')))
@@ -215,6 +238,11 @@ def found_meta(M):
         decor=[{'name': 'beside_door', 'at': g(-1.0, 0.30, 0.0), 'facing': OUT_DIR}, {'name': 'over_door_lamp', 'at': g(-0.98, FD_FACE, 2.45), 'facing': OUT_DIR}])
     M['plinth_found_h36_arch_a'] = dict(h36, variant_of='plinth_found_h36_a', note='an open arch 1.90 wide, 2.90 high into the undercroft (a store, a byre, a cart bay as in a bank barn): dark within, setts through it')
 
+    OV = ('a house\'s wall hanging out 1.25 past a terrace\'s edge on a timber platform: a sole beam, joists running back into the terrace, planks under them, '
+          'long raking struts down to stone pads on the retaining wall\'s face (1.70 down). Origin: the wall\'s at the HOUSE\'s floor; the edge line is 1.25 in. onGround(..., { overhang: true }) places it')
+    M['plinth_overhang_a'] = {'slot': 'foundation', 'size': [2.5, 1.9], 'reach': 1.25, 'origin': 'bottom centre of the wall bay\'s outer face, at the house\'s floor; it hangs below', 'note': f'{OV}: one bay, two struts'}
+    M['plinth_overhang_corner_a'] = {'slot': 'foundation_corner', 'size': [1.47, 1.47, 1.9], 'origin': 'the footprint\'s outer corner at the house\'s floor, as wall_corner_out_a; turn it as that piece',
+        'outward': [[1, 0, 0], [0, 0, -1]], 'note': f'{OV}: the corner, both arms on beams, a strut under the corner post'}
     M['stair_ext_stone_a'] = {'slot': 'extension', 'size': [4.2, round(SX_HL + 0.82, 2)], 'reach': 1.29, 'variant_of': 'stair_ext_wood_a',
         'origin': 'ground below the landing wall edge, on the upper wall face plane; flight runs down along +X (as stair_ext_wood_a)',
         'note': 'a solid stone outside stair to an upper door (door_upper_a): landing at 3.70 on a block with a round-headed store under it, 13 dressed treads, '

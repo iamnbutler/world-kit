@@ -129,6 +129,10 @@ Castle pieces keep the town wall's section (1.60 thick, the walk at 4.20, merlon
 
 **A house built into the wall's line** (a Wiekhaus) has the wall's masonry for its ground storey on the outer side. `townwall_house_base_*` take the wall's slots under it: the wall's face and plinth up to the storey (3.30) at the house's ground-storey depth (1.25, so its side walls start on the bay grid), a timber wall plate on top and two struts on corbels up to the jetty. Variants: `a` plain, `b` a window, `c` a two-light window, `door_a` a round-headed door. The house's timber storeys stand on them, jettied 0.45 out over the face. `townwall_span_house_end_l` / `_r` go in the slots either side: the walk ends at a parapet return 0.55 short of the house, and the last 0.55 is a stub up to the storey under the jetty. The castle's curtain has the same, with its talus (`townwall_curtain_house_base_a/b/c`, `townwall_curtain_house_end_l/r`). `wallHouse()` in `families/houses/walls.ts` builds the house and its slots.
 
+`wallHouseGable()` turns the same house end-on: its ridge runs into the town and its gable is jettied out over the wall.
+
+**A tower built over as a dwelling:** `townwall_tower_room_a` (a hipped roof with a finial) and `_b` (a gable roof, a hoist out of each gable) stand on `townwall_tower_a`'s origin in place of a cap: a half-timbered room on its battlements, its floor on the merlon caps, jettied 0.30 on joists and corbels.
+
 **Against a wall taller than a house** (`townwall_tall_*`), `leanTo()` builds a half-gable house: its back line just inside the masonry, one `roof_pent40_*` slope rising to the wall, its ends half gables.
 
 **Footings** (`townwall_footing_h12_*`, `_h24_*`, `_h36_*`; `a` plain, `b` a stepped buttress, `c` a drain outlet) carry the wall down a level's edge, for a town on a terrace above the ground outside. Lay one under every slot along the drop at the lower ground. The span, curtain slice or house base stands on its top at the same x and z, raised by the rise. A dressed course marks each 1.20, and the top is a set-off 0.66 out, so the span's plinth and the curtain's talus both stand on it.
