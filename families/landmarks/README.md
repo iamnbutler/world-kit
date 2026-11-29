@@ -10,6 +10,8 @@ One-off structures that give a town a centre or a skyline. Each landmark is a `s
 | Church | `tower_church_a` (12.85 on 4.44 square), `tower_cap_a` (to 15.3) or `spire_a` (to 20.45) | Tall enough to stand over the roofs from every view |
 | Bell tower | `tower_bell_slender_a/_b`, or its base, shaft and top | 4.1 square, 20.82 tall |
 | Market hall | `hall_post_a`, `hall_bay_a`, `hall_tie_a` | Bays of 2.5 by 10, open on all sides |
+| Two-storey market hall | `hall_market_l` + `hall_market_mid_*` + `hall_market_r` (oak posts) or `hall_market_stone_*` (arches), `hall_turret_a` | 2 to 4 bays of 2.5 by 7.5; the room above is house2's jettied upper storey on the slices' plates at 3.30, under an s84 roof, the turret on its ridge (recipe `market-hall`) |
+| Weighhouse | `weighhouse_a` | 5.0 square, the arch to the square; give it the neighbours' house style (`#stone_slate`) |
 | Coaching inn | `inn_gallery_a` | One gallery bay, 2.64 |
 | Barn, stable | `barn_doors_a`, `barn_doors_open_a`, `stable_door_a` | Inserts for the houses family's barn and stable doorways |
 | Mine | `mine_adit_a` | The mouth only, cut into its own hillside about 9 × 6.5 and 3.8 high; a `track` point for the props' mine track |

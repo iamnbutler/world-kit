@@ -2288,6 +2288,7 @@ def build():
     pieces.append(piece('wall_bank_front_b', bank_body(-0.95, 0.95, holes_b) + bank_frame(1.25)
                         + bank_window(0.0, 0.48, 1.20, 2.20) + bench + bank_stack(-0.55, -0.25)))
     pieces += wedge_pieces(hip_cap, roof_params, roof)
+    pieces += market_houses()
     return pieces
 
 # ---------------------------------------------------------------- metadata (kit.json)
@@ -2864,6 +2865,9 @@ for tag, span, end_w in (('s100', 10.0, 1.55), ('s84', 8.4, 2.0)):
         m = {**base, **m}
         m['note'] = LOWNOTE.format(roof_apex(span) - APL(span), k[len('roof_gable32_'):]) + ('. ' + m['note'][0].upper() + m['note'][1:] if 'note' in m else '')
         META['pieces'][k] = m
+
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'market.py')).read())   # the market district's shop fronts (market.py)
+market_houses_meta(META['pieces'])
 
 def layer(name, m, lo, hi):
     """kit.json `layer` (kitlib LAYERS). Window and door inserts, shutters and ground stains are `ground`, as

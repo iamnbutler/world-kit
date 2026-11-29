@@ -193,7 +193,8 @@
       "landmark=inn",
       "landmark=granary",
       "woodshed_*",
-      "slot:extension* leanto_*"
+      "slot:extension* leanto_*",
+      "landmark=weighhouse"
      ]
     },
     {
@@ -631,7 +632,12 @@
       "awning_span_*",
       "scale_*",
       "table_fish_*",
-      "rack_meat_*"
+      "rack_meat_*",
+      "barrow_baker_*",
+      "basket_pole_*",
+      "sacks_spilled_*",
+      "crate_stack_*",
+      "awning_pentice_*"
      ]
     },
     {
@@ -777,7 +783,9 @@
       "cart_*",
       "ox_cart_*",
       "wagon_*",
-      "horse_cart_*"
+      "horse_cart_*",
+      "handcart_*",
+      "barrow_baker_*"
      ],
      "except": [
       "cart_load_*"

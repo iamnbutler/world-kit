@@ -20,6 +20,8 @@ Things fixed to a building: one GLB each in `export/attachments/`, listed in `ex
 | roof moss | `roof_edge` | The `roof_edge` point on the finished surface. The clumps lie up the slope |
 | dovecote | `gable_apex`, `under_eave` | The point on the wall face. The dovecote hangs around it, with its roof 0.44 above |
 | downpipe | `corner_base` | The `corner_base` point on the ground, turned to its diagonal facing. Use `downpipe_jetty_a` on a jettied two-storey house |
+| pentice | `wall` | `awning_pentice_l` + mids + `_r`, slices along the wall: each at a wall bay's origin (the wall face at the ground), turned like the wall. It hangs off a ledger at 2.85–3.00, so it fits under a jetty; keep it off bays with a shutter hood (`shopfront_shutter_*`) |
+| strung awning | `wall_pair`, `wall` | `awning_span_l` + mids + `_r`, the strung frame: the line runs out along −Z from the first wall at `mount_height` (4.5), a slice every 2.5 |
 | ivy, firewood, bench | `wall_base` | The `wall_base` point (the front edge of the plinth cap, 0.48 up). The piece reaches down to the ground 0.48 below |
 
 ## Metadata per piece

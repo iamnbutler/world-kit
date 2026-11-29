@@ -7138,6 +7138,136 @@
    "origin": "the party wall plane at the ridge line, wall-top height",
    "note": "low-pitch (32\u00b0) set for deep spans: ridge 0.92 lower than the 40\u00b0 piece of the same span; frames and fits as roof_gable40_s84_firewall. Masonry fin over a party wall between two terraced roofs, 0.35 above the finish, with a coping; a ridge stack may stand on it",
    "layer": "roof"
+  },
+  "shopfront_shutter_a": {
+   "slot": "wall_bay",
+   "size": [
+    2.5,
+    3.3
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "decor": [
+    {
+     "name": "over_shop",
+     "at": [
+      0,
+      2.75,
+      -0.2
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "beside_door",
+     "at": [
+      -1.45,
+      0.0,
+      -0.26
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "states": [
+    "shopfront_shutter_a",
+    "shopfront_shutter_b",
+    "shopfront_shutter_closed_a"
+   ],
+   "note": "A shop front with depth: replaces frame + infill + plinth. An opening 2.0 x 1.45 over a sill at 0.95; the lower shutter let down flat into a counter 0.70 out over the street on two legs, the upper one propped up as a hood on two poles from the counter (to 2.9 and 1.0 out); pots and jars on two deep shelves inside and on the counter. The leaves take the style's shutter paint (open role). Swap in shopfront_shutter_closed_a at dusk (`when`).",
+   "layer": "ground"
+  },
+  "shopfront_shutter_b": {
+   "slot": "wall_bay",
+   "size": [
+    2.5,
+    3.3
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "decor": [
+    {
+     "name": "over_shop",
+     "at": [
+      0,
+      2.75,
+      -0.2
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "beside_door",
+     "at": [
+      -1.45,
+      0.0,
+      -0.26
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "variant_of": "shopfront_shutter_a",
+   "note": "As shopfront_shutter_a, the counter hung on chains from the jambs and the hood held out level on chains from the plaster; bolts and folded cloth inside and on the counter: a draper's.",
+   "layer": "ground"
+  },
+  "shopfront_shutter_closed_a": {
+   "slot": "wall_bay",
+   "size": [
+    2.5,
+    3.3
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "decor": [
+    {
+     "name": "over_shop",
+     "at": [
+      0,
+      2.75,
+      -0.2
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "beside_door",
+     "at": [
+      -1.45,
+      0.0,
+      -0.26
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "variant_of": "shopfront_shutter_a",
+   "note": "The shutter shop front shut for the night: both leaves closed in the opening (closed role) with an iron bar across on staples.",
+   "layer": "ground"
   }
  },
  "roles": {

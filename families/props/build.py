@@ -4042,6 +4042,7 @@ def cargo_stack_chests():
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'trades.py')).read())   # the trade yards (trades.py)
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'life.py')).read())   # torches, animals, market extras, road furniture (life.py)
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'square.py')).read())   # a square's bollards and chain (square.py)
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'market.py')).read())   # the market district's stalls and clutter (market.py)
 
 def build():
     ps = []
@@ -4173,6 +4174,7 @@ def build():
     trades_build(B)
     life_build(B)
     square_props_build(B)
+    market_build(B)
     return ps
 
 # ---------------------------------------------------------------- metadata
@@ -4728,6 +4730,7 @@ def meta():
     trades_meta(M)
     life_meta(M, add, add_t)
     square_props_meta(M)
+    market_meta(M)
     return M
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'castle.py')).read())   # the castle's yard and siege props
 META['pieces'] = meta()
@@ -4736,6 +4739,7 @@ def layer(name, m, lo, hi):
     """kit.json `layer`: a stall's cloth is the `crown` over its counter; pieces with their own roof on posts from the
     ground (the well's canopy, the woodsheds) are `whole`; everything else stands on the ground, `ground`."""
     if name.startswith('stall_cloth_') or name.startswith('parasol_table_') or name == 'boat_canopy_cloth_a': return 'crown'
+    if name.startswith(('stall_shambles_', 'stall_lean_')): return 'whole'
     if name in ('well_canopy_a', 'woodshed_a', 'woodshed_b', 'awning_pole_a', 'awning_pole_b', 'mess_fly_a', 'forge_hood_a', 'forge_b') or name.startswith('pergola_'): return 'whole'
     return 'ground'
 
