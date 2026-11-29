@@ -89,3 +89,13 @@ Pieces with `front: true` (notice boards, pumps, the small fountain and the hitc
 | `milestone_*`, `cross_roadside_*` | Front (−Z) to the road, 0.6 off its edge; crosses in a crossroads' corner |
 | `tollgate_bar_a/b` + `tollgate_booth_a` | The bar's pivot post 0.2 off one road edge, the bar turned across the road (4.2 to its rest post); the booth beside the pivot post, its hatch to the road |
 | `gibbet_a` | Well off the road at a crossroads or on the approach to a town, its arm over the grass |
+
+## Market pieces (`families/props/market.py`)
+
+Each stall kind is one piece with its own frame, canopy and goods, front (`front: true`, the customers' side) to −Z like a wall. The goods are drawn from a seed, so `_a` and `_b` of a kind, or two bays of the shambles, never carry the same things in the same places.
+
+- **Shambles:** `stall_shambles_l` + n × `stall_shambles_mid_a/b/c` + `stall_shambles_r` (slices, module 2.5): butchers' stone benches under one boarded pent roof, hook rails under the eave. Down a market street's middle, benches to one side.
+- **Stalls:** `stall_slab_a/b` (a fishmonger's tilted stone slab), `stall_bolts_a/b` (a draper), `stall_potter_a/b` (stepped staging), `stall_spice_a/b` (spices and herbs). Put the small props thread's `table_fish_a`, `rack_meat_a` and `scale_balance_a` beside them.
+- **Against a house front:** `stall_lean_a` (cobbler) and `_b` (chandler), origin on the wall face at a window bay's origin, turned like the wall. Keep them off a bay with a shutter hood or a pentice.
+- **Barrows and carts:** `barrow_baker_a/b`, `handcart_a/b`, long axis along X, handles to −X.
+- **Clutter:** `crate_stack_a/b/c` (three or four high, against a wall), `sacks_spilled_a` (grain) and `_b` (flour), `basket_pole_a` (a basket seller's pole) and `_b` (a yoke set down).

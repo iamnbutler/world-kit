@@ -4805,6 +4805,380 @@
     1.5
    ],
    "layer": "roof"
+  },
+  "awning_pentice_l": {
+   "slot": "prop_attached",
+   "kind": "pentice",
+   "attach": [
+    "wall"
+   ],
+   "variants": [
+    "awning_pentice_l",
+    "awning_pentice_r",
+    "awning_pentice_mid_a",
+    "awning_pentice_mid_b",
+    "awning_pentice_mid_c"
+   ],
+   "mount_height": 0.0,
+   "front": true,
+   "origin": "the wall face at the ground, at the centre of the slice's 2.5 (a wall bay's origin); the roof runs out 2.2 along -Z (glTF)",
+   "slice": "l",
+   "slice_set": "awning_pentice",
+   "module": 2.5,
+   "run": 2.5,
+   "place": [
+    "market_street",
+    "street",
+    "square_edge"
+   ],
+   "note": "A pentice: a tiled pent roof along a ground storey's front, from a ledger on the wall at 2.85-3.00 (under the top plate and any jetty) falling 1.9 out to a front plate on posts at 2.40, so the pavement under it is covered. Any length = awning_pentice_l + n x awning_pentice_mid_* + awning_pentice_r, a slice at each wall bay's origin. The left end: a whole post and a boarded cheek closing the roof's end.",
+   "size": [
+    2.57,
+    3.2
+   ],
+   "footprint": [
+    2.57,
+    2.19
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "awning_pentice_r": {
+   "slot": "prop_attached",
+   "kind": "pentice",
+   "attach": [
+    "wall"
+   ],
+   "variant_of": "awning_pentice_l",
+   "mount_height": 0.0,
+   "front": true,
+   "origin": "the wall face at the ground, at the centre of the slice's 2.5 (a wall bay's origin); the roof runs out 2.2 along -Z (glTF)",
+   "slice": "r",
+   "slice_set": "awning_pentice",
+   "module": 2.5,
+   "run": 2.5,
+   "place": [
+    "market_street",
+    "street",
+    "square_edge"
+   ],
+   "note": "A pentice: a tiled pent roof along a ground storey's front, from a ledger on the wall at 2.85-3.00 (under the top plate and any jetty) falling 1.9 out to a front plate on posts at 2.40, so the pavement under it is covered. Any length = awning_pentice_l + n x awning_pentice_mid_* + awning_pentice_r, a slice at each wall bay's origin. The right end.",
+   "size": [
+    2.57,
+    3.2
+   ],
+   "footprint": [
+    2.57,
+    2.19
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "awning_pentice_mid_a": {
+   "slot": "prop_attached",
+   "kind": "pentice",
+   "attach": [
+    "wall"
+   ],
+   "variant_of": "awning_pentice_l",
+   "mount_height": 0.0,
+   "front": true,
+   "origin": "the wall face at the ground, at the centre of the slice's 2.5 (a wall bay's origin); the roof runs out 2.2 along -Z (glTF)",
+   "slice": "mid",
+   "slice_set": "awning_pentice",
+   "module": 2.5,
+   "run": 2.5,
+   "place": [
+    "market_street",
+    "street",
+    "square_edge"
+   ],
+   "note": "A pentice: a tiled pent roof along a ground storey's front, from a ledger on the wall at 2.85-3.00 (under the top plate and any jetty) falling 1.9 out to a front plate on posts at 2.40, so the pavement under it is covered. Any length = awning_pentice_l + n x awning_pentice_mid_* + awning_pentice_r, a slice at each wall bay's origin. One bay: half a post at each seam.",
+   "size": [
+    2.5,
+    3.2
+   ],
+   "footprint": [
+    2.5,
+    2.19
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "awning_pentice_mid_b": {
+   "slot": "prop_attached",
+   "kind": "pentice",
+   "attach": [
+    "wall"
+   ],
+   "variant_of": "awning_pentice_l",
+   "mount_height": 0.0,
+   "front": true,
+   "origin": "the wall face at the ground, at the centre of the slice's 2.5 (a wall bay's origin); the roof runs out 2.2 along -Z (glTF)",
+   "slice": "mid",
+   "slice_set": "awning_pentice",
+   "module": 2.5,
+   "run": 2.5,
+   "place": [
+    "market_street",
+    "street",
+    "square_edge"
+   ],
+   "note": "A pentice: a tiled pent roof along a ground storey's front, from a ledger on the wall at 2.85-3.00 (under the top plate and any jetty) falling 1.9 out to a front plate on posts at 2.40, so the pavement under it is covered. Any length = awning_pentice_l + n x awning_pentice_mid_* + awning_pentice_r, a slice at each wall bay's origin. A bay with a plank bench along the wall under it.",
+   "size": [
+    2.5,
+    3.2
+   ],
+   "footprint": [
+    2.5,
+    2.19
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "awning_pentice_mid_c": {
+   "slot": "prop_attached",
+   "kind": "pentice",
+   "attach": [
+    "wall"
+   ],
+   "variant_of": "awning_pentice_l",
+   "mount_height": 0.0,
+   "front": true,
+   "origin": "the wall face at the ground, at the centre of the slice's 2.5 (a wall bay's origin); the roof runs out 2.2 along -Z (glTF)",
+   "slice": "mid",
+   "slice_set": "awning_pentice",
+   "module": 2.5,
+   "run": 2.5,
+   "place": [
+    "market_street",
+    "street",
+    "square_edge"
+   ],
+   "note": "A pentice: a tiled pent roof along a ground storey's front, from a ledger on the wall at 2.85-3.00 (under the top plate and any jetty) falling 1.9 out to a front plate on posts at 2.40, so the pavement under it is covered. Any length = awning_pentice_l + n x awning_pentice_mid_* + awning_pentice_r, a slice at each wall bay's origin. A bay with a rail under the front plate hung with baskets, a pot and a lantern: a trader's display.",
+   "lights": [
+    {
+     "at": [
+      0.25,
+      1.73,
+      -1.68
+     ],
+     "color": "#ffc070",
+     "intensity": 6,
+     "distance": 5
+    }
+   ],
+   "size": [
+    2.5,
+    3.2
+   ],
+   "footprint": [
+    2.5,
+    2.19
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "awning_span_l": {
+   "slot": "prop_attached",
+   "kind": "awning_span",
+   "attach": [
+    "wall_pair",
+    "wall"
+   ],
+   "variants": [
+    "awning_span_l",
+    "awning_span_r",
+    "awning_span_mid_a",
+    "awning_span_mid_b"
+   ],
+   "mount_height": 4.5,
+   "origin": "the centre of its 2.5 of line, at the anchor height; the line runs out along -Z in glTF from the first wall",
+   "slice": "l",
+   "slice_set": "awning_span",
+   "module": 2.5,
+   "run": 2.5,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "place": [
+    "market_street",
+    "lane",
+    "street"
+   ],
+   "sway": {
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 1.5,
+    "freq": 0.3
+   },
+   "note": "Shade strung across a street between two facing walls at 4.5 (between the upper storeys): two taut side ropes 2.2 apart, and under them a striped panel per 2.5 slung from seam to seam, sagging 0.3. Any gap = awning_span_l + n x awning_span_mid_* + awning_span_r; layer crown, so a renderer fades it. The first wall's plates and the first 2.5: its panel starts 0.30 out from the wall.",
+   "size": [
+    2.36,
+    0.57
+   ],
+   "footprint": [
+    2.36,
+    2.5
+   ],
+   "layer": "crown"
+  },
+  "awning_span_r": {
+   "slot": "prop_attached",
+   "kind": "awning_span",
+   "attach": [
+    "wall_pair",
+    "wall"
+   ],
+   "variant_of": "awning_span_l",
+   "mount_height": 4.5,
+   "origin": "the centre of its 2.5 of line, at the anchor height; the line runs out along -Z in glTF from the first wall",
+   "slice": "r",
+   "slice_set": "awning_span",
+   "module": 2.5,
+   "run": 2.5,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "place": [
+    "market_street",
+    "lane",
+    "street"
+   ],
+   "sway": {
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 1.5,
+    "freq": 0.3
+   },
+   "note": "Shade strung across a street between two facing walls at 4.5 (between the upper storeys): two taut side ropes 2.2 apart, and under them a striped panel per 2.5 slung from seam to seam, sagging 0.3. Any gap = awning_span_l + n x awning_span_mid_* + awning_span_r; layer crown, so a renderer fades it. The facing wall's plates and the last 2.5.",
+   "size": [
+    2.36,
+    0.57
+   ],
+   "footprint": [
+    2.36,
+    2.5
+   ],
+   "layer": "crown"
+  },
+  "awning_span_mid_a": {
+   "slot": "prop_attached",
+   "kind": "awning_span",
+   "attach": [
+    "wall_pair",
+    "wall"
+   ],
+   "variant_of": "awning_span_l",
+   "mount_height": 4.5,
+   "origin": "the centre of its 2.5 of line, at the anchor height; the line runs out along -Z in glTF from the first wall",
+   "slice": "mid",
+   "slice_set": "awning_span",
+   "module": 2.5,
+   "run": 2.5,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "place": [
+    "market_street",
+    "lane",
+    "street"
+   ],
+   "sway": {
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 1.5,
+    "freq": 0.3
+   },
+   "note": "Shade strung across a street between two facing walls at 4.5 (between the upper storeys): two taut side ropes 2.2 apart, and under them a striped panel per 2.5 slung from seam to seam, sagging 0.3. Any gap = awning_span_l + n x awning_span_mid_* + awning_span_r; layer crown, so a renderer fades it. One panel, red and cream.",
+   "size": [
+    2.28,
+    0.53
+   ],
+   "footprint": [
+    2.28,
+    2.5
+   ],
+   "layer": "crown"
+  },
+  "awning_span_mid_b": {
+   "slot": "prop_attached",
+   "kind": "awning_span",
+   "attach": [
+    "wall_pair",
+    "wall"
+   ],
+   "variant_of": "awning_span_l",
+   "mount_height": 4.5,
+   "origin": "the centre of its 2.5 of line, at the anchor height; the line runs out along -Z in glTF from the first wall",
+   "slice": "mid",
+   "slice_set": "awning_span",
+   "module": 2.5,
+   "run": 2.5,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "place": [
+    "market_street",
+    "lane",
+    "street"
+   ],
+   "sway": {
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "amp": 1.5,
+    "freq": 0.3
+   },
+   "note": "Shade strung across a street between two facing walls at 4.5 (between the upper storeys): two taut side ropes 2.2 apart, and under them a striped panel per 2.5 slung from seam to seam, sagging 0.3. Any gap = awning_span_l + n x awning_span_mid_* + awning_span_r; layer crown, so a renderer fades it. One panel, blue and cream: mix with mid_a for neighbours' cloths.",
+   "size": [
+    2.28,
+    0.53
+   ],
+   "footprint": [
+    2.28,
+    2.5
+   ],
+   "layer": "crown"
   }
  },
  "family": "attachments"

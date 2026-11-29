@@ -2932,6 +2932,7 @@ def headstone_granite(kind):
 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'trades.py')).read())   # the trade buildings' pieces (trades.py)
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fountains.py')).read())   # a square's big fountains (fountains.py)
+exec(open(os.path.join(HERE, 'market.py')).read())   # the market district's hall, turret and weighhouse (market.py)
 
 def build():
     ps = []
@@ -2967,6 +2968,7 @@ def build():
     castle_pieces(B)
     trades_build(B)
     fountains_build(B)
+    market_build(B)
     return ps
 
 def meta():
@@ -3200,6 +3202,8 @@ exec(open(os.path.join(HERE, 'castle.py')).read())   # the castle's keep and yar
 META['pieces'] = meta()
 trades_meta(META['pieces'])
 fountains_meta(META['pieces'])
+market_meta(META['pieces'])
+weighhouse_meta(META['pieces'])
 
 LAYER = {
     # on a roof: the bell-cote and cross on a ridge, the church's spire or cap on its tower, the windmill's cap and sails
@@ -3221,6 +3225,7 @@ LAYER = {
 }
 LAYER.update(CASTLE_LAYER)
 LAYER.update(FOUNTAIN_LAYER)
+LAYER.update(MARKET_LAYER)
 def layer(name, m, lo, hi):
     """kit.json `layer`: doors, the market hall's posts and plates (the ground storey's frame), the wheel, stones: `ground`."""
     return LAYER.get(name, 'ground')

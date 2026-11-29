@@ -83,6 +83,21 @@ function sliceRun(a: V2, b: V2, slices: (string | null)[], y = 0): Prop[] {
   return slices.flatMap((m, k) => (m ? [{ m: `own:${m}`, p: [a[0] + u[0] * (k * 2.5 + 1.25), a[1] + u[1] * (k * 2.5 + 1.25)] as V2, r, y, g: 'curtain' }] : []));
 }
 
+/** A two-storey market hall of `bays` 2.5 bays along X, 7.5 deep, centred on the origin: the landmarks family's arcade
+ *  slices (hall_market_* or hall_market_stone_*) for the open ground storey, and house2's jettied upper storey, s84
+ *  roof and jetty joists for the room above (its ground walls and chimney left out), with hall_turret_a on the ridge.
+ *  mids: the mid variants left to right (n - 2 of them). */
+function hallMarket(bays: number, o: { stone?: boolean; mids: string[]; style?: string; vary?: number; upper: { front: string[]; right: string[]; back: string[]; left: string[] }; turret?: number }): Prop[] {
+  const set = o.stone ? 'hall_market_stone' : 'hall_market', w = bays * 2.5, g = 'hall';
+  const solid = (n: number) => Array.from({ length: n }, () => 'solid');
+  const upper = house2(0, 0, { front: solid(bays - 1), right: solid(2), back: solid(bays - 1), left: solid(2) }, o.upper, 0, { vary: o.vary, style: o.style })
+    .filter((p) => (p.y ?? 0) > 3 && !/chimney_/.test(p.m)).map((p) => ({ ...p, g }));
+  const names = [`${set}_l`, ...o.mids.map((v) => `${set}_mid_${v}`), `${set}_r`];
+  const arcade = names.map((m, k): Prop => ({ m: `own:${m}`, p: [-w / 2 + 1.25 + k * 2.5, 0], r: 0, y: 0, g }));
+  const ridge = wallTop(2) + roofApex(8.4) + 0.116;
+  return [...arcade, ...upper, { m: 'own:hall_turret_a', p: [o.turret ?? 0, 0], r: 0, y: ridge, g }];
+}
+
 // ---------------------------------------------------------------------------------------------- recipes
 export const RECIPES: Recipe[] = [
   {
@@ -1122,6 +1137,102 @@ export const RECIPES: Recipe[] = [
           { mat: 'path', line: [[-5.6, -3.6], [-4.8, -1.6], [-3.6, 0]], width: 1.0, jitter: 0.3 },
           { mat: 'dirt', circle: [9.0, -2.2, 1.3], jitter: 0.6 }, { mat: 'dirt', circle: [-4.4, 5.2, 1.6], jitter: 0.6 },
           { mat: 'dirt', circle: [-1.6, 1.8, 1.0], jitter: 0.6 },
+        ],
+      };
+    },
+  },
+  {
+    name: 'market-hall',
+    title: 'A market hall on a square',
+    blurb: 'A stone-arcaded market hall with its room above, a weighhouse at the corner and stalls of every trade round the square.',
+    about: 'A two-storey market hall built from slices, standing in the middle of a paved square with stalls round it and the weighhouse at one corner.',
+    notes: [
+      'The ground storey is hall_market_stone_l + mids + hall_market_stone_r, each slice centred on its own 2.5 bay',
+      'The room above is house2\'s jettied upper storey on jetty_joists_a at 3.30 under an s84 roof (its ground walls left out); hall_turret_a sits on the ridge cap',
+      'Stalls face the hall across a walk of 2.5; the weighhouse takes the house style of the hall\'s room (#style) so its stone and roof match',
+    ],
+    size: [30, 22.5],
+    build: () => {
+      const hall = hallMarket(4, { stone: true, mids: ['c', 'b'], style: 'oak_limewash', vary: 2, turret: -1.25, upper: {
+        front: ['window+open', 'window', 'window+closed'], right: ['window', 'solid'],
+        back: ['window', 'solid', 'window+open'], left: ['window', 'window'] } });
+      const paving = tiles(cells(-13.75, 13.75), cells(-10, 10), (i, j) => {
+        const x = -13.75 + i * 2.5, z = -10 + j * 2.5;
+        if (Math.abs(x) < 5 && Math.abs(z) < 3.8) return 'ground_flag_tile_a';
+        return mix('ground_square_setts', 'aab', i, j);
+      });
+      return {
+        props: [
+          ...paving, ...hall,
+          // under the hall: trestles along both arcades and baskets set down between them
+          own('stall_trestle_a', -3.75, -2.3, 0), own('crate_shallow_apples_a', -4.2, -2.3, 6, 0.815), own('basket_apples_a', -3.3, -2.25, 20, 0.815),
+          own('stall_trestle_b', 3.75, 2.3, 180), own('crate_shallow_cabbages_a', 3.4, 2.3, 172, 0.815), own('sacks_spilled_a', 0.4, 1.0, 200),
+          // north side, facing the hall
+          own('stall_bolts_a', -9.0, -7.9, 180), own('stall_potter_a', -4.0, -8.0, 176), own('stall_spice_a', 1.4, -7.9, 183),
+          own('crate_stack_a', -11.9, -9.6, 4), own('crate_stack_b', 4.4, -9.6, -3), own('handcart_b', -1.5, -10.3, 8),
+          // south side
+          own('stall_slab_a', -8.6, 7.6, 0), own('stall_spice_b', -3.2, 7.7, 4), own('stall_potter_b', 2.4, 7.7, -2),
+          own('scale_balance_a', 7.2, 8.4, -4), own('table_fish_a', -12.4, 7.2, 90),
+          own('barrow_baker_a', 6.6, 4.6, 200), own('basket_pole_a', -12.4, 1.2, 90), own('basket_pole_b', -9.4, 3.6, 25),
+          // the weighhouse in the north-east corner, its arch to the square
+          own('weighhouse_a#stone_slate', 11.0, -6.6, 90), own('crate_stack_c', 8.2, -9.6, 0), own('sacks_spilled_b', 7.9, -4.0, 80), own('handcart_a', 9.6, -2.4, 120),
+          own('lamppost_c', -12.6, -9.4), own('lamppost_c', 12.6, 9.4), own('lamppost_a', 6.3, -1.0),
+        ],
+      };
+    },
+  },
+  {
+    name: 'market-street',
+    title: 'A market street',
+    blurb: 'A main street of shops on both sides: shutters let down into counters, a pentice, stalls against the fronts and a shambles down the middle.',
+    about: 'A 17.5-wide market street with shops on both sides and the butchers\' shambles down its middle.',
+    notes: [
+      'shopfront_shutter_* take a wall bay\'s place (plinth, frame, infill, window) like shopfront_bay_a; the closed one replaces the open one at dusk',
+      'A pentice is awning_pentice_l + mids + r, a slice at each 2.5 of the front it covers, on the wall face; keep it off a bay whose shutter hood props up',
+      'stall_lean_* stand on a window bay\'s origin; the shambles is stall_shambles_l + mids + r down the street\'s middle',
+    ],
+    size: [22.5, 34],
+    build: () => {
+      const st = (m: string, style: string) => `${m}#${style}`;
+      const solid2 = { right: ['window', 'solid'], left: ['solid', 'window'] };
+      // one side of the street, its fronts on z = -8.75 facing +Z; the other side is the same turned 180 about the centre
+      // Each side: a run of houses sharing party walls (houseRow), then a lane, then a house standing on its own. Jettied
+      // or eaved houses never stand hard against each other: their jetties and verges would cut into the neighbour.
+      const north = (): Prop[] => {
+        let row = houseRow(-3.75, -12.5, [
+          { front: ['window', 'dl', 'dr'], back: ['solid', 'window'], suf: '#oak_limewash', g: 'n-a', vary: 1 },
+          { front: ['shop'], back: ['window'], suf: '#brick_tar', g: 'n-b', vary: 2 },
+        ], { left: ['window', 'solid'], right: ['solid', 'window'] }, { storeys: 2, stacks: [0] }).flat().filter((p) => !/awning_cloth/.test(p.m));
+        // the ground bay only: in a flush terrace the upper bay stands at the same spot
+        row = [...row.filter((p) => !(BAY_PIECE.test(p.m) && (p.y ?? 0) < 1 && Math.hypot(p.p[0] + 7.5, p.p[1] + 8.75) < 0.05)), own(st('shopfront_shutter_a', 'oak_limewash'), -7.5, -8.75, 180)];
+        const c = house4(7.5, -12.5, { front: ['window'], right: ['window', 'solid'], back: ['solid'], left: ['solid', 'window'] }, true, { vary: 0, style: 'redtile_ochre', chimney: 1.25 });
+        return [...row, ...c,
+          own('awning_pentice_l#brick_tar', -1.25, -8.75, 180), own('awning_pentice_r#brick_tar', 1.25, -8.75, 180),
+          own('stall_lean_a', 7.5, -8.75, 180), own('crate_stack_c', 4.0, -10.6, 4), own('sacks_spilled_b', 3.4, -7.6, 160)];
+      };
+      const south = (): Prop[] => {
+        let d = house2(-6.25, -12.5, { front: ['dl', 'dr', 'window'], back: ['window', 'solid'], ...solid2 },
+          { front: ['window+open', 'window'], back: ['solid', 'window'], right: ['window', 'solid'], left: ['solid', 'window'] }, -2.5, { vary: 2, style: 'stone_slate' });
+        d = swapBay(d, -5.0, -8.75, 180, []);
+        d.push({ ...own(st('shopfront_shutter_b', 'stone_slate'), -5.0, -8.75, 180), when: 'day' }, { ...own(st('shopfront_shutter_closed_a', 'stone_slate'), -5.0, -8.75, 180), when: 'dusk' });
+        const row = houseRow(5, -12.5, [
+          { front: ['shop'], back: ['solid'], suf: '#oak_limewash', g: 's-e', vary: 1 },
+          { front: ['window'], back: ['window'], suf: '#boarded_shingle', g: 's-f', vary: 0 },
+        ], { left: ['window', 'solid'], right: ['solid', 'window'] }, { storeys: 1 }).flat().filter((p) => !/awning_cloth/.test(p.m));
+        return [...d, ...row,
+          own('awning_pentice_l#oak_limewash', 1.25, -8.75, 180), own('awning_pentice_r#oak_limewash', 3.75, -8.75, 180),
+          own('stall_lean_b', 7.5, -8.75, 180), own('barrow_baker_b', -7.6, -6.6, 175), own('crate_stack_a', -1.2, -10.4, -6)];
+      };
+      const street = tiles(cells(-10, 10), cells(-7.5, 7.5), (i, j) => mix('cobble_tile', 'aabacaab', i, j));
+      return {
+        props: [
+          ...street, ...north(), ...placeProps(south(), 0, 0, 180),
+          // the shambles down the middle, its benches to the north side; stalls on the south side of it
+          own('stall_shambles_l', -5, -1.4, 0), own('stall_shambles_mid_a', -2.5, -1.4, 0), own('stall_shambles_mid_b', 0, -1.4, 0), own('stall_shambles_mid_c', 2.5, -1.4, 0), own('stall_shambles_r', 5, -1.4, 0),
+          own('stall_slab_b', -7.2, 3.2, 180), own('stall_bolts_b', 6.6, 3.3, 178), own('basket_pole_b', 0.6, 2.6, 8), own('handcart_a', -1.8, 4.8, 190),
+          own('crate_stack_b', 9.6, 0.4, 10), own('sacks_spilled_a', -9.6, -0.6, 40),
+          own('rack_meat_a', 8.4, -3.2, 0), own('table_fish_a', -7.0, 5.2, 180),
+          own('lamppost_a', -9.8, -6.4), own('lamppost_a', 9.8, 6.4),
         ],
       };
     },

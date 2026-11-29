@@ -11144,6 +11144,873 @@
     0.06
    ],
    "layer": "ground"
+  },
+  "stall_shambles_l": {
+   "slice": "l",
+   "slice_set": "stall_shambles",
+   "module": 2.5,
+   "run": 2.5,
+   "slot": "prop_ground",
+   "prop": "stall_shambles",
+   "state": "l",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "place": [
+    "market_street",
+    "market_square",
+    "shambles"
+   ],
+   "front": true,
+   "trade": "butcher",
+   "counter": 1.02,
+   "origin": "bottom centre of the bay; the customers' side faces -Z (glTF)",
+   "note": "A butchers' shambles: a row of heavy benches under one boarded pent roof falling to the customers (2.30 at the front posts, 2.78 at the back), a hook rail under the eave hung with hams, sausages, flitches, plucked birds and hares, and on each bench a block and cleaver, joints, chops, a pig's head or offal, drawn per bay so no two bays carry the same; a low board screen behind. Any length = stall_shambles_l + n x stall_shambles_mid_* + stall_shambles_r. The left end bay: a whole post pair and a side screen at its outer end.",
+   "size": [
+    2.57,
+    2.91
+   ],
+   "footprint": [
+    2.57,
+    2.11
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "stall_shambles_r": {
+   "slice": "r",
+   "slice_set": "stall_shambles",
+   "module": 2.5,
+   "run": 2.5,
+   "slot": "prop_ground",
+   "prop": "stall_shambles",
+   "state": "r",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "place": [
+    "market_street",
+    "market_square",
+    "shambles"
+   ],
+   "front": true,
+   "trade": "butcher",
+   "counter": 1.02,
+   "origin": "bottom centre of the bay; the customers' side faces -Z (glTF)",
+   "note": "A butchers' shambles: a row of heavy benches under one boarded pent roof falling to the customers (2.30 at the front posts, 2.78 at the back), a hook rail under the eave hung with hams, sausages, flitches, plucked birds and hares, and on each bench a block and cleaver, joints, chops, a pig's head or offal, drawn per bay so no two bays carry the same; a low board screen behind. Any length = stall_shambles_l + n x stall_shambles_mid_* + stall_shambles_r. The right end bay.",
+   "size": [
+    2.57,
+    2.91
+   ],
+   "footprint": [
+    2.57,
+    2.11
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "stall_shambles_mid_a": {
+   "slice": "mid",
+   "slice_set": "stall_shambles",
+   "module": 2.5,
+   "run": 2.5,
+   "slot": "prop_ground",
+   "prop": "stall_shambles",
+   "state": "mid_a",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "place": [
+    "market_street",
+    "market_square",
+    "shambles"
+   ],
+   "front": true,
+   "trade": "butcher",
+   "counter": 1.02,
+   "origin": "bottom centre of the bay; the customers' side faces -Z (glTF)",
+   "note": "A butchers' shambles: a row of heavy benches under one boarded pent roof falling to the customers (2.30 at the front posts, 2.78 at the back), a hook rail under the eave hung with hams, sausages, flitches, plucked birds and hares, and on each bench a block and cleaver, joints, chops, a pig's head or offal, drawn per bay so no two bays carry the same; a low board screen behind. Any length = stall_shambles_l + n x stall_shambles_mid_* + stall_shambles_r. One bay: half posts at both seams.",
+   "size": [
+    2.5,
+    2.91
+   ],
+   "footprint": [
+    2.5,
+    2.11
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "stall_shambles_mid_b": {
+   "slice": "mid",
+   "slice_set": "stall_shambles",
+   "module": 2.5,
+   "run": 2.5,
+   "slot": "prop_ground",
+   "prop": "stall_shambles",
+   "state": "mid_b",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "place": [
+    "market_street",
+    "market_square",
+    "shambles"
+   ],
+   "front": true,
+   "trade": "butcher",
+   "counter": 1.02,
+   "origin": "bottom centre of the bay; the customers' side faces -Z (glTF)",
+   "note": "A butchers' shambles: a row of heavy benches under one boarded pent roof falling to the customers (2.30 at the front posts, 2.78 at the back), a hook rail under the eave hung with hams, sausages, flitches, plucked birds and hares, and on each bench a block and cleaver, joints, chops, a pig's head or offal, drawn per bay so no two bays carry the same; a low board screen behind. Any length = stall_shambles_l + n x stall_shambles_mid_* + stall_shambles_r. Another bay, its goods drawn apart from mid_a's.",
+   "size": [
+    2.5,
+    2.91
+   ],
+   "footprint": [
+    2.5,
+    2.11
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "stall_shambles_mid_c": {
+   "slice": "mid",
+   "slice_set": "stall_shambles",
+   "module": 2.5,
+   "run": 2.5,
+   "slot": "prop_ground",
+   "prop": "stall_shambles",
+   "state": "mid_c",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "place": [
+    "market_street",
+    "market_square",
+    "shambles"
+   ],
+   "front": true,
+   "trade": "butcher",
+   "counter": 1.02,
+   "origin": "bottom centre of the bay; the customers' side faces -Z (glTF)",
+   "note": "A butchers' shambles: a row of heavy benches under one boarded pent roof falling to the customers (2.30 at the front posts, 2.78 at the back), a hook rail under the eave hung with hams, sausages, flitches, plucked birds and hares, and on each bench a block and cleaver, joints, chops, a pig's head or offal, drawn per bay so no two bays carry the same; a low board screen behind. Any length = stall_shambles_l + n x stall_shambles_mid_* + stall_shambles_r. A third bay, its own goods again.",
+   "size": [
+    2.5,
+    2.91
+   ],
+   "footprint": [
+    2.5,
+    2.11
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "stall_slab_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "stall_slab",
+   "state": "open",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "place": [
+    "market_street",
+    "market_square",
+    "shambles",
+    "quay"
+   ],
+   "note": "A fishmonger's slab 2.4 long: dressed stone on a rubble base, tilted down to the customers (0.96 to 0.84) over a gutter at its foot, three rows of fish laid across it (cod, mackerel, herring and bream mixed), a cutting board and knife, a pail of water, an empty pail and a tub of eels. Front -Z (glTF).",
+   "front": true,
+   "trade": "fishmonger",
+   "theme": "fish",
+   "counter": 0.9,
+   "states": [
+    "stall_slab_a",
+    "stall_slab_b"
+   ],
+   "size": [
+    3.63,
+    1.01
+   ],
+   "footprint": [
+    3.63,
+    1.44
+   ],
+   "layer": "ground"
+  },
+  "stall_slab_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "stall_slab",
+   "state": "hooded",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "place": [
+    "market_street",
+    "market_square",
+    "shambles",
+    "quay"
+   ],
+   "note": "A shorter slab (1.8) under a plank hood on two posts at the back, a string of dried fish on the hood's front rail, two rows of fish and three crabs, a basket of mussels and a pail.",
+   "front": true,
+   "trade": "fishmonger",
+   "theme": "fish",
+   "counter": 0.9,
+   "variant_of": "stall_slab_a",
+   "size": [
+    3.05,
+    2.48
+   ],
+   "footprint": [
+    3.05,
+    1.61
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "stall_bolts_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "stall_bolts",
+   "state": "draper",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "place": [
+    "market_street",
+    "market_square",
+    "shambles"
+   ],
+   "note": "A cloth merchant's booth, 2.6 wide and 1.6 deep: a counter with one bolt being sold run out over it and down its front, folded lengths in stacks, the ell rule and shears; behind it a rack of three shelves of bolts lying end-on, each its own colour and girth; bolts standing in a tall basket at +X; a purple and cream striped cloth over all on two front poles. Front -Z (glTF).",
+   "front": true,
+   "trade": "draper",
+   "theme": "cloth",
+   "counter": 0.95,
+   "states": [
+    "stall_bolts_a",
+    "stall_bolts_b"
+   ],
+   "size": [
+    3.15,
+    2.57
+   ],
+   "footprint": [
+    3.15,
+    1.94
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "stall_bolts_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "stall_bolts",
+   "state": "draper, other bolts",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "place": [
+    "market_street",
+    "market_square",
+    "shambles"
+   ],
+   "note": "As stall_bolts_a with its bolts and folded lengths drawn again: stand the two side by side or apart and they don't match.",
+   "front": true,
+   "trade": "draper",
+   "theme": "cloth",
+   "counter": 0.95,
+   "variant_of": "stall_bolts_a",
+   "size": [
+    3.15,
+    2.57
+   ],
+   "footprint": [
+    3.15,
+    1.94
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "stall_potter_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "stall_potter",
+   "state": "potter",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "place": [
+    "market_street",
+    "market_square",
+    "shambles"
+   ],
+   "note": "A potter's staging, 2.6 wide: three plank steps rising to the back (0.45, 0.85, 1.25) lined with jugs, bowls, pitchers, stacked dishes, cups and jars, bare red earthenware and some glazed green, cream or blue, no two alike; big storage jars on the ground in front and at the ends, a crate of straw for packing, a blue and cream cloth over all on four poles. Front -Z (glTF).",
+   "front": true,
+   "trade": "potter",
+   "theme": "pottery",
+   "states": [
+    "stall_potter_a",
+    "stall_potter_b"
+   ],
+   "size": [
+    3.69,
+    2.67
+   ],
+   "footprint": [
+    3.69,
+    1.97
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "stall_potter_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "stall_potter",
+   "state": "potter, other wares",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "place": [
+    "market_street",
+    "market_square",
+    "shambles"
+   ],
+   "note": "As stall_potter_a with its wares drawn again.",
+   "front": true,
+   "trade": "potter",
+   "theme": "pottery",
+   "variant_of": "stall_potter_a",
+   "size": [
+    3.69,
+    2.67
+   ],
+   "footprint": [
+    3.69,
+    2.0
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "stall_spice_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "stall_spice",
+   "state": "spices",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "place": [
+    "market_street",
+    "market_square",
+    "shambles"
+   ],
+   "note": "A spice and herb seller, 2.6 wide: a low table (0.70) with bowls and cones of ground spice and jars, a bundle of cinnamon; open sacks of whole spice rolled down on the ground in front; a pole frame behind hung with bunches of dried herbs, a red and cream cloth over its top. Every bowl and sack its own spice. Front -Z (glTF).",
+   "front": true,
+   "trade": "spicer",
+   "theme": "spice",
+   "counter": 0.7,
+   "states": [
+    "stall_spice_a",
+    "stall_spice_b"
+   ],
+   "size": [
+    2.62,
+    2.29
+   ],
+   "footprint": [
+    2.62,
+    1.53
+   ],
+   "layer": "ground"
+  },
+  "stall_spice_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "stall_spice",
+   "state": "spices, other order",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "place": [
+    "market_street",
+    "market_square",
+    "shambles"
+   ],
+   "note": "As stall_spice_a with its spices and sacks drawn again.",
+   "front": true,
+   "trade": "spicer",
+   "theme": "spice",
+   "counter": 0.7,
+   "variant_of": "stall_spice_a",
+   "size": [
+    2.66,
+    2.29
+   ],
+   "footprint": [
+    2.66,
+    1.48
+   ],
+   "layer": "ground"
+  },
+  "barrow_baker_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "barrow_baker",
+   "state": "loaves",
+   "attach": [
+    "street",
+    "beside_door"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "place": [
+    "market_street",
+    "market_square",
+    "shambles",
+    "street"
+   ],
+   "note": "A baker's barrow, 2.2 long along X (handles to -X): a handcart with a tray heaped with round, long and plaited loaves, a cloth thrown back, a basket of rolls and a pole of pretzels.",
+   "trade": "baker",
+   "theme": "bread",
+   "states": [
+    "barrow_baker_a",
+    "barrow_baker_b"
+   ],
+   "size": [
+    2.24,
+    1.9
+   ],
+   "footprint": [
+    2.24,
+    1.16
+   ],
+   "layer": "ground"
+  },
+  "barrow_baker_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "barrow_baker",
+   "state": "covered",
+   "attach": [
+    "street",
+    "beside_door"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "place": [
+    "market_street",
+    "market_square",
+    "shambles",
+    "street"
+   ],
+   "note": "The barrow with its cloth humped over most of the loaves and a flour sack slumped at its foot (+X).",
+   "trade": "baker",
+   "theme": "bread",
+   "variant_of": "barrow_baker_a",
+   "size": [
+    3.11,
+    1.08
+   ],
+   "footprint": [
+    3.11,
+    1.36
+   ],
+   "layer": "ground"
+  },
+  "handcart_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "handcart",
+   "state": "empty",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "market",
+    "yard"
+   ],
+   "place": [
+    "market_street",
+    "market_square",
+    "street",
+    "yard"
+   ],
+   "note": "A small two-wheeled push cart, 2.2 long along X (handles to -X, resting on a leg), a basket and a loose board on its bed.",
+   "states": [
+    "handcart_a",
+    "handcart_b"
+   ],
+   "size": [
+    2.15,
+    0.83
+   ],
+   "footprint": [
+    2.15,
+    1.16
+   ],
+   "layer": "ground"
+  },
+  "handcart_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "handcart",
+   "state": "loaded",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "market",
+    "yard"
+   ],
+   "place": [
+    "market_street",
+    "market_square",
+    "street",
+    "yard"
+   ],
+   "note": "The push cart loaded with a crate, a keg and sacks.",
+   "variant_of": "handcart_a",
+   "size": [
+    2.15,
+    1.07
+   ],
+   "footprint": [
+    2.15,
+    1.16
+   ],
+   "layer": "ground"
+  },
+  "crate_stack_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "crate_stack",
+   "state": "three high",
+   "attach": [
+    "wall_base",
+    "street",
+    "yard"
+   ],
+   "cluster": [
+    "market",
+    "yard",
+    "cellar"
+   ],
+   "place": [
+    "market_street",
+    "market_square",
+    "yard",
+    "quay",
+    "wall_base"
+   ],
+   "note": "Crates stacked three high, every one its own size and set a little askew, some weathered grey, an open one of produce on top, a sack lying at its foot. Against a wall or a stall's back.",
+   "states": [
+    "crate_stack_a",
+    "crate_stack_b",
+    "crate_stack_c"
+   ],
+   "size": [
+    1.55,
+    1.5
+   ],
+   "footprint": [
+    1.55,
+    0.81
+   ],
+   "layer": "ground"
+  },
+  "crate_stack_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "crate_stack",
+   "state": "four high",
+   "attach": [
+    "wall_base",
+    "street",
+    "yard"
+   ],
+   "cluster": [
+    "market",
+    "yard",
+    "cellar"
+   ],
+   "place": [
+    "market_street",
+    "market_square",
+    "yard",
+    "quay",
+    "wall_base"
+   ],
+   "note": "Four high: about 2.0 tall, so it hides a little behind it.",
+   "variant_of": "crate_stack_a",
+   "size": [
+    1.54,
+    1.68
+   ],
+   "footprint": [
+    1.54,
+    0.87
+   ],
+   "layer": "ground"
+  },
+  "crate_stack_c": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "crate_stack",
+   "state": "four high, other crates",
+   "attach": [
+    "wall_base",
+    "street",
+    "yard"
+   ],
+   "cluster": [
+    "market",
+    "yard",
+    "cellar"
+   ],
+   "place": [
+    "market_street",
+    "market_square",
+    "yard",
+    "quay",
+    "wall_base"
+   ],
+   "note": "Four high, drawn again.",
+   "variant_of": "crate_stack_a",
+   "size": [
+    1.56,
+    1.72
+   ],
+   "footprint": [
+    1.56,
+    0.84
+   ],
+   "layer": "ground"
+  },
+  "sacks_spilled_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "sacks_spilled",
+   "state": "grain",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "market",
+    "yard"
+   ],
+   "place": [
+    "market_street",
+    "market_square",
+    "yard",
+    "mill"
+   ],
+   "note": "A grain sack burst on its side, the grain fanned out over the ground with a scoop in it, two full sacks and an open one behind.",
+   "states": [
+    "sacks_spilled_a",
+    "sacks_spilled_b"
+   ],
+   "size": [
+    2.12,
+    0.56
+   ],
+   "footprint": [
+    2.12,
+    1.4
+   ],
+   "layer": "ground"
+  },
+  "sacks_spilled_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "sacks_spilled",
+   "state": "flour",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "market",
+    "yard"
+   ],
+   "place": [
+    "market_street",
+    "market_square",
+    "yard",
+    "mill"
+   ],
+   "note": "Flour sacks on a pallet, one fallen off and split white over the paving, a measure of flour beside it.",
+   "variant_of": "sacks_spilled_a",
+   "size": [
+    2.89,
+    0.61
+   ],
+   "footprint": [
+    2.89,
+    1.09
+   ],
+   "layer": "ground"
+  },
+  "basket_pole_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "basket_pole",
+   "state": "basket seller",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "place": [
+    "market_street",
+    "market_square"
+   ],
+   "note": "A basket-seller's pole across two forked posts at 1.9, 2.6 long along X, hung with baskets of every size; nested baskets and a pannier on the ground before it.",
+   "states": [
+    "basket_pole_a",
+    "basket_pole_b"
+   ],
+   "size": [
+    2.6,
+    2.03
+   ],
+   "footprint": [
+    2.6,
+    0.91
+   ],
+   "layer": "ground"
+  },
+  "basket_pole_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "basket_pole",
+   "state": "yoke set down",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "place": [
+    "market_street",
+    "market_square"
+   ],
+   "note": "A carrying yoke set down across its two baskets, apples in one and cabbages in the other, 2.1 long along X.",
+   "variant_of": "basket_pole_a",
+   "size": [
+    2.1,
+    0.69
+   ],
+   "footprint": [
+    2.1,
+    0.57
+   ],
+   "layer": "ground"
+  },
+  "stall_lean_a": {
+   "slot": "prop_ground",
+   "origin": "the wall face at ground; the stall runs out 1.5 along -Z (glTF)",
+   "prop": "stall_lean",
+   "state": "cobbler",
+   "attach": [
+    "wall_base",
+    "beside_door"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "place": [
+    "market_street",
+    "street"
+   ],
+   "note": "A stall built onto a house front, 2.6 wide and 1.5 out: a boarded pent roof hung off the wall at 2.75 on iron stays, falling to two front posts, a counter between them with shoes in pairs, boots hung from the eave, a stool at +X: a cobbler's. Stand it at a shopfront or window bay, its origin on the wall face.",
+   "front": true,
+   "states": [
+    "stall_lean_a",
+    "stall_lean_b"
+   ],
+   "size": [
+    3.0,
+    2.86
+   ],
+   "footprint": [
+    3.0,
+    1.64
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "stall_lean_b": {
+   "slot": "prop_ground",
+   "origin": "the wall face at ground; the stall runs out 1.5 along -Z (glTF)",
+   "prop": "stall_lean",
+   "state": "chandler",
+   "attach": [
+    "wall_base",
+    "beside_door"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "place": [
+    "market_street",
+    "street"
+   ],
+   "note": "The same stall as a chandler's: bunches of candles hung by their wicks, coils of rope, a tub of tallow, a lantern.",
+   "front": true,
+   "variant_of": "stall_lean_a",
+   "size": [
+    2.56,
+    2.86
+   ],
+   "footprint": [
+    2.56,
+    1.64
+   ],
+   "layer": "whole",
+   "occludes": true
   }
  },
  "family": "props"

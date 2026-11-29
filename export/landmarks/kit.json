@@ -3552,6 +3552,307 @@
    ],
    "layer": "ground",
    "occludes": true
+  },
+  "hall_market_l": {
+   "slice": "l",
+   "slice_set": "hall_market",
+   "module": 2.5,
+   "run": 2.5,
+   "slot": "landmark",
+   "landmark": "market_hall",
+   "front": false,
+   "place": [
+    "square",
+    "market_street"
+   ],
+   "floor_top": 3.3,
+   "origin": "bottom centre of the bay, on the hall's long axis; the wall lines are at z +-3.75 (glTF)",
+   "note": "The ground storey of a two-storey market hall, 7.5 deep, open on every side: hall_market_l + n x hall_market_mid_* + hall_market_r. The plates reach the ground storey's wall top (3.30): put the houses family's jetty_joists_a and jettied upper storey on them as house2 does (a hall_market recipe shows it), an s84 roof and hall_turret_a on the ridge. Oak posts on stone pads, arch-braced. The -X end: corner posts and two posts across the end, arch braces under the end plate.",
+   "size": [
+    2.56,
+    3.3
+   ],
+   "footprint": [
+    2.56,
+    7.62
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "hall_market_mid_a": {
+   "slice": "mid",
+   "slice_set": "hall_market",
+   "module": 2.5,
+   "run": 2.5,
+   "slot": "landmark",
+   "landmark": "market_hall",
+   "front": false,
+   "place": [
+    "square",
+    "market_street"
+   ],
+   "floor_top": 3.3,
+   "origin": "bottom centre of the bay, on the hall's long axis; the wall lines are at z +-3.75 (glTF)",
+   "note": "The ground storey of a two-storey market hall, 7.5 deep, open on every side: hall_market_l + n x hall_market_mid_* + hall_market_r. The plates reach the ground storey's wall top (3.30): put the houses family's jetty_joists_a and jettied upper storey on them as house2 does (a hall_market recipe shows it), an s84 roof and hall_turret_a on the ridge. Oak posts on stone pads, arch-braced. A plain bay: half a post on each seam, arch braces under the plates.",
+   "size": [
+    2.5,
+    3.3
+   ],
+   "footprint": [
+    2.5,
+    7.62
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "hall_market_mid_b": {
+   "slice": "mid",
+   "slice_set": "hall_market",
+   "module": 2.5,
+   "run": 2.5,
+   "slot": "landmark",
+   "landmark": "market_hall",
+   "front": false,
+   "place": [
+    "square",
+    "market_street"
+   ],
+   "floor_top": 3.3,
+   "origin": "bottom centre of the bay, on the hall's long axis; the wall lines are at z +-3.75 (glTF)",
+   "note": "The ground storey of a two-storey market hall, 7.5 deep, open on every side: hall_market_l + n x hall_market_mid_* + hall_market_r. The plates reach the ground storey's wall top (3.30): put the houses family's jetty_joists_a and jettied upper storey on them as house2 does (a hall_market recipe shows it), an s84 roof and hall_turret_a on the ridge. Oak posts on stone pads, arch-braced. A bay with a steep stair up to a trap in the room's floor.",
+   "size": [
+    2.5,
+    4.22
+   ],
+   "footprint": [
+    2.5,
+    7.62
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "hall_market_mid_c": {
+   "slice": "mid",
+   "slice_set": "hall_market",
+   "module": 2.5,
+   "run": 2.5,
+   "slot": "landmark",
+   "landmark": "market_hall",
+   "front": false,
+   "place": [
+    "square",
+    "market_street"
+   ],
+   "floor_top": 3.3,
+   "origin": "bottom centre of the bay, on the hall's long axis; the wall lines are at z +-3.75 (glTF)",
+   "note": "The ground storey of a two-storey market hall, 7.5 deep, open on every side: hall_market_l + n x hall_market_mid_* + hall_market_r. The plates reach the ground storey's wall top (3.30): put the houses family's jetty_joists_a and jettied upper storey on them as house2 does (a hall_market recipe shows it), an s84 roof and hall_turret_a on the ridge. Oak posts on stone pads, arch-braced. A bay with a plank bench between the posts on the -Z side (glTF +Z is the other long side).",
+   "size": [
+    2.5,
+    3.3
+   ],
+   "footprint": [
+    2.5,
+    7.62
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "hall_market_r": {
+   "slice": "r",
+   "slice_set": "hall_market",
+   "module": 2.5,
+   "run": 2.5,
+   "slot": "landmark",
+   "landmark": "market_hall",
+   "front": false,
+   "place": [
+    "square",
+    "market_street"
+   ],
+   "floor_top": 3.3,
+   "origin": "bottom centre of the bay, on the hall's long axis; the wall lines are at z +-3.75 (glTF)",
+   "note": "The ground storey of a two-storey market hall, 7.5 deep, open on every side: hall_market_l + n x hall_market_mid_* + hall_market_r. The plates reach the ground storey's wall top (3.30): put the houses family's jetty_joists_a and jettied upper storey on them as house2 does (a hall_market recipe shows it), an s84 roof and hall_turret_a on the ridge. Oak posts on stone pads, arch-braced. The +X end, as the l.",
+   "size": [
+    2.56,
+    3.3
+   ],
+   "footprint": [
+    2.56,
+    7.62
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "hall_market_stone_l": {
+   "slice": "l",
+   "slice_set": "hall_market_stone",
+   "module": 2.5,
+   "run": 2.5,
+   "slot": "landmark",
+   "landmark": "market_hall",
+   "front": false,
+   "place": [
+    "square",
+    "market_street"
+   ],
+   "floor_top": 3.3,
+   "origin": "bottom centre of the bay, on the hall's long axis; the wall lines are at z +-3.75 (glTF)",
+   "note": "The ground storey of a two-storey market hall, 7.5 deep, open on every side: hall_market_l + n x hall_market_mid_* + hall_market_r. The plates reach the ground storey's wall top (3.30): put the houses family's jetty_joists_a and jettied upper storey on them as house2 does (a hall_market recipe shows it), an s84 roof and hall_turret_a on the ridge. Ashlar piers and round arches, rubble spandrels, a dressed string course. The -X end: corner piers and three round arches across the end.",
+   "size": [
+    2.59,
+    3.3
+   ],
+   "footprint": [
+    2.59,
+    7.6
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "hall_market_stone_mid_a": {
+   "slice": "mid",
+   "slice_set": "hall_market_stone",
+   "module": 2.5,
+   "run": 2.5,
+   "slot": "landmark",
+   "landmark": "market_hall",
+   "front": false,
+   "place": [
+    "square",
+    "market_street"
+   ],
+   "floor_top": 3.3,
+   "origin": "bottom centre of the bay, on the hall's long axis; the wall lines are at z +-3.75 (glTF)",
+   "note": "The ground storey of a two-storey market hall, 7.5 deep, open on every side: hall_market_l + n x hall_market_mid_* + hall_market_r. The plates reach the ground storey's wall top (3.30): put the houses family's jetty_joists_a and jettied upper storey on them as house2 does (a hall_market recipe shows it), an s84 roof and hall_turret_a on the ridge. Ashlar piers and round arches, rubble spandrels, a dressed string course. A round arch on each long side between half piers.",
+   "size": [
+    2.58,
+    3.3
+   ],
+   "footprint": [
+    2.58,
+    7.6
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "hall_market_stone_mid_b": {
+   "slice": "mid",
+   "slice_set": "hall_market_stone",
+   "module": 2.5,
+   "run": 2.5,
+   "slot": "landmark",
+   "landmark": "market_hall",
+   "front": false,
+   "place": [
+    "square",
+    "market_street"
+   ],
+   "floor_top": 3.3,
+   "origin": "bottom centre of the bay, on the hall's long axis; the wall lines are at z +-3.75 (glTF)",
+   "note": "The ground storey of a two-storey market hall, 7.5 deep, open on every side: hall_market_l + n x hall_market_mid_* + hall_market_r. The plates reach the ground storey's wall top (3.30): put the houses family's jetty_joists_a and jettied upper storey on them as house2 does (a hall_market recipe shows it), an s84 roof and hall_turret_a on the ridge. Ashlar piers and round arches, rubble spandrels, a dressed string course. As mid_a, with a low coped wall in the -Z side's arch (glTF +Z), a seat for traders.",
+   "size": [
+    2.58,
+    3.3
+   ],
+   "footprint": [
+    2.58,
+    7.6
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "hall_market_stone_mid_c": {
+   "slice": "mid",
+   "slice_set": "hall_market_stone",
+   "module": 2.5,
+   "run": 2.5,
+   "slot": "landmark",
+   "landmark": "market_hall",
+   "front": false,
+   "place": [
+    "square",
+    "market_street"
+   ],
+   "floor_top": 3.3,
+   "origin": "bottom centre of the bay, on the hall's long axis; the wall lines are at z +-3.75 (glTF)",
+   "note": "The ground storey of a two-storey market hall, 7.5 deep, open on every side: hall_market_l + n x hall_market_mid_* + hall_market_r. The plates reach the ground storey's wall top (3.30): put the houses family's jetty_joists_a and jettied upper storey on them as house2 does (a hall_market recipe shows it), an s84 roof and hall_turret_a on the ridge. Ashlar piers and round arches, rubble spandrels, a dressed string course. As mid_a, with a steep stair up to a trap in the room's floor.",
+   "size": [
+    2.58,
+    4.22
+   ],
+   "footprint": [
+    2.58,
+    7.6
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "hall_market_stone_r": {
+   "slice": "r",
+   "slice_set": "hall_market_stone",
+   "module": 2.5,
+   "run": 2.5,
+   "slot": "landmark",
+   "landmark": "market_hall",
+   "front": false,
+   "place": [
+    "square",
+    "market_street"
+   ],
+   "floor_top": 3.3,
+   "origin": "bottom centre of the bay, on the hall's long axis; the wall lines are at z +-3.75 (glTF)",
+   "note": "The ground storey of a two-storey market hall, 7.5 deep, open on every side: hall_market_l + n x hall_market_mid_* + hall_market_r. The plates reach the ground storey's wall top (3.30): put the houses family's jetty_joists_a and jettied upper storey on them as house2 does (a hall_market recipe shows it), an s84 roof and hall_turret_a on the ridge. Ashlar piers and round arches, rubble spandrels, a dressed string course. The +X end, as the l.",
+   "size": [
+    2.59,
+    3.3
+   ],
+   "footprint": [
+    2.59,
+    7.6
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "hall_turret_a": {
+   "slot": "landmark",
+   "landmark": "market_hall",
+   "origin": "the top of the ridge cap (it drops 1.4 into the roof)",
+   "place": [
+    "ridge"
+   ],
+   "note": "A louvred timber turret for a market hall's ridge, 1.24 square and 4.1 over the ridge: a boarded stem with a clock dial on the faces across the ridge (glTF +-Z), a belfry stage louvred on all sides with a small bell, a lead cap of two pitches, a gilt ball and vane. Its long faces show the dials, its ends the louvres, so each view differs.",
+   "size": [
+    1.68,
+    5.55
+   ],
+   "footprint": [
+    1.68,
+    1.68
+   ],
+   "layer": "roof",
+   "occludes": true
+  },
+  "weighhouse_a": {
+   "slot": "landmark",
+   "landmark": "weighhouse",
+   "front": true,
+   "place": [
+    "square",
+    "market_street",
+    "square_corner"
+   ],
+   "origin": "the centre of its 5.0 x 5.0 footprint, at the ground; the arch faces -Z (glTF)",
+   "note": "The public weighhouse: a stone house 5.0 square under a hipped roof to a point (walls to 4.6, apex about 7.2, a gilt balance on the vane to 8.5), its front one round arch 3.4 wide and 4.25 high that a cart backs into; inside, the great beam hung from a tie with its two platforms on chains, a sack on one, iron weights stacked by the -X wall, the clerk's desk and the toll board by the +X wall. A window in each side wall, a door at the back. Drawn in the houses family's roles, so give it the style of the houses round it (own:weighhouse_a#stone_slate) and its stone and roof match. Stand it at a square's corner or edge, the arch toward the square.",
+   "size": [
+    5.5,
+    8.29
+   ],
+   "footprint": [
+    5.5,
+    5.5
+   ],
+   "layer": "whole",
+   "occludes": true
   }
  },
  "family": "landmarks"
