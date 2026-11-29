@@ -11,7 +11,7 @@ import { loadScene, sceneNames, type SceneDesc } from './scene';
 import { STOREY } from '../../families/houses/builders';
 import { kitIndex } from './assets';
 import { mergeStatic } from './merge';
-import { makeWater, waterHoles, waterTime, waterView, pieceWater, floatOn } from './water';
+import { makeWater, waterHoles, waterTime, waterView, pieceWater, floatOn, pieceLawnCuts, lawnHoles } from './water';
 type SceneName = string;
 import { GLOW, GLOW_ID, rampId, entry } from './palette';
 
@@ -83,14 +83,15 @@ async function build(name: SceneName) {
   }
   // the scene's own water, and each placed piece's (kit.json `water`: streams, rivers, ponds, falls)
   const water = [...(desc.water ?? []), ...pieceWater(props as any, await kitIndex())];
-  if (!desc.noGround) { const gm = makeGround(desc.size, desc.base, desc.regions, waterHoles(water), marks); gm.position.y = desc.groundY ?? 0; scene.add(gm); }
+  const cuts = pieceLawnCuts(props as any, await kitIndex());   // cliff and hill pieces' own turf replaces the lawn there
+  if (!desc.noGround) { const gm = makeGround(desc.size, desc.base, desc.regions, [...waterHoles(water), ...lawnHoles(cuts)], marks); gm.position.y = desc.groundY ?? 0; scene.add(gm); }
   if (water.length) scene.add(makeWater(water));
   // raised lawn for each upper level: its own ground plane at the level's height (the kit's
   // retaining walls hide its edges)
   for (const L of desc.levels ?? []) {
     const [x0, z0, x1, z1] = L.rect;
     const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
-    const holes = [...(L.holes ?? []), ...waterHoles(water, L.y)];   // a stream or a river on the level cuts its lawn
+    const holes = [...(L.holes ?? []), ...waterHoles(water, L.y), ...lawnHoles(cuts, L.y)];   // a stream or a river on the level cuts its lawn
     const gm = makeGround([x1 - x0, z1 - z0], desc.base, [], holes.map((h) => h.map(([x, z]) => [x - cx, z - cz] as [number, number])));
     gm.position.set(cx, L.y + (desc.groundY ?? 0), cz); scene.add(gm);
   }

@@ -211,6 +211,26 @@ Shaped pieces, each a block of whole cells whose banks are curves through hand-p
 
 Lily pads and floating reeds (vegetation) sit at −0.30; on inland water place them 0.14 up.
 
+## Land: inland cliffs, slopes, hills, scree
+
+Shaped pieces spanning several cells, built in `land.py` (CONVENTIONS "Land"). Cliffs and slopes are a raised level's edge: place them in the edge frame on the level's edge line, at the lower ground, turned so +Z points onto the level. The level's height is the piece's `rise`. `recipe:valley-falls` shows them with the stream pieces and a waterfall.
+
+| Pieces | What |
+|---|---|
+| `cliff_rock_h12/h24/h36_reach_a/b`, `cliff_earth_h12/h24/h36_reach_a` | 3 cells along X: the crest swinging out and back across the line, straight on it for the last 0.75 at each end |
+| `cliff_rock_*_a`, `cliff_earth_*_a` | one cell, the crest bowing a little: fills between reaches and corners |
+| `cliff_*_corner_out_a`, `cliff_*_corner_in_a` | a rounded headland and a cove, legs 2.5 on both edge lines (the edge corners' turns) |
+| `cliff_rock_h24_cave_a` | 2 cells with a cave mouth 1.4 wide: dark inside, no interior |
+| `cliff_rock_h24_ivy_a` | `cliff_rock_h24_a` with a seam of ivy down the face |
+| `cliff_rock_h36_ledge_a` | 3 cells with a rock shelf along the face at 1.08 |
+| `cliff_rock_h12_ramp_a`, `cliff_rock_h24_ramp_a` | 3 and 4 cells: an earth cart ramp built against the face, climbing along +X to the top; kit.json `ramp` gives its foot, head and width |
+| `hill_slope_h12_reach_a/b`, `hill_slope_h12_scree_a`, `hill_slope_h12_corner_out_a`, `hill_slope_h12_corner_in_a` | a 1.20 level's edge as a grassy fall (or scree) 1.6-3.0 out, its crest wandering; the fall is 1.6 at both ends so slopes join |
+| `hill_round_a`, `hill_long_a`, `hill_knoll_a`, `hill_twin_a` | hills on any lawn or level: place them at its height |
+| `scree_fan_a/b` | a fan of fallen stone for a cliff's foot, set on the edge line under a gully |
+
+- **The waterfall** goes in a one-cell gap in a cliff run: `waterfall_lip_l` + `_r` on the level, a `waterfall_sheet_*` pair per 1.20 of drop, the pool pair at the foot, on the mouths of the stream above and below.
+- **Lawn:** each cliff and slope carries `lawn_cut`, so the rig cuts the level's lawn where the crest swings behind the line. A scene needs nothing more than its `levels`.
+
 ## Materials
 
 | Material | Drawing |

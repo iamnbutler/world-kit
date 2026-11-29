@@ -120,7 +120,7 @@ A one-piece convenience version carries `slice_set` and `assembly`, the slices t
 Piece names are unique across the kit (`make index` fails on a duplicate). Each family keeps to its own prefixes:
 - **houses:** `wall_`, `infill_`, `hole_`, `window_`, `door_`, `shutters_`, `plinth_`, `jetty_`, `roof_`, `chimney_`, `shopfront_`, `porch_`, `stair_`, `dormer_`, `leanto_`, `gable_` (stepped and ruined gables), `balcony_`, `oriel_`, `stain_` (plaster stains);
 - **lines:** `fence_`, `lowwall_`, `drystone_wall_`, `hedge_`, `townwall_`, `gate_`;
-- **ground:** `ground_`, `path_` (stepping stones too), `cobble_`, `kerb_`, `edge_`, `step_`, `apron_`, `field_` (furrows, plot edges, beds), `crop_`, `bridge_`, `dock_`, `cliff_`, `cistern_`, `cellar_` (hatches), `rubble_` (heaps and blocks), `tide_` (rock pools), `stream_`, `river_`, `pond_`, `waterfall_` (inland water);
+- **ground:** `ground_`, `path_` (stepping stones too), `cobble_`, `kerb_`, `edge_`, `step_`, `apron_`, `field_` (furrows, plot edges, beds), `crop_`, `bridge_`, `dock_`, `cliff_` (sea and inland cliffs), `hill_` (hills and slopes), `scree_`, `cistern_`, `cellar_` (hatches), `rubble_` (heaps and blocks), `tide_` (rock pools), `stream_`, `river_`, `pond_`, `waterfall_` (inland water);
 - **props:** the object's name (`barrel_`, `crate_`, `sack_`, `cart_`, `stall_`, `well_` ...);
 - **attachments:** `lantern_`, `sign_`, `awning_`, `windowbox_`, `downpipe_`, `ivy_`, `bunting_`, `street_` (banners over a street), `flag_`, `guild_` ... (the earlier `wall_lantern_a` and `window_box_flowers_a` keep their names, and the roof decals keep `roof_patch_` and `roof_moss_`);
 - **landmarks:** the structure's name (`windmill_`, `tower_`, `spire_`, `hall_`, `barn_`, `hull_`, `shed_`, `cottage_`, `standing_stone_` ...);
@@ -245,6 +245,7 @@ Per piece:
 - `slice`, `slice_set`, `module`, `run`, `axis` (slices) and `assembly` (a one-piece version made of slices): see "Spanning pieces: slices"
 - `in_water`: whether the piece stands in open water: see "Pieces in water"
 - `water`: the water a piece carries (streams, rivers, ponds), and `ends`, its mouths: see "Inland water"
+- `lawn_cut`: the lawn a land piece replaces with its own turf: see "Land"
 
 The top level carries `kit_version`, `holes`, `units`, the shared numbers and `categories` (the groups and their categories, in order).
 
@@ -293,6 +294,16 @@ Streams, rivers, ponds and waterfalls (`stream_*`, `river_*`, `pond_*`, `waterfa
 - **Flow when turned or mirrored:** a region's `flow` turns and mirrors with its piece. A piece that reads both ways (a fork and a confluence) comes as two pieces with the same banks.
 - **Ponds of any shape:** `pond_shape_*` are whole ponds. For a pond from a cell map, draw its region `{ rect or poly, y: -0.16, inland: true, depth: 0.7 }` and edge it with `pond_edge_*` and `pond_corner_*` (the edge frame, water on +Z).
 - **Waterfalls** are slices in width (`l`, `mid`, `r`, module 2.5, so a 5.0 river's fall is `l + mid + r`) and in height (one `waterfall_sheet_*` per 1.20 of drop: one for `edge_rock_h12_*` or `edge_cliff_*`, two for `cliff_sea_h24_*`). The lip sits on the upper level at the upper reach's mouth, the pool at the lower reach's.
+
+### Land: inland cliffs, slopes and hills (kit 1.8)
+
+Inland cliffs (`cliff_rock_*`, `cliff_earth_*`), slopes (`hill_slope_*`), hills (`hill_*`) and scree (`scree_*`) in ground are shaped like inland water: an outline or a crest is a curve through hand-placed points that swings across the grid, a piece spans several cells, and pieces join only at fixed ends.
+
+- **Calm.** Cliffs are broad tiers of rock or earth with few joints, a plant on a ledge now and then; hills are smooth turf with a few stones. They sit behind everything else in a scene, so they stay quiet.
+- **Cliffs and slopes are a level's edge.** The high ground is a raised level (a scene's `levels`) at the piece's `rise` (1.20, 2.40, 3.60); the piece stands in the edge frame (the edge line along X at the lower ground, the level on +Z, the face toward -Z). Its crest swings up to about 0.9 out and back across the line, and is straight on the line for the last 0.75 at each end, with the face's foot 0.30 out (a slope's fall 1.6 out), so any two pieces of one height and kind join, and an h12 cliff meets `edge_rock_h12_*` and `edge_cliff_*` spans. Reaches are 3 cells, spans 1, corners have legs of 2.5 on both edge lines (the edge corners' frame).
+- **`lawn_cut`:** a list of regions `{ poly: [[x, z], …], y }` in the piece's glTF frame, `y` over its origin. A piece's own turf top sits 0.11 under the level's height, just under the lawn (at -0.08 over a level); where its crest swings back behind the edge line the level's lawn would hang over the drop, so a renderer cuts `lawn_cut` out of whichever lawn lies at that height (the ground's, or a level's), as it cuts water (`rig/src/water.ts`, `pieceLawnCuts`).
+- **Hills** stand on any lawn or level and take its height (place them at the level's `y`). Their heightfield dips under the lawn toward the footprint's edge, so the lawn draws the hill's outline where the two cross: a soft contour, never the footprint. kit.json `size[1]` is the summit's height.
+- **Details:** a cave mouth (dark inside, no interior), a shelf along an h36 face, a seam of ivy and cart ramps are cliff pieces of their own, joining as the rest.
 
 ## Versioning
 
