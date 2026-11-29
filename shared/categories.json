@@ -471,6 +471,7 @@
      "label": "Rivers & ponds",
      "match": [
       "slot:water_*",
+      "pond_*",
       "waterwheel_*",
       "reeds_water_*",
       "lily_pad_*",
