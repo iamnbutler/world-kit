@@ -51,7 +51,7 @@ Look at the piece at the game camera from all 8 yaws (every 45°), by day first 
 ## 5. Commit
 
 Commit the source and the rebuilt models together, in one commit:
-- `families/<family>/build.py` (and `draw.py`, `colourways.json` if changed);
+- `families/<family>/build.py` (and `draw.py`, `colourways.json` if changed; `shared/categories.json` if `make index` says the piece is in no category);
 - `textures/<family>/` if you drew something;
 - `export/<family>/*.glb` and `export/<family>/kit.json`.
 
