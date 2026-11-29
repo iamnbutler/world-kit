@@ -255,6 +255,153 @@ export const RECIPES: Recipe[] = [
     },
   },
   {
+    name: 'grand-square',
+    title: 'A grand square with a fountain',
+    blurb: 'A basketweave square ringed by a banded border, a tiered fountain in its middle, a dais with a statue, flag aprons before a row of two-storey fronts.',
+    about: 'A town\'s main square: patterned brick paving, a tiered fountain on a 3 x 3 basin, a raised dais with steps, flag aprons before the houses.',
+    notes: [
+      'Body tiles are ground_square_basket_*, the worn ones where feet go (before doors, round the fountain); ground_square_band_* runs inside the open edges, a band corner at each turn',
+      'The fountain is two pieces at one origin: fountain_basin_octagon_a (its water is a kit.json region) and fountain_centre_tiered_a standing on its floor',
+      'The dais is tiles at 0.45 edged with edge_dais_* (a parapet on top) and step_dais_* runs, step_dais_corner_a at a corner where steps meet, step_dais_cheek_* where steps stop beside a plain face',
+      'apron_square_l / mid / r take each bay\'s origin on the front, like the door aprons',
+    ],
+    size: [27.5, 25],
+    build: () => {
+      const RY = 0.45;
+      const units = [
+        { front: ['window', 'dl', 'dr', 'window'], back: ['window', 'solid', 'window'], suf: '#oak_limewash~p=ochre:plaster2,s=pine', g: 'gs-a', vary: 0 },
+        { front: ['solid', 'solid', 'window'], back: ['window', 'window', 'solid'], suf: '#stone_slate', g: 'gs-b', vary: 1, gable: true },
+        { front: ['window', 'dl', 'dr', 'window'], back: ['solid', 'window', 'window'], suf: '#oak_limewash~p=bone,s=red', g: 'gs-c', vary: 2 },
+      ];
+      const row = houseRow(0, -10, units, { left: ['window', 'solid'], right: ['solid', 'window'] }, { storeys: 2, stacks: [0, 1] }).flat();
+      const doors = row.filter((p) => /^own:door_slice_l/.test(p.m));
+      const FZ = Math.max(...doors.map((p) => p.p[1]));             // the fronts' wall line
+      const RF = doors[0].r ?? 0;                                     // the turn of a front piece
+      const xs = cells(-12.5 + 1.25, 12.5 - 1.25), zs = cells(FZ + 1.25, FZ + 13.75);
+      const onDais = (x: number, z: number) => x > 5 && x < 10 && z > FZ + 5 && z < FZ + 10;
+      const worn = (x: number, z: number) => (z === FZ + 1.25 && doors.some((d) => Math.abs(d.p[0] + 0.6 - x) < 1.3)) || (Math.hypot(x, z - FZ - 7.5) < 4.6 && z > FZ + 9);
+      const body = xs.flatMap((x) => zs.map((z) => (onDais(x, z) ? null : own(worn(x, z) ? 'ground_square_basket_worn_a' : 'ground_square_basket_a', x, z)))).filter((p): p is Prop => !!p);
+      const dais = [6.25, 8.75].flatMap((x) => [FZ + 6.25, FZ + 8.75].map((z) => own('ground_square_paving_a', x, z, 0, RY)));
+      const band = [
+        ...xs.map((x, i) => own(i % 3 === 1 ? 'ground_square_band_b' : 'ground_square_band_a', x, FZ + 15, 180)),
+        ...zs.map((z, i) => own(i % 4 === 2 ? 'ground_square_band_b' : 'ground_square_band_a', -12.5, z, -90)),
+        ...zs.map((z) => own('ground_square_band_a', 12.5, z, 90)),
+        own('ground_square_band_corner_a', 12.5, FZ + 15, -90), own('ground_square_band_corner_a', -12.5, FZ + 15, 180),
+      ];
+      const steps = [
+        own('step_dais_a', 5, FZ + 6.25, 90), own('step_dais_b', 5, FZ + 8.75, 90),
+        own('step_dais_b', 6.25, FZ + 10, 180), own('step_dais_a', 8.75, FZ + 10, 180),
+        own('step_dais_corner_a', 5, FZ + 10, 180), own('step_dais_cheek_r', 5, FZ + 5, 90), own('step_dais_cheek_l', 10, FZ + 10, 180),
+        own('edge_dais_a', 6.25, FZ + 5, 0), own('edge_dais_b', 8.75, FZ + 5, 0), own('edge_dais_a', 10, FZ + 6.25, -90), own('edge_dais_a', 10, FZ + 8.75, -90),
+        own('edge_dais_parapet_a', 6.25, FZ + 5, 0), own('edge_dais_parapet_a', 8.75, FZ + 5, 0), own('edge_dais_parapet_a', 10, FZ + 6.25, -90), own('edge_dais_parapet_a', 10, FZ + 8.75, -90),
+        own('edge_dais_corner_a', 5, FZ + 5, 0), own('edge_dais_corner_a', 10, FZ + 5, -90), own('edge_dais_corner_a', 10, FZ + 10, 180),
+      ];
+      const aprons_ = [own('apron_square_l', -10, FZ, RF), own('apron_square_mid_b', -7.5, FZ, RF), own('apron_square_r', -5, FZ, RF)];
+      const drain = [own('ground_square_drain_l', -8.75, FZ + 13.75), own('ground_square_drain_mid_a', -6.25, FZ + 13.75), own('ground_square_drain_mid_b', -3.75, FZ + 13.75), own('ground_square_drain_r', -1.25, FZ + 13.75)];
+      return {
+        props: [
+          ...row, ...aprons(row, 'flag').filter((a) => a.p[0] > 0), ...aprons_, ...body, ...dais, ...band, ...steps, ...drain,
+          own('fountain_basin_octagon_a', 0, FZ + 7.5), own('fountain_centre_tiered_a', 0, FZ + 7.5),
+          own('fountain_wall_b', -1.25, FZ, RF),
+          own('statue_a', 7.5, FZ + 7.5, 180, RY),
+          own('ground_square_moss_corner_a', 12.5 - 0.8, FZ + 15 - 0.8, 0), own('ground_square_moss_a', 11.25, FZ + 0.1, 0),
+          own('lamppost_c', -11.2, FZ + 13.6, 45), own('lamppost_c', 11.2, FZ + 2.2, 225), own('bench_free_a', -6.2, FZ + 7.5, -90), own('bench_free_a', 3.8, FZ + 12.2, 0),
+          own('pigeons_a', -2.6, FZ + 12.2, 30), own('barrel_a', -5.6, FZ + 0.7), own('cart_a', -9.5, FZ + 10.5, 70),
+          ...[2.5, 5, 7.5].map((x, i) => own(i === 1 ? 'bollard_square_b' : 'bollard_square_a', x, FZ + 14.1)),
+          own('bollard_square_chain_a', 3.75, FZ + 14.1), own('bollard_square_chain_a', 6.25, FZ + 14.1),
+        ],
+      };
+    },
+  },
+  {
+    name: 'terraced-square',
+    title: 'A square on two levels',
+    blurb: 'Houses on a terrace 1.20 up, a broad flight down into the square, a sunken court with steps and bollards in its middle, a horse trough fountain by the side.',
+    about: 'Level changes in a square: a terrace along the houses with a broad flight down, and a sunken court in the middle.',
+    notes: [
+      'The terrace is a scene level at 1.20 with tiles on it, edged with edge_retain_h12_* and a parapet; the houses stand on it, 1.20 up',
+      'step_terrace_h12_l + mid + r replace edge spans; turned 180 so the level is behind them, the l slice lands at +X',
+      'ground_square_sunk_a is one piece on a cell centre over 3 x 3 cells with no tiles under it; it cuts the lawn over its pit',
+      'fountain_trough_a sits on a grid line between two cells, its troughs along X',
+    ],
+    size: [27.5, 30],
+    build: () => {
+      const T = 1.2;
+      const units = [
+        { front: ['window', 'dl', 'dr', 'window'], back: ['window', 'solid', 'window'], suf: '#stone_slate', g: 'ts-a', vary: 1 },
+        { front: ['window', 'dl', 'dr'], back: ['solid', 'window'], suf: '#oak_limewash~p=ochre:plaster2,s=blue', g: 'ts-b', vary: 0, gable: true },
+        { front: ['window', 'window', 'dl', 'dr'], back: ['window', 'solid', 'window'], suf: '#oak_limewash~p=bone,s=pine', g: 'ts-c', vary: 2 },
+      ];
+      const row0 = houseRow(0, -13.75, units, { left: ['window', 'solid'], right: ['solid', 'window'] }, { storeys: 2, stacks: [0, 1] }).flat();
+      const doors = row0.filter((p) => /^own:door_slice_l/.test(p.m));
+      const FZ = Math.max(...doors.map((p) => p.p[1]));
+      const row = row0.map((p) => ({ ...p, y: (p.y ?? 0) + T }));
+      const E = FZ + 5;                                                       // the terrace's edge line
+      const xs = cells(-11.25, 11.25);
+      const upper = xs.flatMap((x) => [FZ + 1.25, FZ + 3.75].map((z) => own('ground_square_paving_b', x, z, 0, T)));
+      const inSunk = (x: number, z: number) => Math.abs(x - 1.25) < 3.8 && Math.abs(z - (E + 8.75)) < 3.8;
+      const lower = xs.flatMap((x) => cells(E + 1.25, E + 13.75).map((z) => (inSunk(x, z) ? null : own(Math.abs(x - 1.25) < 4 && z < E + 4 ? 'ground_square_basket_worn_a' : 'ground_square_basket_a', x, z)))).filter((p): p is Prop => !!p);
+      const flight = new Set([-1.25, 1.25, 3.75]);
+      const edge = xs.filter((x) => !flight.has(x)).flatMap((x, i) => [own(i % 3 === 2 ? 'edge_retain_h12_c' : 'edge_retain_h12_a', x, E, 180), own('edge_retain_parapet_a', x, E, 180)]);
+      const band = [...xs.map((x, i) => own(i % 4 === 1 ? 'ground_square_band_b' : 'ground_square_band_a', x, E + 15, 180)),
+        ...cells(E + 1.25, E + 13.75).flatMap((z) => [own('ground_square_band_a', -12.5, z, -90), own('ground_square_band_a', 12.5, z, 90)]),
+        own('ground_square_band_corner_a', 12.5, E + 15, -90), own('ground_square_band_corner_a', -12.5, E + 15, 180)];
+      return {
+        props: [
+          ...row, ...aprons(row0, 'flag').map((p) => ({ ...p, y: T })), ...upper, ...lower, ...edge, ...band,
+          ...[FZ + 1.25, FZ + 3.75].flatMap((z) => [own('edge_retain_h12_a', -12.5, z, 90), own('edge_retain_h12_b', 12.5, z, -90)]),
+          own('edge_retain_h12_corner_out_a', 12.5, E, -90), own('edge_retain_h12_corner_out_a', -12.5, E, 180),
+          own('step_terrace_h12_l', 3.75, E, 180), own('step_terrace_h12_mid_a', 1.25, E, 180), own('step_terrace_h12_r', -1.25, E, 180),
+          own('ground_square_sunk_a', 1.25, E + 8.75),
+          own('fountain_trough_a', -7.5, E + 11.25), own('bollard_square_c', -10.2, E + 12.6), own('bollard_square_c', -4.8, E + 12.6),
+          own('bench_free_a', -8.75, FZ + 3.4, 0, T), own('bench_free_a', 8.75, FZ + 3.4, 0, T), own('lamppost_c', 6.4, FZ + 4.2, 0, T), own('urn_planted_a', -4.2, FZ + 4.3, 0, T),
+          own('ground_square_moss_corner_a', 12.5 - 0.8, E + 15 - 0.8, -90), own('lamppost_a', 9.6, E + 6.6), own('pigeons_a', 7.2, E + 10.4, 20), own('cart_a', 8.8, E + 12.4, 80),
+          own('ground_square_drain_l', 6.25, E + 13.75), own('ground_square_drain_mid_b', 8.75, E + 13.75), own('ground_square_drain_r', 11.25, E + 13.75, 0),
+        ],
+        levels: [{ rect: [-12.5, FZ, 12.5, E], y: T }],
+      };
+    },
+  },
+  {
+    name: 'fountain-court',
+    title: 'A small square with a wall fountain',
+    blurb: 'A corner of two houses round a little square of fan setts, a lion-mask fountain on a blank bay, benches, a chained entry and moss in the angle.',
+    about: 'A small square in the angle of two houses: fan setts in a banded border, a wall fountain on a blank bay, a chained entry.',
+    notes: [
+      'fountain_wall_a stands on a blank bay of a front at the bay\'s origin and turn, like a wall piece; its water is a kit.json region',
+      'Body tiles are ground_square_fan_*, the worn ones before the fountain and the doors; ground_square_band_* runs along the open sides',
+      'bollard_square_* stand 2.5 apart and bollard_square_chain_a hangs between them at the midpoint, turned with the line',
+      'ground_square_moss_corner_a goes in the angle where nobody walks',
+    ],
+    size: [22.5, 20],
+    build: () => {
+      const back = houseRow(0, -10, [
+        { front: ['window', 'dl', 'dr', 'window'], back: ['window', 'solid', 'window'], suf: '#oak_limewash~p=sage:plaster2,s=red', g: 'fc-a', vary: 0 },
+        { front: ['window', 'solid', 'window'], back: ['solid', 'window', 'window'], suf: '#stone_slate', g: 'fc-b', vary: 2, gable: true },
+      ], { left: ['window', 'solid'], right: ['solid', 'window'] }, { storeys: 2, stacks: [0] }).flat();
+      const bd = back.filter((p) => /^own:door_slice_l/.test(p.m));
+      const FZ = Math.max(...bd.map((p) => p.p[1])), RF = bd[0].r ?? 0;
+      const side = placeProps(house4(0, 0, { front: ['window', 'dl', 'dr', 'window'], right: ['window', 'solid'], back: ['solid', 'window', 'window'], left: ['window', 'solid'] },
+        true, { storeys: 2, chimney: -2.5, style: 'oak_limewash~p=rose:plaster2,s=blue', vary: 1 }), -10, FZ + 5, 90).map((p) => ({ ...p, g: 'fc-c' }));
+      const xs = cells(-6.25, 6.25), zs = cells(FZ + 1.25, FZ + 8.75);
+      const worn = (x: number, z: number) => (Math.abs(x - 3.75) < 1.3 && z < FZ + 4) || (x === -6.25 && Math.abs(z - FZ - 5) < 1.3) || (z === FZ + 1.25 && x === -3.75);
+      const body = xs.flatMap((x) => zs.map((z) => own(worn(x, z) ? 'ground_square_fan_worn_a' : 'ground_square_fan_a', x, z)));
+      const band = [...xs.map((x, i) => own(i === 2 ? 'ground_square_band_b' : 'ground_square_band_a', x, FZ + 10, 180)), ...zs.map((z) => own('ground_square_band_a', 7.5, z, 90)),
+        own('ground_square_band_corner_a', 7.5, FZ + 10, -90)];
+      const posts = [[6.9, FZ + 3.75, 'bollard_square_a'], [6.9, FZ + 6.25, 'bollard_square_b'], [6.9, FZ + 8.75, 'bollard_square_a']] as const;
+      return {
+        props: [
+          ...back, ...side, ...aprons(back, 'flag'), ...aprons(side, 'flag'), ...body, ...band,
+          own('fountain_wall_a', 3.75, FZ, RF),
+          ...posts.map(([x, z, m]) => own(m, x, z, 90)), own('bollard_square_chain_a', 6.9, FZ + 5, 90), own('bollard_square_chain_a', 6.9, FZ + 7.5, 90),
+          own('ground_square_moss_corner_a', -7.5, FZ, 90), own('ground_square_moss_a', -6.0, FZ + 0.05, 0),
+          own('bench_free_a', 3.75, FZ + 5.2, 180), own('bench_free_a', 0.2, FZ + 4.2, 150), own('tree_tub_clipped_a', -1.2, FZ + 1.0), own('urn_planted_a', 6.4, FZ + 0.8),
+          own('bucket_water_a', 2.7, FZ + 1.7), own('pigeons_a', 1.6, FZ + 7.4, 60), own('lamppost_a', 6.8, FZ + 1.6), own('cat_sitting_a', -5.6, FZ + 8.2, 120),
+        ],
+      };
+    },
+  },
+  {
     name: 'well-square',
     title: 'A well in a small square',
     blurb: 'An open well on a flagged centre piece, ringed by setts, a dressed border, benches and lamps.',

@@ -10945,6 +10945,205 @@
     0.52
    ],
    "layer": "ground"
+  },
+  "bollard_square_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "bollard_square",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "street"
+   ],
+   "place": [
+    "square_edge",
+    "square_centre",
+    "dais",
+    "street_edge"
+   ],
+   "state": "stone",
+   "states": [
+    "bollard_square_a",
+    "bollard_square_b",
+    "bollard_square_c"
+   ],
+   "decor": [
+    {
+     "name": "chain",
+     "at": [
+      -0.15,
+      0.62,
+      0.0
+     ],
+     "facing": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "chain",
+     "at": [
+      0.15,
+      0.62,
+      0.0
+     ],
+     "facing": [
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "note": "A dressed octagonal stone bollard 0.88 tall with a domed cap and an iron eye each side (chain points at 0.62). In a row 2.5 apart round a dais, a sunken court or a fountain's basin, across a square's mouth to keep carts out, or at a flight's head; sling bollard_square_chain_a between neighbours",
+   "size": [
+    0.38,
+    0.88
+   ],
+   "footprint": [
+    0.38,
+    0.37
+   ],
+   "layer": "ground"
+  },
+  "bollard_square_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "bollard_square",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "street"
+   ],
+   "place": [
+    "square_edge",
+    "square_centre",
+    "dais",
+    "street_edge"
+   ],
+   "state": "worn",
+   "variant_of": "bollard_square_a",
+   "decor": [
+    {
+     "name": "chain",
+     "at": [
+      -0.15,
+      0.62,
+      0.0
+     ],
+     "facing": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "chain",
+     "at": [
+      0.15,
+      0.62,
+      0.0
+     ],
+     "facing": [
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "note": "A squarer, older stone post, worn and leaning a little, a pyramid cap",
+   "size": [
+    0.38,
+    0.84
+   ],
+   "footprint": [
+    0.38,
+    0.36
+   ],
+   "layer": "ground"
+  },
+  "bollard_square_c": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "bollard_square",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "street"
+   ],
+   "place": [
+    "square_edge",
+    "square_centre",
+    "dais",
+    "street_edge"
+   ],
+   "state": "cannon",
+   "variant_of": "bollard_square_a",
+   "decor": [
+    {
+     "name": "chain",
+     "at": [
+      -0.12,
+      0.62,
+      0.0
+     ],
+     "facing": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "chain",
+     "at": [
+      0.12,
+      0.62,
+      0.0
+     ],
+     "facing": [
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "note": "An old cannon set muzzle-up as a bollard, a ball rammed in its mouth",
+   "size": [
+    0.32,
+    0.92
+   ],
+   "footprint": [
+    0.32,
+    0.3
+   ],
+   "layer": "ground"
+  },
+  "bollard_square_chain_a": {
+   "slot": "prop_ground",
+   "prop": "bollard_chain",
+   "attach": [
+    "chain"
+   ],
+   "place": [
+    "square_edge",
+    "square_centre",
+    "dais",
+    "street_edge"
+   ],
+   "origin": "the middle between two bollards 2.5 apart, at ground; the chain runs along X",
+   "note": "An iron chain slung between two square bollards 2.5 apart (from their chain eyes at 0.62), dipping 0.22. Turn it with the line of bollards",
+   "size": [
+    2.18,
+    0.65
+   ],
+   "footprint": [
+    2.18,
+    0.06
+   ],
+   "layer": "ground"
   }
  },
  "family": "props"

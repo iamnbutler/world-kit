@@ -2660,6 +2660,898 @@
     1.03
    ],
    "layer": "ground"
+  },
+  "fountain_basin_octagon_a": {
+   "slot": "landmark",
+   "landmark": "fountain",
+   "place": [
+    "square_centre"
+   ],
+   "set": [
+    "fountain_basin_octagon_a | fountain_basin_round_a",
+    "fountain_centre_tiered_a | fountain_centre_figures_a",
+    "fountain_spout_fish_a on spout points (optional)"
+   ],
+   "footprint_cells": [
+    3,
+    3
+   ],
+   "water": [
+    {
+     "poly": [
+      [
+       2.91,
+       -1.205
+      ],
+      [
+       1.205,
+       -2.91
+      ],
+      [
+       -1.205,
+       -2.91
+      ],
+      [
+       -2.91,
+       -1.205
+      ],
+      [
+       -2.91,
+       1.205
+      ],
+      [
+       -1.205,
+       2.91
+      ],
+      [
+       1.205,
+       2.91
+      ],
+      [
+       2.91,
+       1.205
+      ]
+     ],
+     "y": 0.55,
+     "inland": true,
+     "depth": 0.5
+    }
+   ],
+   "water_surface": 0.55,
+   "decor": [
+    {
+     "name": "fountain_centre",
+     "at": [
+      0,
+      0.16,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ],
+     "note": "where a fountain_centre_* stands: place it at the basin's origin and turn"
+    },
+    {
+     "name": "spout",
+     "at": [
+      3.1,
+      0.72,
+      0.0
+     ],
+     "facing": [
+      -1.0,
+      0,
+      0.0
+     ]
+    },
+    {
+     "name": "spout",
+     "at": [
+      0.0,
+      0.72,
+      -3.1
+     ],
+     "facing": [
+      0.0,
+      0,
+      1.0
+     ]
+    },
+    {
+     "name": "spout",
+     "at": [
+      -3.1,
+      0.72,
+      0.0
+     ],
+     "facing": [
+      1.0,
+      0,
+      0.0
+     ]
+    },
+    {
+     "name": "spout",
+     "at": [
+      0.0,
+      0.72,
+      3.1
+     ],
+     "facing": [
+      0.0,
+      0,
+      -1.0
+     ]
+    }
+   ],
+   "origin": "centre of its 3 x 3 cells (a cell centre), at ground",
+   "note": "The basin of a square's big fountain: an octagon 6.5 across the flats on a plinth step 7.2 across, its rim wall to seat height under a pale coping of uneven stones, water at 0.55 (kit.json water, drawn as inland water). Stand a fountain_centre_* at its origin; fountain_spout_fish_a on its spout points (the coping's middles on the axes) if wanted. Lay the square's paving under it; ground_square_moss_* behind it",
+   "size": [
+    7.2,
+    0.72
+   ],
+   "footprint": [
+    7.2,
+    7.2
+   ],
+   "layer": "ground"
+  },
+  "fountain_basin_round_a": {
+   "slot": "landmark",
+   "landmark": "fountain",
+   "place": [
+    "square_centre"
+   ],
+   "set": [
+    "fountain_basin_octagon_a | fountain_basin_round_a",
+    "fountain_centre_tiered_a | fountain_centre_figures_a",
+    "fountain_spout_fish_a on spout points (optional)"
+   ],
+   "footprint_cells": [
+    3,
+    3
+   ],
+   "water": [
+    {
+     "poly": [
+      [
+       2.92,
+       0.0
+      ],
+      [
+       2.821,
+       -0.756
+      ],
+      [
+       2.529,
+       -1.46
+      ],
+      [
+       2.065,
+       -2.065
+      ],
+      [
+       1.46,
+       -2.529
+      ],
+      [
+       0.756,
+       -2.821
+      ],
+      [
+       0.0,
+       -2.92
+      ],
+      [
+       -0.756,
+       -2.821
+      ],
+      [
+       -1.46,
+       -2.529
+      ],
+      [
+       -2.065,
+       -2.065
+      ],
+      [
+       -2.529,
+       -1.46
+      ],
+      [
+       -2.821,
+       -0.756
+      ],
+      [
+       -2.92,
+       0.0
+      ],
+      [
+       -2.821,
+       0.756
+      ],
+      [
+       -2.529,
+       1.46
+      ],
+      [
+       -2.065,
+       2.065
+      ],
+      [
+       -1.46,
+       2.529
+      ],
+      [
+       -0.756,
+       2.821
+      ],
+      [
+       0.0,
+       2.92
+      ],
+      [
+       0.756,
+       2.821
+      ],
+      [
+       1.46,
+       2.529
+      ],
+      [
+       2.065,
+       2.065
+      ],
+      [
+       2.529,
+       1.46
+      ],
+      [
+       2.821,
+       0.756
+      ]
+     ],
+     "y": 0.55,
+     "inland": true,
+     "depth": 0.5
+    }
+   ],
+   "water_surface": 0.55,
+   "decor": [
+    {
+     "name": "fountain_centre",
+     "at": [
+      0,
+      0.16,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ],
+     "note": "where a fountain_centre_* stands: place it at the basin's origin and turn"
+    },
+    {
+     "name": "spout",
+     "at": [
+      2.15,
+      1.04,
+      -2.15
+     ],
+     "facing": [
+      -0.707,
+      0,
+      0.707
+     ]
+    },
+    {
+     "name": "spout",
+     "at": [
+      -2.15,
+      1.04,
+      -2.15
+     ],
+     "facing": [
+      0.707,
+      0,
+      0.707
+     ]
+    },
+    {
+     "name": "spout",
+     "at": [
+      -2.15,
+      1.04,
+      2.15
+     ],
+     "facing": [
+      0.707,
+      0,
+      -0.707
+     ]
+    },
+    {
+     "name": "spout",
+     "at": [
+      2.15,
+      1.04,
+      2.15
+     ],
+     "facing": [
+      -0.707,
+      0,
+      -0.707
+     ]
+    }
+   ],
+   "origin": "centre of its 3 x 3 cells (a cell centre), at ground",
+   "note": "A wide round basin 6.4 across on two plinth steps, a low rim under a broad rounded coping, water at 0.55, and four pale pedestals on the rim at the diagonals: a spout figure on each (spout points, 1.04 up, facing the middle) and fountain_centre_figures_a in the middle",
+   "size": [
+    7.27,
+    1.04
+   ],
+   "footprint": [
+    7.27,
+    7.28
+   ],
+   "layer": "ground"
+  },
+  "fountain_centre_tiered_a": {
+   "slot": "landmark",
+   "landmark": "fountain",
+   "place": [
+    "square_centre"
+   ],
+   "set": [
+    "fountain_basin_octagon_a | fountain_basin_round_a",
+    "fountain_centre_tiered_a | fountain_centre_figures_a",
+    "fountain_spout_fish_a on spout points (optional)"
+   ],
+   "fits": "fountain_basin_octagon_a",
+   "water": [
+    {
+     "poly": [
+      [
+       1.344,
+       -0.267
+      ],
+      [
+       1.139,
+       -0.761
+      ],
+      [
+       0.761,
+       -1.139
+      ],
+      [
+       0.267,
+       -1.344
+      ],
+      [
+       -0.267,
+       -1.344
+      ],
+      [
+       -0.761,
+       -1.139
+      ],
+      [
+       -1.139,
+       -0.761
+      ],
+      [
+       -1.344,
+       -0.267
+      ],
+      [
+       -1.344,
+       0.267
+      ],
+      [
+       -1.139,
+       0.761
+      ],
+      [
+       -0.761,
+       1.139
+      ],
+      [
+       -0.267,
+       1.344
+      ],
+      [
+       0.267,
+       1.344
+      ],
+      [
+       0.761,
+       1.139
+      ],
+      [
+       1.139,
+       0.761
+      ],
+      [
+       1.344,
+       0.267
+      ]
+     ],
+     "y": 1.88,
+     "inland": true,
+     "depth": 0.3
+    },
+    {
+     "poly": [
+      [
+       0.695,
+       -0.186
+      ],
+      [
+       0.509,
+       -0.509
+      ],
+      [
+       0.186,
+       -0.695
+      ],
+      [
+       -0.186,
+       -0.695
+      ],
+      [
+       -0.509,
+       -0.509
+      ],
+      [
+       -0.695,
+       -0.186
+      ],
+      [
+       -0.695,
+       0.186
+      ],
+      [
+       -0.509,
+       0.509
+      ],
+      [
+       -0.186,
+       0.695
+      ],
+      [
+       0.186,
+       0.695
+      ],
+      [
+       0.509,
+       0.509
+      ],
+      [
+       0.695,
+       0.186
+      ]
+     ],
+     "y": 2.95,
+     "inland": true,
+     "depth": 0.2
+    }
+   ],
+   "origin": "the basin's origin, at ground (it stands on the basin floor at 0.16)",
+   "note": "A tiered centre 5.0 tall: a moulded pedestal, a baluster shaft, a lower bowl 2.9 across spilling in eight arcs and an upper bowl in four, a robed figure on top pouring from an urn. In either basin",
+   "size": [
+    3.87,
+    4.88
+   ],
+   "footprint": [
+    3.87,
+    3.87
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "fountain_centre_figures_a": {
+   "slot": "landmark",
+   "landmark": "fountain",
+   "place": [
+    "square_centre"
+   ],
+   "set": [
+    "fountain_basin_octagon_a | fountain_basin_round_a",
+    "fountain_centre_tiered_a | fountain_centre_figures_a",
+    "fountain_spout_fish_a on spout points (optional)"
+   ],
+   "fits": "fountain_basin_round_a",
+   "origin": "the basin's origin, at ground (it stands on the basin floor at 0.16)",
+   "note": "A group of spouting figures 3.9 tall: a heap of rough boulders out of the water, three fish arched over its flanks spouting jets out over the basin, a boy on top holding up a great fish that spouts high. In either basin",
+   "size": [
+    4.17,
+    3.78
+   ],
+   "footprint": [
+    4.17,
+    3.66
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "fountain_spout_fish_a": {
+   "slot": "landmark",
+   "landmark": "fountain",
+   "place": [
+    "square_centre"
+   ],
+   "set": [
+    "fountain_basin_octagon_a | fountain_basin_round_a",
+    "fountain_centre_tiered_a | fountain_centre_figures_a",
+    "fountain_spout_fish_a on spout points (optional)"
+   ],
+   "origin": "its foot on a basin's spout point, turned to the point's facing (it spouts along -Z in glTF)",
+   "attach": [
+    "spout"
+   ],
+   "note": "A carved fish on its head on a small block, tail curled up, spouting a jet 1.6 out over the basin into the water below its foot",
+   "size": [
+    0.36,
+    1.35
+   ],
+   "footprint": [
+    0.36,
+    2.17
+   ],
+   "layer": "ground"
+  },
+  "fountain_wall_a": {
+   "slot": "landmark",
+   "landmark": "fountain",
+   "front": true,
+   "place": [
+    "square_edge",
+    "street_edge"
+   ],
+   "attach": [
+    "wall"
+   ],
+   "water": [
+    {
+     "poly": [
+      [
+       0.81,
+       -0.28
+      ],
+      [
+       0.761,
+       -0.557
+      ],
+      [
+       0.62,
+       -0.801
+      ],
+      [
+       0.405,
+       -0.981
+      ],
+      [
+       0.141,
+       -1.078
+      ],
+      [
+       -0.141,
+       -1.078
+      ],
+      [
+       -0.405,
+       -0.981
+      ],
+      [
+       -0.62,
+       -0.801
+      ],
+      [
+       -0.761,
+       -0.557
+      ],
+      [
+       -0.81,
+       -0.28
+      ]
+     ],
+     "y": 0.56,
+     "inland": true,
+     "depth": 0.35
+    }
+   ],
+   "water_surface": 0.56,
+   "loop": [
+    {
+     "kind": "pour",
+     "box": [
+      -0.06,
+      0.38,
+      -0.756,
+      0.06,
+      1.22,
+      -0.743
+     ],
+     "dir": [
+      0,
+      -1,
+      0
+     ],
+     "speed": 1.3,
+     "period": 0.16
+    }
+   ],
+   "origin": "the wall's outer face at ground, at the fountain's middle; it stands 1.6 out along -Z in glTF",
+   "note": "A wall fountain one bay wide against a house front: a dressed front with pilasters, an entablature and a lunette, an arched niche with a lion mask spouting into a half-round basin (water at 0.56), a worn step in front. Set it on a blank bay of a front or a gable (no door or window in its 2.3), turned like the wall",
+   "size": [
+    2.48,
+    3.53
+   ],
+   "footprint": [
+    2.48,
+    1.6
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "fountain_wall_b": {
+   "slot": "landmark",
+   "landmark": "fountain",
+   "front": true,
+   "place": [
+    "square_edge",
+    "street_edge"
+   ],
+   "attach": [
+    "wall"
+   ],
+   "water": [
+    {
+     "poly": [
+      [
+       -2.06,
+       -0.28
+      ],
+      [
+       -2.064,
+       -0.796
+      ],
+      [
+       -2.002,
+       -1.031
+      ],
+      [
+       -1.825,
+       -1.2
+      ],
+      [
+       -1.581,
+       -1.256
+      ],
+      [
+       1.581,
+       -1.256
+      ],
+      [
+       1.825,
+       -1.2
+      ],
+      [
+       2.002,
+       -1.031
+      ],
+      [
+       2.064,
+       -0.796
+      ],
+      [
+       2.06,
+       -0.28
+      ]
+     ],
+     "y": 0.56,
+     "inland": true,
+     "depth": 0.35
+    }
+   ],
+   "water_surface": 0.56,
+   "loop": [
+    {
+     "kind": "pour",
+     "box": [
+      -1.61,
+      0.38,
+      -0.756,
+      -1.49,
+      1.22,
+      -0.743
+     ],
+     "dir": [
+      0,
+      -1,
+      0
+     ],
+     "speed": 1.3,
+     "period": 0.16
+    },
+    {
+     "kind": "pour",
+     "box": [
+      -0.06,
+      0.38,
+      -0.756,
+      0.06,
+      1.22,
+      -0.743
+     ],
+     "dir": [
+      0,
+      -1,
+      0
+     ],
+     "speed": 1.3,
+     "period": 0.16
+    },
+    {
+     "kind": "pour",
+     "box": [
+      1.49,
+      0.38,
+      -0.756,
+      1.61,
+      1.22,
+      -0.743
+     ],
+     "dir": [
+      0,
+      -1,
+      0
+     ],
+     "speed": 1.3,
+     "period": 0.16
+    }
+   ],
+   "origin": "the wall's outer face at ground, at the fountain's middle; it stands 1.75 out along -Z in glTF",
+   "note": "The wall fountain two bays wide: four pilasters, a pediment, three lion masks in niches spouting into one long trough with rounded ends. Set it on two blank bays",
+   "variant_of": "fountain_wall_a",
+   "size": [
+    4.92,
+    3.55
+   ],
+   "footprint": [
+    4.92,
+    1.72
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "fountain_trough_a": {
+   "slot": "landmark",
+   "landmark": "fountain",
+   "place": [
+    "square_edge",
+    "street",
+    "inn_yard",
+    "gate"
+   ],
+   "water": [
+    {
+     "poly": [
+      [
+       -2.28,
+       0.38
+      ],
+      [
+       -0.5,
+       0.38
+      ],
+      [
+       -0.5,
+       -0.38
+      ],
+      [
+       -2.28,
+       -0.38
+      ]
+     ],
+     "y": 0.6,
+     "inland": true,
+     "depth": 0.3
+    },
+    {
+     "poly": [
+      [
+       0.5,
+       0.38
+      ],
+      [
+       2.28,
+       0.38
+      ],
+      [
+       2.28,
+       -0.38
+      ],
+      [
+       0.5,
+       -0.38
+      ]
+     ],
+     "y": 0.6,
+     "inland": true,
+     "depth": 0.3
+    }
+   ],
+   "water_surface": 0.6,
+   "loop": [
+    {
+     "kind": "pour",
+     "box": [
+      -0.736,
+      0.42,
+      -0.055,
+      -0.723,
+      1.14,
+      0.055
+     ],
+     "dir": [
+      0,
+      -1,
+      0
+     ],
+     "speed": 1.4,
+     "period": 0.16
+    },
+    {
+     "kind": "pour",
+     "box": [
+      0.723,
+      0.42,
+      -0.055,
+      0.736,
+      1.14,
+      0.055
+     ],
+     "dir": [
+      0,
+      -1,
+      0
+     ],
+     "speed": 1.4,
+     "period": 0.16
+    }
+   ],
+   "footprint_cells": [
+    2,
+    1
+   ],
+   "origin": "centre of its 2 x 1 cells (a grid line's middle between two cells), at ground; the troughs run along X",
+   "lights": [
+    {
+     "at": [
+      0.0,
+      1.67,
+      -0.87
+     ],
+     "color": "#ffb060",
+     "intensity": 3,
+     "distance": 4
+    }
+   ],
+   "note": "A horse trough fountain: a square pillar 2.4 tall with a ball on its cap and a lamp on a bracket (+Y side, -Z in glTF), lion masks on its \u00b1X faces spouting into a long trough each side at a horse's height (water at 0.60), a dog trough at its foot. For a square's edge, a street by an inn or a town gate; leave a cell clear at each end for a horse",
+   "size": [
+    5.7,
+    2.72
+   ],
+   "footprint": [
+    5.7,
+    1.5
+   ],
+   "layer": "ground",
+   "occludes": true
   }
  },
  "family": "landmarks"

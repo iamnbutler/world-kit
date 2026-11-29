@@ -97,6 +97,33 @@ Square paving: a centre piece, a border band and banded setts. The `squares` sce
 - **`ground_square_border_a` and `ground_square_border_corner_a`:** a band of flagstones 0.6 wide just inside the square's edge, with corners by the one-in-four rule. Run it round every square.
 - **`ground_square_setts_a/b`:** banded setts for the other cells. Turn each tile so its bands run parallel to the nearest side of the square. b has a drain grate.
 
+### Patterned paving for a city square
+
+A square is the biggest flat area in a town, so its paving keeps to the quiet budget: patterns are told by their joints, wear by joints filling in (flatter, not brighter). Brick is old brick weathered brown on the dirt ramp; `red` and `grey` are colourways. All tiles are 2.5 cells, top at y 0, and meet `ground_square_*` and the street tiles at any cell edge. `recipe:grand-square`, `recipe:fountain-court` and `recipe:terraced-square` lay them out.
+
+| Pieces | What |
+|---|---|
+| `ground_square_paving_b`, `ground_square_herring_worn_a` | herringbone brick, and worn smooth in the middle of the tile |
+| `ground_square_basket_a`, `_basket_worn_a` | basketweave brick (cells 0.31) |
+| `ground_square_fan_a`, `_fan_worn_a` | fan setts: segmental arcs, one fan 2.5 across per tile width. Turn the square's fan tiles alike |
+| `ground_square_setts_worn_a` | the banded setts worn in the middle |
+| `ground_square_floor_hall_a/b` | big flags in courses for a market hall's or an arcade's floor |
+| `ground_square_pitch_a` | banded setts with a drain channel along the glTF −Z edge, under a stall row (the channel on the customers' side) |
+| `ground_square_compass_a` | a 5.0 centre (a grid point) with an eight-point compass rose on radial setts, `square_centre` point at its middle |
+
+Put the worn tiles where feet go: before doors, round a fountain, at a square's mouth, under a stall row's front. Leave corners and the foot of blank walls to moss.
+
+- **Banded border:** `ground_square_band_a/b` (a pale kerb, a soldier course of brick, a row of flags, 0.80 wide, on +Z of the edge line, 9 mm proud) with `ground_square_band_corner_a` (either turn) round a square's open sides. b has moss along its kerb.
+- **Drain line:** `ground_square_drain_l`, `_mid_a`, `_mid_b` (a grate) and `_r` (a catch pit), slices of 2.5 along X down a cell centre line, laid over the tiles.
+- **Aprons before an important building:** `apron_square_l`, `_mid_a`, `_mid_b` (worn before a door) and `_r`, slices of one bay each at the bay's origin and turn (as `apron_flag_*`): flags 2 cm proud from 0.28 to 2.20 out, a dressed kerb on the outer edge, the ends turning the kerb back to the wall with moss in the corner.
+- **Moss:** `ground_square_moss_corner_a` (the corner frame: moss in the −X, +Z quadrant) for a square's corners, `ground_square_moss_a` along a blank wall's foot.
+
+### Level changes in a square
+
+- **Dais, 0.45 up:** tiles laid at 0.45, edged with `edge_dais_a/b` (dressed face, pale coping; the dais on +Z, edge frame) and `edge_dais_corner_a` (either turn). Steps in place of any face: `step_dais_a/b` (three risers 0.90 out, the full 2.5), `step_dais_corner_a` where two flights meet at an outer corner, `step_dais_cheek_l`/`_r` where a flight stops beside a plain face. `edge_dais_parapet_a` puts a seat-height wall on a face. Give a dais steps on two sides or more (camera rule 9).
+- **A broad flight to a 1.20 level:** `step_terrace_h12_l` + `_mid_a` … + `_r`, eight risers the full cell width in place of `edge_retain_h12_*` spans (the level on +Z), cheek walls at the ends. With the run turned 180, `_l` lands at +X.
+- **Sunken court:** `ground_square_sunk_a` (flights down on ±X) and `_b` (on all four sides), 3 × 3 cells on a cell centre, 0.60 deep, with a rim of flags, a parapet between flights, bollards at their heads and a drain. Lay no tiles under it; its `lawn_cut` opens the lawn over the pit.
+
 ## Two levels (1.20)
 
 For a raised block, place the upper level's tiles at y = 1.20, eight 0.15 risers up. Lay it from a cell map exactly as with lanes. `terrace()` in `families/ground/scenes.ts` and the `terrace` scene show it.
@@ -245,6 +272,8 @@ Shaped pieces spanning several cells, built in `land.py` (CONVENTIONS "Land"). C
 | `dirt.204` | tilled soil (80 px, one per field tile) |
 | `gold.201` | ripe wheat |
 | `stone.205` | banded square setts (80 px per tile) |
+| `dirt.230`–`dirt.234` | square brick: herringbone, basketweave, their worn drawings, the band's soldier course |
+| `stone.230`–`stone.236` | square setts worn, fan setts and worn, hall flags a/b, big flags and worn |
 | `stone.206`, `stone.207` | radial setts for the 5.0 and 10.0 centre pieces |
 | `shallows.222` | falling water: a light body streaked down its length (waterfall sheets, spills) |
 

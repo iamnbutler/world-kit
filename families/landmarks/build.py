@@ -2931,6 +2931,7 @@ def headstone_granite(kind):
     return ps + hg_sod(164, 0.30, 0.20)
 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'trades.py')).read())   # the trade buildings' pieces (trades.py)
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fountains.py')).read())   # a square's big fountains (fountains.py)
 
 def build():
     ps = []
@@ -2965,6 +2966,7 @@ def build():
     B('windmill_tower_a', windmill_tower()); B('windmill_cap_a', windmill_cap()); B('windmill_sails_a', windmill_sails()); B('windmill_gallery_a', windmill_gallery())
     castle_pieces(B)
     trades_build(B)
+    fountains_build(B)
     return ps
 
 def meta():
@@ -3197,6 +3199,7 @@ def meta():
 exec(open(os.path.join(HERE, 'castle.py')).read())   # the castle's keep and yard buildings, in their own file
 META['pieces'] = meta()
 trades_meta(META['pieces'])
+fountains_meta(META['pieces'])
 
 LAYER = {
     # on a roof: the bell-cote and cross on a ridge, the church's spire or cap on its tower, the windmill's cap and sails
@@ -3217,6 +3220,7 @@ LAYER = {
     'ship_deck_a': 'whole', 'ship_deck_hull_a': 'whole', 'ship_deck_rig_a': 'roof',   # the cargo stands on the deck: ground
 }
 LAYER.update(CASTLE_LAYER)
+LAYER.update(FOUNTAIN_LAYER)
 def layer(name, m, lo, hi):
     """kit.json `layer`: doors, the market hall's posts and plates (the ground storey's frame), the wheel, stones: `ground`."""
     return LAYER.get(name, 'ground')

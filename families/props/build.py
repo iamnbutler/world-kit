@@ -4041,6 +4041,7 @@ def cargo_stack_chests():
 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'trades.py')).read())   # the trade yards (trades.py)
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'life.py')).read())   # torches, animals, market extras, road furniture (life.py)
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'square.py')).read())   # a square's bollards and chain (square.py)
 
 def build():
     ps = []
@@ -4171,6 +4172,7 @@ def build():
     castle_props(B)
     trades_build(B)
     life_build(B)
+    square_props_build(B)
     return ps
 
 # ---------------------------------------------------------------- metadata
@@ -4725,6 +4727,7 @@ def meta():
     castle_props_meta(add_t, add_q, M)
     trades_meta(M)
     life_meta(M, add, add_t)
+    square_props_meta(M)
     return M
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'castle.py')).read())   # the castle's yard and siege props
 META['pieces'] = meta()

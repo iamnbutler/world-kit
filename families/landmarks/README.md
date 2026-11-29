@@ -18,10 +18,15 @@ One-off structures that give a town a centre or a skyline. Each landmark is a `s
 | Sheds | `shed_open_bay_a/_b`, `shed_open_end_a` | Open bays 2.5, for rope walks, cart sheds and net lofts |
 | Ruins | `cottage_ruin_*`, `cottage_ruin_gable_*`, `net_loft_ruin_a` | An abandoned hamlet |
 | Stones | `standing_stone_*`, `cairn_*` | Old roads, moors, hilltops |
+| Fountain (square) | `fountain_basin_octagon_a` or `fountain_basin_round_a`, with `fountain_centre_tiered_a` or `fountain_centre_figures_a` at the basin's origin, and `fountain_spout_fish_a` on the basin's `spout` points | 3 × 3 cells on a cell centre (a grid point works too; the basin is 7.2 across). The tiered centre is 5.0 tall, the figures 3.9. Water in kit.json `water` at the basin's own surface (0.55), and in the tiered centre's bowls |
+| Wall fountain | `fountain_wall_a` (one bay), `fountain_wall_b` (two bays, three masks, a long trough) | Against a front's blank bay(s), at the bay origin and turn like a wall piece; it stands 1.6–1.75 out. Water at 0.56 |
+| Horse trough fountain | `fountain_trough_a` | 2 × 1 cells on a grid line, troughs along X, a lamp on its +Y (−Z in glTF) face; leave a cell clear at each end for a horse |
 | Guard box | `guardbox_a` (timber), `guardbox_b` (stone) | 1.8 x 1.6 and 2.0 across, open to the front |
 | Coast and harbour | `lighthouse_a`, `crane_derrick_a/_b`, `sea_arch_a`, ships and hulls | Ships stand in water (the water frame: surface at y −0.30) |
 
 Tall and thin reads best at the kit camera: a landmark about 3× the houses' ridge or more, on a footprint of 4–6 square, different on each face so the views can be told apart ([camera and visibility](../../docs/design/camera-and-visibility.md), rule 8).
+
+**Fountains:** a big fountain is parts at one origin, so any centre goes in either basin. Basins, troughs and bowls carry their water as kit.json `water` regions (inland, at their own height, CONVENTIONS "Inland water"), so the renderer draws it like every pond and stream; jets and spills are mesh, and the masks' falls `pour`. Lay the square's paving under a basin; `ground_square_moss_*` behind it.
 
 **Rotors:** a piece with `rotor: {axis, centre, rpm}` (glTF frame) is turned by the renderer about that axis, through that centre, on the sim clock.
 

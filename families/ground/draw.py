@@ -617,7 +617,7 @@ if True:   # build.py runs this file to draw
     # setts worn smooth: flatter than the street, not brighter in contrast: setts a step up (3), joints a step up (2)
     write('cobble_worn', 'stone', cobble_worn())
     write('square_flags', 'stone', square_flags())
-    write('square_herringbone', 'roof', herringbone())
+    write('square_herringbone', 'dirt', herringbone())   # weathered brick: a square is the biggest flat area in a town, so its brick sits back
     write('square_strip', 'stone', square_strip())
     write('square_radial_5', 'stone', radial(160))
     write('square_radial_10', 'stone', radial(320))
