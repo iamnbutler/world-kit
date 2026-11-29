@@ -73,3 +73,17 @@ Pieces with `front: true` (notice boards, pumps, the small fountain and the hitc
 - **Smithy:** the forge against a wall, the anvil and quench tub in front of it, the tool rack and grindstone to one side.
 - **Wheelwright or carpenter:** spare wheels, sawhorses, a woodshed.
 - **Castle yard** (`trade: arms`, `place: castle_yard`): `trebuchet_a` with `shot_stack_a` beside it (it throws toward -Z), `pike_rack_a` and `weapon_rack_a` against a barracks, `armour_stand_*`, `training_dummy_*`, `statue_knight_a` facing the gate. `ballista_a` stands on a tower top or a curtain walk.
+
+## Small props and life (`families/props/life.py`)
+
+| Pieces | Place them |
+|---|---|
+| `torch_standing_a/b/c` | Along a path, a camp's edge or a gate's approach, 3 to 5 apart and never in a straight row; mix in the burnt-out `_c`. For a wall, `torch_sconce_*` (attachments) |
+| `campfire_spit_a/b`, `brazier_b` | The spit runs along X, the crank at +X; leave 1.2 clear to sit. `brazier_b` (pedestal) in pairs at a gate or a bridge end; `brazier_a` is the yard's and the camp's |
+| `goats_a`, `deer_a/b`, `donkey_a/b`, `dog_sitting_a`, `ducks_b` | Loose animals, head toward +X: any turn. Deer at a wood's edge, looking out |
+| `ducks_a` | Afloat: built for water at −0.30; at height 0 on inland water they ride up to its surface (or place them at 0.14). Keep them 0.6 in from a bank |
+| `horse_cart_a/b` | On a road's centre line, heading along it (+X); the origin is the middle of horse and cart |
+| `scale_*`, `table_fish_a`, `rack_meat_a` | Market extras: a weighhouse or a market corner, a quay, outside a butcher's |
+| `milestone_*`, `cross_roadside_*` | Front (−Z) to the road, 0.6 off its edge; crosses in a crossroads' corner |
+| `tollgate_bar_a/b` + `tollgate_booth_a` | The bar's pivot post 0.2 off one road edge, the bar turned across the road (4.2 to its rest post); the booth beside the pivot post, its hatch to the road |
+| `gibbet_a` | Well off the road at a crossroads or on the approach to a town, its arm over the grass |

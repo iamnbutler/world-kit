@@ -628,7 +628,10 @@
       "stall_*",
       "awning_pole_*",
       "goods_spill_*",
-      "awning_span_*"
+      "awning_span_*",
+      "scale_*",
+      "table_fish_*",
+      "rack_meat_*"
      ]
     },
     {
@@ -656,6 +659,18 @@
      ]
     },
     {
+     "id": "roadside",
+     "label": "Road & wayside",
+     "match": [
+      "milestone_*",
+      "signpost_*",
+      "shrine_wayside_*",
+      "gibbet_*",
+      "cross_roadside_*",
+      "tollgate_*"
+     ]
+    },
+    {
      "id": "furniture",
      "label": "Tables & seats",
      "match": [
@@ -676,7 +691,9 @@
       "wall_lantern_*",
       "window_grid_lit_*",
       "fire_ring_*",
-      "camp_hearth_*"
+      "camp_hearth_*",
+      "torch_standing_*",
+      "campfire_*"
      ]
     },
     {
@@ -759,7 +776,8 @@
      "match": [
       "cart_*",
       "ox_cart_*",
-      "wagon_*"
+      "wagon_*",
+      "horse_cart_*"
      ],
      "except": [
       "cart_load_*"
