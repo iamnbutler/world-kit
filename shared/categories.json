@@ -191,6 +191,7 @@
       "landmark=barn",
       "landmark=stable",
       "landmark=inn",
+      "landmark=granary",
       "woodshed_*",
       "slot:extension* leanto_*"
      ]
@@ -297,6 +298,7 @@
       "hurdle_*",
       "gate_fence_*",
       "gate_hedge_*",
+      "gate_hurdle_*",
       "gate_iron_*"
      ]
     },

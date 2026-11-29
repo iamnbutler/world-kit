@@ -2930,6 +2930,8 @@ def headstone_granite(kind):
           hg_patch(0.08, 0.28, 0.08, 0.05, T, bk, sd, sk, seed=41), hg_patch(-0.06, 0.26, 0.10, 0.06, -T, bk, sd, sk, seed=42)]
     return ps + hg_sod(164, 0.30, 0.20)
 
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'trades.py')).read())   # the trade buildings' pieces (trades.py)
+
 def build():
     ps = []
     B = lambda name, parts: ps.append(P(name, parts))
@@ -2962,6 +2964,7 @@ def build():
     B('grave_variety_a', grave_slate()); B('grave_variety_b', grave_cross()); B('grave_variety_c', grave_mound()); B('grave_variety_d', grave_yew())
     B('windmill_tower_a', windmill_tower()); B('windmill_cap_a', windmill_cap()); B('windmill_sails_a', windmill_sails()); B('windmill_gallery_a', windmill_gallery())
     castle_pieces(B)
+    trades_build(B)
     return ps
 
 def meta():
@@ -3193,6 +3196,7 @@ def meta():
     return M
 exec(open(os.path.join(HERE, 'castle.py')).read())   # the castle's keep and yard buildings, in their own file
 META['pieces'] = meta()
+trades_meta(META['pieces'])
 
 LAYER = {
     # on a roof: the bell-cote and cross on a ridge, the church's spire or cap on its tower, the windmill's cap and sails
@@ -3209,6 +3213,7 @@ LAYER = {
     'grave_variety_d': 'whole',   # a tree: faded with its fade_box
     'ship_wreck_reef_a': 'whole',
     'crane_derrick_a': 'whole', 'crane_derrick_b': 'whole',
+    'mine_adit_a': 'whole', 'granary_staddles_a': 'ground', 'granary_steps_a': 'ground', 'barn_buttress_a': 'ground',
     'ship_deck_a': 'whole', 'ship_deck_hull_a': 'whole', 'ship_deck_rig_a': 'roof',   # the cargo stands on the deck: ground
 }
 LAYER.update(CASTLE_LAYER)

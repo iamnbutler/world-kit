@@ -1681,6 +1681,8 @@ def fr_gate():
         p.append(('steel', (-1.18, FR_PY - 0.105, z), (-0.80, FR_PY - 0.085, z + 0.05), 'x'))
     return p
 
+exec(open(os.path.join(HERE, 'garden.py')).read())   # the hurdle line's garden pieces (garden.py)
+
 def build():
     P = []
     # ------------------------------------------------------------ town wall, ruined (requests townwall_span_ruin_a, _end_, _tower_)
@@ -2072,6 +2074,7 @@ def build():
     P.append(piece('townwall_tall_stair_a', tt_stair(1)))
     P.append(piece('townwall_tall_stair_b', tt_stair(-1)))
     P += castle_line_pieces()
+    garden_build(P)
     return P
 
 # ================================================================ metadata
@@ -2120,6 +2123,8 @@ M['hurdle_pen_a'] = {'slot': 'prop_ground', 'line': 'hurdle', 'origin': 'bottom 
                      'parts': [{'piece': 'hurdle_span_a', 'count': 5}, {'piece': 'hurdle_span_b', 'count': 2}, {'piece': 'hurdle_gate_a', 'count': 1},
                                {'piece': 'hurdle_post_a', 'count': 3}, {'piece': 'hurdle_corner_a', 'count': 4}],
                      'note': 'an ox pen of wattle hurdles 5.0 x 5.0 (two spans a side): the gate in the front (-Z) side\'s right span, a cratch of hay against the back and a plank water trough along the left side; room for two oxen (ox_a, ox_b at the animal points). Laid from the hurdle line pieces, so a bigger or odd-shaped pen is lineRun of the same'}
+
+garden_meta(M)
 
 # iron railings (request fence_iron_span_a)
 IRON_FACES = 'two-sided'
@@ -2425,7 +2430,7 @@ for k, m in M.items():
         x_ = {'fence_bollard_chain_a': -1.10, 'fence_bollard_chain_short_a': -0.475, 'fence_bollard_chain_end_a': 0.15}.get(k, -0.135)
         m['snow'] = [snow(x_, -0.135 if 'corner' in k else BC_Y, 0.85, 0.30, 0.30)]
     elif k.startswith('hurdle_span'): m['snow'] = [snow(0, HYC, 0.98, L_ - 0.06, 0.09)]
-    elif k == 'hurdle_post_a': m['snow'] = [snow(0, HYC, 1.16, 0.10, 0.10)]
+    elif k in ('hurdle_post_a', 'hurdle_end_a'): m['snow'] = [snow(0, HYC, m['size'][1], 0.10, 0.10)]
     elif k == 'hurdle_corner_a': m['snow'] = [snow(HYC, HYC, 1.18, 0.10, 0.10)]
     elif k == 'fence_iron_span_a': m['snow'] = [snow(0, -IK / 2, 0.27, L_, IK - 0.06)]
     elif k == 'gate_iron_a': m['snow'] = [snow(-1.05, IY, 1.55, 0.5, 0.5), snow(1.05, IY, 1.55, 0.5, 0.5)]

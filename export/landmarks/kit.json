@@ -2540,6 +2540,126 @@
    ],
    "layer": "whole",
    "occludes": true
+  },
+  "mine_adit_a": {
+   "slot": "landmark",
+   "landmark": "mine",
+   "front": true,
+   "place": [
+    "hillside",
+    "quarry",
+    "town_edge"
+   ],
+   "trade": "miner",
+   "origin": "bottom centre of the mouth, on the face line's foot (the face is 0.25 behind it, toward +Z in glTF); the hillside runs back about 6.5 toward +Z",
+   "decor": [
+    {
+     "name": "track",
+     "at": [
+      0,
+      0,
+      -0.3
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ],
+     "note": "where a mine_track_r slice's +X end goes in: put the slice 1.25 out (toward -Z) from here, turned so its +X points in"
+    }
+   ],
+   "lights": [
+    {
+     "at": [
+      -0.69,
+      1.42,
+      -0.8
+     ],
+     "color": "#ffb060",
+     "intensity": 3,
+     "distance": 3.5
+    }
+   ],
+   "note": "A mine's mouth (the adit only; the level isn't built): a timber set of two battered posts and a cap with logs laid over it, 1.44 clear and 2.0 high, the dark of the level behind, cut into a rock face in a hillside of turf about 9 wide, 6.5 deep and 3.8 high, rock breaking through it. A lantern on the -X post, a pick leant on the +X one. Front -Z in glTF. Bring a mine track out of it (`track` point), a winch and spoil heaps in the yard in front; set it against a hillside or cliff foot where one exists.",
+   "size": [
+    10.18,
+    3.81
+   ],
+   "footprint": [
+    10.18,
+    7.98
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "granary_staddles_a": {
+   "slot": "landmark",
+   "landmark": "granary",
+   "place": [
+    "farm_yard",
+    "near_fields"
+   ],
+   "trade": "farm",
+   "floor": 1.0,
+   "set": [
+    "granary_staddles_a",
+    "a 5.0 x 5.0 house4() of house pieces lifted to y 1.00 (its plinths left out)",
+    "granary_steps_a"
+   ],
+   "origin": "the centre of a 5.0 x 5.0 footprint, at ground",
+   "note": "A granary's base: nine staddle stones on a 5.0 square (tapering piers 0.6 tall with mushroom caps 0.6 across, each its own height and lean), oak sills on the caps and joists to the floor at 1.00. Build the granary on it from house pieces placed 1.00 up (a 5.0 x 5.0 house4, plinths left out), and stand granary_steps_a at its door.",
+   "size": [
+    4.76,
+    1.0
+   ],
+   "footprint": [
+    4.76,
+    4.75
+   ],
+   "layer": "ground"
+  },
+  "granary_steps_a": {
+   "slot": "landmark",
+   "landmark": "granary",
+   "front": true,
+   "place": [
+    "farm_yard"
+   ],
+   "trade": "farm",
+   "set": [
+    "granary_staddles_a"
+   ],
+   "origin": "0.35 out from the door's wall face, at ground; the flight runs out along -Z in glTF",
+   "note": "Six timber treads on two stringers up to 0.93, a hand rail on the -X side, standing free of the granary's door (the gap keeps rats out). Turn it like the wall the door is in.",
+   "size": [
+    1.24,
+    1.85
+   ],
+   "footprint": [
+    1.24,
+    1.77
+   ],
+   "layer": "ground"
+  },
+  "barn_buttress_a": {
+   "slot": "landmark",
+   "landmark": "barn",
+   "front": true,
+   "place": [
+    "farm_yard",
+    "church_yard"
+   ],
+   "origin": "the wall's outer face at ground, on a bay joint; it stands out 1.0 along -Z in glTF",
+   "note": "A stone buttress 0.70 wide stepping in twice to 2.9, sloped weatherings on each step: against a tithe barn's long walls at the bay joints, turned like the wall, in the barn's style (#stone_slate) so its stone matches.",
+   "size": [
+    0.76,
+    2.88
+   ],
+   "footprint": [
+    0.76,
+    1.03
+   ],
+   "layer": "ground"
   }
  },
  "family": "landmarks"

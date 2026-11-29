@@ -8805,6 +8805,813 @@
    ],
    "layer": "ground",
    "occludes": true
+  },
+  "forge_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "forge",
+   "state": "large",
+   "attach": [
+    "yard",
+    "wall_base"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "smithy"
+   ],
+   "trade": "smith",
+   "states": [
+    "forge_b"
+   ],
+   "front": true,
+   "lights": [
+    {
+     "at": [
+      0,
+      0.85,
+      -0.45
+     ],
+     "color": "#ff8a3a",
+     "intensity": 10,
+     "distance": 6
+    }
+   ],
+   "note": "A big stone forge 2.2 wide and 1.4 deep: a raised hearth with an arched fire mouth glowing on its front (-Z in glTF), a stone hood and a square stack to 6.5, over a one-storey ridge. Bellows on its +X side. Stand its back against a wall, or 0.3 off a gable wall so the stack clears the verge; under forge_hood_a, with the anvil 1.2 in front of the mouth and a quench trough beside it.",
+   "size": [
+    3.05,
+    6.52
+   ],
+   "footprint": [
+    3.05,
+    1.47
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "forge_hood_a": {
+   "slot": "prop_ground",
+   "origin": "the host wall's outer face at ground, the hood's centre; it reaches 2.85 out (to its post line) along -Z in glTF",
+   "prop": "forge hood",
+   "state": "pent",
+   "attach": [
+    "wall_base"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "smithy"
+   ],
+   "trade": "smith",
+   "states": [
+    "forge_hood_a"
+   ],
+   "front": true,
+   "set": [
+    "forge_hood_a",
+    "forge_b | forge_a against the wall under it"
+   ],
+   "note": "The smithy's open forge: a tiled pent roof on two posts, its back on a ledger fixed to a house wall at 3.15, falling 3.0 out to a beam at 2.45. Open at the front and both sides. Give it the house's style (own:forge_hood_a#<style>) so its roof covering and timber match the house. Put it against a gable or side wall of a one-storey house with forge_b under it; the forge's stack rises through it. Tongs, a hammer and horseshoes hang on its -X post.",
+   "size": [
+    4.4,
+    3.41
+   ],
+   "footprint": [
+    4.4,
+    3.42
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "trough_quench_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "quench trough",
+   "state": "stone",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "smithy"
+   ],
+   "trade": "smith",
+   "states": [
+    "trough_quench_a"
+   ],
+   "note": "The slack trough: a low stone trough 1.3 x 0.66 of black water, tongs and bars standing in it, clinker on the rim. Beside the anvil, within reach of the forge.",
+   "size": [
+    1.3,
+    0.93
+   ],
+   "footprint": [
+    1.3,
+    0.66
+   ],
+   "layer": "ground"
+  },
+  "shoeing_frame_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "shoeing frame",
+   "state": "travis",
+   "attach": [
+    "yard",
+    "street"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "smithy",
+    "farm_yard"
+   ],
+   "trade": "smith",
+   "states": [
+    "shoeing_frame_a"
+   ],
+   "front": true,
+   "note": "A shoeing frame (travis): four oak posts 2.5 x 1.3 on sills, rails down both sides, yoke beams over each end, a windlass with a slack belly sling on its -Z side (glTF) and a hoof rest. Long axis X; horse_a stands in it at the same origin and turn, its head to +X. Out in the yard in front of the forge.",
+   "size": [
+    2.62,
+    2.02
+   ],
+   "footprint": [
+    2.62,
+    1.73
+   ],
+   "layer": "ground"
+  },
+  "coal_heap_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "coal heap",
+   "state": "heap",
+   "attach": [
+    "yard",
+    "wall_base"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "smithy"
+   ],
+   "trade": "smith",
+   "states": [
+    "coal_heap_a"
+   ],
+   "note": "The smith's coal tipped against a wall: three heaps run together, 2.8 x 1.4, 0.9 at the top, a shovel stuck in it and lumps round the foot. Long axis X.",
+   "size": [
+    2.7,
+    1.46
+   ],
+   "footprint": [
+    2.7,
+    1.44
+   ],
+   "layer": "ground"
+  },
+  "saw_pit_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "saw pit",
+   "state": "baulk half sawn",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "lumbermill",
+    "workshop"
+   ],
+   "trade": "sawyer",
+   "states": [
+    "saw_pit_a"
+   ],
+   "note": "A saw pit 3.8 x 1.1 in a timber kerb, its floor dark: two bearers across it, a squared baulk on them half sawn down its length (the kerf from +X), the pit saw standing in the cut, a ladder out of the -X end, sawdust heaped at the side. Long axis X. Under an open shed (two shed_open_end_a) or in the open.",
+   "size": [
+    4.57,
+    1.78
+   ],
+   "footprint": [
+    4.57,
+    2.63
+   ],
+   "layer": "ground"
+  },
+  "plank_stack_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "plank stack",
+   "state": "tall",
+   "attach": [
+    "yard",
+    "wall_base"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "lumbermill",
+    "workshop",
+    "carpenter"
+   ],
+   "trade": "sawyer",
+   "states": [
+    "plank_stack_a",
+    "plank_stack_b"
+   ],
+   "note": "Sawn boards drying in a stickered stack 2.6 long and 1.3 wide on three bearers: seven layers of boards of differing widths and lengths, sticks between, offcuts weighting the top and a plank leant at the +X end. Long axis X.",
+   "size": [
+    3.08,
+    0.85
+   ],
+   "footprint": [
+    3.08,
+    1.24
+   ],
+   "layer": "ground"
+  },
+  "plank_stack_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "plank stack",
+   "state": "low",
+   "attach": [
+    "yard",
+    "wall_base"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "lumbermill",
+    "workshop",
+    "carpenter"
+   ],
+   "trade": "sawyer",
+   "variant_of": "plank_stack_a",
+   "note": "A lower stack of four layers, gaps in its top layer, a board cast across it and one leant at the -X end.",
+   "size": [
+    3.09,
+    0.6
+   ],
+   "footprint": [
+    3.09,
+    1.24
+   ],
+   "layer": "ground"
+  },
+  "log_deck_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "log deck",
+   "state": "logs on skids",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "lumbermill",
+    "workshop",
+    "woodcutter"
+   ],
+   "trade": "sawyer",
+   "states": [
+    "log_deck_a"
+   ],
+   "note": "Felled logs on two skids, waiting for the pit: five in a row and two on top, each its own girth and length, chocked at the row's ends, a cant hook leant on the +X end. Long axis X.",
+   "size": [
+    3.63,
+    1.17
+   ],
+   "footprint": [
+    3.63,
+    2.34
+   ],
+   "layer": "ground"
+  },
+  "spoil_heap_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "spoil heap",
+   "state": "fan",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "mine"
+   ],
+   "trade": "miner",
+   "states": [
+    "spoil_heap_a",
+    "spoil_heap_b"
+   ],
+   "note": "Spoil tipped from the mine: a fan of grey rubble 3.6 x 2.6, high (1.1) at -X where the carts tip and spreading to +X, loose rock all over it, weeds on its old edge. Put the -X end at a track's buffer stop (mine_track_l) or a winch.",
+   "size": [
+    3.87,
+    1.09
+   ],
+   "footprint": [
+    3.87,
+    2.91
+   ],
+   "layer": "ground"
+  },
+  "spoil_heap_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "spoil heap",
+   "state": "tip",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "mine"
+   ],
+   "trade": "miner",
+   "variant_of": "spoil_heap_a",
+   "note": "A rounded tip of rubble 2.1 across and 0.85 tall, lumps over it, one weed.",
+   "size": [
+    2.27,
+    0.89
+   ],
+   "footprint": [
+    2.27,
+    1.99
+   ],
+   "layer": "ground"
+  },
+  "mine_winch_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "mine winch",
+   "state": "hand winch",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "mine"
+   ],
+   "trade": "miner",
+   "states": [
+    "mine_winch_a"
+   ],
+   "front": true,
+   "note": "A hand winch: a drum on two A-frames 1.4 wide and 1.4 tall to the crank handles, rope wound on and paid out forward (-Z in glTF) to a hook on the ground, a brake lever at the back. At the head of an incline or beside the track near the mouth, its front toward the track.",
+   "size": [
+    2.0,
+    1.37
+   ],
+   "footprint": [
+    2.0,
+    2.49
+   ],
+   "layer": "ground"
+  },
+  "mine_track_l": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "mine track",
+   "state": "l",
+   "attach": [
+    "yard",
+    "street"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "mine"
+   ],
+   "trade": "miner",
+   "note": "Narrow mine track (rails 0.6 apart, tops at 0.17) on rough sleepers in grey ballast, one 2.5 slice along X. Any length = mine_track_l + n x mine_track_mid_* + mine_track_r. This slice: the buffer stop: a baulk on two posts across the rails at -X, earth banked behind it.",
+   "slice": "l",
+   "slice_set": "mine_track",
+   "module": 2.5,
+   "run": 2.5,
+   "size": [
+    2.5,
+    0.53
+   ],
+   "footprint": [
+    2.5,
+    1.6
+   ],
+   "layer": "ground"
+  },
+  "mine_track_mid_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "mine track",
+   "state": "mid_a",
+   "attach": [
+    "yard",
+    "street"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "mine"
+   ],
+   "trade": "miner",
+   "note": "Narrow mine track (rails 0.6 apart, tops at 0.17) on rough sleepers in grey ballast, one 2.5 slice along X. Any length = mine_track_l + n x mine_track_mid_* + mine_track_r. This slice: plain.",
+   "slice": "mid",
+   "slice_set": "mine_track",
+   "module": 2.5,
+   "run": 2.5,
+   "size": [
+    2.5,
+    0.18
+   ],
+   "footprint": [
+    2.5,
+    1.1
+   ],
+   "layer": "ground"
+  },
+  "mine_track_mid_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "mine track",
+   "state": "mid_b",
+   "attach": [
+    "yard",
+    "street"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "mine"
+   ],
+   "trade": "miner",
+   "note": "Narrow mine track (rails 0.6 apart, tops at 0.17) on rough sleepers in grey ballast, one 2.5 slice along X. Any length = mine_track_l + n x mine_track_mid_* + mine_track_r. This slice: a few lumps of ore dropped beside the rails.",
+   "slice": "mid",
+   "slice_set": "mine_track",
+   "module": 2.5,
+   "run": 2.5,
+   "size": [
+    2.5,
+    0.18
+   ],
+   "footprint": [
+    2.5,
+    1.18
+   ],
+   "layer": "ground"
+  },
+  "mine_track_r": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "mine track",
+   "state": "r",
+   "attach": [
+    "yard",
+    "street"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "mine"
+   ],
+   "trade": "miner",
+   "note": "Narrow mine track (rails 0.6 apart, tops at 0.17) on rough sleepers in grey ballast, one 2.5 slice along X. Any length = mine_track_l + n x mine_track_mid_* + mine_track_r. This slice: the end at a mine's mouth: the rails run on 0.5 past the +X seam into the adit (mine_adit_a's track point).",
+   "slice": "r",
+   "slice_set": "mine_track",
+   "module": 2.5,
+   "run": 2.5,
+   "size": [
+    3.0,
+    0.18
+   ],
+   "footprint": [
+    3.0,
+    1.1
+   ],
+   "layer": "ground"
+  },
+  "mine_cart_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "mine cart",
+   "state": "loaded",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "mine"
+   ],
+   "trade": "miner",
+   "states": [
+    "mine_cart_a",
+    "mine_cart_b"
+   ],
+   "fits": "mine_track",
+   "note": "A mine tub heaped with ore: a tapered plank box strapped with iron, 1.1 x 0.8, on four small iron wheels 0.6 apart. Its origin is the ground under its middle on the track's line: place it on a mine_track_* slice at the slice's origin and turn (or anywhere along the rails), its long axis along the track.",
+   "size": [
+    1.16,
+    1.16
+   ],
+   "footprint": [
+    1.16,
+    0.88
+   ],
+   "layer": "ground"
+  },
+  "mine_cart_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "mine cart",
+   "state": "empty",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "mine"
+   ],
+   "trade": "miner",
+   "variant_of": "mine_cart_a",
+   "fits": "mine_track",
+   "note": "The tub empty, its dark inside showing. On the track like mine_cart_a.",
+   "size": [
+    1.16,
+    0.95
+   ],
+   "footprint": [
+    1.16,
+    0.88
+   ],
+   "layer": "ground"
+  },
+  "cask_stack_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "cask stack",
+   "state": "six",
+   "attach": [
+    "wall_base",
+    "yard"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "tavern_front",
+    "inn_yard",
+    "cellar"
+   ],
+   "trade": "innkeeper",
+   "states": [
+    "cask_stack_a",
+    "cask_stack_b"
+   ],
+   "front": true,
+   "note": "Six casks on a stillage, heads out (-Z in glTF): three on two timbers, two in the hollows, one on top, each its own size, the middle one tapped with a jug under it, chalk marks on some heads. 2.6 wide, 1.8 tall. Its back to an inn wall, beside the door or under the gallery.",
+   "size": [
+    2.6,
+    1.81
+   ],
+   "footprint": [
+    2.6,
+    1.22
+   ],
+   "layer": "ground"
+  },
+  "cask_stack_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "cask stack",
+   "state": "three",
+   "attach": [
+    "wall_base",
+    "yard"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "tavern_front",
+    "inn_yard",
+    "cellar"
+   ],
+   "trade": "innkeeper",
+   "front": true,
+   "variant_of": "cask_stack_a",
+   "note": "Two casks and one on top, the left one tapped, a keg on its end beside them with a tankard on it.",
+   "size": [
+    2.45,
+    1.24
+   ],
+   "footprint": [
+    2.45,
+    1.18
+   ],
+   "layer": "ground"
+  },
+  "pergola_l": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "pergola",
+   "state": "l",
+   "attach": [
+    "yard",
+    "street"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "tavern_front",
+    "inn_yard",
+    "garden"
+   ],
+   "trade": "innkeeper",
+   "note": "A beer garden's pergola, one 2.5 slice along X, 2.2 deep: oak posts, beams along both sides at 2.45, rafters across, a grape vine over the top in clumps. Any length = pergola_l + n x pergola_mid_* + pergola_r; set tavern tables under it. This slice: posts at its -X end, lanterns hung under the beams (they glow at dusk).",
+   "slice": "l",
+   "slice_set": "pergola",
+   "module": 2.5,
+   "run": 2.5,
+   "lights": [
+    {
+     "at": [
+      0.0,
+      2.08,
+      0.0
+     ],
+     "color": "#ffb060",
+     "intensity": 4,
+     "distance": 5
+    }
+   ],
+   "size": [
+    2.75,
+    2.87
+   ],
+   "footprint": [
+    2.75,
+    2.89
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "pergola_mid_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "pergola",
+   "state": "mid_a",
+   "attach": [
+    "yard",
+    "street"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "tavern_front",
+    "inn_yard",
+    "garden"
+   ],
+   "trade": "innkeeper",
+   "note": "A beer garden's pergola, one 2.5 slice along X, 2.2 deep: oak posts, beams along both sides at 2.45, rafters across, a grape vine over the top in clumps. Any length = pergola_l + n x pergola_mid_* + pergola_r; set tavern tables under it. This slice: a thick vine.",
+   "slice": "mid",
+   "slice_set": "pergola",
+   "module": 2.5,
+   "run": 2.5,
+   "size": [
+    2.65,
+    2.87
+   ],
+   "footprint": [
+    2.65,
+    2.87
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "pergola_mid_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "pergola",
+   "state": "mid_b",
+   "attach": [
+    "yard",
+    "street"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "tavern_front",
+    "inn_yard",
+    "garden"
+   ],
+   "trade": "innkeeper",
+   "note": "A beer garden's pergola, one 2.5 slice along X, 2.2 deep: oak posts, beams along both sides at 2.45, rafters across, a grape vine over the top in clumps. Any length = pergola_l + n x pergola_mid_* + pergola_r; set tavern tables under it. This slice: a thin vine, sky through it.",
+   "slice": "mid",
+   "slice_set": "pergola",
+   "module": 2.5,
+   "run": 2.5,
+   "size": [
+    2.63,
+    2.87
+   ],
+   "footprint": [
+    2.63,
+    2.8
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "pergola_r": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "pergola",
+   "state": "r",
+   "attach": [
+    "yard",
+    "street"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "tavern_front",
+    "inn_yard",
+    "garden"
+   ],
+   "trade": "innkeeper",
+   "note": "A beer garden's pergola, one 2.5 slice along X, 2.2 deep: oak posts, beams along both sides at 2.45, rafters across, a grape vine over the top in clumps. Any length = pergola_l + n x pergola_mid_* + pergola_r; set tavern tables under it. This slice: posts at both ends: the run's last bay.",
+   "slice": "r",
+   "slice_set": "pergola",
+   "module": 2.5,
+   "run": 2.5,
+   "size": [
+    2.75,
+    2.87
+   ],
+   "footprint": [
+    2.75,
+    2.8
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "flail_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "flail",
+   "state": "thrown down",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "farm_yard",
+    "threshing_floor"
+   ],
+   "trade": "farm",
+   "states": [
+    "flail_a"
+   ],
+   "note": "Two flails (a long hand-staff and a thick swingle on a leather joint): one lying, one leant on a sheaf stood on end, and a wicker winnowing basket with grain in it. At the edge of ground_threshing_floor_a or in a barn's doorway. Long axis X.",
+   "size": [
+    2.14,
+    1.17
+   ],
+   "footprint": [
+    2.14,
+    1.73
+   ],
+   "layer": "ground"
   }
  },
  "family": "props"
