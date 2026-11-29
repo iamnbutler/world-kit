@@ -18,10 +18,11 @@ import { wallHouse, wallHouseGable, leanTo } from '../families/houses/walls';
 import { chapel, windmill } from '../gen/landmarks';
 import { cottage, longhouse, range } from '../families/houses/cottages';
 import { rng } from '../gen/types';
+import { LEVEL_STEP, gridOf, type Terrain } from '../rig/src/terrain';
 
 type Kit = { pieces: Record<string, any> };
 type V2 = [number, number];
-export type Built = { props: Prop[]; regions?: Region[]; water?: WaterRegion[]; levels?: SceneDesc['levels']; groundY?: number };
+export type Built = { props: Prop[]; regions?: Region[]; water?: WaterRegion[]; levels?: SceneDesc['levels']; terrain?: Terrain; groundY?: number };
 export type Recipe = {
   name: string;
   title: string;
@@ -566,7 +567,7 @@ export const RECIPES: Recipe[] = [
           own('ground_square_moss_corner_a', 12.5 - 0.8, E + 15 - 0.8, -90), own('lamppost_a', 9.6, E + 6.6), own('pigeons_a', 7.2, E + 10.4, 20), own('cart_a', 8.8, E + 12.4, 80),
           own('ground_square_drain_l', 6.25, E + 13.75), own('ground_square_drain_mid_b', 8.75, E + 13.75), own('ground_square_drain_r', 11.25, E + 13.75, 0),
         ],
-        levels: [{ rect: [-12.5, FZ, 12.5, E], y: T }],
+        terrain: { at: [-12.5, FZ], rows: gridOf(10, 2, 1, []) },   // the terrace, level 1 (1.20), edged with kit pieces
       };
     },
   },
@@ -1210,7 +1211,7 @@ export const RECIPES: Recipe[] = [
           own('tree_oak_a', 9.6, 5.6, 0, 1.1), own('heather_drift_b', -10.0, 5.8, 0, 0.6), own('tuft_grass_a', 6.4, 0.6), own('grass_tall_a', -3.2, 4.4),
         ],
         regions: [{ mat: 'path', line: [[13.2, -1.6], [8.0, 0.4], [3.0, 5.2], [X + 1.4, 7.5]], width: 1.1, jitter: 0.3 }, { mat: 'path', line: [[X - 1.4, 7.5], [-6.0, 9.0], [-15, 10.4]], width: 1.1, jitter: 0.3 }],
-        levels: [{ rect: [-15, -11.25, 15, E], y: T }],
+        terrain: { at: [-15, -11.25], rows: gridOf(12, 3, 2, []) },   // the crag, level 2 (2.40); its edge is cliff pieces
         groundY: -0.08,
       };
     },
@@ -1431,6 +1432,77 @@ export const RECIPES: Recipe[] = [
         ],
         regions: [{ mat: 'path', line: [[8.0, -12.5], [9.0, -4.0], [8.6, 4.0], [9.6, 12.5]], width: 1.0, jitter: 0.3 }],
         levels,
+      };
+    },
+  },
+  {
+    name: 'hillside-street',
+    title: 'A hillside street on four levels',
+    blurb: 'A lower street, a terrace of houses under a 2.40 wall, a cart ramp up a cliff, an upper street and a top level, on a level grid.',
+    about: 'A hillside town on four levels of the cell grid: the ground is a terrain grid, the rig draws its plain masonry drops and foundations, and kit pieces make the stairs, the ramp and the earth bank.',
+    notes: [
+      'The ground is a terrain grid (rig/src/terrain.ts): one character per 2.5 cell, level n at n x 1.20; the rig lays a lawn per run of cells on a level and paints the scene\'s regions on it',
+      'faces says what each drop is: w the rig\'s masonry with a coping (the 2.40 wall, the stair\'s cheeks, the foundation under the brink house), - a kit piece on that edge (the terrace stair, the ramp, the earth slope), x a stair cell with no lawn',
+      'Multi-cell edge pieces sit on the grid: the 4-cell ramp\'s origin is on a cell line, the 3-cell slopes\' on a cell centre; step_flight8_in_a claims the cell it climbs into (x)',
+      'Every brink over 1.20 that people walk beside has a parapet (edge_retain_parapet_a at the foot of its top level); haze sets the lower levels back',
+    ],
+    size: [30, 30],
+    build: () => {
+      const L = (n: number) => n * LEVEL_STEP;
+      const E1 = -7.5, E2 = 0, E3 = 7.5;   // edge lines: 0 -> 1.20, 1.20 -> 3.60, 3.60 -> 4.80
+      const terrain: Terrain = {
+        at: [-15, -15],
+        rows: gridOf(12, 12, 0, [{ cells: [0, 3, 12, 6], level: 1 }, { cells: [0, 6, 12, 9], level: 3 }, { cells: [0, 9, 12, 12], level: 4 }]),
+        faces: [
+          '............',
+          '............',
+          '............',
+          'wwwww---wwww', // the 1.20 wall; the broad stair at x -2.5..5; the brink house x 5..12.5 stands on it
+          'wwwwwwwwwwww',
+          'wwwwwwwwwwww',
+          'www----wwwww', // the 2.40 wall; the cart ramp x -7.5..2.5
+          'wwwwwwwwwwww',
+          'wwwwwwwwwwww',
+          '------wwxwww', // the earth slope x -15..0; a wall, and the stair cell at x 5..7.5
+          'wwwwwwwwwwww',
+          'wwwwwwwwwwww',
+        ],
+        rim: 's', haze: 0.025,
+      };
+      const xs = cells(-13.75, 13.75);
+      const edge: Prop[] = [
+        own('step_terrace_h12_l', -1.25, E1), own('step_terrace_h12_mid_a', 1.25, E1), own('step_terrace_h12_r', 3.75, E1),
+        own('cliff_rock_h24_ramp_a', -2.5, E2, 0, L(1)),
+        own('hill_slope_h12_reach_a', -11.25, E3, 0, L(3)), own('hill_slope_h12_reach_b', -3.75, E3, 0, L(3)),
+        own('step_flight8_in_a', 6.25, E3, 0, L(3)),
+        // parapets on the 2.40 brink, where the upper street runs along it
+        ...xs.filter((x) => x < -7.5 || x > 2.5).map((x) => own('edge_retain_parapet_a', x, E2, 0, L(2))),
+      ];
+      const down = (x: number, z: number, y: number, walls: Parameters<typeof house4>[2], o: Parameters<typeof house4>[4], g: string): Prop[] =>
+        placeProps(house4(0, 0, walls, true, { lit: true, ...o }), x, z, 180).map((p) => ({ ...p, y: (p.y ?? 0) + y, g }));
+      const houses = [
+        // under the 2.40 wall, its back to it; on the brink of the 1.20 wall, standing on it (its foundation is the wall)
+        ...down(-11.25, -2.5, L(1), { front: ['window', 'dl', 'dr'], right: ['window'], back: ['solid', 'solid'], left: ['solid'] }, { vary: 0, chimney: -1.25, style: 'stone_slate' }, 'hs-a'),
+        ...down(8.75, -5, L(1), { front: ['dl', 'dr', 'window'], right: ['window'], back: ['solid', 'window'], left: ['window'] }, { vary: 1, storeys: 2, style: 'oak_limewash' }, 'hs-b'),
+        ...down(10, 5, L(3), { front: ['window', 'dl', 'dr'], right: ['window'], back: ['window', 'solid'], left: ['solid'] }, { vary: 2, chimney: 1.25, style: 'redtile_ochre' }, 'hs-c'),
+        ...down(-10, 11.25, L(4), { front: ['window', 'dl', 'dr'], right: ['window'], back: ['window', 'solid'], left: ['window'] }, { vary: 1, storeys: 2, style: 'stone_slate' }, 'hs-d'),
+      ];
+      const life = [
+        own('cart_a', 9.0, -12.0, 80), own('barrel_a', -6.0, -8.6), own('crate_a', -5.2, -8.9, 20), own('well_base_a', -9.5, -12.0), own('well_frame_a', -9.5, -12.0),
+        own('lamppost_a', 6.2, -12.6), own('bench_free_a', -11.0, -6.6, 0, L(1)), own('barrel_a', 4.6, -5.6, 0, L(1)),
+        own('tree_oak_a', 4.0, 12.0, 0, L(4)), own('tree_birch_a', 12.4, 12.6, 0, L(4)), own('bush_round_a', -2.6, 10.0, 0, L(4)),
+        own('bush_round_b', -6.0, 3.6, 0, L(3)), own('crate_a', 4.4, 1.6, 30, L(3)), own('pot_plant_b', 3.4, 1.2, 0, L(3)), own('lamppost_a', -9.0, 1.0, 0, L(3)),
+        own('tree_birch_a', -13.6, -13.4), own('tuft_grass_a', 0.4, 9.0, 0, L(4)),
+      ];
+      return {
+        props: [...edge, ...houses, ...life],
+        regions: [
+          { mat: 'cobble', rect: [-15, -12.5, 15, -7.8], jitter: 0.2 },
+          { mat: 'path', rect: [-15, -7.2, 5, -5.2], jitter: 0.3 },
+          { mat: 'cobble', rect: [-15, 0.3, 15, 2.8], jitter: 0.2 },
+          { mat: 'path', line: [[6.25, 10.2], [5.6, 12], [3, 14.5]], width: 1.2, jitter: 0.3 },
+        ],
+        terrain,
       };
     },
   },
@@ -1826,7 +1898,7 @@ export function recipeScene(r: Recipe, kit: Kit): SceneDesc {
   const onTiles = b.props.some((p) => /^(ground_tile|field_tile)$/.test(kit.pieces[pieceOf(p.m)]?.slot ?? ''));
   return {
     ...(onTiles ? { groundY: -0.08 } : {}), ...(b.groundY !== undefined ? { groundY: b.groundY } : {}),
-    name: `recipe:${r.name}`, size: r.size, base: 'grass', regions: b.regions ?? [], water: b.water, levels: b.levels,
+    name: `recipe:${r.name}`, size: r.size, base: 'grass', regions: b.regions ?? [], water: b.water, levels: b.levels, terrain: b.terrain,
     props: b.props.filter((p) => !p.m.startsWith('own:') || kit.pieces[pieceOf(p.m)]),
     lights: [], actors: [], focus: [0, 0], time: 'day',
     times: { day: { ...DAY, bg: BG }, dusk: { ...DUSK, bg: BG } },

@@ -69,5 +69,6 @@ for n, m in index['pieces'].items():
     if not m.get('categories'): errors.append(f'{n}: in no category (shared/categories.json)')
 if errors:
     print('\n'.join('FAIL ' + e for e in errors)); sys.exit(1)
+index['levels'] = {'step': 1.2}   # CONVENTIONS "Levels": one level of a map's grid (shared/check_kit.py LEVEL_STEP)
 json.dump(index, open(os.path.join(EXP, 'kit.json'), 'w'), indent=1)
 print(f'index: {len(index["pieces"])} pieces in {len(fams)} families ({", ".join(fams)})')

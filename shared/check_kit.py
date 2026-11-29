@@ -28,6 +28,8 @@ ONLY = sys.argv[1] if len(sys.argv) > 1 else None   # check one family
 EXP = os.path.join(ROOT, 'export')
 RAMPS = {'ink', 'skin', 'wood', 'red', 'cloth', 'blue', 'purple', 'steel', 'stone', 'dirt', 'grass', 'pine', 'gold', 'bone', 'roof', 'autumn', 'clay', 'terra', 'ochre', 'woad', 'sage', 'rose',
          'glow', 'sand', 'wetsand', 'moss', 'shingle', 'shallows', 'straw', 'heath'}   # glow: the renderer's existing emissive slot (lamp glass, flames), not a new ramp
+LEVEL_STEP = 1.2   # one level (CONVENTIONS "Levels"; rig/src/terrain.ts LEVEL_STEP, kit.json levels.step)
+LEVEL_SLOTS = {'ground_edge', 'ground_edge_corner', 'ground_step', 'foundation', 'foundation_corner', 'line_footing', 'line_span'}
 LAYERS = {'ground', 'upper', 'roof', 'crown', 'whole'}   # kitlib LAYERS (kit 1.3; visibility.md rule 4)
 WALL_SLOTS = {'frame', 'frame_addon', 'infill', 'plinth', 'hole', 'wall_slice'}
 EPS = 0.002
@@ -158,6 +160,12 @@ for name in sorted(glbs & set(pieces)):
         if len(poly) < 3 or any(len(q) != 2 for q in poly) or not isinstance(c.get('y'), (int, float)):
             fail(name, f'lawn_cut needs a poly of 3+ [x, z] points and a y'); continue
         if lo[1] - EPS > c['y'] or c['y'] > hi[1] + 0.3: fail(name, f'lawn_cut at y {c["y"]} is outside the piece ({lo[1]:.2f}..{hi[1]:.2f})')
+    # levels (CONVENTIONS "Levels"): a map's levels are 1.20 apart, so a piece that carries the ground from one level
+    # to another rises a whole number of them. Rises under a level (kerbs, a dais, a 0.60 slope) stay inside one.
+    # Quays stand 1.50 over the ground (1.80 over still water) and are the one named exception.
+    r = m.get('rise')
+    if m.get('slot') in LEVEL_SLOTS and isinstance(r, (int, float)) and r >= LEVEL_STEP - EPS and not str(m.get('edge', '')).startswith('quay'):
+        if abs(r / LEVEL_STEP - round(r / LEVEL_STEP)) > 1e-3: fail(name, f'rise {r} is not a whole number of {LEVEL_STEP} levels')
 
 # slices (kit 1.5; CONVENTIONS "Spanning pieces: slices"): every slice names its set, module and run; a mid
 # covers exactly one module; a set has a mid and both ends; an assembly is made of its own set's slices

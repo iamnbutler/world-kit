@@ -98,6 +98,7 @@ export function makeGround(size: [number, number], base: Mat, regions: Region[],
   mat.onBeforeCompile = (s) => {
     s.uniforms.uMap = { value: tex };
     s.uniforms.uSize = { value: new THREE.Vector2(W, D) };
+    s.uniforms.uAt = { value: new THREE.Vector2(at[0], at[1]) };
     s.uniforms.uGrass = { value: R.grass };
     s.uniforms.uStone = { value: R.stone };
     s.uniforms.uDirt = { value: R.dirt };
@@ -117,7 +118,8 @@ float vnoise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);
   return mix(mix(h21(i), h21(i+vec2(1,0)), f.x), mix(h21(i+vec2(0,1)), h21(i+vec2(1,1)), f.x), f.y); }
 vec2 h22(vec2 p){ float a = h21(p); return vec2(a, h21(p + a + 3.1)); }
 float bandLevel(float l){ float o = uLevels[0]; for (int i = 1; i < 5; i++) { if (l > 0.5 * (uLevels[i-1] + uLevels[i])) o = uLevels[i]; } return o; }
-int matAt(vec2 xz){ vec2 uv = (xz + 0.5 * uSize) / uSize; return int(texture2D(uMap, uv).r * 255.0 / 40.0 + 0.5); }
+uniform vec2 uAt;   // the plane's centre: a raised level's lawn is not at the origin
+int matAt(vec2 xz){ vec2 uv = (xz - uAt + 0.5 * uSize) / uSize; return int(texture2D(uMap, uv).r * 255.0 / 40.0 + 0.5); }
 vec3 groundAlbedo(vec2 xz){
   int m = matAt(xz);
   if (m == 1) { // cobble: jittered cells ~0.55u, dark mortar, two stone tones
@@ -142,7 +144,7 @@ vec3 groundAlbedo(vec2 xz){
   // grass (CRITIQUE §4.2): two values in broad soft areas 10-20 units across (one noise at ~14 units, its edge
   // dithered), darker under trees and along hedges and worn to earth at gates (the map's G and B channels,
   // dithered on an 8-per-unit grid), and half the light tufts of before
-  vec4 mk = texture2D(uMap, (xz + 0.5 * uSize) / uSize);
+  vec4 mk = texture2D(uMap, (xz - uAt + 0.5 * uSize) / uSize);
   vec2 cell = floor(xz * 8.0);
   float bay = h21(cell * 0.37 + 0.11);
   float tb = vnoise(xz / 14.0) * 0.8 + vnoise(xz / 5.0 + 7.0) * 0.2;
