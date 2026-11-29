@@ -16,9 +16,16 @@ Common compositions of kit pieces: a house, a shop front, a terrace, a market co
 | `river-gorge` | A river over a waterfall, under an arch bridge, past a mill |
 | `valley-falls` | A brook off a two-level crag into a valley of hills, past a cave and a cart ramp |
 | `town-gate` | A gate in the town wall |
-| `smithy` | A smithy |
+| `smithy` | A smith's house with an open forge on its gable |
+| `lumbermill` | A sawyer's house, drying shed and saw pit |
+| `mine` | A mine entrance and its yard |
+| `tavern` | An inn with its beer garden |
+| `tithe-barn` | A tithe barn |
+| `granary` | A granary on staddle stones |
 | `harbour-quay` | A quay with a jetty |
 | `field-plot` | A field with a scarecrow |
+| `smallholding` | A cottage, its kitchen garden, field and threshing floor |
+| `crop-sampler` | The newer crops in their three stages |
 | `campsite` | A camp in a clearing |
 | `windmill` | A windmill on its rise |
 | `castle` | A castle yard: curtain, towers, barbican, barracks and stable |

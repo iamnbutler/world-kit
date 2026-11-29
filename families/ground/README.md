@@ -134,7 +134,7 @@ For a raised block, place the upper level's tiles at y = 1.20, eight 0.15 risers
 A field is a block of 2.5 cells. For each cell:
 1. A furrow tile, `field_furrow_a` (or `_b`, with weeds and stones). It has five ridges along its local X, on a 0.5 pitch, with tops at 0.10. Rows continue tile to tile, so give a whole field one turn: rows along the field's long side.
 2. Optionally a crop, with the tile's origin and turn: `crop_<crop>_<stage>`.
-   - Crops are `cabbage`, `wheat` and `vine`; stages are 1 (young), 2 (growing) and 3 (ripe).
+   - Crops are `cabbage`, `wheat`, `vine`, `barley` (ripe: cut and in stooks), `turnip`, `pumpkin`, `hops` (on poles 1.25 apart, like vines) and `flax` (in flower at 2); stages are 1 (young), 2 (growing) and 3 (ripe).
    - Use one stage per field, or per crop row of cells.
    - Vines stand in two rows on stakes 1.25 apart, which line up tile to tile.
    - Metadata gives `crop`, `stage`, `stages`, `walkable` (vines aren't) and `blocks_sight` (ripe wheat).
@@ -149,6 +149,8 @@ Garden beds for cottage yards are free-standing, 2.5 × 1.25, with their origin 
 - `field_bed_b`: leeks and young cabbages;
 - `field_bed_c`: seedlings.
 Two fit in a cell.
+
+`ground_threshing_floor_a` is a round flagged floor 4.6 across on a grid point (it covers 2 × 2 cells), with straw and a grain heap on it.
 
 The `farm` scene shows a fenced wheat field, a walled cabbage plot, an open vineyard, beds and a bare plot.
 

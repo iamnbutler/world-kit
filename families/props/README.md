@@ -61,6 +61,13 @@ Pieces with `front: true` (notice boards, pumps, the small fountain and the hitc
 | `trade` | Which trade the yard belongs to: `farm`, `smith`, `wheelwright`, `carpenter`. Theme a house's yard by picking the pieces of one trade |
 | `theme` | On `stall_goods_*`: `produce`, `pottery`, `fish`, `cloth`, `bread`. All stand on `stall_frame_a`'s counter, at the same origin and turn |
 
+**Trade pieces** (`families/props/trades.py`; `trade` and `place` as above):
+- **Smithy:** `forge_b` (a big forge whose stack clears a one-storey ridge) under `forge_hood_a` on a house wall (give the hood the house's style, `#<style>`, so its roof matches), `trough_quench_a`, `shoeing_frame_a` (horse_a stands in it at its origin and turn), `coal_heap_a`.
+- **Sawyer:** `saw_pit_a`, `plank_stack_a/b`, `log_deck_a`, all with their long axis along X.
+- **Miner:** `mine_track_l` + n × `mine_track_mid_*` + `mine_track_r` (slices; `_r` runs into `mine_adit_a`'s `track` point), `mine_cart_a/b` at a slice's origin and turn, `mine_winch_a`, `spoil_heap_a/b`.
+- **Innkeeper:** `cask_stack_a/b` against an inn wall, `pergola_l` + n × `pergola_mid_*` + `pergola_r` (slices) over tavern tables.
+- **Threshing:** `flail_a` at the edge of the ground family's `ground_threshing_floor_a`.
+
 **Suggested yards:**
 - **Farm:** a haystack, a coop with hens, a beehive, a woodshed against the house, and a scarecrow out in the field.
 - **Smithy:** the forge against a wall, the anvil and quench tub in front of it, the tool rack and grindstone to one side.

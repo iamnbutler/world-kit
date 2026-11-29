@@ -12,6 +12,9 @@ One-off structures that give a town a centre or a skyline. Each landmark is a `s
 | Market hall | `hall_post_a`, `hall_bay_a`, `hall_tie_a` | Bays of 2.5 by 10, open on all sides |
 | Coaching inn | `inn_gallery_a` | One gallery bay, 2.64 |
 | Barn, stable | `barn_doors_a`, `barn_doors_open_a`, `stable_door_a` | Inserts for the houses family's barn and stable doorways |
+| Mine | `mine_adit_a` | The mouth only, cut into its own hillside about 9 × 6.5 and 3.8 high; a `track` point for the props' mine track |
+| Granary | `granary_staddles_a`, `granary_steps_a` | Nine staddle stones and a floor at 1.00 for a 5.0 × 5.0 granary of house pieces lifted onto it; steps stand free of its door |
+| Tithe barn | `barn_buttress_a` | Buttresses on a stone barn's walls at bay joints, in the barn's style |
 | Sheds | `shed_open_bay_a/_b`, `shed_open_end_a` | Open bays 2.5, for rope walks, cart sheds and net lofts |
 | Ruins | `cottage_ruin_*`, `cottage_ruin_gable_*`, `net_loft_ruin_a` | An abandoned hamlet |
 | Stones | `standing_stone_*`, `cairn_*` | Old roads, moors, hilltops |

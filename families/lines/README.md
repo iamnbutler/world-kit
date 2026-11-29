@@ -58,6 +58,7 @@ An opening without a gate is a skipped slot (`lineRun`'s `skip`): `lineRun` clos
 
 - **Fence, low wall, hedge:** `gate_<line>_a` replaces one 2.5 span. The fence also has `gate_fence_wicket_a`, which replaces a short span.
   - The fence and low-wall gates have their posts or piers inside the span ends.
+  - **Hurdles** (wattle, for pens and kitchen gardens): `hurdle_span_a/b/c`, `hurdle_span_short_a`, `hurdle_post_a`, `hurdle_corner_a`, `hurdle_end_a`; `hurdle_gate_a` replaces a span and `gate_hurdle_wicket_a`, a garden wicket, a short span.
   - The hedge gate is an arch with 2.55 clear height, over a wicket gate.
 - **Town wall:** `gate_townwall_a` is a gatehouse that replaces **two** spans (5.0), not one. Place it at the joint between them.
   - The passage is 2.6 wide and 2.6–3.4 high (a stepped arch).
