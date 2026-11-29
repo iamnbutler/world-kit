@@ -3697,14 +3697,14 @@
    ],
    "floor_top": 3.3,
    "origin": "bottom centre of the bay, on the hall's long axis; the wall lines are at z +-3.75 (glTF)",
-   "note": "The ground storey of a two-storey market hall, 7.5 deep, open on every side: hall_market_l + n x hall_market_mid_* + hall_market_r. The plates reach the ground storey's wall top (3.30): put the houses family's jetty_joists_a and jettied upper storey on them as house2 does (a hall_market recipe shows it), an s84 roof and hall_turret_a on the ridge. Ashlar piers and round arches, rubble spandrels, a dressed string course. The -X end: corner piers and three round arches across the end.",
+   "note": "The ground storey of a two-storey market hall in stone, 7.5 deep, open on every side: hall_market_stone_l + n x hall_market_stone_mid_* + hall_market_stone_r. Heavy ashlar piers and low round arches (crown 2.50) under a solid band of rubble and a dressed string course to 3.30: stand the room on it flush, with no jetty (the houses family's upper walls at 3.30, wall_corner_out_u_a, an s75 roof at wall_top_flush(2)), so the stone runs up to the timber. The -X end: corner piers and three round arches across the end.",
    "size": [
-    2.59,
+    2.62,
     3.3
    ],
    "footprint": [
-    2.59,
-    7.6
+    2.62,
+    7.66
    ],
    "layer": "ground",
    "occludes": true
@@ -3723,14 +3723,14 @@
    ],
    "floor_top": 3.3,
    "origin": "bottom centre of the bay, on the hall's long axis; the wall lines are at z +-3.75 (glTF)",
-   "note": "The ground storey of a two-storey market hall, 7.5 deep, open on every side: hall_market_l + n x hall_market_mid_* + hall_market_r. The plates reach the ground storey's wall top (3.30): put the houses family's jetty_joists_a and jettied upper storey on them as house2 does (a hall_market recipe shows it), an s84 roof and hall_turret_a on the ridge. Ashlar piers and round arches, rubble spandrels, a dressed string course. A round arch on each long side between half piers.",
+   "note": "The ground storey of a two-storey market hall in stone, 7.5 deep, open on every side: hall_market_stone_l + n x hall_market_stone_mid_* + hall_market_stone_r. Heavy ashlar piers and low round arches (crown 2.50) under a solid band of rubble and a dressed string course to 3.30: stand the room on it flush, with no jetty (the houses family's upper walls at 3.30, wall_corner_out_u_a, an s75 roof at wall_top_flush(2)), so the stone runs up to the timber. A round arch on each long side between half piers.",
    "size": [
     2.58,
     3.3
    ],
    "footprint": [
     2.58,
-    7.6
+    7.66
    ],
    "layer": "ground",
    "occludes": true
@@ -3749,14 +3749,14 @@
    ],
    "floor_top": 3.3,
    "origin": "bottom centre of the bay, on the hall's long axis; the wall lines are at z +-3.75 (glTF)",
-   "note": "The ground storey of a two-storey market hall, 7.5 deep, open on every side: hall_market_l + n x hall_market_mid_* + hall_market_r. The plates reach the ground storey's wall top (3.30): put the houses family's jetty_joists_a and jettied upper storey on them as house2 does (a hall_market recipe shows it), an s84 roof and hall_turret_a on the ridge. Ashlar piers and round arches, rubble spandrels, a dressed string course. As mid_a, with a low coped wall in the -Z side's arch (glTF +Z), a seat for traders.",
+   "note": "The ground storey of a two-storey market hall in stone, 7.5 deep, open on every side: hall_market_stone_l + n x hall_market_stone_mid_* + hall_market_stone_r. Heavy ashlar piers and low round arches (crown 2.50) under a solid band of rubble and a dressed string course to 3.30: stand the room on it flush, with no jetty (the houses family's upper walls at 3.30, wall_corner_out_u_a, an s75 roof at wall_top_flush(2)), so the stone runs up to the timber. As mid_a, with a low coped wall in the -Z side's arch (glTF +Z), a seat for traders.",
    "size": [
     2.58,
     3.3
    ],
    "footprint": [
     2.58,
-    7.6
+    7.66
    ],
    "layer": "ground",
    "occludes": true
@@ -3775,14 +3775,14 @@
    ],
    "floor_top": 3.3,
    "origin": "bottom centre of the bay, on the hall's long axis; the wall lines are at z +-3.75 (glTF)",
-   "note": "The ground storey of a two-storey market hall, 7.5 deep, open on every side: hall_market_l + n x hall_market_mid_* + hall_market_r. The plates reach the ground storey's wall top (3.30): put the houses family's jetty_joists_a and jettied upper storey on them as house2 does (a hall_market recipe shows it), an s84 roof and hall_turret_a on the ridge. Ashlar piers and round arches, rubble spandrels, a dressed string course. As mid_a, with a steep stair up to a trap in the room's floor.",
+   "note": "The ground storey of a two-storey market hall in stone, 7.5 deep, open on every side: hall_market_stone_l + n x hall_market_stone_mid_* + hall_market_stone_r. Heavy ashlar piers and low round arches (crown 2.50) under a solid band of rubble and a dressed string course to 3.30: stand the room on it flush, with no jetty (the houses family's upper walls at 3.30, wall_corner_out_u_a, an s75 roof at wall_top_flush(2)), so the stone runs up to the timber. As mid_a, with a steep stair up to a trap in the room's floor.",
    "size": [
     2.58,
     4.22
    ],
    "footprint": [
     2.58,
-    7.6
+    7.66
    ],
    "layer": "ground",
    "occludes": true
@@ -3801,14 +3801,14 @@
    ],
    "floor_top": 3.3,
    "origin": "bottom centre of the bay, on the hall's long axis; the wall lines are at z +-3.75 (glTF)",
-   "note": "The ground storey of a two-storey market hall, 7.5 deep, open on every side: hall_market_l + n x hall_market_mid_* + hall_market_r. The plates reach the ground storey's wall top (3.30): put the houses family's jetty_joists_a and jettied upper storey on them as house2 does (a hall_market recipe shows it), an s84 roof and hall_turret_a on the ridge. Ashlar piers and round arches, rubble spandrels, a dressed string course. The +X end, as the l.",
+   "note": "The ground storey of a two-storey market hall in stone, 7.5 deep, open on every side: hall_market_stone_l + n x hall_market_stone_mid_* + hall_market_stone_r. Heavy ashlar piers and low round arches (crown 2.50) under a solid band of rubble and a dressed string course to 3.30: stand the room on it flush, with no jetty (the houses family's upper walls at 3.30, wall_corner_out_u_a, an s75 roof at wall_top_flush(2)), so the stone runs up to the timber. The +X end, as the l.",
    "size": [
-    2.59,
+    2.62,
     3.3
    ],
    "footprint": [
-    2.59,
-    7.6
+    2.62,
+    7.66
    ],
    "layer": "ground",
    "occludes": true

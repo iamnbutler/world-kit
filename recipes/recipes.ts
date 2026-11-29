@@ -90,11 +90,15 @@ function sliceRun(a: V2, b: V2, slices: (string | null)[], y = 0): Prop[] {
 function hallMarket(bays: number, o: { stone?: boolean; mids: string[]; style?: string; vary?: number; upper: { front: string[]; right: string[]; back: string[]; left: string[] }; turret?: number }): Prop[] {
   const set = o.stone ? 'hall_market_stone' : 'hall_market', w = bays * 2.5, g = 'hall';
   const solid = (n: number) => Array.from({ length: n }, () => 'solid');
-  const upper = house2(0, 0, { front: solid(bays - 1), right: solid(2), back: solid(bays - 1), left: solid(2) }, o.upper, 0, { vary: o.vary, style: o.style })
+  // timber: the room jettied out over the posts (house2: jetty joists, upper walls 8.4 deep, s84 roof); stone: the room
+  // stands flush on the masonry band (house4's upper storey at 3.30, s75 roof), so the stone runs up to the timber
+  const upper = (o.stone
+    ? house4(0, 0, o.upper, true, { vary: o.vary, style: o.style, storeys: 2 })
+    : house2(0, 0, { front: solid(bays - 1), right: solid(2), back: solid(bays - 1), left: solid(2) }, o.upper, 0, { vary: o.vary, style: o.style }))
     .filter((p) => (p.y ?? 0) > 3 && !/chimney_/.test(p.m)).map((p) => ({ ...p, g }));
   const names = [`${set}_l`, ...o.mids.map((v) => `${set}_mid_${v}`), `${set}_r`];
   const arcade = names.map((m, k): Prop => ({ m: `own:${m}`, p: [-w / 2 + 1.25 + k * 2.5, 0], r: 0, y: 0, g }));
-  const ridge = wallTop(2) + roofApex(8.4) + 0.116;
+  const ridge = o.stone ? wallTop(1) + 2.8 + roofApex(7.5) + 0.116 : wallTop(2) + roofApex(8.4) + 0.116;
   return [...arcade, ...upper, { m: 'own:hall_turret_a', p: [o.turret ?? 0, 0], r: 0, y: ridge, g }];
 }
 
@@ -1148,7 +1152,7 @@ export const RECIPES: Recipe[] = [
     about: 'A two-storey market hall built from slices, standing in the middle of a paved square with stalls round it and the weighhouse at one corner.',
     notes: [
       'The ground storey is hall_market_stone_l + mids + hall_market_stone_r, each slice centred on its own 2.5 bay',
-      'The room above is house2\'s jettied upper storey on jetty_joists_a at 3.30 under an s84 roof (its ground walls left out); hall_turret_a sits on the ridge cap',
+      'The room above is house4\'s upper storey standing flush on the arcade\'s masonry band at 3.30, under an s75 roof (its ground walls left out); hall_turret_a sits on the ridge cap',
       'Stalls face the hall across a walk of 2.5 on ground_square_pitch_a, the drain to the customers; the weighhouse takes the house style of the hall\'s room (#style) so its stone and roof match',
       'The hall stands on ground_square_floor_hall_a/b; ground_square_band_a runs round the square\'s edge',
     ],

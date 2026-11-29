@@ -111,8 +111,8 @@ def hall_stone(left, right, var='a'):
     spandrels in rubble, a dressed string course to HM_TOP; at an end, three arches across the end too.
     var 'b': a low wall with a coping in the -Y arch, a seat for traders."""
     ps = []
-    PW = 0.56
-    SPR = 2.05             # springing
+    PW = 0.70              # piers: heavy, so the storey over them stands on masonry, not legs
+    SPR = 1.60             # springing: low, so a solid band of wall runs over the crowns (2.50) under the course
     def arcade(u0, u1, d0, d1, plane):
         """An arch between pier faces u0 < u1 in a wall from depth d0 to d1: spandrels to the course, a ring."""
         out = []
@@ -144,12 +144,12 @@ def hall_stone(left, right, var='a'):
             # three arches across the end, between the corner piers and the end's own piers
             for u0, u1 in ((-HM_D + PW, -1.25 - PW / 2), (-1.25 + PW / 2, 1.25 - PW / 2), (1.25 + PW / 2, HM_D - PW)):
                 ps += arcade(u0, u1, xa, xb, 'y')
-            ps.append((ASHLAR, (xa - 0.05, -HM_D - 0.05, HM_PL), (xb, HM_D + 0.05, HM_TOP), 'y'))   # the end's course
+            ps.append((ASHLAR, (xa - 0.08 if side < 0 else xa, -HM_D - 0.08, HM_PL), (xb if side < 0 else xb + 0.08, HM_D + 0.08, HM_TOP), 'y'))   # the end's course
     for sy in (-1, 1):
         ya, yb = sorted((sy * HM_D, sy * (HM_D - PW)))
         ps += arcade(faces[-1], faces[1], ya, yb, 'x')
-        lo, hi = hm_x(left, -1, 1.25 + 0.05), hm_x(right, 1, 1.25 + 0.05)
-        ca, cb = sorted((sy * (HM_D + 0.05), sy * (HM_D - PW)))
+        lo, hi = hm_x(left, -1, 1.25 + 0.08), hm_x(right, 1, 1.25 + 0.08)
+        ca, cb = sorted((sy * (HM_D + 0.08), sy * (HM_D - PW)))
         ps.append((ASHLAR, (lo, ca, HM_PL), (hi, cb, HM_TOP), 'x'))                       # the string course
     if var == 'b':
         y0, y1 = -HM_D, -HM_D + PW - 0.04
@@ -230,7 +230,9 @@ def market_meta(M):
          'r': 'The +X end, as the l.'}
     for k, t in S.items():
         n = f'hall_market_stone_{k}'
-        M[n] = hm('hall_market_stone', 'mid' if k.startswith('mid') else k, common + 'Ashlar piers and round arches, rubble spandrels, a dressed string course. ' + t)
+        M[n] = hm('hall_market_stone', 'mid' if k.startswith('mid') else k, 'The ground storey of a two-storey market hall in stone, 7.5 deep, open on every side: hall_market_stone_l + n x hall_market_stone_mid_* + hall_market_stone_r. '
+                 'Heavy ashlar piers and low round arches (crown 2.50) under a solid band of rubble and a dressed string course to 3.30: stand the room on it flush, with no jetty '
+                 '(the houses family\'s upper walls at 3.30, wall_corner_out_u_a, an s75 roof at wall_top_flush(2)), so the stone runs up to the timber. ' + t)
     M['hall_turret_a'] = {'slot': 'landmark', 'landmark': 'market_hall', 'origin': 'the top of the ridge cap (it drops 1.4 into the roof)', 'place': ['ridge'],
         'note': 'A louvred timber turret for a market hall\'s ridge, 1.24 square and 4.1 over the ridge: a boarded stem with a clock dial on the faces across the ridge '
                 '(glTF +-Z), a belfry stage louvred on all sides with a small bell, a lead cap of two pitches, a gilt ball and vane. Its long faces show the dials, its ends the louvres, so each view differs.'}
