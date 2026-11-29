@@ -3939,6 +3939,93 @@
    ],
    "layer": "ground"
   },
+  "path_ramp_along_h12_l": {
+   "slot": "ground_step",
+   "size": [
+    7.5,
+    1.83
+   ],
+   "rise": 1.2,
+   "width": 1.9,
+   "walkable": true,
+   "surface": "cobble",
+   "cart": true,
+   "footprint": [
+    7.5,
+    2.3
+   ],
+   "rises_toward": [
+    1,
+    0,
+    0
+   ],
+   "ramp": {
+    "from": [
+     -3.75,
+     0.0,
+     -1.0
+    ],
+    "to": [
+     3.75,
+     1.2,
+     -1.0
+    ],
+    "width": 1.9
+   },
+   "origin": "the retaining edge's origin at the middle of its three cells; stands on the lower side (-Z), 2.3 out, in front of the wall (edge_retain_h12_* or the rig's drawn wall)",
+   "note": "a cart ramp along a masonry wall, climbing a level over three cells (about 1 in 6) beside the face, a parapet on its open side; at its head the cobbles meet the wall's coping. Its origin sits on a cell centre (three cells); two, with step_landing_a-like turns or end to end on stacked walls, climb further",
+   "layer": "ground"
+  },
+  "path_ramp_along_h12_r": {
+   "slot": "ground_step",
+   "size": [
+    7.5,
+    1.83
+   ],
+   "rise": 1.2,
+   "width": 1.9,
+   "walkable": true,
+   "surface": "cobble",
+   "cart": true,
+   "footprint": [
+    7.5,
+    2.3
+   ],
+   "rises_toward": [
+    -1,
+    0,
+    0
+   ],
+   "ramp": {
+    "from": [
+     3.75,
+     0.0,
+     -1.0
+    ],
+    "to": [
+     -3.75,
+     1.2,
+     -1.0
+    ],
+    "width": 1.9
+   },
+   "origin": "the retaining edge's origin at the middle of its three cells; stands on the lower side (-Z), 2.3 out, in front of the wall (edge_retain_h12_* or the rig's drawn wall)",
+   "note": "a cart ramp along a masonry wall, climbing a level over three cells (about 1 in 6) beside the face, a parapet on its open side; at its head the cobbles meet the wall's coping. Its origin sits on a cell centre (three cells); two, with step_landing_a-like turns or end to end on stacked walls, climb further",
+   "layer": "ground"
+  },
+  "step_flight8_along_plinth_a": {
+   "slot": "ground_step",
+   "size": [
+    2.5,
+    1.13
+   ],
+   "rise": 1.2,
+   "walkable": false,
+   "fits": "step_flight8_along",
+   "origin": "the retaining edge's origin, as step_flight8_along_*; stands on the lower side (-Z), 1.4 out",
+   "note": "a rubble plinth one level high under step_flight8_along_l/_r (placed on it at y 1.20), so a flight along the wall can start a level up; stack plinths, and stack step_landing_a at the turns, to climb a 2.40 or 3.60 wall: flight, landing, plinth + flight, two landings, two plinths + flight",
+   "layer": "ground"
+  },
   "path_ramp_cobble_a": {
    "slot": "ground_step",
    "size": [
@@ -44823,6 +44910,612 @@
     ],
     "width": 1.82
    },
+   "layer": "ground"
+  },
+  "cliff_rock_h12_wall_end_a": {
+   "slot": "ground_edge",
+   "edge": "cliff_rock",
+   "rise": 1.2,
+   "walkable": false,
+   "size": [
+    2.5,
+    1.24
+   ],
+   "footprint": [
+    2.5,
+    2.0
+   ],
+   "open": [
+    "left"
+   ],
+   "ends": {
+    "left": "cliff_rock_h12",
+    "right": "retain"
+   },
+   "origin": "the edge line at the lower ground; the upper level on +Z, the face toward -Z; the upper level at y 1.20",
+   "note": "The last cell of a h12 rock cliff, stopping against masonry: the face from the -X end (joining any cliff_rock_h12_* piece) to a dressed pier at the +X end, flush with the edge line, its coping 4 cm over the level, so edge_retain_h12_* (stacked to h12) or the rig's drawn wall runs on from it. Mirror it (scale x -1) for masonry on the -X side",
+   "lawn_cut": [
+    {
+     "poly": [
+      [
+       -1.25,
+       0.0
+      ],
+      [
+       -1.0,
+       0.0
+      ],
+      [
+       -0.751,
+       0.003
+      ],
+      [
+       -0.502,
+       0.0
+      ],
+      [
+       -0.266,
+       -0.079
+      ],
+      [
+       -0.023,
+       -0.107
+      ],
+      [
+       0.202,
+       0.0
+      ],
+      [
+       0.35,
+       0.0
+      ],
+      [
+       0.35,
+       -1.0
+      ],
+      [
+       -1.25,
+       -1.0
+      ]
+     ],
+     "y": 1.2
+    }
+   ],
+   "layer": "ground"
+  },
+  "cliff_earth_h12_wall_end_a": {
+   "slot": "ground_edge",
+   "edge": "cliff_earth",
+   "rise": 1.2,
+   "walkable": false,
+   "size": [
+    2.5,
+    1.24
+   ],
+   "footprint": [
+    2.5,
+    2.0
+   ],
+   "open": [
+    "left"
+   ],
+   "ends": {
+    "left": "cliff_earth_h12",
+    "right": "retain"
+   },
+   "origin": "the edge line at the lower ground; the upper level on +Z, the face toward -Z; the upper level at y 1.20",
+   "note": "The last cell of a h12 earth cliff, stopping against masonry: the face from the -X end (joining any cliff_earth_h12_* piece) to a dressed pier at the +X end, flush with the edge line, its coping 4 cm over the level, so edge_retain_h12_* (stacked to h12) or the rig's drawn wall runs on from it. Mirror it (scale x -1) for masonry on the -X side",
+   "lawn_cut": [
+    {
+     "poly": [
+      [
+       -1.25,
+       0.0
+      ],
+      [
+       -1.0,
+       0.0
+      ],
+      [
+       -0.751,
+       0.003
+      ],
+      [
+       -0.502,
+       0.0
+      ],
+      [
+       -0.266,
+       -0.079
+      ],
+      [
+       -0.023,
+       -0.107
+      ],
+      [
+       0.202,
+       0.0
+      ],
+      [
+       0.35,
+       0.0
+      ],
+      [
+       0.35,
+       -1.0
+      ],
+      [
+       -1.25,
+       -1.0
+      ]
+     ],
+     "y": 1.2
+    }
+   ],
+   "layer": "ground"
+  },
+  "cliff_rock_h24_wall_end_a": {
+   "slot": "ground_edge",
+   "edge": "cliff_rock",
+   "rise": 2.4,
+   "walkable": false,
+   "size": [
+    2.5,
+    2.44
+   ],
+   "footprint": [
+    2.5,
+    2.0
+   ],
+   "open": [
+    "left"
+   ],
+   "ends": {
+    "left": "cliff_rock_h24",
+    "right": "retain"
+   },
+   "origin": "the edge line at the lower ground; the upper level on +Z, the face toward -Z; the upper level at y 2.40",
+   "note": "The last cell of a h24 rock cliff, stopping against masonry: the face from the -X end (joining any cliff_rock_h24_* piece) to a dressed pier at the +X end, flush with the edge line, its coping 4 cm over the level, so edge_retain_h12_* (stacked to h24) or the rig's drawn wall runs on from it. Mirror it (scale x -1) for masonry on the -X side",
+   "lawn_cut": [
+    {
+     "poly": [
+      [
+       -1.25,
+       0.0
+      ],
+      [
+       -1.0,
+       0.0
+      ],
+      [
+       -0.751,
+       0.003
+      ],
+      [
+       -0.502,
+       0.0
+      ],
+      [
+       -0.266,
+       -0.079
+      ],
+      [
+       -0.023,
+       -0.107
+      ],
+      [
+       0.202,
+       0.0
+      ],
+      [
+       0.35,
+       0.0
+      ],
+      [
+       0.35,
+       -1.0
+      ],
+      [
+       -1.25,
+       -1.0
+      ]
+     ],
+     "y": 2.4
+    }
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "cliff_earth_h24_wall_end_a": {
+   "slot": "ground_edge",
+   "edge": "cliff_earth",
+   "rise": 2.4,
+   "walkable": false,
+   "size": [
+    2.5,
+    2.44
+   ],
+   "footprint": [
+    2.5,
+    2.0
+   ],
+   "open": [
+    "left"
+   ],
+   "ends": {
+    "left": "cliff_earth_h24",
+    "right": "retain"
+   },
+   "origin": "the edge line at the lower ground; the upper level on +Z, the face toward -Z; the upper level at y 2.40",
+   "note": "The last cell of a h24 earth cliff, stopping against masonry: the face from the -X end (joining any cliff_earth_h24_* piece) to a dressed pier at the +X end, flush with the edge line, its coping 4 cm over the level, so edge_retain_h12_* (stacked to h24) or the rig's drawn wall runs on from it. Mirror it (scale x -1) for masonry on the -X side",
+   "lawn_cut": [
+    {
+     "poly": [
+      [
+       -1.25,
+       0.0
+      ],
+      [
+       -1.0,
+       0.0
+      ],
+      [
+       -0.751,
+       0.003
+      ],
+      [
+       -0.502,
+       0.0
+      ],
+      [
+       -0.266,
+       -0.079
+      ],
+      [
+       -0.023,
+       -0.107
+      ],
+      [
+       0.202,
+       0.0
+      ],
+      [
+       0.35,
+       0.0
+      ],
+      [
+       0.35,
+       -1.0
+      ],
+      [
+       -1.25,
+       -1.0
+      ]
+     ],
+     "y": 2.4
+    }
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "cliff_rock_h36_wall_end_a": {
+   "slot": "ground_edge",
+   "edge": "cliff_rock",
+   "rise": 3.6,
+   "walkable": false,
+   "size": [
+    2.5,
+    3.64
+   ],
+   "footprint": [
+    2.5,
+    2.0
+   ],
+   "open": [
+    "left"
+   ],
+   "ends": {
+    "left": "cliff_rock_h36",
+    "right": "retain"
+   },
+   "origin": "the edge line at the lower ground; the upper level on +Z, the face toward -Z; the upper level at y 3.60",
+   "note": "The last cell of a h36 rock cliff, stopping against masonry: the face from the -X end (joining any cliff_rock_h36_* piece) to a dressed pier at the +X end, flush with the edge line, its coping 4 cm over the level, so edge_retain_h12_* (stacked to h36) or the rig's drawn wall runs on from it. Mirror it (scale x -1) for masonry on the -X side",
+   "lawn_cut": [
+    {
+     "poly": [
+      [
+       -1.25,
+       0.0
+      ],
+      [
+       -1.0,
+       0.0
+      ],
+      [
+       -0.751,
+       0.003
+      ],
+      [
+       -0.502,
+       0.0
+      ],
+      [
+       -0.266,
+       -0.079
+      ],
+      [
+       -0.023,
+       -0.107
+      ],
+      [
+       0.202,
+       0.0
+      ],
+      [
+       0.35,
+       0.0
+      ],
+      [
+       0.35,
+       -1.0
+      ],
+      [
+       -1.25,
+       -1.0
+      ]
+     ],
+     "y": 3.6
+    }
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "cliff_earth_h36_wall_end_a": {
+   "slot": "ground_edge",
+   "edge": "cliff_earth",
+   "rise": 3.6,
+   "walkable": false,
+   "size": [
+    2.5,
+    3.64
+   ],
+   "footprint": [
+    2.5,
+    2.0
+   ],
+   "open": [
+    "left"
+   ],
+   "ends": {
+    "left": "cliff_earth_h36",
+    "right": "retain"
+   },
+   "origin": "the edge line at the lower ground; the upper level on +Z, the face toward -Z; the upper level at y 3.60",
+   "note": "The last cell of a h36 earth cliff, stopping against masonry: the face from the -X end (joining any cliff_earth_h36_* piece) to a dressed pier at the +X end, flush with the edge line, its coping 4 cm over the level, so edge_retain_h12_* (stacked to h36) or the rig's drawn wall runs on from it. Mirror it (scale x -1) for masonry on the -X side",
+   "lawn_cut": [
+    {
+     "poly": [
+      [
+       -1.25,
+       0.0
+      ],
+      [
+       -1.0,
+       0.0
+      ],
+      [
+       -0.751,
+       0.003
+      ],
+      [
+       -0.502,
+       0.0
+      ],
+      [
+       -0.266,
+       -0.079
+      ],
+      [
+       -0.023,
+       -0.107
+      ],
+      [
+       0.202,
+       0.0
+      ],
+      [
+       0.35,
+       0.0
+      ],
+      [
+       0.35,
+       -1.0
+      ],
+      [
+       -1.25,
+       -1.0
+      ]
+     ],
+     "y": 3.6
+    }
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "cliff_rock_h12_slope_end_a": {
+   "slot": "ground_edge",
+   "edge": "cliff_rock",
+   "rise": 1.2,
+   "walkable": false,
+   "size": [
+    2.5,
+    1.2
+   ],
+   "footprint": [
+    2.5,
+    2.0
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "ends": {
+    "left": "cliff_rock_h12",
+    "right": "slope"
+   },
+   "origin": "the edge line at the lower ground; the upper level on +Z, the face toward -Z; the upper level at y 1.20",
+   "note": "One cell of an h12 edge where the rock cliff gives way to a grassy slope: the face at the -X end (joining cliff_rock_h12_* and edge_rock_h12_*), sinking into a turf shoulder, the slope's end profile at the +X end (joining hill_slope_h12_*). Mirror it (scale x -1) for the slope on the -X side",
+   "lawn_cut": [
+    {
+     "poly": [
+      [
+       -1.25,
+       0.0
+      ],
+      [
+       -0.999,
+       0.0
+      ],
+      [
+       -0.747,
+       0.002
+      ],
+      [
+       -0.496,
+       -0.001
+      ],
+      [
+       -0.249,
+       -0.047
+      ],
+      [
+       0.0,
+       -0.08
+      ],
+      [
+       0.249,
+       -0.047
+      ],
+      [
+       0.496,
+       -0.001
+      ],
+      [
+       0.747,
+       0.002
+      ],
+      [
+       0.999,
+       0.0
+      ],
+      [
+       1.25,
+       0.0
+      ],
+      [
+       1.25,
+       0.0
+      ],
+      [
+       1.25,
+       -1.4
+      ],
+      [
+       -1.25,
+       -1.4
+      ]
+     ],
+     "y": 1.2
+    }
+   ],
+   "layer": "ground"
+  },
+  "cliff_earth_h12_slope_end_a": {
+   "slot": "ground_edge",
+   "edge": "cliff_earth",
+   "rise": 1.2,
+   "walkable": false,
+   "size": [
+    2.5,
+    1.2
+   ],
+   "footprint": [
+    2.5,
+    2.0
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "ends": {
+    "left": "cliff_earth_h12",
+    "right": "slope"
+   },
+   "origin": "the edge line at the lower ground; the upper level on +Z, the face toward -Z; the upper level at y 1.20",
+   "note": "One cell of an h12 edge where the earth cliff gives way to a grassy slope: the face at the -X end (joining cliff_earth_h12_* and edge_rock_h12_*), sinking into a turf shoulder, the slope's end profile at the +X end (joining hill_slope_h12_*). Mirror it (scale x -1) for the slope on the -X side",
+   "lawn_cut": [
+    {
+     "poly": [
+      [
+       -1.25,
+       0.0
+      ],
+      [
+       -0.999,
+       0.0
+      ],
+      [
+       -0.747,
+       0.002
+      ],
+      [
+       -0.496,
+       -0.001
+      ],
+      [
+       -0.249,
+       -0.047
+      ],
+      [
+       0.0,
+       -0.08
+      ],
+      [
+       0.249,
+       -0.047
+      ],
+      [
+       0.496,
+       -0.001
+      ],
+      [
+       0.747,
+       0.002
+      ],
+      [
+       0.999,
+       0.0
+      ],
+      [
+       1.25,
+       0.0
+      ],
+      [
+       1.25,
+       0.0
+      ],
+      [
+       1.25,
+       -1.4
+      ],
+      [
+       -1.25,
+       -1.4
+      ]
+     ],
+     "y": 1.2
+    }
+   ],
    "layer": "ground"
   },
   "hill_slope_h12_reach_a": {

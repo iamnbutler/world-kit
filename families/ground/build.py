@@ -2062,6 +2062,32 @@ def terraces():
         rp += [('stone', (a, -7.5, -0.10), (b, 0.0, LV - 0.06), None), ('stone.001', (a, -7.5, LV - 0.06), (b, 0.08, LV + 0.04), 'y'),
                ('ext', 'stone.001', [(0.0, -0.06), (-7.5, -0.06), (-7.5, LV + 0.04), (0.0, 0.04)], k0, k1, 4)]
     P.append(piece('path_ramp_cobble_a', rp))
+    # Cart ramp along the wall face, on the lower side (as step_flight8_along_*): cobbles rising 1.2 along X over
+    # three cells, 1.9 wide in front of the wall, a parapet on its open side following the slope, piers at its foot
+    # and head. At the head the cobbles meet the wall's coping and you cross onto the level.
+    def ramp_along(sign):
+        X = 3.75; zs = lambda x: LV * (sign * x + X) / (2 * X)                      # the surface's height at x
+        e = [sign * -X, sign * X]
+        sl = lambda d0, d1: [(e[0], d0), (e[1], LV + d0), (e[1], LV + d1), (e[0], d1)]
+        poly = lambda pts: pts if sign > 0 else [(x, z) for x, z in reversed(pts)]
+        out = [('pxz', 'stone', poly([(e[0], -0.10), (e[1], -0.10), (e[1], LV - 0.06), (e[0], -0.06)]), 0.0, 2.0),          # rubble body
+               ('pxz', 'stone.201', poly(sl(-0.06, 0.0)), 0.0, 1.96, 4),                                                      # cobbles
+               ('pxz', 'stone', poly([(e[0], -0.10), (e[1], LV - 0.10), (e[1], LV + 0.55), (e[0], 0.55)]), 1.96, 2.24),       # parapet
+               ('pxz', 'stone.001', poly(sl(0.55, 0.63)), 1.92, 2.28, 4),                                                     # its coping
+               ('stone.001', (-X - 0.02, 1.90, -0.10), (X + 0.02, 2.30, 0.20), 'x')]                                       # base course
+        for x in e:                                                                                                    # piers, inside the run
+            a, b = sorted((x, x + sign * 0.28 * (1 if x == e[0] else -1)))
+            out.append(('stone.001', (a, 1.88, -0.10), (b, 2.32, zs(x) + 0.74), 'z'))
+        return out
+    P.append(piece('path_ramp_along_h12_l', ramp_along(1)))
+    P.append(piece('path_ramp_along_h12_r', ramp_along(-1)))
+    # A plinth for a flight along the wall one level up: a rubble block 1.4 out under step_flight8_along_*, its open
+    # face battered on a base course, a dressed course under the flight. Stacked, and with step_landing_a stacked
+    # at the turns, flights along a wall climb any number of levels.
+    P.append(piece('step_flight8_along_plinth_a', [('stone', (-1.25, 0.0, -0.10), (1.25, 1.30, LV - 0.17), None),
+        ('ext', 'stone', [(1.20, -0.10), (1.46, -0.10), (1.40, LV - 0.17), (1.20, LV - 0.17)], -1.25, 1.25, 4),
+        ('stone.001', (-1.25, 1.20, -0.10), (1.25, 1.52, 0.20), 'x'),
+        ('stone.001', (-1.25, 0.0, LV - 0.17), (1.25, 1.44, LV - 0.07), 'x')]))
     # On the coping: a planter trough with greens and flowers, ivy down the face; a parapet for drops.
     pl = [('stone.001', (-1.0, -0.38, LV + 0.04), (1.0, 0.04, LV + 0.32), 'x'), ('dirt.204', (-0.94, -0.32, LV + 0.04), (0.94, -0.02, LV + 0.29), None)]
     for k, x in enumerate((-0.75, -0.35, 0.05, 0.45, 0.80)):
@@ -4879,6 +4905,16 @@ META = {'pieces': {
         'note': 'a landing one level up: retaining faces on +X and -Z (as edge_retain_h12_a), open on -X and +Z, where a step_flight8_along arrives and the next leaves. '
                 'Stand it with its open +Z side against the wall; two stacked make a 2.48 switchback',
         'decor': [{'name': 'landing_corner', 'at': g(1.04, 1.04, LV + 0.16), 'facing': UP}]},
+    **{f'path_ramp_along_h12_{s_}': {'slot': 'ground_step', 'size': [7.5, LV + 0.63], 'rise': LV, 'width': 1.9, 'walkable': True, 'surface': 'cobble', 'cart': True,
+        'footprint': [7.5, 2.3], 'rises_toward': [1 if s_ == 'l' else -1, 0, 0],
+        'ramp': {'from': [-3.75 if s_ == 'l' else 3.75, 0.0, -1.0], 'to': [3.75 if s_ == 'l' else -3.75, LV, -1.0], 'width': 1.9},
+        'origin': 'the retaining edge\'s origin at the middle of its three cells; stands on the lower side (-Z), 2.3 out, in front of the wall (edge_retain_h12_* or the rig\'s drawn wall)',
+        'note': 'a cart ramp along a masonry wall, climbing a level over three cells (about 1 in 6) beside the face, a parapet on its open side; at its head the cobbles meet the wall\'s coping. '
+                'Its origin sits on a cell centre (three cells); two, with step_landing_a-like turns or end to end on stacked walls, climb further'} for s_ in 'lr'},
+    'step_flight8_along_plinth_a': {'slot': 'ground_step', 'size': [2.5, LV - 0.07], 'rise': LV, 'walkable': False, 'fits': 'step_flight8_along',
+        'origin': 'the retaining edge\'s origin, as step_flight8_along_*; stands on the lower side (-Z), 1.4 out',
+        'note': 'a rubble plinth one level high under step_flight8_along_l/_r (placed on it at y 1.20), so a flight along the wall can start a level up; stack plinths, '
+                'and stack step_landing_a at the turns, to climb a 2.40 or 3.60 wall: flight, landing, plinth + flight, two landings, two plinths + flight'},
     'path_ramp_cobble_a': {'slot': 'ground_step', 'size': [2.5, LV + 0.04], 'rise': LV, 'width': 2.0, 'walkable': True, 'surface': 'cobble', 'replaces': 'edge_retain_h12_a', 'cart': True,
         'footprint': [2.5, 7.5], 'origin': 'the retaining edge\'s origin; rises into the upper level (+Z) over three cells, which get no tiles'},
     'edge_retain_arch_h36_a': {'slot': 'ground_step', 'edge': 'retain', 'size': [2.5, 3 * LV + 0.04], 'rise': 3 * LV, 'footprint': [2.5, 2.5], 'open': ['left', 'right'],

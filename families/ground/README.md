@@ -135,7 +135,8 @@ For a raised block, place the upper level's tiles at y = 1.20, eight 0.15 risers
   - `edge_retain_h12_corner_out_a`: a dressed pier, for one upper cell of the four.
   - `edge_retain_h12_corner_in_a`: fills the notch, for one lower cell of the four.
 - **`step_flight8_in_a`:** 8 risers cut into the upper level. It replaces an edge span, and the upper cell behind it gets no tile.
-- **`step_flight8_along_l/_r`:** 8 risers along the wall face, on the lower side.
+- **`step_flight8_along_l/_r`:** 8 risers along the wall face, on the lower side. To climb more than a level, stand the next flight on `step_flight8_along_plinth_a` (one level of rubble under it; stack them) and stack `step_landing_a` at the turns: flight, landing, plinth + flight, two landings.
+- **`path_ramp_along_h12_l/_r`:** a cart ramp along the wall face, on the lower side, 2.3 out over three cells (its origin on the middle cell's centre), a parapet on its open side. `_l` climbs toward +X, `_r` toward -X.
 - **`path_ramp_cobble_a`:** a cart ramp. It replaces an edge span and climbs into the upper level over three cells, which get no tiles. Its cheeks retain its sides, so those cells' side edges are left out.
 - **On the coping:** `edge_retain_planter_a` and `edge_retain_parapet_a`, at the edge's origin.
 
@@ -252,6 +253,8 @@ Shaped pieces spanning several cells, built in `land.py` (CONVENTIONS "Land"). C
 | `cliff_rock_h24_cave_a` | 2 cells with a cave mouth 1.4 wide: dark inside, no interior |
 | `cliff_rock_h24_ivy_a` | `cliff_rock_h24_a` with a seam of ivy down the face |
 | `cliff_rock_h36_ledge_a` | 3 cells with a rock shelf along the face at 1.08 |
+| `cliff_*_wall_end_a` | a cliff's last cell, stopping against masonry: the face from the -X end, a dressed pier flush with the edge line at the +X end, so `edge_retain_h12_*` (stacked to the height) or the rig's drawn wall runs on. Mirror it (scale x -1) for masonry on the -X side |
+| `cliff_rock_h12_slope_end_a`, `cliff_earth_h12_slope_end_a` | one cell where an h12 cliff gives way to a grassy slope: the face at the -X end, the slope's end profile (fall 1.6) at the +X end, meeting `hill_slope_h12_*`. Mirror it for the slope on the -X side |
 | `cliff_rock_h12_ramp_a`, `cliff_rock_h24_ramp_a` | 3 and 4 cells: an earth cart ramp built against the face, climbing along +X to the top; kit.json `ramp` gives its foot, head and width |
 | `hill_slope_h12_reach_a/b`, `hill_slope_h12_scree_a`, `hill_slope_h12_corner_out_a`, `hill_slope_h12_corner_in_a` | a 1.20 level's edge as a grassy fall (or scree) 1.6-3.0 out, its crest wandering; the fall is 1.6 at both ends so slopes join |
 | `hill_round_a`, `hill_long_a`, `hill_knoll_a`, `hill_twin_a` | hills on any lawn or level: place them at its height |
