@@ -51,6 +51,16 @@ def bark(seed=7):
         c.rect(x + 2, r(N), 1, 6, 3)
     return c.g
 
+def bark_birch(seed=81):
+    """Birch bark: pale (step 3) with dark lenticels, horizontal dashes 2-5 texels long (step 1, a few step 0),
+    and a few step-2 bands, so it stays bark, not plaster, on a 1 px twig and a 10 px trunk."""
+    c = Canvas(N, 3); r = lcg(seed)
+    for _ in range(46):
+        x, y, w = r(N), r(N), 2 + r(4); c.rect(x, y, w, 1, 0 if r(5) == 0 else 1)
+    for _ in range(10):
+        x, y, w = r(N), r(N), 4 + r(8); c.rect(x, y, w, 1, 2)
+    return c.g
+
 def rock(seed=11):
     """Weathered stone: mottled step 2-3 patches, a few step-1 cracks and step-4 chips."""
     c = Canvas(N, 2); r = lcg(seed)
@@ -185,7 +195,7 @@ DRAWINGS = [
     ('rock_wet', 'stone', wet_rock()), ('seaweed', 'pine', strands(1, 63)), ('wrack', 'dirt', strands(1, 65)), ('barnacles', 'bone', barnacles()),
     ('lily', 'grass', mottle(3, 71)), ('lily_dark', 'pine', mottle(3, 73)),
     ('larkspur', 'blue', florets(2, 75)), ('larkspur_pale', 'blue', florets(3, 77)),
-    ('thrift', 'red', mottle(4, 79)),
+    ('thrift', 'red', mottle(4, 79)), ('bark_birch', 'bone', bark_birch()),
 ]
 if __name__ == '__main__':
     for name, ramp, grid in DRAWINGS:

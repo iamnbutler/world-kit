@@ -323,6 +323,71 @@
      "note": "wild thyme's violet; in flower: patches only, a group of 3-8 together, at most about one placement in five across a zone (CONVENTIONS.md, Quiet budget)"
     }
    ]
+  },
+  {
+   "pieces": [
+    "tree_oak_a",
+    "tree_birch_a",
+    "tree_willow_a",
+    "tree_apple_a"
+   ],
+   "colourways": [
+    {
+     "name": "summer",
+     "ramps": {}
+    },
+    {
+     "name": "dark",
+     "ramps": {
+      "grass.510": "pine"
+     },
+     "note": "the lit top darkened: shade, damp ground, an older tree"
+    },
+    {
+     "name": "pale",
+     "ramps": {
+      "pine.508": "grass"
+     },
+     "note": "a lighter, fresher green: early summer, or a tree in the open"
+    },
+    {
+     "name": "olive",
+     "ramps": {
+      "pine.508": "moss",
+      "grass.510": "moss"
+     },
+     "note": "a dry, dusty late-summer green"
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "tree_oak_a_autumn",
+    "tree_birch_a_autumn",
+    "tree_willow_a_autumn",
+    "tree_apple_a_autumn"
+   ],
+   "colourways": [
+    {
+     "name": "autumn",
+     "ramps": {}
+    },
+    {
+     "name": "late",
+     "ramps": {
+      "gold.506": "autumn",
+      "pine.508": "autumn"
+     },
+     "note": "late autumn: every cluster russet"
+    },
+    {
+     "name": "early",
+     "ramps": {
+      "autumn.503": "gold"
+     },
+     "note": "early autumn: ochre and green, no russet yet"
+    }
+   ]
   }
  ]
 }

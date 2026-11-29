@@ -217,6 +217,9 @@ def build():
     B('bramble_a', bramble()); B('bramble_b', bramble(0.6, seed=1))
     B('fern_a', fern()); B('fern_b', fern(0.6, seed=1, n=9)); B('fern_c', fern(1.45, seed=2, n=14)); B('fern_d', fern(0.85, seed=3, n=11, curl=4))
     B('log_fallen_a', fallen_log()); B('log_fallen_b', fallen_log(2.5, hollow=True))
+    B('log_fallen_c', fallen_log(7.5, r0=0.46, r1=0.26, limbs=((0.3, 80, 0.4, 0.45, True), (0.52, 30, 0.05, 1.0, False), (0.6, -30, 0.0, 0.35, True), (0.78, 150, 0.05, 1.1, False), (0.86, -60, -0.2, 0.8, False))))
+    for kind in ('cut', 'axe', 'mossy'): B('tree_stump_%s_a' % kind, stump(kind))
+    B('tree_dead_struck_a', dead_tree())
     B('lily_pad_a', lily_pads('a')); B('lily_pad_b', lily_pads('b')); B('lily_pad_c', lily_pads('c'))
     B('reeds_water_a', reeds_clump()); B('reeds_water_b', reeds_clump(0.62, seed=1)); B('reeds_water_a_winter', reeds_clump(winter=True))
     B('rock_b', rock_slab()); B('rock_c', rock_split()); B('rock_d', rock_big())
@@ -234,6 +237,8 @@ def build():
     B('gorse_a', gorse()); B('gorse_b', gorse(0.7, seed=1, flowers=28))
     B('gorse_drift_a', gorse_drift(drift_lumps(17, 3.35, 2.0, 1.05, 0))); B('gorse_drift_b', gorse_drift(drift_lumps(15, 4.6, 1.2, 0.6, 1, arc=0.45), seed=1, per=7))
     for kind in 'abc': B('tree_pine_scots_tall_' + kind, scots_pine(kind))
+    for sp in SPECIES:
+        for season in SEASONS: B('tree_%s_a%s' % (sp, '' if season == 'summer' else '_' + season), broadleaf(sp, season))
     B('tuft_grass_a_autumn', tuft(seed=5, mat=DRY)); B('tuft_grass_a_winter', snow_tuft())
     B('bush_round_a', bush()); B('bush_hedge_a', hedge()); B('rock_a', rocks()); B('tuft_grass_a', tuft(seed=5))
     B('heap_sacks_a', sack_pile()); B('heap_hay_a', hay_stack()); B('heap_logs_a', log_pile())
@@ -743,12 +748,12 @@ def moss_strip(a, b, r, lo=35, hi=145, th=0.05):
             t = math.radians(t); pts.append(tuple(c + (u * math.cos(t) + v * math.sin(t)) * (r + th)))
     return hull(MOSS, pts)
 
-def fallen_log(L=4.5, hollow=False):
+def fallen_log(L=4.5, hollow=False, r0=0.37, r1=0.31, limbs=()):
     """log_fallen_a: a fallen trunk along X, 0.75 thick, lying with a slight bend, bark with irregular lumps of moss
     along its top; at -X its root plate (a clod of soil, 1.1 across, standing up off the ground with
     roots torn out round it), at +X a broken end of pale splinters. hollow (log_fallen_b, 2.5 long): no root plate, a
     sawn-off hollow end at -X (a pale ring round a dark heart) and the broken end at +X."""
-    r0, r1 = 0.37, 0.31; x0, x1 = -L / 2 + (0.0 if hollow else 0.35), L / 2
+    x0, x1 = -L / 2 + (0.0 if hollow else 0.35), L / 2
     xm = (x0 + x1) / 2 + 0.2
     A, M, B = (x0, 0.0, r0 - 0.04), (xm, 0.08, (r0 + r1) / 2 - 0.04), (x1, -0.04, r1 - 0.04)
     rm = (r0 + r1) / 2
@@ -776,6 +781,52 @@ def fallen_log(L=4.5, hollow=False):
             p0 = (pc[0] - 0.05, pc[1] + math.cos(a) * R * 0.6, max(0.0, pc[2] + math.sin(a) * R * 0.6))
             p1 = (pc[0] - 0.25 - 0.3 * j(), pc[1] + math.cos(a) * (R + 0.2 + 0.2 * j()), max(-0.02, pc[2] + math.sin(a) * (R + 0.2 + 0.2 * j())))
             ps.append(limb(BARK, p0, p1, 0.075, 0.035, 5))
+    for t, a, up, n, broken in limbs:   # limbs off the trunk: (along, angle round it, rise, length, broken off short)
+        P = [A[i] + (B[i] - A[i]) * t + (M[i] - (A[i] + B[i]) / 2) * 4 * t * (1 - t) for i in range(3)]; r = r0 + (r1 - r0) * t
+        d = V((0.45, math.cos(math.radians(a)), math.sin(math.radians(a)) + up)).normalized(); base = V(P) + V((0, math.cos(math.radians(a)), math.sin(math.radians(a)))) * r * 0.6
+        tip = base + d * n; rr = r * 0.38
+        if tip.z < 0.06: tip.z = 0.06 + rr * 0.3                        # a limb on the ground side rests on it, it doesn't sink
+        ps.append(limb(BARK, tuple(base), tuple(tip), rr, rr * (0.75 if broken else 0.35), 6 if broken else 5))
+        if broken: ps.append(hull(END, [tuple(tip + V(((j() - 0.5) * rr, (j() - 0.5) * rr, (j() - 0.5) * rr))) for _ in range(5)] + [tuple(tip + d * 0.1)]))
+        else:      # a dead side branch: two forks and their twigs
+            for k in (-1, 1):
+                e = tip + V((0.3, k * 0.35, 0.12 + 0.1 * j())); ps.append(limb(BARK, tuple(tip), tuple(e), rr * 0.35, 0.02, 3))
+                ps.append(limb(BARK, tuple(e), tuple(e + V((0.25, k * 0.1, 0.15))), 0.02, 0.015, 3))
+    return ps
+
+def stump(kind='cut'):
+    """tree_stump_*: a felled tree's stump. cut: fresh, a level saw cut 0.5 high showing pale end grain, buttress roots
+    and chips round it. axe: the same with an axe left in it. mossy: an old one, lower and wider, its top rotted
+    into jagged grey shards round a dark hollow, moss over it, toadstools at its foot."""
+    j = rnd({'cut': 1700, 'axe': 1720, 'mossy': 1740}[kind]); ps = []
+    if kind == 'mossy':
+        r, h = 0.44, 0.38
+        ps += stump_roots(GREY_BARK, r, 5, 1741)
+        ps.append(lathe(GREY_BARK, [(0.0, r * 1.25), (0.15, r * 1.05), (h, r)], 9))
+        for k in range(7):   # the rotted rim: shards of grey wood, a dark hollow inside
+            a0, a1 = k * 2 * math.pi / 7 + 0.1, (k + 1) * 2 * math.pi / 7 - 0.05; top = h + 0.1 + 0.3 * j()
+            pts = [(math.cos(a) * rr, math.sin(a) * rr, z) for a in (a0, a1) for rr in (r * 0.98, r * 0.62) for z in (h - 0.05,)]
+            am = (a0 + a1) / 2 + (j() - 0.5) * 0.3; pts.append((math.cos(am) * r * 0.85, math.sin(am) * r * 0.85, top))
+            ps.append(hull('dirt.504' if k % 3 else END, pts))
+        ps.append(lathe('ink', [(h - 0.04, r * 0.64), (h - 0.01, r * 0.64)], 9))
+        for k, (a, z, rr, sq) in enumerate(((0.4, h + 0.03, 0.22, 0.35), (2.6, h + 0.05, 0.18, 0.4), (4.2, 0.24, 0.17, 0.7), (5.0, 0.1, 0.16, 0.6))):
+            d = r * (0.55 if z > h - 0.1 else 1.02); ps.append(blob(MOSS, (math.cos(a) * d, math.sin(a) * d, z), rr, seed=1750 + k, sq=sq, sx=0.9))
+        ps += toadstool(0.62, -0.3, 0.16, 0.07, 41, (0.1, -0.05)) + toadstool(0.52, -0.48, 0.11, 0.05, 42) + toadstool(-0.6, 0.35, 0.13, 0.06, 43, (-0.1, 0.05))
+        return ps
+    r, h = 0.34, 0.5
+    ps += stump_roots(BARK, r, 5, 1701 if kind == 'cut' else 1721)
+    ps.append(lathe(BARK, [(0.0, r * 1.2), (0.2, r * 1.03), (h, r)], 9))
+    ps.append(lathe(END, [(h - 0.02, r * 0.96), (h + 0.012, r * 0.96)], 9))   # the saw cut, a little proud of the bark
+    for k in range(7):                                                      # chips on the ground
+        a = j() * 2 * math.pi; d = r * 1.7 + 0.45 * j(); cx, cy = math.cos(a) * d, math.sin(a) * d; w = 0.05 + 0.03 * j(); t = j() * math.pi
+        ps.append(hull(END, [(cx + math.cos(t) * w * sx - math.sin(t) * w * 0.5 * sy, cy + math.sin(t) * w * sx + math.cos(t) * w * 0.5 * sy, z)
+                             for sx in (-1, 1) for sy in (-1, 1) for z in (0.0, 0.03)]))
+    if kind == 'axe':   # the head buried blade-down in the cut, the haft angled up and out along +X
+        top = h + 0.012
+        ps.append(hull('steel', [(x, y, z) for x, y, z in ((-0.035, -0.13, top - 0.06), (0.035, -0.13, top - 0.06), (-0.035, 0.13, top - 0.06), (0.035, 0.13, top - 0.06),
+                                                          (-0.05, -0.05, top + 0.16), (0.05, -0.05, top + 0.16), (-0.05, 0.05, top + 0.16), (0.05, 0.05, top + 0.16))]))
+        ps.append(limb('wood', (-0.04, 0.0, top + 0.07), (0.72, 0.0, top + 0.42), 0.032, 0.03, 6))
+        ps.append(limb('wood', (0.72, 0.0, top + 0.42), (0.77, 0.0, top + 0.43), 0.04, 0.035, 6))   # the knob at the haft's end
     return ps
 
 def frond(a, length, rise, droop, mats, j, pairs=9, lean=0.0, tip_mat=None, curl=False, base=(0.0, 0.0, 0.0)):
@@ -1021,6 +1072,301 @@ def stooks():
 def snow_tuft():
     return [blob(SNOW, (0.0, 0.0, 0.0), 0.32, seed=31, sq=0.35, flat=0.0)] + [blob(DRY, (0.08 * i - 0.08, 0.05, 0.10), 0.05, seed=32 + i, sq=2.2) for i in range(3)]
 
+# ---------------------------------------------------------------- broadleaf trees (docs/design/trees.md)
+# One skeleton per species, four builds (summer, autumn, spring, winter). The crown lobes are placed by hand; the
+# branches grow into them by space colonisation (each twig reaches for the crown points nearest it, so limbs compete
+# for the volume and the crown's shape comes out of the lobes), and the radii follow the pipe model (r^2.1 of a
+# fork = the sum of its children's), down to twigs 1 px across. Foliage is clusters at the twig ends, on its own
+# materials, so a card crown can replace it wholesale.
+FOL, FOL_L, FOL_S = 'pine.508', 'grass.510', 'grass.511'            # summer body, lit top; spring's fresh green
+FOL_A, FOL_AL = 'autumn.503', 'gold.506'                            # autumn russet, ochre
+BIRCH_BARK, BLOOM, APPLE = 'bone.505', 'bone.506', 'red.504'         # birch bark, apple blossom, apples
+MATS.update({FOL: 'vegetation/leaves', FOL_L: 'vegetation/leaves_light', FOL_S: 'vegetation/leaves', FOL_A: 'vegetation/leaves_autumn',
+             FOL_AL: 'vegetation/leaves_autumn_light', BIRCH_BARK: 'vegetation/bark_birch', BLOOM: 'vegetation/blossom_white', APPLE: 'vegetation/petals_red'})
+V = mathutils.Vector
+TIP_R, PIPE = 0.017, 2.1
+
+def colonise(lobes, stem, seed, n=320, step=0.3, kill=0.42, reach=1.5, up=0.0, jit=0.25, shell=0.45):
+    """Grow a skeleton from the stem's top into the lobes [(centre, (rx, ry, rz))]. Returns nodes [(pos, parent)].
+    shell: attractors are kept in the outer part of each lobe (|u| >= shell), so branches fill the crown's skin."""
+    j = rnd(seed); vol = [rx * ry * rz for _, (rx, ry, rz) in lobes]; att = []
+    for (c, (rx, ry, rz)), w in zip(lobes, vol):
+        k = 0
+        while k < round(n * w / sum(vol)):
+            u = V((j() * 2 - 1, j() * 2 - 1, j() * 2 - 1))
+            if shell <= u.length <= 1.0: att.append(V((c[0] + u.x * rx, c[1] + u.y * ry, c[2] + u.z * rz))); k += 1
+    nodes = [(V(p), i - 1) for i, p in enumerate(stem)]
+    best = [None] * len(att)                                         # each attractor's nearest node (index, distance)
+    def near(lo):
+        for a, p in enumerate(att):
+            if p is None: continue
+            for i in range(lo, len(nodes)):
+                d = (nodes[i][0] - p).length
+                if d < reach and (best[a] is None or d < best[a][1]): best[a] = (i, d)
+    near(0)
+    for _ in range(80):
+        pull = {}
+        for a, p in enumerate(att):
+            if p is None or best[a] is None: continue
+            i = best[a][0]; pull.setdefault(i, V((0, 0, 0))); pull[i] += (p - nodes[i][0]).normalized()
+        if not pull: break
+        lo = len(nodes)
+        for i, d in sorted(pull.items()):
+            d = d.normalized() + V((0, 0, up)) + V(((j() - 0.5) * jit, (j() - 0.5) * jit, (j() - 0.5) * jit))
+            nodes.append((nodes[i][0] + d.normalized() * step, i))
+        for a, p in enumerate(att):
+            if p is not None and any((nodes[i][0] - p).length < kill for i in range(lo, len(nodes))): att[a] = None
+        near(lo)
+    return nodes
+
+def radii(nodes, scale=1.0):
+    """Pipe-model radius at each node, from TIP_R at the tips."""
+    kids = [[] for _ in nodes]
+    for i, (_, p) in enumerate(nodes):
+        if p >= 0: kids[p].append(i)
+    r = [0.0] * len(nodes)
+    for i in reversed(range(len(nodes))):
+        r[i] = TIP_R if not kids[i] else sum(r[k] ** PIPE for k in kids[i]) ** (1 / PIPE)
+    return [TIP_R + (x - TIP_R) * scale for x in r], kids   # scale thickens limbs and trunk, never the twigs
+
+def sides(r): return 8 if r > 0.14 else 6 if r > 0.06 else 4 if r > 0.03 else 3
+
+def branches(nodes, r, kids, mat, merge=0.985):
+    """A limb hull per run of nodes: straight-ish single-child runs are joined into one hull, so a twig is a few
+    hulls, not one per growth step."""
+    ps = []
+    def run(i):
+        for k in kids[i]:
+            a, b = i, k
+            while len(kids[b]) == 1:                                  # follow a straight single-child run
+                c = kids[b][0]
+                if (nodes[b][0] - nodes[a][0]).normalized().dot((nodes[c][0] - nodes[b][0]).normalized()) < merge or r[a] > 0.06: break
+                b = c
+            ps.append(limb(mat, tuple(nodes[a][0]), tuple(nodes[b][0]), r[a] if a == i else r[k], r[b], sides(r[a])))
+            stack.append(b)
+    stack = [0]
+    while stack: run(stack.pop())
+    return ps
+
+def stump_roots(mat, r, n, seed):
+    """A stump's buttresses: short and thick, from low on its side (0.2) into the ground just past its foot."""
+    j = rnd(seed); ps = []
+    for k in range(n):
+        a = k * 2 * math.pi / n + j() * 0.5; L = r * (1.45 + 0.35 * j())
+        ps.append(limb(mat, (math.cos(a) * r * 0.75, math.sin(a) * r * 0.75, 0.16 + 0.06 * j()), (math.cos(a) * L, math.sin(a) * L, -0.03), r * 0.32, r * 0.12, 5))
+    return ps
+
+def flare(mat, r0, roots, seed, c=(0.0, 0.0)):
+    """Root flare: a turned foot and `roots` buttresses running out and down into the ground."""
+    j = rnd(seed); ps = [lathe(mat, [(0.0, r0 * 1.55), (0.22, r0 * 1.15), (0.5, r0 * 1.0)], 8, c=(c[0], c[1], 0))]
+    for k in range(roots):
+        a = k * 2 * math.pi / roots + j() * 0.6; L = r0 * (2.0 + 1.2 * j())
+        ps.append(limb(mat, (c[0] + math.cos(a) * r0 * 0.5, c[1] + math.sin(a) * r0 * 0.5, 0.45 + 0.2 * j()),
+                       (c[0] + math.cos(a) * L, c[1] + math.sin(a) * L, -0.03), r0 * 0.42, r0 * 0.12, 5))
+    return ps
+
+def tips(nodes, kids): return [i for i in range(len(nodes)) if not kids[i]]
+
+def clusters(nodes, kids, d=0.6, keep=1.0, seed=0, upto=None):
+    """Leaf cluster centres: the twig tips gathered greedily, highest first, into clumps d apart; each centre is
+    the mean of the tips it took. keep < 1 drops some (autumn's thinning)."""
+    j = rnd(seed + 77); left = sorted([i for i in tips(nodes, kids) if upto is None or i < upto], key=lambda i: -nodes[i][0].z); out = []
+    while left:
+        i = left[0]; grp = [k for k in left if (nodes[k][0] - nodes[i][0]).length < d]
+        left = [k for k in left if k not in grp]
+        c = sum((nodes[k][0] for k in grp), V((0, 0, 0))) / len(grp)
+        if j() < keep: out.append((c, len(grp)))
+    return out
+
+def core(mat, lobes, k, seed):
+    """The crown's inner mass: one jittered ellipsoid per lobe at k of its size, so the gaps between clusters
+    show leaf shadow, not sky, and the clusters read as the broken edge of one crown."""
+    ps = []
+    for i, (c, (rx, ry, rz)) in enumerate(lobes):
+        j = rnd(seed * 31 + i); ps.append(hull(mat, [(c[0] + dx * rx * k * (0.85 + 0.3 * j()), c[1] + dy * ry * k * (0.85 + 0.3 * j()), c[2] + dz * rz * k * (0.85 + 0.3 * j())) for dx, dy, dz in DIRS]))
+    return ps
+
+def foliage(cl, crown, mats, R=0.5, seed=0, sq=0.78, cap=0.6):
+    """A hull per cluster, sized by how many tips it gathered. mats(i, h, j) picks (body, lit) for the cluster;
+    h is its height in the crown (0 bottom, 1 top). Clusters in the upper part take a lit cap from their top points,
+    lit by the crown's height, not each its own way: the low ones stay dark."""
+    (cx, cy, cz), (rx, ry, rz) = crown; j = rnd(seed + 900); ps = []
+    for i, (c, n) in enumerate(cl):
+        h = max(0.0, min(1.0, (c.z - (cz - rz)) / (2 * rz)))
+        rr = R * (0.7 + 0.12 * min(n, 5)) * (0.85 + 0.3 * j())
+        body_m, lit_m = mats(i, h, j)
+        body = blob(body_m, tuple(c), rr, seed=seed * 100 + i, sq=sq)
+        jj = rnd(seed * 100 + i + 5000)
+        body = hull(body_m, [(c.x + (p[0] - c.x) * (0.8 + 0.4 * jj()), c.y + (p[1] - c.y) * (0.8 + 0.4 * jj()), p[2]) for p in body[2]])
+        ps.append(body)
+        if lit_m and h > cap:
+            top = [p for p in body[2] if p[2] >= c.z + rr * sq * 0.25]
+            if len(top) >= 4: ps.append(hull(lit_m, [(c.x + (p[0] - c.x) * 0.88, c.y + (p[1] - c.y) * 0.88, p[2] + 0.04) for p in top]))
+    return ps
+
+def summer_mats(i, h, j): return (FOL, FOL_L)
+def spring_mats(i, h, j): return (FOL_S, FOL_L)
+def autumn(mix):
+    """Autumn clusters: mix = (russet, ochre, green) shares; the rest are russet with an ochre top."""
+    a, b, c = mix
+    def mats(i, h, j):
+        x = j()
+        return (FOL_A, None) if x < a else (FOL_AL, None) if x < a + b else (FOL, None) if x < a + b + c else (FOL_A, FOL_AL)
+    return mats
+
+SEASONS = ('summer', 'autumn', 'spring', 'winter')
+TREES = {}
+def skeleton(kind):
+    """One skeleton per species, cached: (nodes, radii, kids, crown ellipsoid, strands). A species may add
+    drooping twig ends (droop) or weeping strands hung from its outer clusters (weep), before the radii are taken."""
+    if kind in TREES: return TREES[kind]
+    S = SPECIES.get(kind) or DEAD
+    nodes = colonise(S['lobes'], S['stem'], S['seed'], **S.get('grow', {}))
+    kids = [[] for _ in nodes]
+    for i, (_, p) in enumerate(nodes):
+        if p >= 0: kids[p].append(i)
+    j = rnd(S['seed'] + 400); strands = []; n0 = len(nodes) if S.get('weep') else None   # leaf clusters stay off the strands' ends
+    if S.get('droop'):                                               # birch: each twig end hangs a short pendulous tip
+        for i in [i for i in range(len(nodes)) if not kids[i] and nodes[i][1] >= 0]:
+            d = nodes[i][0] - nodes[nodes[i][1]][0]
+            nodes.append((nodes[i][0] + V((d.x * 0.6, d.y * 0.6, -S['droop'] * (0.7 + 0.6 * j()))), i))
+    if S.get('weep'):                                                # willow: strands from the outer clusters down to near the ground
+        lo, top = S['weep']; ends = [k for k in range(len(nodes)) if not kids[k]]
+        for c, n in clusters(nodes, kids, 0.5, seed=S['seed'] + 3):
+            i = min(ends, key=lambda k: (nodes[k][0] - c).length)
+            p0 = nodes[i][0]; out = V((p0.x, p0.y, 0)); out = out.normalized() if out.length > 0.01 else V((1, 0, 0))
+            if (p0.z < top - 0.9 and V((p0.x, p0.y, 0)).length < 1.0): continue   # strands hang from the crown's skin only
+            end = lo + (p0.z - lo) * 0.25 * j() + 0.5 * j(); prev = i; pts = [p0]
+            for t in (0.2, 0.45, 0.72, 1.0):
+                q = p0 + out * (0.35 * math.sin(t * math.pi * 0.8) + 0.12) + V(((j() - 0.5) * 0.12, (j() - 0.5) * 0.12, -(p0.z - end) * t))
+                nodes.append((q, prev)); prev = len(nodes) - 1; pts.append(q)
+            strands.append(pts)
+    r, kids = radii(nodes, S.get('scale', 1.0))
+    lo = [min(c[i] - rr[i] for c, rr in S['lobes']) for i in range(3)]; hi = [max(c[i] + rr[i] for c, rr in S['lobes']) for i in range(3)]
+    crown = (tuple((a + b) / 2 for a, b in zip(lo, hi)), tuple((b - a) / 2 for a, b in zip(lo, hi)))
+    TREES[kind] = (nodes, r, kids, crown, strands, n0); return TREES[kind]
+
+def curtain(mat, pts, w, seed):
+    """A willow strand's leaves: one long, narrow hull down the strand, wider at the top and ragged."""
+    j = rnd(seed); out = []
+    for k, p in enumerate(pts[1:]):
+        ww = w * (1.0 - 0.45 * k / len(pts))
+        for a in range(4):
+            t = a * math.pi / 2 + j(); out.append((p.x + math.cos(t) * ww * (0.7 + 0.5 * j()), p.y + math.sin(t) * ww * (0.7 + 0.5 * j()), p.z + (j() - 0.5) * 0.1))
+    return hull(mat, out)
+
+def fruit(cl, mat, n, R, seed, ground=0):
+    """Apples on the clusters' lower outer skin, and `ground` windfalls round the foot."""
+    j = rnd(seed); ps = []
+    for i, (c, _) in enumerate(cl):
+        if j() > n: continue
+        a = j() * 2 * math.pi; ps.append(blob(mat, (c.x + math.cos(a) * R * 0.8, c.y + math.sin(a) * R * 0.8, c.z - R * 0.35), 0.075, seed=seed + i, sq=0.9))
+    for k in range(ground):
+        a = j() * 2 * math.pi; d = 0.6 + 1.3 * j(); ps.append(blob(mat, (math.cos(a) * d, math.sin(a) * d, 0.06), 0.075, seed=seed + 300 + k, sq=0.8, flat=0.0))
+    return ps
+
+def blossom_mats(i, h, j): return (BLOOM, None) if j() < 0.72 else (FOL_S, None)
+
+def stem(pts):
+    """A trunk's spine: points (x, y, z) every ~0.3 up to its top, interpolated so the skeleton's radii flow down it."""
+    out = []
+    for a, b in zip(pts, pts[1:]):
+        n = max(1, round((V(b) - V(a)).length / 0.3))
+        out += [tuple(a[k] + (b[k] - a[k]) * t / n for k in range(3)) for t in range(n)]
+    return out + [pts[-1]]
+
+SPECIES = {
+    # oak: a short stout trunk that forks low into heavy crooked limbs, a broad crown of a few lobes, wider than tall
+    'oak': dict(seed=11, bark=BARK, roots=5, stem=stem([(0, 0, 0), (0.08, -0.05, 1.1), (0.02, 0.06, 2.0)]),
+                lobes=[((0.0, 0.0, 4.0), (1.5, 1.4, 1.2)), ((-1.3, 0.5, 3.3), (1.15, 1.05, 0.95)), ((1.35, -0.4, 3.45), (1.15, 1.1, 1.0)),
+                       ((0.3, 1.25, 3.2), (0.9, 0.85, 0.85)), ((-0.3, -1.2, 3.25), (0.95, 0.85, 0.85)), ((0.5, 0.2, 4.85), (0.9, 0.85, 0.6))],
+                grow=dict(n=300, step=0.3, jit=0.55, kill=0.42, reach=1.6), R=0.62, d=0.62, scale=1.7, autumn=(0.55, 0.3, 0.05), place=['field', 'hedgerow', 'wood', 'green', 'wood_edge'],
+                notes=dict(summer='A broad oak, about 5.5 across and 5.4 high: a short stout trunk with a flared, rooted foot, forking low into crooked limbs under a broad crown of dark green clusters, lit on top.',
+                           autumn='The oak in autumn: russet and ochre clusters with a little green left, the crown thinned to about 70%, so limbs show through.',
+                           spring='The oak in spring: smaller clusters of fresh bright green, the limbs showing between them.',
+                           winter='The oak in winter: the bare branches, from the trunk down to 1 px twigs.')),
+    # birch: a slim pale trunk, a narrow oval crown of small light clusters, its twig ends hanging
+    'birch': dict(seed=23, bark=BIRCH_BARK, foot=GREY_BARK, roots=3, stem=stem([(0, 0, 0), (0.1, 0.0, 1.5), (0.05, 0.08, 3.0), (0.18, 0.05, 4.4)]),
+                  lobes=[((0.1, 0.0, 4.9), (1.05, 1.0, 1.5)), ((0.25, 0.1, 6.5), (0.75, 0.7, 0.95)), ((-0.45, 0.3, 3.9), (0.75, 0.7, 0.8)), ((0.6, -0.35, 4.2), (0.75, 0.7, 0.8)),
+                         ((-0.15, 0.2, 3.1), (0.65, 0.6, 0.6))],
+                  grow=dict(n=260, step=0.28, jit=0.35, kill=0.38, reach=1.4, up=0.15), droop=0.3, R=0.34, d=0.42, scale=1.2, core=0.68, cap=0.45, autumn=(0.2, 0.68, 0.05),
+                  place=['wood', 'wood_edge', 'heath', 'clearing'],
+                  notes=dict(summer='A silver birch, about 2.8 across and 7.1 high: a slim white trunk with dark lenticels, grey and fissured at the foot, a narrow oval crown of small light clusters, its twig ends hanging.',
+                             autumn='The birch in autumn: thinned yellow clusters with a little russet, the white limbs showing through.',
+                             spring='The birch in spring: small fresh green clusters, sparse.',
+                             winter='The birch in winter: the pale limbs and their hanging twigs.')),
+    # willow: a short leaning trunk, a low dome of limbs, curtains of leaf strands falling almost to the ground
+    'willow': dict(seed=37, bark=GREY_BARK, roots=5, stem=stem([(0, 0, 0), (0.2, 0.05, 0.9), (0.45, 0.1, 1.8)]),
+                   lobes=[((0.3, 0.0, 3.6), (1.9, 1.8, 1.0)), ((0.5, 0.2, 4.4), (1.2, 1.1, 0.65)), ((-0.6, -0.3, 3.2), (1.0, 0.9, 0.7))],
+                   grow=dict(n=260, step=0.3, jit=0.4, kill=0.4, reach=1.6, up=0.25), weep=(0.7, 4.8), weep_w=0.15, sway_y=0.5, R=0.48, d=0.55, scale=1.6, core=0.7, cap=0.65, autumn=(0.15, 0.72, 0.05),
+                   place=['riverbank', 'pond_edge', 'green', 'water_meadow'],
+                   notes=dict(summer='A weeping willow, about 4.5 across and 5.1 high: a short leaning grey trunk, a low dome of limbs and curtains of narrow leaf strands falling to about 1 above the ground.',
+                              autumn='The willow in autumn: thinned yellow and russet strands.',
+                              spring='The willow in spring: fresh pale-green strands.',
+                              winter='The willow in winter: the bare dome of limbs with long thin twigs hanging from it.')),
+    # apple: a short crooked trunk and a low, wide crown of crooked limbs, for orchards
+    'apple': dict(seed=53, bark=BARK, roots=3, stem=stem([(0, 0, 0), (0.12, -0.05, 0.6), (0.05, 0.05, 1.1)]),
+                  lobes=[((0.0, 0.0, 2.5), (1.6, 1.5, 0.9)), ((0.5, -0.3, 2.95), (0.95, 0.9, 0.6)), ((-0.7, 0.45, 2.25), (0.95, 0.85, 0.6))],
+                  grow=dict(n=220, step=0.26, jit=0.7, kill=0.36, reach=1.4, up=-0.05), R=0.45, d=0.5, scale=1.5, core=0.7, cap=0.6, autumn=(0.35, 0.5, 0.06),
+                  place=['orchard', 'garden', 'yard'],
+                  notes=dict(summer='An apple tree, about 3.6 across and 3.6 high: a short crooked trunk under a low, wide crown, a few green apples showing. Set in rows 4-5 apart for an orchard.',
+                             autumn='The apple tree in autumn: yellowing, thinned leaves, red apples on the branches and a few windfalls round the foot.',
+                             spring='The apple tree in blossom: white flower clusters among fresh green.',
+                             winter='The apple tree in winter: the bare crooked limbs.')),
+}
+
+# a dead oak struck by lightning: the twigs long gone, limbs snapped to splintered ends, the trunk split from the
+# top with a pale scar down one side, grey dead wood
+DEAD = dict(seed=71, bark=GREY_BARK, roots=5, stem=stem([(0, 0, 0), (0.1, 0.05, 1.2), (0.0, 0.1, 2.4), (0.15, 0.0, 3.3)]),
+            lobes=[((0.0, 0.0, 4.3), (1.2, 1.1, 0.9)), ((-1.5, 0.4, 3.4), (1.0, 0.9, 0.8)), ((1.6, -0.3, 3.7), (1.0, 0.9, 0.8)), ((0.2, 1.3, 3.2), (0.8, 0.7, 0.7)),
+                   ((-0.3, -1.4, 3.6), (0.8, 0.8, 0.7))],
+            grow=dict(n=220, step=0.32, jit=0.7, kill=0.45, reach=1.8), scale=1.9)
+def dead_tree():
+    nodes, r, kids, crown, _, _ = skeleton('dead'); j = rnd(7100)
+    n_tips = [0] * len(nodes)                                         # prune to the limbs: keep what carried 3 or more twigs
+    for i in reversed(range(len(nodes))):
+        n_tips[i] = max(1, sum(n_tips[k] for k in kids[i]))
+    keep = [n_tips[i] >= 3 for i in range(len(nodes))]
+    kids2 = [[k for k in ks if keep[k]] for ks in kids]
+    ps = flare(GREY_BARK, r[0], 5, 71) + branches(nodes, r, kids2, GREY_BARK)
+    for i in range(1, len(nodes)):                                    # a splintered end on every snapped limb
+        if keep[i] and not kids2[i] and nodes[i][1] >= 0:
+            p, d = nodes[i][0], (nodes[i][0] - nodes[nodes[i][1]][0]).normalized(); rr = r[i]
+            for k in range(3):
+                a = k * 2.1 + j(); o = V((math.cos(a) * rr * 0.6, math.sin(a) * rr * 0.6, 0))
+                ps.append(hull(END, [tuple(p + o + V(((j() - 0.5) * rr, (j() - 0.5) * rr, (j() - 0.5) * rr))) for _ in range(3)] + [tuple(p + o + d * (0.08 + 0.12 * j()))]))
+    top = V(DEAD['stem'][-1]); rt = r[len(DEAD['stem']) - 1]
+    for k, (dx, dy, h) in enumerate(((0.12, -0.05, 0.75), (-0.1, 0.06, 0.45), (0.02, 0.12, 0.6))):   # the split top: pale shards standing up
+        b = top + V((dx, dy, -0.1)); ps.append(hull(END, [tuple(b + V((math.cos(a) * rt * 0.5, math.sin(a) * rt * 0.5, 0))) for a in (0, 2.1, 4.2)] + [tuple(b + V((dx * 1.5, dy * 1.5, h)))]))
+    for z0, z1 in ((0.5, 3.4),):                                      # the scar: a pale strip down the +Y side, charred at its edges
+        n = 6
+        for k in range(n):
+            za, zb = z0 + (z1 - z0) * k / n, z0 + (z1 - z0) * (k + 1) / n
+            def side(z, w, out):
+                c = [p for p, _ in [(nodes[i][0], 0) for i in range(len(DEAD['stem']))] if abs(p.z - z) < 0.31][0]; rr = r[0] * (1.0 - z / 6) * 0.98
+                return [(c.x + w, c.y + rr + out, z), (c.x - w, c.y + rr + out, z), (c.x + w * 1.4, c.y + rr * 0.7, z), (c.x - w * 1.4, c.y + rr * 0.7, z)]
+            w = 0.07 + 0.03 * math.sin(k * 1.7)
+            ps.append(hull('ink', side(za, w + 0.035, 0.0) + side(zb, w + 0.035, 0.0)))
+            ps.append(hull(END, side(za, w, 0.015) + side(zb, w, 0.015)))
+    return ps
+
+def broadleaf(kind, season='summer'):
+    nodes, r, kids, crown, strands, n0 = skeleton(kind); S = SPECIES[kind]
+    ps = flare(S.get('foot', S['bark']), r[0], S['roots'], S['seed']) + branches(nodes, r, kids, S['bark'])
+    if season == 'winter': return ps
+    k, R, d, sd, cap = S.get('core', 0.72), S['R'], S['d'], S['seed'], S.get('cap', 0.6)
+    keep, body, kc, kr, mats = {'summer': (1.0, FOL, k, R, summer_mats), 'spring': (0.9, FOL_S, k * 0.8, R * 0.85, spring_mats),
+                                'autumn': (0.7, FOL_AL if S['autumn'][1] > S['autumn'][0] else FOL_A, k * 0.55, R * 0.95, autumn(S['autumn']))}[season]
+    if kind == 'apple' and season == 'spring': kc, kr, mats = k * 0.75, R * 0.55, blossom_mats
+    cl = clusters(nodes, kids, d * (0.62 if mats is blossom_mats else 1.0), keep=keep, seed=sd, upto=n0)
+    ps += core(body, S['lobes'], kc, sd) + foliage(cl, crown, mats, kr, sd + SEASONS.index(season), cap=cap)
+    j = rnd(sd + 700)
+    for i, st in enumerate(strands):                                  # willow curtains, thinned like the crown in autumn
+        if j() < keep: ps.append(curtain((FOL_AL if j() < 0.75 else FOL_A) if season == 'autumn' else body, st, S['weep_w'], sd * 10 + i))
+    if kind == 'apple' and season in ('summer', 'autumn'):
+        ps += fruit(cl, APPLE if season == 'autumn' else FOL_L, 0.45 if season == 'autumn' else 0.25, kr, sd + 50, 5 if season == 'autumn' else 0)
+    return ps
+
 def meta():
     G = ['street', 'yard', 'wall_base']
     M = {
@@ -1078,8 +1424,21 @@ def meta():
     M['fern_b'] = dict(FERN, variant_of='fern_a', sway=M['fern_a']['sway'], note='Small, about 0.6 across.')
     M['fern_c'] = dict(FERN, variant_of='fern_a', sway=M['fern_a']['sway'], note='Tall, about 1.4 across and 1.0 high.')
     M['fern_d'] = dict(FERN, variant_of='fern_a', sway=M['fern_a']['sway'], note='Unfurling in spring: four of its fronds still curled into fiddleheads.')
-    M['log_fallen_a'] = {'attach': ['yard', 'field'], 'cluster': ['yard'], 'place': ['forest', 'clearing'], 'variants': ['log_fallen_a', 'log_fallen_b'],
+    M['log_fallen_a'] = {'attach': ['yard', 'field'], 'cluster': ['yard'], 'place': ['forest', 'clearing'], 'variants': ['log_fallen_a', 'log_fallen_b', 'log_fallen_c'],
                          'note': 'A fallen trunk 4.5 along X, 0.75 thick, its root plate standing up at -X and a broken end at +X; moss along its top. Solid along its length: block its footprint. Sit on it in a clearing.'}
+    M['log_fallen_c'] = {'attach': ['yard', 'field'], 'cluster': ['yard'], 'place': ['forest', 'clearing', 'path_edge'], 'variant_of': 'log_fallen_a',
+                         'note': 'A long fallen trunk, about 8 along X with its root plate and branches, 0.9 thick at its root plate (-X) tapering to 0.5 at its broken crown end (+X): limbs broken off short along it, '
+                                 'two dead side branches forking near the crown end, moss along its top. Solid along its length: block its footprint. Lay it across a path edge or a clearing.'}
+    SM = {'attach': ['yard', 'field'], 'cluster': ['yard'], 'place': ['forest', 'clearing', 'wood_edge', 'woodyard'], 'variants': ['tree_stump_cut_a', 'tree_stump_axe_a', 'tree_stump_mossy_a']}
+    M['tree_stump_cut_a'] = dict(SM, note='A freshly felled stump, 0.7 across and 0.5 high: a level saw cut of pale end grain, buttress roots running into the ground, wood chips round it. Sit on it; block its footprint.')
+    M['tree_stump_axe_a'] = dict(SM, variant_of='tree_stump_cut_a', variants=None, note='The fresh stump with an axe left in it, buried blade-down in the cut, its haft angled up along +X. For a woodcutter\'s clearing.')
+    M['tree_stump_mossy_a'] = dict(SM, variant_of='tree_stump_cut_a', variants=None, place=['forest', 'clearing'],
+                                   note='An old stump, 0.9 across and up to 0.75 high: grey bark, its top rotted into jagged shards round a dark hollow, moss over it, three toadstools at its foot.')
+    for k in ('tree_stump_axe_a', 'tree_stump_mossy_a'): M[k].pop('variants')
+    M['tree_dead_struck_a'] = {'attach': ['yard', 'field'], 'cluster': ['yard'], 'place': ['heath', 'field', 'wood_edge', 'ruin', 'hilltop'],
+                               'sway': dict(kind='lean', pivot=[0, 2.4, 0], amp=1, freq=0.15, box=[-2.6, 2.4, -2.2, 2.6, 5.4, 2.2]),
+                               'note': 'A dead oak struck by lightning, about 4 across and 4.9 high: grey dead wood, no twigs, every limb snapped to a splintered end, the trunk split at the top into pale shards '
+                                       'with a scar charred at its edges running down its +Y side. A landmark for a heath, a field corner or a ruin; it reads in every season.'}
     M['log_fallen_b'] = {'attach': ['yard', 'field'], 'cluster': ['yard'], 'place': ['forest', 'clearing'], 'variant_of': 'log_fallen_a', 'note': 'A short length (2.5 along X), hollow at its sawn -X end, broken at +X.'}
     M['grass_tall_a'] = {'attach': G, 'cluster': ['yard'], 'place': ['wall_foot', 'verge', 'ruin'], 'note': 'Long seeding grass and weeds (cow parsley, a dock), 0.9 across and high: overgrowth along wall feet, in a roofless nave and on road verges.'}
     M['rock_b'] = {'attach': ['yard', 'street'], 'cluster': ['yard'], 'place': ['forest', 'clearing', 'path_edge'], 'note': 'A flat mossy slab, 1.6 x 1.2 and 0.5 high. Low enough to sit on.'}
@@ -1160,6 +1519,22 @@ def meta():
     L = lambda y, amp=1, f=0.22: dict(kind='lean', pivot=[0, y, 0], amp=amp, freq=f, box=[-4, y, -4, 4, 12, 4])
     M['tree_pine_scots_tall_a']['sway'] = L(5.8, amp=2, f=0.18); M['tree_pine_scots_tall_b']['sway'] = L(2.6, f=0.22)   # under the lowest pad
     M['tree_pine_scots_tall_c']['sway'] = dict(L(3.8, amp=2, f=0.2), box=[-5, 3.8, -4, 5, 12, 4])
+    for sp, S in SPECIES.items():   # broadleaf trees: one entry per season, the summer build the base
+        nodes, r, kids, crown, _, _ = skeleton(sp); (cx, cy, cz), (rx, ry, rz) = crown
+        y0 = S.get('sway_y', round(cz - rz, 2)); base = 'tree_%s_a' % sp   # the willow's curtains hang below its lobes, so its crown box starts at the knee
+        pad = S['R'] * 1.6 + S.get('weep_w', 0) + 0.1                # the box holds everything the lean moves: the grown twigs plus their clusters
+        up = [n for n, _ in nodes if n.z >= y0]
+        x0, x1 = min(n.x for n in up) - pad, max(n.x for n in up) + pad; b0, b1 = min(n.y for n in up) - pad, max(n.y for n in up) + pad
+        box = [round(x0, 2), y0, round(-b1, 2), round(x1, 2), round(max(n.z for n in up) + pad, 2), round(-b0, 2)]
+        lobes = '; '.join(f'({c[0]}, {c[1]}, {c[2]}) r ({q[0]}, {q[1]}, {q[2]})' for c, q in S['lobes'])
+        common = dict(attach=['yard', 'field'], cluster=['yard'], place=S['place'], sway=dict(kind='lean', pivot=[0, y0, 0], amp=S.get('amp', 1), freq=S.get('freq', 0.2), box=box))
+        crown_note = (' Built to docs/design/trees.md: branches grown into the crown lobes, radii by the pipe model down to 1 px twigs; foliage on its own materials '
+                      f'({FOL} body, {FOL_L} lit top; spring {FOL_S}; autumn {FOL_A}, {FOL_AL}). Crown lobes (centre x, y, z in Blender frame; radii): {lobes}.')
+        for season in SEASONS:
+            name = base if season == 'summer' else base + '_' + season
+            M[name] = dict(common, note=S['notes'][season] + crown_note)
+            if season == 'summer': M[name]['variants'] = [base] + [base + '_' + s for s in SEASONS[1:]]
+            else: M[name].update(season=season, variant_of=base)
     for m in M.values(): m.update(slot='prop_ground', origin='bottom centre')
     variants = ['bush_round_a_autumn', 'bush_round_a_winter', 'bush_round_a_spring', 'bush_hedge_a_autumn', 'bush_hedge_a_winter', 'tuft_grass_a_autumn', 'tuft_grass_a_winter']
     for v in variants:

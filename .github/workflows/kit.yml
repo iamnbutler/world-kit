@@ -91,9 +91,10 @@ jobs:
         if: github.event_name == 'pull_request' && (steps.changed.outputs.after != '' || steps.changed.outputs.before != '')
         run: |
           if [ -n "${{ steps.changed.outputs.after }}" ]; then bun rig/render/render.ts ${{ steps.changed.outputs.after }} --out renders/after; fi
-          git checkout ${{ github.event.pull_request.base.sha }} -- export textures && make index
+          # colourways.json goes back with the models: a group naming a piece the base doesn't have would fail the index
+          git checkout ${{ github.event.pull_request.base.sha }} -- export textures 'families/*/colourways.json' && make index
           if [ -n "${{ steps.changed.outputs.before }}" ]; then bun rig/render/render.ts ${{ steps.changed.outputs.before }} --out renders/before || true; fi
-          git checkout HEAD -- export textures && make index
+          git checkout HEAD -- export textures 'families/*/colourways.json' && make index
       - name: Keep the renders (pull request)
         if: github.event_name == 'pull_request' && (steps.changed.outputs.after != '' || steps.changed.outputs.before != '')
         uses: actions/upload-artifact@v4

@@ -8,6 +8,7 @@ First public release: a modular 3D pixel-art building kit of 1,143 pieces in sev
 
 ### Added
 
+- Broadleaf trees, rebuilt to [the tree brief](docs/design/trees.md): `tree_oak_a`, `tree_birch_a`, `tree_willow_a` and `tree_apple_a`, each with `_spring`, `_autumn` and `_winter` builds (apple blossom in spring, apples in autumn). Branches grow into hand-placed crown lobes down to 1 px twigs; foliage is leaf clusters on its own materials, with `dark`, `pale` and `olive` colourways in summer and `early` and `late` in autumn. Also `tree_dead_struck_a` (a lightning-struck dead oak), stumps (`tree_stump_cut_a`, `tree_stump_axe_a`, `tree_stump_mossy_a`) and `log_fallen_c`, a fallen trunk about 8 long.
 - Recipes (`recipes/`): fourteen common compositions of kit pieces, each a rig scene (`recipe:<name>`) with a few points on how its pieces go together. CI renders their thumbnails with the pieces' for the gallery's Recipes tab.
 
 ### Removed
