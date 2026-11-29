@@ -8,7 +8,7 @@
 // code runs in the browser and in Bun (recipes/check.ts, render.ts), and its scene can be sent as data.
 import type { Prop, SceneDesc } from '../rig/src/scene';
 import type { Region } from '../rig/src/ground';
-import type { WaterRegion } from '../gen/water';
+import { inland, type WaterRegion } from '../gen/water';
 import { DAY, DUSK, ground } from '../rig/src/kitscene';
 import { decorPoints, type DecorPoint } from '../rig/src/dress';
 import { house2, house4, houseRow, placeProps, wallTop, roofApex } from '../families/houses/builders';
@@ -312,7 +312,7 @@ export const RECIPES: Recipe[] = [
           own('rock_b', -4.4, -5.2), own('fern_a', 3.4, -5.4), own('tuft_grass_a', -2.6, 5.6), own('heather_a', 6.2, -5.0),
         ],
         regions: [{ mat: 'path', line: [[-8, 0.3], [-2.5, 0], [2.5, 0], [8, -0.4]], width: 1.3, jitter: 0.3 }],
-        water: [{ rect: [-1.25, -7.5, 1.25, 7.5] }],
+        water: [inland({ rect: [-1.25, -7.5, 1.25, 7.5] }, 0.35, [0, 0.4])],
       };
     },
   },

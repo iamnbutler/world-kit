@@ -10,6 +10,7 @@ import { squarePaving, lanePaving } from '../../gen/paving';
 import { edgeFor } from '../../gen/edges';
 import { townScene } from '../../gen/townscene';
 import { composeVillage, type VillageForm } from '../../gen/village';
+import { inland } from '../../gen/water';
 const VQ = typeof location !== 'undefined' ? new URLSearchParams(location.search) : null;
 
 const GY = -0.08;
@@ -292,7 +293,7 @@ export const scenes: Record<string, SceneDesc> = {
   get village() { return townScene(composeVillage(Number(VQ?.get('seed') ?? 1), { form: (VQ?.get('form') ?? undefined) as VillageForm | undefined, season: (VQ?.get('season') ?? undefined) as any }), 'village'); },
   terrain: {
     name: 'terrain', size: [48, 40], base: 'grass', focus: [-2, -2], time: 'day', times: { day: DAY, dusk: DUSK }, regions: [], lights: [], groundY: GY, props: terrainScene(),
-    water: [{ rect: [5, -2.5, 7.5, 10] }],
+    water: [inland({ rect: [5, -2.5, 7.5, 10] }, 0.3, [0, 0.4])],
     actors: [{ id: 'hero', model: 'Adventurers:Knight', at: [0, 2.5], face: 160, do: { type: 'idle' as const } }],
   },
   squares: {
@@ -312,7 +313,7 @@ export const scenes: Record<string, SceneDesc> = {
   },
   water: {
     name: 'water', size: [48, 40], base: 'grass', focus: [4, -2], time: 'day', times: { day: DAY, dusk: DUSK }, regions: [], lights: [], groundY: GY, props: waterScene(),
-    water: [{ rect: [-1.25, -12.5, 1.25, 12.5] }, { rect: [5, -7.5, 12.5, 0] }, { rect: [15, -20, 20, 20] }, { rect: [-9, 12.4, -4, 13.6] }],
+    water: [inland({ rect: [-1.25, -12.5, 1.25, 12.5] }, 0.35, [0, 0.4]), inland({ rect: [5, -7.5, 12.5, 0] }, 0.7), inland({ rect: [15, -20, 20, 20] }, 0.7, [0, 0.3])],   // the mill race carries its own
     actors: [{ id: 'hero', model: 'Adventurers:Knight', at: [-3, -3.75], face: 90, do: { type: 'idle' as const } }],
   },
   'lane-districts': {

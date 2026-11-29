@@ -519,10 +519,10 @@
    "origin": "middle of the tile edge, at ground; the water is on +Z, outside on -Z",
    "surface": "water",
    "outside": "grass",
-   "water_surface": -0.3,
+   "water_surface": -0.16,
    "bed": -0.6,
    "walkable": false,
-   "note": "earth bank, stones at the waterline",
+   "note": "a low turf bank on inland water (-0.16), its shore wandering out over the water and back to the tile line at both ends; a mossy boulder, pebbles",
    "layer": "ground"
   },
   "edge_bank_b": {
@@ -539,10 +539,10 @@
    "origin": "middle of the tile edge, at ground; the water is on +Z, outside on -Z",
    "surface": "water",
    "outside": "grass",
-   "water_surface": -0.3,
+   "water_surface": -0.16,
    "bed": -0.6,
    "walkable": false,
-   "note": "reeds",
+   "note": "reed beds",
    "variant_of": "edge_bank_a",
    "layer": "ground"
   },
@@ -560,10 +560,10 @@
    "origin": "middle of the tile edge, at ground; the water is on +Z, outside on -Z",
    "surface": "water",
    "outside": "grass",
-   "water_surface": -0.3,
+   "water_surface": -0.16,
    "bed": -0.6,
    "walkable": false,
-   "note": "tufts on the lip",
+   "note": "tufts on the lip, pebbles",
    "variant_of": "edge_bank_a",
    "layer": "ground"
   },
@@ -572,7 +572,7 @@
    "edge": "bank",
    "size": [
     1.25,
-    0.6
+    0.4
    ],
    "open": [
     "left",
@@ -581,6 +581,7 @@
    "origin": "middle of the tile edge, at ground; the bordered surface is on +Z, outside on -Z",
    "surface": "water",
    "outside": "grass",
+   "water_surface": -0.16,
    "walkable": false,
    "layer": "ground"
   },
@@ -626,7 +627,7 @@
     0.6
    ],
    "walkable": false,
-   "note": "water turns a convex corner: dresses the valley the two banks make",
+   "note": "the water turns a convex corner: turf rounds it over the water (radius 0.7), reeds",
    "origin": "corner of the two edge lines, at ground",
    "outward": [
     [
@@ -663,7 +664,7 @@
     0.6
    ],
    "walkable": false,
-   "note": "a spit of lawn into the water: fills the notch with a stepped cone",
+   "note": "a spit of lawn into the water: the runs meet at the tip; a boulder and reeds dress it",
    "origin": "corner of the two edge lines, at ground",
    "outward": [
     [
@@ -707,10 +708,10 @@
    "walkable": false,
    "surface": "water",
    "outside": "grass",
-   "water_surface": -0.3,
+   "water_surface": -0.16,
    "bed": -0.6,
    "replaces": "the last 2.5 of both runs and edge_bank_corner_out_a: the runs stop 2.5 short of the corner",
-   "note": "a pond's corner rounded: edge_bank_a's lip on a quarter circle of radius 2.5 round (-2.5, -2.5) in the corner water cell, tangent to both runs; turf fills the cell corner it leaves dry, so a rectangular water region works, and a polygon one traced on the arc too",
+   "note": "a pond's corner rounded: edge_bank_a's bank on a quarter circle of radius 2.5 round (-2.5, -2.5) in the corner water cell, tangent to both runs; turf fills the cell corner it leaves dry, so a rectangular water region works, and a polygon one traced on the arc too",
    "origin": "corner of the two edge lines, at ground",
    "outward": [
     [
@@ -754,10 +755,10 @@
    "walkable": false,
    "surface": "water",
    "outside": "grass",
-   "water_surface": -0.3,
+   "water_surface": -0.16,
    "bed": -0.6,
    "replaces": "the first 2.5 of both runs and edge_bank_corner_in_a",
-   "note": "a lawn corner into the water rounded (a spit, a bay's mouth): the lip on a quarter circle of radius 2.5 round (2.5, 2.5), the lawn inside it; needs a polygon water region traced along the arc (the curve takes water out of the lawn cell)",
+   "note": "a lawn corner into the water rounded (a spit, a bay's mouth): the bank on a quarter circle of radius 2.5 round (2.5, 2.5), the lawn inside it; needs a polygon water region traced along the arc (the curve takes water out of the lawn cell)",
    "origin": "corner of the two edge lines, at ground",
    "outward": [
     [
@@ -800,12 +801,12 @@
    "origin": "middle of the tile edge, at ground; the water is on +Z, outside on -Z",
    "surface": "water",
    "outside": "grass",
-   "water_surface": -0.3,
+   "water_surface": -0.16,
    "bed": -0.6,
    "walkable": false,
    "variant_of": "edge_bank_a",
    "mirror": true,
-   "note": "edge_bank_a with a wandering edge line: a spit 0.30 into the water left of centre, a bite 0.24 into the lawn right of it, back on the tile line at both ends; mirror it (scale x -1) for a second run. The bite shows fully over a polygon water region that follows it",
+   "note": "edge_bank_a with its shore wandering further out (0.65) in a spit with reed beds, back on the tile line at both ends; mirror it (scale x -1) for a second run",
    "layer": "ground"
   },
   "edge_shore_a": {
@@ -1644,16 +1645,45 @@
     1.22
    ],
    "width": 1.2,
-   "water_surface": -0.3,
+   "water_surface": -0.16,
    "bank_top": 0.1,
    "walkable": false,
-   "origin": "centre of the race at ground; runs along X, the sluice at -X; give it a water region x +-2.5, z +-0.6",
+   "origin": "centre of the race at ground; runs along X, the sluice at -X; it carries its water (inland, x +-2.5, z +-0.6)",
+   "water": [
+    {
+     "poly": [
+      [
+       -2.5,
+       0.6
+      ],
+      [
+       2.5,
+       0.6
+      ],
+      [
+       2.5,
+       -0.6
+      ],
+      [
+       -2.5,
+       -0.6
+      ]
+     ],
+     "y": -0.16,
+     "flow": [
+      0.5,
+      0.0
+     ],
+     "inland": true,
+     "depth": 0.4
+    }
+   ],
    "decor": [
     {
      "name": "water_edge",
      "at": [
       0.8,
-      -0.3,
+      -0.16,
       0.0
      ],
      "facing": [
@@ -1691,7 +1721,7 @@
     0.12
    ],
    "spans": 5.0,
-   "water_surface": -0.3,
+   "water_surface": -0.16,
    "walkable": false,
    "origin": "on the river's centre line, crossing it along X (banks at x = +-2.5); the flow runs to +Z",
    "note": "a dressed crest with foam over it and broken foam below",

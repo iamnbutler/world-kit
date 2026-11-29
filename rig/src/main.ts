@@ -11,7 +11,7 @@ import { loadScene, sceneNames, type SceneDesc } from './scene';
 import { STOREY } from '../../families/houses/builders';
 import { kitIndex } from './assets';
 import { mergeStatic } from './merge';
-import { makeWater, waterHoles, waterTime, waterView, pieceWater } from './water';
+import { makeWater, waterHoles, waterTime, waterView, pieceWater, floatOn } from './water';
 type SceneName = string;
 import { GLOW, GLOW_ID, rampId, entry } from './palette';
 
@@ -128,7 +128,8 @@ function ridgeUV(o: THREE.Object3D, p: { m: string; p: [number, number]; r?: num
 // Scenes may dress themselves from the kit metadata (decoration points, prop clusters).
   await Promise.all(props.map(async (p) => {
     const o = await makeObject(p.c && p.m.startsWith('own:') ? `${p.m}!${p.c}` : p.m, p.remap);   // c: the piece's colourway
-    o.position.set(p.p[0], p.y ?? 0, p.p[1]);
+    const pcOwn = p.m.startsWith('own:') ? (await kitIndex()).pieces[p.m.slice(4).split('#')[0].split('@')[0].split('!')[0]] : undefined;
+    o.position.set(p.p[0], floatOn(p as any, pcOwn, water) ?? p.y ?? 0, p.p[1]);   // floating pieces ride up to inland water
     o.rotation.y = THREE.MathUtils.degToRad(p.r ?? 0);
     if (p.s !== undefined) Array.isArray(p.s) ? o.scale.set(...p.s) : o.scale.setScalar(p.s);
     o.userData.desc = p;

@@ -13,6 +13,10 @@ First public release: a modular 3D pixel-art building kit of 1,143 pieces in sev
 - Recipes (`recipes/`): sixteen common compositions of kit pieces, each a rig scene (`recipe:<name>`) with a few points on how its pieces go together. CI renders their thumbnails with the pieces' for the gallery's Recipes tab.
 - Categories (`shared/categories.json`): 48 categories in 8 groups for browsing the kit, from rules over names, slots and metadata. A piece may be in several; `export/kit.json` carries each piece's list as `categories`, and `make index` fails if a piece is in none.
 
+### Changed
+
+- **Breaking:** inland water moved to the new style. The bank set (`edge_bank_a/b/c`, `_short_a`, `_corner_out_a`, `_corner_in_a`, `_curve_out_a`, `_curve_in_a`, `_ragged_a`) is rebuilt as low turf banks for water at −0.16 (same names, frames and origins); `edge_weir_a` sits on −0.16, and `edge_millrace_a` carries its own water. The town generator's river and stream, ponds, the moat, the village pond and the scenes and recipes with inland water draw it with `inland()` at −0.16; floating pieces placed at height 0 ride up to it. The sea and harbours are unchanged at −0.30.
+
 ### Removed
 
 - The broadleaf trees, saplings, most pines, the tree stump and planter, and `tuft_flowers_a` are not in this release. They will be rebuilt under the same names.

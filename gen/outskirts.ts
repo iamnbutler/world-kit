@@ -15,7 +15,7 @@
 // roads out of each gate (two cells wide, with a jog), lanes branching to each landmark; then
 // fields with hedgerows, pastures, rises and outcrops in what's left.
 import type { Prop } from '../families/houses/scenes';
-import type { WaterRegion } from './water';
+import { inland, type WaterRegion } from './water';
 import type { V2 } from './types';
 import { edgeFor } from './edges';
 import { fieldPieces } from './fields';
@@ -65,8 +65,8 @@ export function outskirtsPieces(L: OutskirtsLayout, R: () => number): { props: P
     const c0 = Math.round((L.river.x - L.X) / B) - 1, zt0 = L.Z - 7.5, zt1 = L.Z + L.H * B + 7.5;   // water.ts covers the town's grid and 7.5 beyond
     const x0 = L.X + c0 * B, x1 = x0 + 2 * B;
     const gz0 = L.Z + j0 * B, gz1 = L.Z + (j1 + 1) * B;
-    if (gz0 < zt0 - 0.5) water.push({ rect: [x0, gz0, x1, zt0] });
-    if (gz1 > zt1 + 0.5) water.push({ rect: [x0, zt1, x1, gz1] });
+    if (gz0 < zt0 - 0.5) water.push(inland({ rect: [x0, gz0, x1, zt0] }, 0.7, [0, 0.3]));
+    if (gz1 > zt1 + 0.5) water.push(inland({ rect: [x0, zt1, x1, gz1] }, 0.7, [0, 0.3]));
     for (let j = j0; j <= j1; j++) {
       const z = cz(j);
       if (z > zt0 && z < zt1) continue;
@@ -89,7 +89,7 @@ export function outskirtsPieces(L: OutskirtsLayout, R: () => number): { props: P
     }
     if (streamCol !== null) {
       const x0 = L.X + streamCol * B;
-      water.push({ rect: [x0, L.Z + j0 * B, x0 + B, L.Z + (j1 + 1) * B] });
+      water.push(inland({ rect: [x0, L.Z + j0 * B, x0 + B, L.Z + (j1 + 1) * B] }, 0.4, [0, 0.4]));
       for (let j = j0; j <= j1; j++) kind.set(key(streamCol, j), 'stream');
       wet.add(streamCol);
     }
@@ -108,9 +108,9 @@ export function outskirtsPieces(L: OutskirtsLayout, R: () => number): { props: P
     // the water as one U-shaped outline (or two L's either side of the river), not touching rects:
     // the lawn's holes must not share edges
     if (gx) {
-      water.push({ poly: [[wx0 - Bm, wz1], [wx0 - Bm, wz0 - Bm], [gx[0], wz0 - Bm], [gx[0], wz0 - A], [wx0 - A, wz0 - A], [wx0 - A, wz1]] });
-      water.push({ poly: [[gx[1], wz0 - Bm], [wx1 + Bm, wz0 - Bm], [wx1 + Bm, wz1], [wx1 + A, wz1], [wx1 + A, wz0 - A], [gx[1], wz0 - A]] });
-    } else water.push({ poly: [[wx0 - Bm, wz1], [wx0 - Bm, wz0 - Bm], [wx1 + Bm, wz0 - Bm], [wx1 + Bm, wz1], [wx1 + A, wz1], [wx1 + A, wz0 - A], [wx0 - A, wz0 - A], [wx0 - A, wz1]] });
+      water.push(inland({ poly: [[wx0 - Bm, wz1], [wx0 - Bm, wz0 - Bm], [gx[0], wz0 - Bm], [gx[0], wz0 - A], [wx0 - A, wz0 - A], [wx0 - A, wz1]] }));
+      water.push(inland({ poly: [[gx[1], wz0 - Bm], [wx1 + Bm, wz0 - Bm], [wx1 + Bm, wz1], [wx1 + A, wz1], [wx1 + A, wz0 - A], [gx[1], wz0 - A]] }));
+    } else water.push(inland({ poly: [[wx0 - Bm, wz1], [wx0 - Bm, wz0 - Bm], [wx1 + Bm, wz0 - Bm], [wx1 + Bm, wz1], [wx1 + A, wz1], [wx1 + A, wz0 - A], [wx0 - A, wz0 - A], [wx0 - A, wz1]] }));
     for (const [x0, z0, x1, z1] of rects) for (let i = Math.floor((x0 - L.X) / B); i * B + L.X < x1; i++) for (let j = Math.floor((z0 - L.Z) / B); j * B + L.Z < z1; j++) {
       const c = [cx(i), cz(j)];
       if (c[0] >= x0 - 0.01 && c[0] <= x1 + 0.01 && c[1] >= z0 - 0.01 && c[1] <= z1 + 0.01 && inGrid(i, j)) kind.set(key(i, j), 'moat');
@@ -393,7 +393,7 @@ export function outskirtsPieces(L: OutskirtsLayout, R: () => number): { props: P
       // the parcel's inner cells are the pond: water, earth banks round it, reeds
       const pi0 = pc.i + 1, pi1 = pc.i + pc.w - 2, pj0 = pc.j + 1, pj1 = pc.j + pc.h - 2;
       const px0 = L.X + pi0 * B, px1 = L.X + (pi1 + 1) * B, pz0 = L.Z + pj0 * B, pz1 = L.Z + (pj1 + 1) * B;
-      water.push({ rect: [px0, pz0, px1, pz1] });
+      water.push(inland({ rect: [px0, pz0, px1, pz1] }, 0.7));
       for (let a = pi0; a <= pi1; a++) { put('edge_bank_b', [cx(a), pz0], 0, g); put('edge_bank_a', [cx(a), pz1], 180, g); }
       for (let b = pj0; b <= pj1; b++) { put('edge_bank_a', [px0, cz(b)], 90, g); put('edge_bank_c', [px1, cz(b)], -90, g); }
       put('edge_bank_corner_out_a', [px0, pz0], 90, g); put('edge_bank_corner_out_a', [px1, pz0], 0, g); put('edge_bank_corner_out_a', [px1, pz1], -90, g); put('edge_bank_corner_out_a', [px0, pz1], 180, g);

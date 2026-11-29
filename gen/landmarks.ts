@@ -35,7 +35,7 @@ export function windmill(c: V2, r: number, R: Rand): Prop[] {
 export function watermill(c: V2, r: number, R: Rand): { props: Prop[]; water: { poly: V2[] }[] } {
   const local: Prop[] = [
     { m: 'own:edge_millrace_a', p: [0, 0], r: 0 },
-    { m: 'own:waterwheel_a', p: [0.8, 0], y: -0.30, r: 0 },
+    { m: 'own:waterwheel_a', p: [0.8, 0], y: -0.16, r: 0 },
     // the mill: front wall (+Z) facing the race, 1.3 back from it; its plinth stops clear of the bank point
     ...house2(0.3, -1.3 - 3.75, { front: ['solid', 'window'], right: ['dl', 'dr', 'solid'], back: ['window', 'solid'], left: ['solid', 'window'] },
       { front: ['window', 'window'], right: ['window', 'solid'], back: ['solid', 'window'], left: ['window', 'solid'] }, -1.25, { vary: Math.floor(R() * 3), style: 'stone_slate' }),
@@ -46,7 +46,8 @@ export function watermill(c: V2, r: number, R: Rand): { props: Prop[]; water: { 
   ];
   const props = placeProps(local, c[0], c[1], r);
   const t = (r * Math.PI) / 180, w = (x: number, z: number): V2 => [c[0] + x * Math.cos(t) + z * Math.sin(t), c[1] - x * Math.sin(t) + z * Math.cos(t)];
-  return { props, water: [{ poly: [w(-2.5, -0.6), w(2.5, -0.6), w(2.5, 0.6), w(-2.5, 0.6)] }] };
+  void w;   // the race carries its own water now (kit.json `water` on edge_millrace_a)
+  return { props, water: [] as { poly: V2[] }[] };
 }
 
 // ---------------------------------------------------------------- buildings from house pieces

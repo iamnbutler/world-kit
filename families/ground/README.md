@@ -154,15 +154,15 @@ The `farm` scene shows a fenced wheat field, a walled cabbage plot, an open vine
 
 ## Water's edge, crossings, docks
 
-Water is the renderer's region: surface at y = −0.30, bed at −0.60, fogged below about −0.45. These pieces are built to those heights.
+Inland water (streams, rivers, ponds, moats, mill races) is at y = −0.16, just under the lawn, and drawn as in "Inland water" above: a scene region `{ …, y: -0.16, inland: true, depth }` (gen/water.ts `inland()`), or the water a piece carries. The sea and harbours stay at −0.30. The bed is at −0.60. Floating pieces (lily pads, water reeds, boats) are built for −0.30; placed at height 0 on inland water, the rig lifts them to its surface.
 
 - **Banks:** `edge_bank_a/b/c`, `edge_bank_short_a`.
   - Use the edge frame, but here the **water** is on +Z and the lawn on −Z.
-  - A turf lip runs from under the lawn shader (−0.08) to the edge line, then an earth face drops to the bed, so the waterline lands on the face. The bank edge draws the shoreline.
-  - b has reeds, c has tufts on the lip.
+  - A low turf bank (a thin earth lip under turf, grass hanging over in places) whose shore wanders out over the water up to about 0.5 and back to the tile line at both ends, turf covering the region's straight edge, so a pond drawn as a rectangle doesn't read as one.
+  - a has a mossy boulder and pebbles, b reed beds, c tufts and pebbles. `edge_bank_ragged_a` wanders further out in a spit.
 - **Bank corners:** `edge_bank_corner_out_a` and `edge_bank_corner_in_a`.
-  - **Outer:** the water turns a convex corner, as at a pond's corners. The two banks' faces already meet in a valley, so this piece only dresses it.
-  - **Inner:** a spit of lawn into the water. A stepped cone of earth fills the notch.
+  - **Outer:** the water turns a convex corner, as at a pond's corners: turf rounds it over the water (radius 0.7). `edge_bank_curve_out_a` rounds it on 2.5 instead, in place of both runs' last 2.5.
+  - **Inner:** a spit of lawn into the water: the runs meet at the tip; a boulder and reeds dress it. `edge_bank_curve_in_a` rounds a lawn corner on 2.5.
   - Turns are as for the grass-edge corners, with water in place of road.
 - **Stone banks:** `edge_bank_stone_a`, `_short_a` and `edge_bank_stone_corner_a` (either turn). A plumb rubble revetment with coping, for town channels. You can walk along its top.
 - **Stepping stones:** `path_stepstones_a/b`, across one 2.5 water cell along X, tops at −0.05. Origin: the cell's centre.
@@ -179,15 +179,15 @@ Water is the renderer's region: surface at y = −0.30, bed at −0.60, fogged b
   - The side modules carry the parapet, the arch faces and a cutwater on their outer side (−Z). Turn the far one 180°.
 
 - **Covered bridge:** `bridge_covered_a`, a covered timber bridge for a lane over the 5.0 river: deck at 0.30, framed sides, a tile roof.
-- **Weir:** `edge_weir_a`, across the 5.0 river (along X, flow to +Z): a dressed crest with foam spilling over it.
+- **Weir:** `edge_weir_a`, across the 5.0 river (along X, flow to +Z): a dressed crest 8 cm over inland water with white foam spilling over it.
 - **Quay:**
   - `edge_quay_a/b`, `_short_a` and `edge_quay_corner_a`: a dressed quay wall for a town riverside, using the bank frame (water on +Z). b has a bollard, an iron ring and a ladder.
   - `step_quay_a` replaces a quay span with four steps down to the water.
 - **Mill race:** `edge_millrace_a`, a timber-lined channel 5.0 along X, 1.2 wide inside, bank tops at 0.10, with a sluice at −X.
-  - Give it its own water region, x ±2.5 and z ±0.6 round its origin.
+  - It carries its own water (inland, x ±2.5, z ±0.6, flowing +X): no region to draw.
   - Its `water_edge` point (x +0.8, on the water surface, with a `flow` along +X) is where a waterwheel goes, axle 1.0 above.
 
-**Raised water:** a water region may give its own surface height `y` (fountain basins, troughs). Only regions below the lawn (the default −0.30) cut holes in the ground.
+**Raised water:** a water region may give its own surface height `y` (fountain basins, troughs). Only regions below the lawn cut holes in the ground (a raised level's water cuts that level's lawn).
 
 The `water` scene shows streams, a pond, and a river with the road bridge. It's drawn with the water region, the ground cut round it.
 

@@ -5,6 +5,7 @@ import type { SceneDesc } from '../houses/scenes';
 import { DAY, DUSK, ground, sheet } from '../../rig/src/kitscene';
 import { house4 } from '../houses/builders';
 import { decorate } from '../attachments/scenes';
+import { inland } from '../../gen/water';
 
 const house = decorate(house4(0, 0, { front: ['window+open', 'dl', 'dr', 'window'], right: ['window', 'solid'], back: ['solid', 'window', 'solid'], left: ['solid', 'window+closed'] },
   true, { vary: 2, chimney: 2.5, lit: true, style: 'oak_limewash' }), { seed: 1 });
@@ -67,7 +68,7 @@ export const scenes: Record<string, SceneDesc> = {
   seasons: seasonsSheet,
   zone1: {
     name: 'zone1', size: [36, 30], base: 'grass', focus: [0, -1], time: 'day', times: { day: DAY, dusk: DUSK }, regions: [], lights: [], props: zone1Props,
-    water: [{ rect: [-18, SEA_Z, 18, 15] }, { rect: [8, -11.5, 15.5, -6.5] }],
+    water: [{ rect: [-18, SEA_Z, 18, 15] }, inland({ rect: [8, -11.5, 15.5, -6.5] }, 0.7)],
     actors: [{ id: 'hero', model: 'Adventurers:Knight', at: [-0.5, -5.5], face: 160, do: { type: 'idle' as const } }],
   },
   species: speciesSheet,
