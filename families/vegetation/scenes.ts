@@ -9,22 +9,22 @@ import { decorate } from '../attachments/scenes';
 const house = decorate(house4(0, 0, { front: ['window+open', 'dl', 'dr', 'window'], right: ['window', 'solid'], back: ['solid', 'window', 'solid'], left: ['solid', 'window+closed'] },
   true, { vary: 2, chimney: 2.5, lit: true, style: 'oak_limewash' }), { seed: 1 });
 // Every tree in a row, broadleaf first, for scale against the hero.
-const TREES: [string, number][] = [['tree_oak_a', 4.2], ['tree_oak_b', 4.4], ['tree_birch_a', 3.8], ['tree_apple_a', 4.0], ['tree_dead_a', 3.6],
-  ['tree_pine_a', 3.4], ['tree_pine_b', 3.0], ['tree_pine_c', 3.2], ['tree_sapling_oak_a', 1.6], ['tree_sapling_pine_a', 1.6], ['tree_stump_a', 2.0], ['tree_planter_a', 2.8]];
+const TREES: [string, number][] = [['tree_oak_a', 5.8], ['tree_birch_a', 3.6], ['tree_willow_a', 5.4], ['tree_apple_a', 4.0], ['tree_dead_struck_a', 4.0],
+  ['tree_pine_scots_tall_b', 4.2], ['tree_stump_cut_a', 1.6], ['tree_stump_axe_a', 1.8], ['tree_stump_mossy_a', 1.8], ['tree_tub_clipped_a', 1.4]];
 let tx = -TREES.reduce((a, [, w]) => a + w, 0) / 2;
 const treeRow = TREES.map(([m, w], i) => { const p = ground(m, tx + w / 2, 0, 180 + i * 37); tx += w; return p; });
 
 // Every seasonal variant: a row per season (spring, summer, autumn, winter), the same pieces in each.
-const SEASONAL = ['tree_oak_a', 'tree_oak_b', 'tree_birch_a', 'tree_apple_a', 'tree_sapling_oak_a', 'tree_planter_a', 'bush_round_a', 'bush_hedge_a', 'tuft_grass_a'];
+const SEASONAL = ['tree_oak_a', 'tree_birch_a', 'tree_willow_a', 'tree_apple_a', 'bush_round_a', 'bush_hedge_a', 'tuft_grass_a'];
 const seasonsSheet = sheet('seasons', ['spring', 'summer', 'autumn', 'winter'].map((s) => SEASONAL.map((n): [string, number] => {
   const v = s === 'summer' ? n : `${n}_${s}`;
   const has = !(s === 'spring' && (n === 'bush_hedge_a' || n === 'tuft_grass_a'));
-  return [has ? v : n, n.startsWith('tree_') ? 4.4 : 2.4];
+  return [has ? v : n, n.startsWith('tree_') ? 5.6 : 2.4];
 })), { dx: 3, dz: 7.5 });
 seasonsSheet.props.push({ m: 'own:heap_stooks_a', p: [17, 4], r: 20 }, { m: 'own:heap_stooks_a', p: [18.5, 4.6], r: 70 });
 
-// The species added for kit 1.0 (lime, hawthorn, willow) beside the oak, in all four seasons
-const SPECIES = ['tree_oak_a', 'tree_lime_a', 'tree_hawthorn_a', 'tree_willow_a'];
+// The broadleaf species side by side, in all four seasons
+const SPECIES = ['tree_oak_a', 'tree_birch_a', 'tree_willow_a', 'tree_apple_a'];
 const speciesSheet = sheet('species', ['spring', 'summer', 'autumn', 'winter'].map((s) => SPECIES.map((n): [string, number] => [s === 'summer' ? n : `${n}_${s}`, 5.0])), { dx: 3, dz: 7.5 });
 
 // The coastal set: the coastal pieces together, on a green running down to the sea (surface -0.30, a
