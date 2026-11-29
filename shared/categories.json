@@ -352,7 +352,7 @@
     },
     {
      "id": "retaining",
-     "label": "Retaining walls & cliffs",
+     "label": "Retaining walls",
      "match": [
       "edge_retain_*",
       "edge_rock_*",
