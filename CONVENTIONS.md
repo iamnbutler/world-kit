@@ -245,6 +245,7 @@ Per piece:
 - `slice`, `slice_set`, `module`, `run`, `axis` (slices) and `assembly` (a one-piece version made of slices): see "Spanning pieces: slices"
 - `in_water`: whether the piece stands in open water: see "Pieces in water"
 - `water`: the water a piece carries (streams, rivers, ponds), and `ends`, its mouths: see "Inland water"
+- `water_surface`: a number, the height of a water surface the piece has (inland pieces, or a pool that paints its own water in its mesh); never put it in `water`, which is only a list of regions
 - `lawn_cut`: the lawn a land piece replaces with its own turf: see "Land"
 
 The top level carries `kit_version`, `holes`, `units`, the shared numbers and `categories` (the groups and their categories, in order).

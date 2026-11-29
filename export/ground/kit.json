@@ -1067,7 +1067,7 @@
    ],
    "walkable": false,
    "origin": "centre at ground; turn freely",
-   "water": 0.1,
+   "water_surface": 0.1,
    "place": "the shore above the waterline: on sand or wet rock (ground_sand_tile_a, beside edge_shore_*)",
    "note": "a ring of wet rocks round a still pool (its own water, on the steel ramp, 0.10 up), weed, a crab pot sunk in it with its rope trailing in from a stake on the sand",
    "decor": [
@@ -1100,7 +1100,7 @@
    ],
    "walkable": false,
    "origin": "centre at ground; the step end on -X (glTF); turn freely",
-   "water": 0.08,
+   "water_surface": 0.08,
    "place": "the heath, by a path: on turf (the lawn or a heath cell)",
    "note": "the heath pool: a sheep-wash or spring tank, a rectangle of dry-stone fieldstone walls standing a course or two over a turf bank, dark still water inside (its own, peat-dark on the ink ramp with sky glints, 0.08 up), a threshold slab and two stone steps down at the -X end, heather and tufts against the rim",
    "decor": [
