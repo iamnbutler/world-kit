@@ -7,7 +7,8 @@
 //   look      every image: the git blobs under --look (the render code, the rig, the palette and lighting, the
 //             browser and its libraries). When it differs from the published index's, everything renders.
 //   a piece   its GLB (the drawings are baked into it), any drawing under textures/ of the same name as one of the
-//             GLB's images, and its export/kit.json entry (which carries its colourway group, motion and lights).
+//             GLB's images, and its export/kit.json entry (which carries its colourway group, motion and lights,
+//             less its `categories`: they only sort pieces for browsing, so re-sorting the kit renders nothing).
 //   a recipe  its text and resolved scene (recipes/recipes.ts), the fingerprints of the pieces it places, the texture
 //             sets and styles under textures/d*/ (which the rig loads at run time) and kit.json's shared fields (styles).
 // A piece or recipe renders when its fingerprint differs from the published one, when the published index has no
@@ -58,11 +59,12 @@ export async function inputs(root: string, look: string[]): Promise<Inputs> {
   for (const [name, entry] of Object.entries(kit.pieces as Record<string, any>)) {
     const glb = readFileSync(join(root, 'export', entry.path));
     const drawings = glbImages(glb).flatMap((n) => byName.get(n) ?? []);
-    pieces[name] = sha(JSON.stringify(entry), '\0', glb, ...drawings.flatMap((f) => ['\0', f.slice(root.length), tex(f)]));
+    const { categories: _, ...drawn } = entry;
+    pieces[name] = sha(JSON.stringify(drawn), '\0', glb, ...drawings.flatMap((f) => ['\0', f.slice(root.length), tex(f)]));
   }
 
-  // `families` only lists the pieces, which recipes already cover one by one
-  const { pieces: _, families: __, ...shared } = kit;
+  // `families` only lists the pieces, which recipes already cover one by one; `categories` only sorts them
+  const { pieces: _, families: __, categories: ___, ...shared } = kit;
   // a family's drawings are baked into its GLBs; the rig loads only the texture sets and styles (own:<piece>@<set>,
   // #<style>) at run time
   const setTex = sha(...texFiles.filter((f) => /\/textures\/d\d+\//.test(f)).flatMap((f) => [f.slice(root.length), tex(f)]));

@@ -1,0 +1,732 @@
+{
+ "about": "How the kit's pieces are sorted for browsing (the gallery's sidebar, any tool's picker). Groups hold categories, in the order they show. A piece is in every category whose `match` names it and whose `except` doesn't; it may be in several. Each term is a piece-name glob (`barrel_*`), `slot:<glob>`, `family:<name>`, `<field>=<glob>` on a string field of its kit.json entry, or `has:<field>`. shared/merge_meta.py writes each piece's list as `categories` in export/kit.json, and fails if a piece is in none or a category matches nothing.",
+ "groups": [
+  {
+   "id": "buildings",
+   "label": "Buildings",
+   "categories": [
+    {
+     "id": "walls",
+     "label": "Walls",
+     "match": [
+      "slot:wall_*",
+      "slot:corner_*",
+      "slot:frame*",
+      "slot:infill",
+      "slot:plinth",
+      "slot:jetty*",
+      "slot:bank_front",
+      "slot:turret*"
+     ],
+     "except": [
+      "door_*"
+     ]
+    },
+    {
+     "id": "openings",
+     "label": "Doors & windows",
+     "match": [
+      "slot:hole",
+      "slot:insert",
+      "slot:insert_addon",
+      "door_*",
+      "barn_doors_*",
+      "chapel_door_*",
+      "stable_door_*",
+      "wall_*door*",
+      "wall_*window*",
+      "wall_lancet_*",
+      "wall_passage_*",
+      "shopfront_*"
+     ]
+    },
+    {
+     "id": "roofs",
+     "label": "Tiled roofs",
+     "match": [
+      "roof_gable32_*",
+      "roof_gable40_*",
+      "roof_pent40_*"
+     ]
+    },
+    {
+     "id": "thatch",
+     "label": "Thatched roofs",
+     "match": [
+      "roof_thatch*"
+     ]
+    },
+    {
+     "id": "flat-roofs",
+     "label": "Flat roofs & parapets",
+     "match": [
+      "roof_flat_*"
+     ]
+    },
+    {
+     "id": "chimneys",
+     "label": "Chimneys & gables",
+     "match": [
+      "slot:chimney",
+      "slot:roof_extension",
+      "slot:roof_ridge",
+      "gable_*",
+      "bellcote_*",
+      "cross_ridge_*",
+      "weathervane_*",
+      "bird_ridge_*"
+     ]
+    },
+    {
+     "id": "extensions",
+     "label": "Porches & balconies",
+     "match": [
+      "slot:extension*",
+      "inn_gallery_*"
+     ]
+    },
+    {
+     "id": "house-decals",
+     "label": "Weathering",
+     "match": [
+      "family:houses slot:decal",
+      "roof_moss_*",
+      "roof_patch_*"
+     ]
+    },
+    {
+     "id": "ruins",
+     "label": "Ruins",
+     "match": [
+      "*ruin*",
+      "rubble_heap_*",
+      "rubble_block_*",
+      "ivy_top_*",
+      "drystone_wall_collapsed_*",
+      "ship_hull_stripped_*",
+      "ship_wreck_*",
+      "boat_wreck_*",
+      "cart_wreck_*"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "landmarks",
+   "label": "Landmarks",
+   "categories": [
+    {
+     "id": "church",
+     "label": "Church & chapel",
+     "match": [
+      "landmark=chapel",
+      "landmark=church",
+      "landmark=bell_tower"
+     ],
+     "except": [
+      "headstone_*",
+      "grave_*"
+     ]
+    },
+    {
+     "id": "churchyard",
+     "label": "Churchyard",
+     "match": [
+      "headstone_*",
+      "grave_*",
+      "lychgate_*"
+     ]
+    },
+    {
+     "id": "towers",
+     "label": "Towers",
+     "match": [
+      "tower_*",
+      "spire_*",
+      "lighthouse_*",
+      "water_tower_*",
+      "townwall_*tower*",
+      "wall_turret_*",
+      "windmill_tower_*"
+     ]
+    },
+    {
+     "id": "mills",
+     "label": "Mills & cranes",
+     "match": [
+      "landmark=windmill",
+      "landmark=watermill",
+      "landmark=crane",
+      "crane_quay_*",
+      "water_tower_*"
+     ]
+    },
+    {
+     "id": "halls",
+     "label": "Halls & barns",
+     "match": [
+      "landmark=market_hall",
+      "landmark=shed",
+      "landmark=barn",
+      "landmark=stable",
+      "landmark=inn",
+      "woodshed_*",
+      "slot:extension* leanto_*"
+     ]
+    },
+    {
+     "id": "monuments",
+     "label": "Monuments",
+     "match": [
+      "statue_*",
+      "marketcross_*",
+      "fountain_*",
+      "standing_stone_*",
+      "cairn_*",
+      "ground_waystone_*",
+      "post_crown_*",
+      "shrine_wayside_*",
+      "signpost_old_*"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "on-walls",
+   "label": "On walls",
+   "categories": [
+    {
+     "id": "wall-fixtures",
+     "label": "Wall fixtures",
+     "match": [
+      "family:attachments slot:prop_attached"
+     ],
+     "except": [
+      "sign_*",
+      "guild_banner_*",
+      "flag_bracket_*",
+      "ivy_*",
+      "climber_*",
+      "window_box_*",
+      "basket_hanging_*",
+      "pot_plant_*",
+      "planter_barrel_*",
+      "bunting_*",
+      "lantern_string_*",
+      "laundry_line_*",
+      "street_banner_*",
+      "rope_mooring_*",
+      "roof_moss_*",
+      "roof_patch_*",
+      "awning_span_*",
+      "bird_ridge_*",
+      "weathervane_*"
+     ]
+    },
+    {
+     "id": "wall-plants",
+     "label": "Wall plants",
+     "match": [
+      "ivy_*",
+      "climber_*",
+      "window_box_*",
+      "basket_hanging_*",
+      "pot_plant_*",
+      "planter_barrel_*",
+      "doorstep_cluster_*"
+     ]
+    },
+    {
+     "id": "signs",
+     "label": "Signs & banners",
+     "match": [
+      "sign_*",
+      "guild_banner_*",
+      "flag_bracket_*",
+      "street_banner_*",
+      "flagpole_*",
+      "noticeboard_*",
+      "signpost_*",
+      "camp_kit_h"
+     ]
+    },
+    {
+     "id": "overhead",
+     "label": "Across streets",
+     "match": [
+      "bunting_*",
+      "lantern_string_*",
+      "laundry_*",
+      "street_banner_*",
+      "awning_span_*"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "boundaries",
+   "label": "Boundaries",
+   "categories": [
+    {
+     "id": "fences",
+     "label": "Fences & hedges",
+     "match": [
+      "fence_*",
+      "hedge_*",
+      "hurdle_*",
+      "gate_fence_*",
+      "gate_hedge_*",
+      "gate_iron_*"
+     ]
+    },
+    {
+     "id": "low-walls",
+     "label": "Field & garden walls",
+     "match": [
+      "drystone_wall_*",
+      "lowwall_*",
+      "gate_drystone_*",
+      "gate_lowwall_*"
+     ]
+    },
+    {
+     "id": "town-walls",
+     "label": "Town walls & gates",
+     "match": [
+      "townwall_*",
+      "gate_city_*",
+      "gate_arch_*",
+      "gate_townwall_*",
+      "gate_bricked_*"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ground",
+   "label": "Ground",
+   "categories": [
+    {
+     "id": "ground-tiles",
+     "label": "Ground tiles",
+     "match": [
+      "slot:ground_tile",
+      "slot:ground_apron",
+      "slot:ground_passage",
+      "slot:field_tile"
+     ],
+     "except": [
+      "step_path_*",
+      "path_steps_*"
+     ]
+    },
+    {
+     "id": "paths",
+     "label": "Paths & lanes",
+     "match": [
+      "path_*",
+      "step_path_*",
+      "edge_path_*",
+      "apron_path_*",
+      "ground_cobble_path_*",
+      "ground_passage_*"
+     ]
+    },
+    {
+     "id": "ground-edges",
+     "label": "Edges & kerbs",
+     "match": [
+      "slot:ground_edge*"
+     ],
+     "except": [
+      "edge_retain_*",
+      "edge_rock_*",
+      "edge_cliff_*",
+      "cliff_sea_*",
+      "cistern_rim_*",
+      "townwall_moat_*",
+      "dock_abutment_*",
+      "edge_quay_*",
+      "step_quay_*"
+     ]
+    },
+    {
+     "id": "retaining",
+     "label": "Retaining walls & cliffs",
+     "match": [
+      "edge_retain_*",
+      "edge_rock_*",
+      "edge_cliff_*",
+      "cliff_sea_*",
+      "cistern_rim_*",
+      "townwall_moat_*",
+      "dock_abutment_*",
+      "edge_quay_*",
+      "step_quay_*"
+     ]
+    },
+    {
+     "id": "steps",
+     "label": "Steps & stairs",
+     "match": [
+      "slot:ground_step*",
+      "slot:line_stair",
+      "step_*",
+      "path_steps_*",
+      "path_stepstones_*",
+      "stair_ext_*",
+      "roof_flat_stairhead_*"
+     ]
+    },
+    {
+     "id": "ground-decals",
+     "label": "Ground decals",
+     "match": [
+      "slot:ground_decal",
+      "family:ground slot:decal"
+     ]
+    },
+    {
+     "id": "fields",
+     "label": "Fields & gardens",
+     "match": [
+      "slot:field_*",
+      "slot:crop",
+      "slot:flower_bed",
+      "field_*",
+      "heap_stooks_*",
+      "planter_box_*",
+      "urn_planted_*",
+      "tree_tub_*"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "water",
+   "label": "Water",
+   "categories": [
+    {
+     "id": "bridges",
+     "label": "Bridges & crossings",
+     "match": [
+      "slot:ground_bridge",
+      "slot:ground_crossing"
+     ]
+    },
+    {
+     "id": "docks",
+     "label": "Docks & quays",
+     "match": [
+      "dock_*",
+      "pier_*",
+      "gangway_*",
+      "*quay*",
+      "bollard_*",
+      "rope_mooring_*",
+      "rope_coil_*",
+      "fence_bollard_*",
+      "crane_derrick_*"
+     ],
+     "except": [
+      "dock_boat_*",
+      "dock_punt_*"
+     ]
+    },
+    {
+     "id": "boats",
+     "label": "Boats & ships",
+     "match": [
+      "slot:dock_boat",
+      "boat_*",
+      "ship_*",
+      "hull_*",
+      "oars_*"
+     ]
+    },
+    {
+     "id": "shore",
+     "label": "Shore & sea",
+     "match": [
+      "cliff_sea_*",
+      "edge_shore_*",
+      "edge_sand_*",
+      "ground_sand_*",
+      "tide_*",
+      "seaweed_*",
+      "wrack_*",
+      "rock_shore_*",
+      "rock_reef_*",
+      "sea_arch_*",
+      "flotsam_*",
+      "gulls_*",
+      "thrift_*",
+      "ship_wreck_*",
+      "hull_*beached*",
+      "lighthouse_*"
+     ]
+    },
+    {
+     "id": "rivers",
+     "label": "Rivers & ponds",
+     "match": [
+      "slot:water_*",
+      "waterwheel_*",
+      "reeds_water_*",
+      "lily_pad_*",
+      "rock_water_*",
+      "washing_stone_*",
+      "pool_drystone_*",
+      "cistern_rim_*",
+      "townwall_moat_*",
+      "gate_townwall_water_*"
+     ],
+     "except": [
+      "slot:dock_boat",
+      "boat_*",
+      "ship_*",
+      "hull_*",
+      "rock_shore_*",
+      "rock_reef_*",
+      "sea_arch_*",
+      "dock_*",
+      "pier_*",
+      "crane_derrick_*"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nature",
+   "label": "Nature",
+   "categories": [
+    {
+     "id": "trees",
+     "label": "Trees & logs",
+     "match": [
+      "tree_*",
+      "log_fallen_*",
+      "grave_variety_d",
+      "mushrooms_b"
+     ]
+    },
+    {
+     "id": "shrubs",
+     "label": "Bushes & shrubs",
+     "match": [
+      "bush_*",
+      "bramble_*",
+      "gorse_*",
+      "heather_*",
+      "bracken_*"
+     ]
+    },
+    {
+     "id": "flowers",
+     "label": "Grass & flowers",
+     "match": [
+      "tuft_*",
+      "grass_*",
+      "fern_*",
+      "larkspur_*",
+      "thrift_*",
+      "mushrooms_*",
+      "lily_pad_*",
+      "reeds_water_*",
+      "ground_overgrowth_*"
+     ]
+    },
+    {
+     "id": "rocks",
+     "label": "Rocks & outcrops",
+     "match": [
+      "rock_*",
+      "ground_outcrop_*",
+      "edge_rock_*",
+      "edge_cliff_*",
+      "cliff_sea_*",
+      "standing_stone_*",
+      "cairn_*",
+      "sea_arch_*"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "props",
+   "label": "Props",
+   "categories": [
+    {
+     "id": "goods",
+     "label": "Barrels & crates",
+     "match": [
+      "barrel_*",
+      "crate_*",
+      "sack_*",
+      "basket_*",
+      "pot_a",
+      "pot_small_*",
+      "pot_broken_*",
+      "bucket_*",
+      "chest_*",
+      "cargo_*",
+      "goods_spill_*",
+      "heap_sacks_*",
+      "heap_hay_*",
+      "heap_logs_*",
+      "cart_load_*",
+      "firewood_*",
+      "peat_stack_*"
+     ],
+     "except": [
+      "basket_hanging_*"
+     ]
+    },
+    {
+     "id": "market",
+     "label": "Market stalls",
+     "match": [
+      "stall_*",
+      "awning_pole_*",
+      "goods_spill_*",
+      "awning_span_*"
+     ]
+    },
+    {
+     "id": "street",
+     "label": "Street furniture",
+     "match": [
+      "lamppost_*",
+      "keeper_lamp_*",
+      "signpost_*",
+      "noticeboard_*",
+      "pump_*",
+      "well_*",
+      "hitching_*",
+      "trough_horse_*",
+      "flagpole_*",
+      "pole_*",
+      "bollard_*",
+      "bench_*",
+      "planter_box_*",
+      "urn_planted_*",
+      "pillory_*",
+      "stocks_*",
+      "fountain_*",
+      "marketcross_*"
+     ]
+    },
+    {
+     "id": "furniture",
+     "label": "Tables & seats",
+     "match": [
+      "table_*",
+      "stool_*",
+      "rug_*",
+      "tavern_table_*",
+      "parasol_table_*",
+      "bench_*"
+     ]
+    },
+    {
+     "id": "lights",
+     "label": "Lights & fires",
+     "match": [
+      "has:lights",
+      "lantern_*",
+      "wall_lantern_*",
+      "window_grid_lit_*",
+      "fire_ring_*",
+      "camp_hearth_*"
+     ]
+    },
+    {
+     "id": "farm",
+     "label": "Farm & yard",
+     "match": [
+      "trade=farm",
+      "trough_*",
+      "pig_pen_*",
+      "chickens_*",
+      "heap_hay_*",
+      "heap_stooks_*",
+      "cart_*",
+      "chopping_block_*",
+      "hurdle_pen_*",
+      "wash_basin_*",
+      "ground_pen_*",
+      "ground_straw_*",
+      "firewood_*",
+      "peat_stack_*",
+      "laundry_poles_*"
+     ],
+     "except": [
+      "cart_load_sacks_*"
+     ]
+    },
+    {
+     "id": "animals",
+     "label": "Animals",
+     "match": [
+      "prop=animal",
+      "chickens_*",
+      "coop_*",
+      "pig_pen_*",
+      "bird_ridge_*",
+      "dovecote_*",
+      "birdbox_*",
+      "beehive_*"
+     ]
+    },
+    {
+     "id": "trades",
+     "label": "Workshops & trades",
+     "match": [
+      "has:trade",
+      "millstone_*",
+      "net_heap_*",
+      "net_rack_*",
+      "creels_*",
+      "drying_rack_*",
+      "oars_*",
+      "rope_coil_*",
+      "boathook_rack_*"
+     ],
+     "except": [
+      "family:attachments",
+      "trade=farm",
+      "trade=soldier",
+      "trade=arms",
+      "trade=camp",
+      "trade=watch",
+      "boat_*"
+     ]
+    },
+    {
+     "id": "camp",
+     "label": "Camp & arms",
+     "match": [
+      "trade=soldier",
+      "trade=arms",
+      "trade=camp",
+      "tent_*",
+      "mess_fly_*",
+      "brazier_*"
+     ]
+    },
+    {
+     "id": "carts",
+     "label": "Carts & wagons",
+     "match": [
+      "cart_*",
+      "ox_cart_*",
+      "wagon_*"
+     ],
+     "except": [
+      "cart_load_*"
+     ]
+    }
+   ]
+  }
+ ]
+}
