@@ -930,6 +930,40 @@ export const RECIPES: Recipe[] = [
       };
     },
   },
+  {
+    name: 'crossroads',
+    title: 'A crossroads outside a village',
+    blurb: 'Two roads meeting past the last houses: a milestone, a signpost, a cart on the road, goats on the verge and ducks on the pond.',
+    about: 'Where two country roads cross outside a village, with the road furniture and the animals that collect there.',
+    notes: [
+      'Road furniture faces the road it serves: milestone_* and cross_roadside_* have a front (-Z in glTF), set 0.6 off the road edge',
+      'horse_cart_* stands on a road\'s centre line, heading along it; its origin is the middle of horse and cart',
+      'ducks_a floats: place it on the pond at height 0.14 (built for water at -0.30, inland water is at -0.16)',
+    ],
+    size: [24, 22],
+    build: () => ({
+      props: [
+        own('signpost_a', 1.9, -1.9, 45), own('milestone_a', -8.6, -1.6, 180), own('milestone_b', 1.6, 8.4, 90),
+        own('horse_cart_a', -4.8, 0.25, 0), own('goats_a', -6.6, 4.4, 20),
+        own('pond_shape_a', 7.5, 6.5), own('ducks_a', 6.4, 6.0, 30, 0.14), own('ducks_b', 4.6, 3.6, 0),
+        own('campfire_spit_a', -6.4, -6.0, 15), own('torch_standing_a', -4.6, -4.4), own('torch_standing_c', -8.0, -4.8),
+        own('torch_standing_b', 2.0, 2.2), own('brazier_b', -2.0, -2.2),
+        own('tree_oak_a', -9.4, -8.6), own('tree_birch_a', -11.0, -4.8), own('tree_pine_scots_tall_a', 9.6, -8.4), own('bush_round_b', 6.0, -6.4),
+        own('tuft_grass_a', -3.0, 6.6), own('tuft_grass_a', 3.4, -4.4, 60), own('rock_b', -10.4, 7.6), own('bush_round_c', -1.8, 9.4),
+      ],
+      regions: [
+        // the roads wander and change width: wider where carts pass and turn, narrower between, worn wide at the crossing
+        { mat: 'path', line: [[-12, 0.9], [-8, 0.5], [-4, 0.0], [0, 0], [4, -0.6], [8, -0.5], [12, 0.1]], width: 1.9, jitter: 0.5 },
+        { mat: 'path', line: [[-10.5, 0.6], [-6, 0.3]], width: 2.7, jitter: 0.6 },
+        { mat: 'path', line: [[3, -0.5], [6.5, -0.7]], width: 2.5, jitter: 0.6 },
+        { mat: 'path', line: [[0.6, -11], [0.9, -7], [0.2, -3], [0, 0], [-0.7, 4], [-0.5, 7.5], [0.4, 11]], width: 1.6, jitter: 0.5 },
+        { mat: 'path', line: [[0.5, -6], [0.1, -2]], width: 2.2, jitter: 0.5 },
+        { mat: 'path', circle: [0.2, -0.2, 2.4], jitter: 0.8 },
+        { mat: 'dirt', circle: [-1.6, 1.8, 1.1], jitter: 0.6 }, { mat: 'dirt', circle: [9.6, -1.4, 0.9], jitter: 0.5 },
+        { mat: 'dirt', circle: [-6.4, -6.0, 1.8], jitter: 0.5 },
+      ],
+    }),
+  },
 ];
 
 /** A recipe as a rig scene: its plot of grass and what build() placed, at the game camera by day. Pieces the

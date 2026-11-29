@@ -4040,6 +4040,7 @@ def cargo_stack_chests():
     return ps
 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'trades.py')).read())   # the trade yards (trades.py)
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'life.py')).read())   # torches, animals, market extras, road furniture (life.py)
 
 def build():
     ps = []
@@ -4169,6 +4170,7 @@ def build():
     B('cargo_stack_large_a', cargo_stack_crates()); B('cargo_stack_large_b', cargo_stack_barrels()); B('cargo_stack_large_c', cargo_stack_sacks()); B('cargo_stack_large_d', cargo_stack_chests())
     castle_props(B)
     trades_build(B)
+    life_build(B)
     return ps
 
 # ---------------------------------------------------------------- metadata
@@ -4722,6 +4724,7 @@ def meta():
     M['boat_canopy_cloth_a']['in_water'] = False   # it stands on its boat: alone it's staged dry (CONVENTIONS "Pieces in water")
     castle_props_meta(add_t, add_q, M)
     trades_meta(M)
+    life_meta(M, add, add_t)
     return M
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'castle.py')).read())   # the castle's yard and siege props
 META['pieces'] = meta()

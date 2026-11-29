@@ -656,6 +656,15 @@
      ]
     },
     {
+     "id": "roadside",
+     "label": "Road & wayside",
+     "match": [
+      "milestone_*",
+      "signpost_*",
+      "shrine_wayside_*"
+     ]
+    },
+    {
      "id": "furniture",
      "label": "Tables & seats",
      "match": [
@@ -676,7 +685,9 @@
       "wall_lantern_*",
       "window_grid_lit_*",
       "fire_ring_*",
-      "camp_hearth_*"
+      "camp_hearth_*",
+      "torch_standing_*",
+      "campfire_*"
      ]
     },
     {
@@ -759,7 +770,8 @@
      "match": [
       "cart_*",
       "ox_cart_*",
-      "wagon_*"
+      "wagon_*",
+      "horse_cart_*"
      ],
      "except": [
       "cart_load_*"

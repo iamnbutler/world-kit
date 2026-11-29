@@ -3783,7 +3783,8 @@
     "yard"
    ],
    "states": [
-    "brazier_a"
+    "brazier_a",
+    "brazier_b"
    ],
    "place": [
     "yard_corner",
@@ -9610,6 +9611,638 @@
    "footprint": [
     2.14,
     1.73
+   ],
+   "layer": "ground"
+  },
+  "torch_standing_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "torch_standing",
+   "state": "lit",
+   "attach": [
+    "yard",
+    "street"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "states": [
+    "torch_standing_a",
+    "torch_standing_b",
+    "torch_standing_c"
+   ],
+   "place": [
+    "gate",
+    "path_edge",
+    "camp",
+    "yard_corner",
+    "bridge_end",
+    "roadside"
+   ],
+   "trade": "watch",
+   "lights": [
+    {
+     "at": [
+      0.06,
+      2.02,
+      0.03
+     ],
+     "color": "#ff8a3a",
+     "intensity": 7,
+     "distance": 5,
+     "flicker": 0.3
+    }
+   ],
+   "note": "A rough timber torch staked into a heap of earth and stones, 2.3 to the flame tip, its head bound in pitch-soaked rag and burning. Line a path, a camp's edge or a gate's approach with them, 3 to 5 apart, never in a straight row; mix in torch_standing_c. For a wall, use torch_sconce_* (attachments).",
+   "size": [
+    0.41,
+    2.28
+   ],
+   "footprint": [
+    0.41,
+    0.4
+   ],
+   "layer": "ground"
+  },
+  "torch_standing_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "torch_standing",
+   "state": "cresset",
+   "attach": [
+    "yard",
+    "street"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "variant_of": "torch_standing_a",
+   "place": [
+    "gate",
+    "path_edge",
+    "camp",
+    "yard_corner",
+    "bridge_end",
+    "roadside"
+   ],
+   "trade": "watch",
+   "lights": [
+    {
+     "at": [
+      0.0,
+      2.24,
+      0.0
+     ],
+     "color": "#ff8a3a",
+     "intensity": 8,
+     "distance": 6,
+     "flicker": 0.3
+    }
+   ],
+   "note": "An iron cresset 2.5 to the flame tip: a fire cage on a tall iron stem standing on three splayed feet. The better-kept torch: a gate, a bridge end, a lord's yard.",
+   "size": [
+    0.61,
+    2.46
+   ],
+   "footprint": [
+    0.61,
+    0.6
+   ],
+   "layer": "ground"
+  },
+  "torch_standing_c": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "torch_standing",
+   "state": "burnt out",
+   "attach": [
+    "yard",
+    "street"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "variant_of": "torch_standing_a",
+   "place": [
+    "gate",
+    "path_edge",
+    "camp",
+    "yard_corner",
+    "bridge_end",
+    "roadside"
+   ],
+   "trade": "watch",
+   "note": "torch_standing_a burnt out, its head charred black: by day, at an old camp, or one dead torch in a lit row.",
+   "size": [
+    0.41,
+    1.86
+   ],
+   "footprint": [
+    0.41,
+    0.4
+   ],
+   "layer": "ground"
+  },
+  "campfire_spit_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "campfire_spit",
+   "state": "boar",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "states": [
+    "campfire_spit_a",
+    "campfire_spit_b"
+   ],
+   "place": [
+    "camp",
+    "open_ground",
+    "roadside",
+    "inn_yard"
+   ],
+   "trade": "camp",
+   "lights": [
+    {
+     "at": [
+      0.0,
+      0.3,
+      0.0
+     ],
+     "color": "#ff8a3a",
+     "intensity": 9,
+     "distance": 6,
+     "flicker": 0.3
+    }
+   ],
+   "decor": [
+    {
+     "name": "smoke",
+     "at": [
+      0.0,
+      0.6,
+      0.0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "note": "A travellers' fire, 1.9 along the spit (X) and 1.1 across: fieldstones round burning logs, an iron spit on two forked uprights at 0.86 with a young boar roasting on it, a drip pan under. The crank is at +X. Leave 1.2 clear round it to sit.",
+   "size": [
+    1.86,
+    0.99
+   ],
+   "footprint": [
+    1.86,
+    1.05
+   ],
+   "layer": "ground"
+  },
+  "campfire_spit_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "campfire_spit",
+   "state": "fowl",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "variant_of": "campfire_spit_a",
+   "place": [
+    "camp",
+    "open_ground",
+    "roadside",
+    "inn_yard"
+   ],
+   "trade": "camp",
+   "lights": [
+    {
+     "at": [
+      0.0,
+      0.24,
+      0.0
+     ],
+     "color": "#ff8a3a",
+     "intensity": 7,
+     "distance": 5,
+     "flicker": 0.3
+    }
+   ],
+   "decor": [
+    {
+     "name": "smoke",
+     "at": [
+      0.0,
+      0.45,
+      0.0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "note": "A smaller fire with two fowl on the spit, a kettle in the embers at -Z (glTF) and a log to sit on at +Z.",
+   "size": [
+    1.86,
+    0.97
+   ],
+   "footprint": [
+    1.86,
+    1.51
+   ],
+   "layer": "ground"
+  },
+  "brazier_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "brazier",
+   "state": "pedestal",
+   "attach": [
+    "street",
+    "yard"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "place": [
+    "gate",
+    "square_corner",
+    "bridge_end",
+    "castle_yard"
+   ],
+   "trade": "watch",
+   "variant_of": "brazier_a",
+   "lights": [
+    {
+     "at": [
+      0.0,
+      1.26,
+      0.0
+     ],
+     "color": "#ff8a3a",
+     "intensity": 10,
+     "distance": 7,
+     "flicker": 0.3
+    }
+   ],
+   "decor": [
+    {
+     "name": "smoke",
+     "at": [
+      0.0,
+      1.55,
+      0.0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "note": "A wide iron fire bowl 0.9 across on a stepped stone pedestal, 1.6 to the flame tips: the formal brazier, in pairs either side of a gate or a bridge end, or at a square's corners. brazier_a is the yard's and the camp's.",
+   "size": [
+    0.92,
+    1.6
+   ],
+   "footprint": [
+    0.92,
+    0.92
+   ],
+   "layer": "ground"
+  },
+  "goats_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "animal",
+   "state": "three goats",
+   "attach": [
+    "yard",
+    "street"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "states": [
+    "goats_a"
+   ],
+   "place": [
+    "verge",
+    "farm_yard",
+    "common",
+    "roadside",
+    "hill_slope"
+   ],
+   "trade": "farm",
+   "note": "Three goats loose, 2.0 x 1.4: a white billy with horns and a beard (0.80 at the head), a brown nanny grazing, a black and white kid. On a verge, a common, a farm yard or a hill. Any turn.",
+   "size": [
+    1.87,
+    1.01
+   ],
+   "footprint": [
+    1.87,
+    1.24
+   ],
+   "layer": "ground"
+  },
+  "ducks_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "animal",
+   "state": "ducks afloat",
+   "attach": [
+    "water"
+   ],
+   "cluster": [
+    "water"
+   ],
+   "states": [
+    "ducks_a",
+    "ducks_b"
+   ],
+   "place": [
+    "pond_mid",
+    "pond_edge",
+    "river_slow",
+    "mill_pond"
+   ],
+   "note": "Four ducks afloat (two green-headed drakes, two brown ducks) over about 1.3 x 1.0. Built for water at -0.30; at height 0 on inland water they ride up to its surface. Keep them 0.6 in from a bank. Each bobs on its own.",
+   "size": [
+    1.31,
+    0.25
+   ],
+   "footprint": [
+    1.31,
+    1.09
+   ],
+   "layer": "ground"
+  },
+  "ducks_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "animal",
+   "state": "ducks on the bank",
+   "attach": [
+    "yard",
+    "street"
+   ],
+   "cluster": [
+    "water"
+   ],
+   "variant_of": "ducks_a",
+   "place": [
+    "pond_bank",
+    "farm_yard",
+    "river_bank"
+   ],
+   "in_water": false,
+   "note": "Three ducks standing out of the water on orange legs: on a pond's or a river's bank, near ducks_a, or in a farm yard. Any turn.",
+   "size": [
+    0.86,
+    0.31
+   ],
+   "footprint": [
+    0.86,
+    0.57
+   ],
+   "layer": "ground"
+  },
+  "milestone_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "milestone",
+   "state": "dressed post",
+   "attach": [
+    "street",
+    "road_edge"
+   ],
+   "cluster": [
+    "road"
+   ],
+   "states": [
+    "milestone_a",
+    "milestone_b"
+   ],
+   "front": true,
+   "place": [
+    "roadside",
+    "junction",
+    "road_edge"
+   ],
+   "note": "A dressed stone milestone 0.46 wide and 0.92 tall with a rounded head, the miles cut on its face (-Z in glTF): III, an arrow, II. Face it onto the road, 0.6 off its edge.",
+   "size": [
+    0.63,
+    0.92
+   ],
+   "footprint": [
+    0.63,
+    0.55
+   ],
+   "layer": "ground"
+  },
+  "milestone_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "milestone",
+   "state": "old slab",
+   "attach": [
+    "street",
+    "road_edge"
+   ],
+   "cluster": [
+    "road"
+   ],
+   "variant_of": "milestone_a",
+   "front": true,
+   "place": [
+    "roadside",
+    "junction",
+    "road_edge",
+    "old_road",
+    "moor"
+   ],
+   "note": "An older rough milestone 0.75 tall, leaning back, lichened, one deep-cut figure on its face (-Z in glTF): an old road, a moor track.",
+   "size": [
+    0.54,
+    0.77
+   ],
+   "footprint": [
+    0.54,
+    0.46
+   ],
+   "layer": "ground"
+  },
+  "horse_cart_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre of the whole, under the shaft ends; the horse's head toward +X",
+   "prop": "animal",
+   "state": "horse and cart, sacks",
+   "attach": [
+    "street",
+    "yard"
+   ],
+   "cluster": [
+    "yard",
+    "market",
+    "road"
+   ],
+   "states": [
+    "horse_cart_a",
+    "horse_cart_b"
+   ],
+   "front": true,
+   "place": [
+    "road",
+    "market_street",
+    "inn_yard",
+    "farm_yard"
+   ],
+   "note": "A chestnut horse in collar and harness between the shafts of a two-wheeled cart, 4.3 long along X, the horse's head toward +X, loaded with sacks, a barrel and a crate. Stand it on a road's centre line, heading along it; leave 1.0 clear either side.",
+   "loop": [
+    {
+     "kind": "flick",
+     "pivot": [
+      -0.01,
+      1.26,
+      0
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "amp": 10,
+     "freq": 0.25,
+     "box": [
+      -0.2,
+      0.55,
+      -0.1,
+      0.03,
+      1.3,
+      0.1
+     ]
+    },
+    {
+     "kind": "shift",
+     "pivot": [
+      1.25,
+      1.4,
+      0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "amp": -5,
+     "freq": 0.12,
+     "box": [
+      1.22,
+      1.1,
+      -0.2,
+      1.77,
+      1.95,
+      0.2
+     ]
+    }
+   ],
+   "size": [
+    4.34,
+    1.96
+   ],
+   "footprint": [
+    4.34,
+    1.72
+   ],
+   "layer": "ground"
+  },
+  "horse_cart_b": {
+   "slot": "prop_ground",
+   "origin": "as horse_cart_a",
+   "prop": "animal",
+   "state": "horse and cart, hay",
+   "attach": [
+    "street",
+    "yard"
+   ],
+   "cluster": [
+    "yard",
+    "market",
+    "road"
+   ],
+   "variant_of": "horse_cart_a",
+   "front": true,
+   "place": [
+    "road",
+    "farm_yard",
+    "field_edge"
+   ],
+   "note": "horse_cart_a with a heaped load of hay roped down, 2.0 tall: haymaking, a farm road.",
+   "loop": [
+    {
+     "kind": "flick",
+     "pivot": [
+      -0.01,
+      1.26,
+      0
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "amp": 10,
+     "freq": 0.25,
+     "box": [
+      -0.2,
+      0.55,
+      -0.1,
+      0.03,
+      1.3,
+      0.1
+     ]
+    },
+    {
+     "kind": "shift",
+     "pivot": [
+      1.25,
+      1.4,
+      0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "amp": -5,
+     "freq": 0.12,
+     "box": [
+      1.22,
+      1.1,
+      -0.2,
+      1.77,
+      1.95,
+      0.2
+     ]
+    }
+   ],
+   "size": [
+    4.38,
+    2.12
+   ],
+   "footprint": [
+    4.38,
+    1.72
    ],
    "layer": "ground"
   }
