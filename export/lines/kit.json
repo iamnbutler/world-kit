@@ -9320,6 +9320,1065 @@
    ],
    "note": "a spiked slate pyramid on a curb inside the merlons, lead hips, a lucarne on its outer slope and an iron spike to 14.8",
    "layer": "roof"
+  },
+  "townwall_house_base_a": {
+   "slot": "line_span",
+   "line": "townwall",
+   "size": [
+    2.5,
+    3.3
+   ],
+   "depth": 1.37,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": {
+    "outside": "the wall's face (-Z)",
+    "inside": "the house's inside (+Z), never seen"
+   },
+   "top": 3.3,
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0,
+      0,
+      -0.25
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "note": "the town wall as the ground storey of a house built into its line: the wall's face and plinth up to the storey (3.30) at the house's ground-storey depth (1.25), a timber wall plate on top and two struts on stone corbels up to the jetty joists. Lay one per slot under the house; the house (wallHouse() in families/houses/walls.ts) stands on it, its back corners and ground-storey back wall replaced by these, its timber storeys jettied 0.45 out over the face: plain, put-log holes",
+   "layer": "whole"
+  },
+  "townwall_house_base_b": {
+   "slot": "line_span",
+   "line": "townwall",
+   "size": [
+    2.5,
+    3.3
+   ],
+   "depth": 1.37,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": {
+    "outside": "the wall's face (-Z)",
+    "inside": "the house's inside (+Z), never seen"
+   },
+   "top": 3.3,
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0,
+      0,
+      -0.25
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "variant_of": "townwall_house_base_a",
+   "note": "the town wall as the ground storey of a house built into its line: the wall's face and plinth up to the storey (3.30) at the house's ground-storey depth (1.25), a timber wall plate on top and two struts on stone corbels up to the jetty joists. Lay one per slot under the house; the house (wallHouse() in families/houses/walls.ts) stands on it, its back corners and ground-storey back wall replaced by these, its timber storeys jettied 0.45 out over the face: a small barred window of the house's ground floor",
+   "layer": "whole"
+  },
+  "townwall_house_base_c": {
+   "slot": "line_span",
+   "line": "townwall",
+   "size": [
+    2.5,
+    3.3
+   ],
+   "depth": 1.37,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": {
+    "outside": "the wall's face (-Z)",
+    "inside": "the house's inside (+Z), never seen"
+   },
+   "top": 3.3,
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0,
+      0,
+      -0.25
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "variant_of": "townwall_house_base_a",
+   "note": "the town wall as the ground storey of a house built into its line: the wall's face and plinth up to the storey (3.30) at the house's ground-storey depth (1.25), a timber wall plate on top and two struts on stone corbels up to the jetty joists. Lay one per slot under the house; the house (wallHouse() in families/houses/walls.ts) stands on it, its back corners and ground-storey back wall replaced by these, its timber storeys jettied 0.45 out over the face: a two-light window with a stone mullion",
+   "layer": "whole"
+  },
+  "townwall_house_base_door_a": {
+   "slot": "line_span",
+   "line": "townwall",
+   "size": [
+    2.5,
+    3.3
+   ],
+   "depth": 1.37,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": {
+    "outside": "the wall's face (-Z)",
+    "inside": "the house's inside (+Z), never seen"
+   },
+   "top": 3.3,
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0,
+      0,
+      -0.25
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "variant_of": "townwall_house_base_a",
+   "hole": "door_arched",
+   "note": "the town wall as the ground storey of a house built into its line: the wall's face and plinth up to the storey (3.30) at the house's ground-storey depth (1.25), a timber wall plate on top and two struts on stone corbels up to the jetty joists. Lay one per slot under the house; the house (wallHouse() in families/houses/walls.ts) stands on it, its back corners and ground-storey back wall replaced by these, its timber storeys jettied 0.45 out over the face: a round-headed plank door in dressed jambs and voussoirs, a step out front",
+   "layer": "whole"
+  },
+  "townwall_curtain_house_base_a": {
+   "slot": "line_span",
+   "line": "townwall",
+   "size": [
+    2.5,
+    3.3
+   ],
+   "depth": 1.87,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": {
+    "outside": "the wall's face (-Z)",
+    "inside": "the house's inside (+Z), never seen"
+   },
+   "top": 3.3,
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0,
+      0,
+      -0.62
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "note": "the town wall as the ground storey of a house built into its line: the curtain's face and talus up to the storey (3.30) at the house's ground-storey depth (1.25), a timber wall plate on top and two struts on stone corbels up to the jetty joists. Lay one per slot under the house; the house (wallHouse() in families/houses/walls.ts) stands on it, its back corners and ground-storey back wall replaced by these, its timber storeys jettied 0.45 out over the face: plain, put-log holes",
+   "layer": "whole"
+  },
+  "townwall_curtain_house_base_b": {
+   "slot": "line_span",
+   "line": "townwall",
+   "size": [
+    2.5,
+    3.3
+   ],
+   "depth": 1.87,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": {
+    "outside": "the wall's face (-Z)",
+    "inside": "the house's inside (+Z), never seen"
+   },
+   "top": 3.3,
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0,
+      0,
+      -0.62
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "variant_of": "townwall_curtain_house_base_a",
+   "note": "the town wall as the ground storey of a house built into its line: the curtain's face and talus up to the storey (3.30) at the house's ground-storey depth (1.25), a timber wall plate on top and two struts on stone corbels up to the jetty joists. Lay one per slot under the house; the house (wallHouse() in families/houses/walls.ts) stands on it, its back corners and ground-storey back wall replaced by these, its timber storeys jettied 0.45 out over the face: a small barred window above the talus",
+   "layer": "whole"
+  },
+  "townwall_curtain_house_base_c": {
+   "slot": "line_span",
+   "line": "townwall",
+   "size": [
+    2.5,
+    3.3
+   ],
+   "depth": 1.87,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": {
+    "outside": "the wall's face (-Z)",
+    "inside": "the house's inside (+Z), never seen"
+   },
+   "top": 3.3,
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0,
+      0,
+      -0.62
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "variant_of": "townwall_curtain_house_base_a",
+   "note": "the town wall as the ground storey of a house built into its line: the curtain's face and talus up to the storey (3.30) at the house's ground-storey depth (1.25), a timber wall plate on top and two struts on stone corbels up to the jetty joists. Lay one per slot under the house; the house (wallHouse() in families/houses/walls.ts) stands on it, its back corners and ground-storey back wall replaced by these, its timber storeys jettied 0.45 out over the face: a two-light window with a stone mullion above the talus",
+   "layer": "whole"
+  },
+  "townwall_curtain_house_end_l": {
+   "slot": "line_span",
+   "line": "townwall",
+   "size": [
+    2.5,
+    5.95
+   ],
+   "depth": 2.15,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": {
+    "outside": "parapet and merlons (-Z)",
+    "inside": "walk and kerb (+Z)"
+   },
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.6
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      1.7
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "walk",
+     "at": [
+      0.3,
+      4.2,
+      1.0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "walk": 4.2,
+   "variant_of": "townwall_curtain_mid_a",
+   "note": "the curtain beside a house built into it (the house past its -X end, in glTF), the talus at its foot: the walk ends at a parapet return 0.55 short, the merlon on that side gone, the last 0.55 a stub up to the storey (3.30) under the house's jetty",
+   "layer": "whole"
+  },
+  "townwall_span_house_end_l": {
+   "slot": "line_span",
+   "line": "townwall",
+   "size": [
+    2.5,
+    5.85
+   ],
+   "depth": 1.6,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": {
+    "outside": "parapet and merlons (-Z)",
+    "inside": "walk and kerb (+Z)"
+   },
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.25
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      1.7
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "walk",
+     "at": [
+      0.3,
+      4.2,
+      1.0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "walk": 4.2,
+   "variant_of": "townwall_span_a",
+   "note": "the span beside a house built into the wall (the house past its -X end, in glTF): the walk ends at a parapet return 0.55 short, the merlon on that side gone, the last 0.55 a stub of the face up to the storey (3.30) under the house's jetty",
+   "layer": "whole"
+  },
+  "townwall_curtain_house_end_r": {
+   "slot": "line_span",
+   "line": "townwall",
+   "size": [
+    2.5,
+    5.95
+   ],
+   "depth": 2.15,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": {
+    "outside": "parapet and merlons (-Z)",
+    "inside": "walk and kerb (+Z)"
+   },
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.6
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      1.7
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "walk",
+     "at": [
+      -0.3,
+      4.2,
+      1.0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "walk": 4.2,
+   "variant_of": "townwall_curtain_mid_a",
+   "note": "the curtain beside a house built into it (the house past its +X end, in glTF), the talus at its foot: the walk ends at a parapet return 0.55 short, the merlon on that side gone, the last 0.55 a stub up to the storey (3.30) under the house's jetty",
+   "layer": "whole"
+  },
+  "townwall_span_house_end_r": {
+   "slot": "line_span",
+   "line": "townwall",
+   "size": [
+    2.5,
+    5.85
+   ],
+   "depth": 1.6,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": {
+    "outside": "parapet and merlons (-Z)",
+    "inside": "walk and kerb (+Z)"
+   },
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.25
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      1.7
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "walk",
+     "at": [
+      -0.3,
+      4.2,
+      1.0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "walk": 4.2,
+   "variant_of": "townwall_span_a",
+   "note": "the span beside a house built into the wall (the house past its +X end, in glTF): the walk ends at a parapet return 0.55 short, the merlon on that side gone, the last 0.55 a stub of the face up to the storey (3.30) under the house's jetty",
+   "layer": "whole"
+  },
+  "townwall_span_step_up_a": {
+   "slot": "line_span",
+   "line": "townwall",
+   "size": [
+    2.5,
+    7.05
+   ],
+   "depth": 1.6,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": {
+    "outside": "parapet and merlons (-Z)",
+    "inside": "walk and kerb (+Z)"
+   },
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.25
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      1.7
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "walk",
+     "at": [
+      -1.0,
+      4.2,
+      1.0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "walk",
+     "at": [
+      1.0,
+      5.4,
+      1.0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "walk": 4.2,
+   "walk_to": 5.4,
+   "rise": 1.2,
+   "rises_toward": [
+    1,
+    0,
+    0
+   ],
+   "note": "a span that climbs one level (1.20) toward its right (+X in glTF), for a wall going up a slope: the walk climbs five steps of 0.24, string course, parapet, coping and merlons step at the middle. The span on its high side stands on the level, 1.20 up; it stands over the lower ground itself (a level's edge on its high end)",
+   "layer": "whole"
+  },
+  "townwall_span_step_down_a": {
+   "slot": "line_span",
+   "line": "townwall",
+   "size": [
+    2.5,
+    7.05
+   ],
+   "depth": 1.6,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": {
+    "outside": "parapet and merlons (-Z)",
+    "inside": "walk and kerb (+Z)"
+   },
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.25
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      1.7
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "walk",
+     "at": [
+      1.0,
+      4.2,
+      1.0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "walk",
+     "at": [
+      -1.0,
+      5.4,
+      1.0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "walk": 4.2,
+   "walk_to": 5.4,
+   "rise": 1.2,
+   "rises_toward": [
+    -1,
+    0,
+    0
+   ],
+   "note": "a span that climbs one level (1.20) toward its left (-X in glTF), for a wall going up a slope: the walk climbs five steps of 0.24, string course, parapet, coping and merlons step at the middle. The span on its high side stands on the level, 1.20 up; it stands over the lower ground itself (a level's edge on its high end)",
+   "layer": "whole"
+  },
+  "townwall_curtain_step_up_a": {
+   "slot": "line_span",
+   "line": "townwall",
+   "size": [
+    2.5,
+    7.05
+   ],
+   "depth": 2.15,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": {
+    "outside": "parapet and merlons (-Z)",
+    "inside": "walk and kerb (+Z)"
+   },
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.25
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      1.7
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "walk",
+     "at": [
+      -1.0,
+      4.2,
+      1.0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "walk",
+     "at": [
+      1.0,
+      5.4,
+      1.0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "walk": 4.2,
+   "walk_to": 5.4,
+   "rise": 1.2,
+   "rises_toward": [
+    1,
+    0,
+    0
+   ],
+   "note": "a span that climbs one level (1.20) toward its right (+X in glTF), for a wall going up a slope: the walk climbs five steps of 0.24, string course, parapet, coping and merlons step at the middle. The span on its high side stands on the level, 1.20 up; it stands over the lower ground itself (a level's edge on its high end) (the curtain's talus at its foot)",
+   "layer": "whole"
+  },
+  "townwall_curtain_step_down_a": {
+   "slot": "line_span",
+   "line": "townwall",
+   "size": [
+    2.5,
+    7.05
+   ],
+   "depth": 2.15,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": {
+    "outside": "parapet and merlons (-Z)",
+    "inside": "walk and kerb (+Z)"
+   },
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      -0.25
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      1.7
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "walk",
+     "at": [
+      1.0,
+      4.2,
+      1.0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "walk",
+     "at": [
+      -1.0,
+      5.4,
+      1.0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "walk": 4.2,
+   "walk_to": 5.4,
+   "rise": 1.2,
+   "rises_toward": [
+    -1,
+    0,
+    0
+   ],
+   "note": "a span that climbs one level (1.20) toward its left (-X in glTF), for a wall going up a slope: the walk climbs five steps of 0.24, string course, parapet, coping and merlons step at the middle. The span on its high side stands on the level, 1.20 up; it stands over the lower ground itself (a level's edge on its high end) (the curtain's talus at its foot)",
+   "layer": "whole"
+  },
+  "townwall_footing_h12_a": {
+   "slot": "line_footing",
+   "line": "townwall",
+   "size": [
+    2.5,
+    1.2
+   ],
+   "depth": 2.48,
+   "rise": 1.2,
+   "open": [
+    "left",
+    "right"
+   ],
+   "fits": [
+    "townwall_span_*",
+    "townwall_curtain_*",
+    "gate_townwall_a",
+    "townwall_tower_*"
+   ],
+   "origin": "on the run line at the LOWER ground, at the slot's centre like a span; the span (or curtain slice) above stands on its top, at the same x and z, raised by the rise",
+   "note": "the town wall carried down a level's edge (1.20): battered in the wall's stone with a dressed course at each 1.20, on a dressed foot course, a dressed set-off at the top 0.66 out, so the span's plinth and the curtain's talus both stand on it. Lay one under every slot along the drop (mix the variants); the level (the town) is on +Z, the lower ground outside.",
+   "layer": "whole"
+  },
+  "townwall_footing_h12_b": {
+   "variant_of": "townwall_footing_h12_a",
+   "slot": "line_footing",
+   "line": "townwall",
+   "size": [
+    2.5,
+    1.2
+   ],
+   "depth": 2.48,
+   "rise": 1.2,
+   "open": [
+    "left",
+    "right"
+   ],
+   "fits": [
+    "townwall_span_*",
+    "townwall_curtain_*",
+    "gate_townwall_a",
+    "townwall_tower_*"
+   ],
+   "origin": "on the run line at the LOWER ground, at the slot's centre like a span; the span (or curtain slice) above stands on its top, at the same x and z, raised by the rise",
+   "note": "the town wall carried down a level's edge (1.20): battered in the wall's stone with a dressed course at each 1.20, on a dressed foot course, a dressed set-off at the top 0.66 out, so the span's plinth and the curtain's talus both stand on it. Lay one under every slot along the drop (mix the variants); the level (the town) is on +Z, the lower ground outside. A stepped buttress in the middle, 0.55 proud at its foot, quoined.",
+   "layer": "whole"
+  },
+  "townwall_footing_h12_c": {
+   "variant_of": "townwall_footing_h12_a",
+   "slot": "line_footing",
+   "line": "townwall",
+   "size": [
+    2.5,
+    1.2
+   ],
+   "depth": 2.48,
+   "rise": 1.2,
+   "open": [
+    "left",
+    "right"
+   ],
+   "fits": [
+    "townwall_span_*",
+    "townwall_curtain_*",
+    "gate_townwall_a",
+    "townwall_tower_*"
+   ],
+   "origin": "on the run line at the LOWER ground, at the slot's centre like a span; the span (or curtain slice) above stands on its top, at the same x and z, raised by the rise",
+   "note": "the town wall carried down a level's edge (1.20): battered in the wall's stone with a dressed course at each 1.20, on a dressed foot course, a dressed set-off at the top 0.66 out, so the span's plinth and the curtain's talus both stand on it. Lay one under every slot along the drop (mix the variants); the level (the town) is on +Z, the lower ground outside. A drain's arched outlet, moss and a stain below it.",
+   "layer": "whole"
+  },
+  "townwall_footing_h24_a": {
+   "slot": "line_footing",
+   "line": "townwall",
+   "size": [
+    2.5,
+    2.4
+   ],
+   "depth": 2.6,
+   "rise": 2.4,
+   "open": [
+    "left",
+    "right"
+   ],
+   "fits": [
+    "townwall_span_*",
+    "townwall_curtain_*",
+    "gate_townwall_a",
+    "townwall_tower_*"
+   ],
+   "origin": "on the run line at the LOWER ground, at the slot's centre like a span; the span (or curtain slice) above stands on its top, at the same x and z, raised by the rise",
+   "note": "the town wall carried down a level's edge (2.40): battered in the wall's stone with a dressed course at each 1.20, on a dressed foot course, a dressed set-off at the top 0.66 out, so the span's plinth and the curtain's talus both stand on it. Lay one under every slot along the drop (mix the variants); the level (the town) is on +Z, the lower ground outside.",
+   "layer": "whole"
+  },
+  "townwall_footing_h24_b": {
+   "variant_of": "townwall_footing_h24_a",
+   "slot": "line_footing",
+   "line": "townwall",
+   "size": [
+    2.5,
+    2.4
+   ],
+   "depth": 2.6,
+   "rise": 2.4,
+   "open": [
+    "left",
+    "right"
+   ],
+   "fits": [
+    "townwall_span_*",
+    "townwall_curtain_*",
+    "gate_townwall_a",
+    "townwall_tower_*"
+   ],
+   "origin": "on the run line at the LOWER ground, at the slot's centre like a span; the span (or curtain slice) above stands on its top, at the same x and z, raised by the rise",
+   "note": "the town wall carried down a level's edge (2.40): battered in the wall's stone with a dressed course at each 1.20, on a dressed foot course, a dressed set-off at the top 0.66 out, so the span's plinth and the curtain's talus both stand on it. Lay one under every slot along the drop (mix the variants); the level (the town) is on +Z, the lower ground outside. A stepped buttress in the middle, 0.55 proud at its foot, quoined.",
+   "layer": "whole"
+  },
+  "townwall_footing_h24_c": {
+   "variant_of": "townwall_footing_h24_a",
+   "slot": "line_footing",
+   "line": "townwall",
+   "size": [
+    2.5,
+    2.4
+   ],
+   "depth": 2.6,
+   "rise": 2.4,
+   "open": [
+    "left",
+    "right"
+   ],
+   "fits": [
+    "townwall_span_*",
+    "townwall_curtain_*",
+    "gate_townwall_a",
+    "townwall_tower_*"
+   ],
+   "origin": "on the run line at the LOWER ground, at the slot's centre like a span; the span (or curtain slice) above stands on its top, at the same x and z, raised by the rise",
+   "note": "the town wall carried down a level's edge (2.40): battered in the wall's stone with a dressed course at each 1.20, on a dressed foot course, a dressed set-off at the top 0.66 out, so the span's plinth and the curtain's talus both stand on it. Lay one under every slot along the drop (mix the variants); the level (the town) is on +Z, the lower ground outside. A drain's arched outlet, moss and a stain below it.",
+   "layer": "whole"
+  },
+  "townwall_footing_h36_a": {
+   "slot": "line_footing",
+   "line": "townwall",
+   "size": [
+    2.5,
+    3.6
+   ],
+   "depth": 2.72,
+   "rise": 3.6,
+   "open": [
+    "left",
+    "right"
+   ],
+   "fits": [
+    "townwall_span_*",
+    "townwall_curtain_*",
+    "gate_townwall_a",
+    "townwall_tower_*"
+   ],
+   "origin": "on the run line at the LOWER ground, at the slot's centre like a span; the span (or curtain slice) above stands on its top, at the same x and z, raised by the rise",
+   "note": "the town wall carried down a level's edge (3.60): battered in the wall's stone with a dressed course at each 1.20, on a dressed foot course, a dressed set-off at the top 0.66 out, so the span's plinth and the curtain's talus both stand on it. Lay one under every slot along the drop (mix the variants); the level (the town) is on +Z, the lower ground outside.",
+   "layer": "whole"
+  },
+  "townwall_footing_h36_b": {
+   "variant_of": "townwall_footing_h36_a",
+   "slot": "line_footing",
+   "line": "townwall",
+   "size": [
+    2.5,
+    3.6
+   ],
+   "depth": 2.72,
+   "rise": 3.6,
+   "open": [
+    "left",
+    "right"
+   ],
+   "fits": [
+    "townwall_span_*",
+    "townwall_curtain_*",
+    "gate_townwall_a",
+    "townwall_tower_*"
+   ],
+   "origin": "on the run line at the LOWER ground, at the slot's centre like a span; the span (or curtain slice) above stands on its top, at the same x and z, raised by the rise",
+   "note": "the town wall carried down a level's edge (3.60): battered in the wall's stone with a dressed course at each 1.20, on a dressed foot course, a dressed set-off at the top 0.66 out, so the span's plinth and the curtain's talus both stand on it. Lay one under every slot along the drop (mix the variants); the level (the town) is on +Z, the lower ground outside. A stepped buttress in the middle, 0.55 proud at its foot, quoined.",
+   "layer": "whole"
+  },
+  "townwall_footing_h36_c": {
+   "variant_of": "townwall_footing_h36_a",
+   "slot": "line_footing",
+   "line": "townwall",
+   "size": [
+    2.5,
+    3.6
+   ],
+   "depth": 2.72,
+   "rise": 3.6,
+   "open": [
+    "left",
+    "right"
+   ],
+   "fits": [
+    "townwall_span_*",
+    "townwall_curtain_*",
+    "gate_townwall_a",
+    "townwall_tower_*"
+   ],
+   "origin": "on the run line at the LOWER ground, at the slot's centre like a span; the span (or curtain slice) above stands on its top, at the same x and z, raised by the rise",
+   "note": "the town wall carried down a level's edge (3.60): battered in the wall's stone with a dressed course at each 1.20, on a dressed foot course, a dressed set-off at the top 0.66 out, so the span's plinth and the curtain's talus both stand on it. Lay one under every slot along the drop (mix the variants); the level (the town) is on +Z, the lower ground outside. A drain's arched outlet, moss and a stain below it.",
+   "layer": "whole"
   }
  },
  "family": "lines"

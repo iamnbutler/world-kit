@@ -1,6 +1,6 @@
 # Recipes
 
-Common compositions of kit pieces: a house, a shop front, a terrace, a market corner, a yard, a square, a chapel, a bridge, a town gate, a castle and a few small scenes. Each is a small plot built the way a generator or a level editor should build it, with the same builders (`families/houses/builders.ts`, `lineRun()` in `families/lines/scenes.ts`, the landmarks in `gen/landmarks.ts`), and each says in a few short points which slots, holes and decoration points it uses. They are the quickest way to see how pieces are meant to go together. The piece gallery shows them on its Recipes tab, with a live view of each.
+Common compositions of kit pieces: a house, a shop front, a terrace, a market corner, a yard, a square, a chapel, a bridge, a town gate, a castle, houses on walls and slopes and a few small scenes. Each is a small plot built the way a generator or a level editor should build it, with the same builders (`families/houses/builders.ts`, `families/houses/slopes.ts`, `lineRun()` in `families/lines/scenes.ts`, the landmarks in `gen/landmarks.ts`), and each says in a few short points which slots, holes and decoration points it uses. They are the quickest way to see how pieces are meant to go together. The piece gallery shows them on its Recipes tab, with a live view of each.
 
 | Recipe | What |
 |---|---|
@@ -29,6 +29,9 @@ Common compositions of kit pieces: a house, a shop front, a terrace, a market co
 | `campsite` | A camp in a clearing |
 | `windmill` | A windmill on its rise |
 | `castle` | A castle yard: curtain, towers, barbican, barracks and stable |
+| `wall-houses` | Houses built into the town wall, and half-gable lean-tos against a taller wall |
+| `wall-lane` | A town on a terrace behind its wall: houses built into the wall over the drop, a lane climbing a level, a pend stepping down to a lower street, undercrofts |
+| `hillside-terrace` | A terrace of houses stepping down a hillside a level at a time, a split-level house among them, to a stream |
 
 ## Look at one
 

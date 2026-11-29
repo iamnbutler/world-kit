@@ -11,8 +11,10 @@ import type { Region } from '../rig/src/ground';
 import { inland, type WaterRegion } from '../gen/water';
 import { DAY, DUSK, ground } from '../rig/src/kitscene';
 import { decorPoints, type DecorPoint } from '../rig/src/dress';
-import { house2, house4, houseRow, placeProps, wallTop, roofApex } from '../families/houses/builders';
+import { house2, house4, houseRow, placeProps, wallTop, roofApex, STOREY } from '../families/houses/builders';
 import { lineRun } from '../families/lines/scenes';
+import { onGround, groundOf, backToWall, splitLevel, type Level } from '../families/houses/slopes';
+import { wallHouse, leanTo } from '../families/houses/walls';
 import { chapel, windmill } from '../gen/landmarks';
 import { rng } from '../gen/types';
 
@@ -1022,6 +1024,163 @@ export const RECIPES: Recipe[] = [
         ],
         regions: [{ mat: 'path', line: [[13.2, -1.6], [8.0, 0.4], [3.0, 5.2], [X + 1.4, 7.5]], width: 1.1, jitter: 0.3 }, { mat: 'path', line: [[X - 1.4, 7.5], [-6.0, 9.0], [-15, 10.4]], width: 1.1, jitter: 0.3 }],
         levels: [{ rect: [-15, -11.25, 15, E], y: T }],
+        groundY: -0.08,
+      };
+    },
+  },
+  {
+    name: 'wall-houses',
+    title: 'Houses in the town wall',
+    blurb: 'Houses built into the town wall, their timber storeys jettied out over its face, and half-gable lean-tos against a taller wall.',
+    about: 'Houses that are part of the town wall: where a house stands in the wall\'s line the wall is its ground storey; against a wall taller than a house, a lean-to.',
+    notes: [
+      'wallHouse(): townwall_house_base_* take the wall\'s slots under the house; its upper storeys stand on them jettied 0.45 out over the face on struts; townwall_span_house_end_l / _r either side stop the walk short of the jetty',
+      'leanTo(): against townwall_tall_*, the house\'s back line just inside the masonry and one roof_pent40_* slope rising to the wall, its ends half gables',
+    ],
+    size: [30, 20],
+    build: () => {
+      const WZ = -6;
+      const T = 'townwall_span_';
+      const wall = [
+        ...sliceRun([-15, WZ], [0, WZ], [T + 'house_end_r', null, null, null, T + 'house_end_l', T + 'b']),
+        ...sliceRun([0, WZ], [15, WZ], ['a', 'b', 'c', 'a', 'b', 'c'].map((v) => `townwall_tall_span_${v}`)),
+        own('townwall_end_a', -15.45, WZ, 0), own('townwall_tall_end_a', 15.45, WZ, 0),
+      ];
+      const W1 = wallHouse([-8.75, WZ], 0, { front: ['window', 'dl', 'dr'], right: ['window', 'solid'], left: ['solid', 'window'] },
+        { front: ['window+open', 'window+closed'], right: ['window', 'solid'], back: ['window', 'window+open'], left: ['solid', 'window'] },
+        { base: ['b', 'door_a', 'c'], vary: 1, style: 'oak_limewash', chimney: 2.5, storeys: 3 });
+      const L1 = leanTo([5, WZ + 3.0], 0, { front: ['window+open', 'dl', 'dr'], right: ['window'], back: ['solid', 'solid'], left: ['window'] }, { vary: 0, style: 'redtile_ochre' });
+      const L2 = leanTo([12.5, WZ + 3.0], 0, { front: ['dl', 'dr'], right: [], back: ['solid'], left: [] }, { vary: 2, storeys: 2, style: 'oak_limewash' });
+      return {
+        props: [...wall, ...W1, ...L1, ...L2, own('barrel_a', -3.6, 1.2), own('crate_a', 8.6, 0.8, 20), own('cart_barrow_a', -11.6, 3.4, 30), own('bush_round_a', -12.0, -8.4), own('tuft_grass_a', 6.0, -8.0)],
+        regions: [{ mat: 'cobble', rect: [-15, 0, 15, 4.5], jitter: 0.2 }, { mat: 'path', rect: [-15, -9.4, 15, -7.8], jitter: 0.35 }],
+      };
+    },
+  },
+  {
+    name: 'wall-lane',
+    title: 'A lane climbing under the town wall',
+    blurb: 'A town on a terrace behind its wall: houses built into the wall hang out over the drop, a lane climbs a level past a pend that steps down to the street below.',
+    about: 'The wall stands on its footings down a terrace edge, and two houses are built into its line, their timber storeys jettied out over the drop. Behind them a lane climbs a level, lined by houses on undercrofts over a lower street.',
+    notes: [
+      'The wall stands on townwall_footing_* at the lower ground; townwall_span_step_up_a climbs it a level where the lane does',
+      'wallHouse(): townwall_house_base_* take the wall\'s slots under each house, at the terrace\'s level; townwall_span_house_end_* either side stop the walk short of the jetty',
+      'onGround() stands the terrace-edge houses on plinth_found_* down to the lower street: undercrofts with a window or an open arch, half bays where an edge crosses a bay',
+      'The pend house\'s passage holds two step_flight8_in_tall_a down to the street; its side wall is the terrace\'s edge. The house on the lower street is reached upstairs by stair_bridge_stone_a',
+    ],
+    size: [30, 25],
+    build: () => {
+      const LO = 2.4, HI = 3.6, WZ = -8.75, EDGE = 6.25, XS = 2.5;   // XS: where the lane climbs a level
+      const cell = (x: number, z: number): [number, number][] => [[x - 1.25, z - 1.25], [x + 1.25, z - 1.25], [x + 1.25, z + 1.25], [x - 1.25, z + 1.25]];
+      const levels: Level[] = [
+        // the pend's flights cut into the west terrace, the lane's flight into the east one
+        { rect: [-15, WZ, XS, EDGE], y: LO, holes: [[[-3.75, 1.25], [1.25, 1.25], [1.25, 6.25], [-3.75, 6.25]]] },
+        { rect: [XS, WZ, 15, EDGE], y: HI, holes: [cell(XS + 1.25, 0)] },
+      ];
+      const lv = groundOf(levels), ground = (x: number, z: number) => lv(Math.min(14.9, Math.max(-14.9, x)), z);   // the terrace runs on past the plot
+      // the wall: twelve slots from x -15, on footings down the terrace; it climbs a level in the slot west of XS. Two
+      // houses stand in its line, the wall their ground storey, their timber storeys jettied out over the drop
+      const T = 'townwall_span_';
+      const west = [T + 'b', T + 'house_end_r', null, null, null, T + 'house_end_l', T + 'step_up_a'];
+      const east = [T + 'c', T + 'house_end_r', null, null, null];
+      const wall = [
+        ...sliceRun([-15, WZ], [XS, WZ], west, LO), ...sliceRun([XS, WZ], [15, WZ], east, HI),
+        ...sliceRun([-15, WZ], [XS, WZ], 'acabcab'.split('').map((v) => `townwall_footing_h24_${v}`)),
+        ...sliceRun([XS, WZ], [15, WZ], 'abaca'.split('').map((v) => `townwall_footing_h36_${v}`)),
+      ];
+      const W1 = wallHouse([-6.25, WZ], 0, { front: ['window+open', 'dl', 'dr'], right: ['window', 'solid'], left: ['solid', 'window'] },
+        { front: ['window+open', 'window+closed'], right: ['window', 'solid'], back: ['window', 'window+open'], left: ['solid', 'window'] },
+        { base: ['b', 'a', 'c'], vary: 1, style: 'oak_limewash', chimney: 2.5, storeys: 3, y: LO });
+      const W2 = wallHouse([11.25, WZ], 0, { front: ['dl', 'dr', 'window'], right: ['solid', 'window'], left: ['window', 'solid'] },
+        { front: ['window', 'window+open'], right: ['solid', 'window'], back: ['window+closed', 'window'], left: ['window', 'solid'] },
+        { base: ['c', 'a', 'b'], vary: 2, style: 'redtile_ochre', chimney: -2.5, y: HI });
+      // on the terrace edge, fronts to the lane: undercrofts onto the lower street
+      const under = (seq: string[]) => ({ pick: ({ rise, i }: { rise: string; i: number }) => (rise === 'h12' ? 'a' : seq[i % seq.length]) });
+      const C = onGround(placeProps(house4(0, 0, { front: ['window', 'dl', 'dr'], right: ['window'], back: ['window', 'solid'], left: ['window'] }, true, { vary: 0, chimney: -1.25, lit: true }), -8.75, EDGE, 180), LO, ground, under(['window_a', 'a']));
+      const D = onGround(placeProps(house4(0, 0, { front: ['window'], right: ['solid'], back: ['window'], left: ['window'] }, true, { vary: 2, storeys: 2, style: 'stone_slate' }), 6.25, EDGE, 180), HI, ground, { ...under(['arch_a']), style: 'stone_slate' });
+      // a pend house over the way down: its passage runs from the lane through to the lower street, two flights
+      // inside it taking the two levels; its back half stands on the lower street
+      const P0 = house2(0, 0, { front: ['pend'], right: ['solid', 'window'], back: ['pend'], left: ['window', 'solid'] },
+        { front: ['window+open', 'window'], right: ['window', 'solid'], back: ['window', 'window+closed'], left: ['solid', 'window'] }, 999, { vary: 1, lit: true, style: 'redtile_ochre' })
+        .filter((p) => !(p.m.startsWith('core:') && (p.y ?? 0) < 1) && !p.m.startsWith('own:chimney_stone_ridge_a'))
+        .concat([{ m: `core:1.70x${(STOREY.ground - 0.1).toFixed(2)}x6.90`, p: [-2.55, 0], g: 'house@0,0' }, { m: `core:1.70x${(STOREY.ground - 0.1).toFixed(2)}x6.90`, p: [2.55, 0], g: 'house@0,0' }]);
+      const P = onGround(placeProps(P0, -1.25, EDGE, 180), LO, ground, { style: 'redtile_ochre' });
+      const flights = [own('step_flight8_in_tall_a', -2.5, EDGE, 180), own('step_flight8_in_tall_a', 0, EDGE, 180)];
+      // on the lower street, its back in the terrace's area: a door upstairs, reached by a bridge from the lane
+      const E0 = house4(0, 0, { front: ['window', 'dl', 'dr'], right: ['window'], back: ['window', 'window'], left: ['solid'] }, true, { vary: 1, storeys: 2, style: 'brick_tar', chimney: 1.25, lit: true });
+      const E = shift(E0.filter((p) => !(Math.abs(p.p[0] - 1.25) < 0.05 && Math.abs(p.p[1] + 2.5) < 0.05 && (p.y ?? 0) > 3 && /^own:(wall_frame|infill|hole_window|window_grid|shutters|stain_sill)/.test(p.m)))
+        .concat(['wall_frame_post_u', 'infill_plaster_u__solid', 'door_upper_a', 'stair_bridge_stone_a'].map((m) => ({ m: `own:${m}#brick_tar`, p: [1.25, -2.5] as V2, r: 0, y: 3.3, g: 'house@0,0' }))), 11.25, 10);
+      // the terrace's edges: south (to the lower street) and the step at XS, with the lane's flight up it
+      const edge = [
+        ...[0, 1.2].map((y) => own('edge_retain_h12_a', -13.75, EDGE, 180, y)),
+        ...[['short', 3.125], ['b', 10], ['c', 12.5], ['short', 14.375]].flatMap(([v, x]) => [0, 1.2, 2.4].map((y) => own(`edge_retain_h12_${v}${v === 'short' ? '_a' : ''}`, x as number, EDGE, 180, y))),
+        // the step at XS: the lane's flight, then the pend house's side wall is the terrace's edge (a house wall as a retaining wall)
+        own('step_flight8_in_a', XS, 0, 90, LO), own('edge_retain_h12_short_a', XS, 1.875, 90, LO),
+      ];
+      const lane = tiles(cells(-13.75, 13.75), [0, 2.5], (i, j) => {
+        const x = -13.75 + 2.5 * i;
+        if (j === 0 && x === XS + 1.25) return null;                    // the flight climbs into it
+        if (j === 1 && x > -4 && x < 1.5) return null;                  // the pend's flights
+        return mix('cobble_tile', 'aabc', i, j);
+      }).map((p) => ({ ...p, y: p.p[0] < XS ? LO : HI }));
+      return {
+        props: [
+          ...wall, ...W1, ...W2, ...C, ...D, ...P, ...flights, ...E, ...edge, ...lane,
+          own('barrel_a', -4.4, -0.6, 0, LO), own('crate_a', 6.6, -0.6, 15, HI), own('cart_barrow_a', 9.0, 2.6, 40, HI), own('lamppost_a', -5.0, 2.8, 0, LO),
+          own('barrel_small_a', -5.4, 10.6), own('sack_a', 3.0, 7.6), own('crate_a', 7.2, 12.0, 30), own('bush_round_a', -13.6, -10.6), own('tuft_grass_a', 4.0, -10.2),
+          own('bush_round_b', 10.4, -11.4), own('signpost_old_a', -6.0, -10.8, 0),
+        ],
+        regions: [{ mat: 'cobble', rect: [-15, 6.25, 15, 12.5], jitter: 0.2 }, { mat: 'path', rect: [-15, -11.4, 15, -9.6], jitter: 0.35 }],
+        levels,
+      };
+    },
+  },
+  {
+    name: 'hillside-terrace',
+    title: 'A terrace stepping down to a stream',
+    blurb: 'A row of houses stepping down a hillside a level at a time, its lane climbing beside them in flights, gardens falling to a brook.',
+    about: 'A terrace on a hillside: each house a level (1.20) below the last, standing on foundations where the ground falls away, down to a stream.',
+    notes: [
+      'The hillside is raised levels in bands, each 1.20 above the next; their edges are edge_retain_h12_* runs, and step_flight8_in_a takes the lane up each one',
+      'Each house is house4() lifted onto its band with onGround(): the downhill side wall and corners stand on plinth_found_h12_* down to the next band',
+      'Neighbours touch at the band edge, each with its own corners, so the row reads as houses of different heights; the lower roof\'s gable dies into the higher house\'s wall',
+      'splitLevel() makes one house of two blocks a level apart: the same joint, one building, its ridge stepping',
+    ],
+    size: [30, 25],
+    build: () => {
+      const levels: Level[] = [{ rect: [-15, -12.5, 2.5, 12.5], y: 1.2 }, { rect: [-15, -12.5, -2.5, 12.5], y: 2.4 }, { rect: [-15, -12.5, -7.5, 12.5], y: 3.6 }];
+      const lv = groundOf(levels), ground = (x: number, z: number) => lv(Math.max(x, -14.9), z);   // the hill carries on past the plot's west edge
+      const ZC = -2.5;   // the row's ridge line; fronts face +Z onto the lane at z 0
+      const unit = (x: number, y: number, walls: Parameters<typeof house4>[2], o: Parameters<typeof house4>[4] & { style?: string } = {}) =>
+        onGround(shift(house4(0, 0, walls, true, { lit: true, ...o }), x, ZC), y, ground, { style: o.style });
+      const row = [
+        ...unit(-11.25, 3.6, { front: ['window+open', 'dl', 'dr'], right: ['solid'], back: ['window', 'solid'], left: ['window'] }, { vary: 0, chimney: -1.25 }),
+        // a split-level house across the next edge: its high block on the 2.40 band, its low one a level down
+        ...splitLevel([-2.5, ZC], 0, 2.4, ground,
+          { walls: { front: ['dl', 'dr'], right: ['solid'], back: ['window'], left: ['solid'] }, opt: { vary: 1, storeys: 2, style: 'redtile_ochre' } },
+          { walls: { front: ['window+open'], right: ['solid'], back: ['window'], left: ['solid'] }, opt: { vary: 2, chimney: 0, style: 'redtile_ochre' } }, -1.2),
+        ...unit(5, 0, { front: ['dl', 'dr'], right: ['window'], back: ['window'], left: ['solid'] }, { vary: 0, storeys: 2, style: 'boarded_shingle' }),
+      ];
+      // the band edges: a retaining run along each, a flight where the lane crosses, facing downhill (+X)
+      const edges = [-7.5, -2.5, 2.5].flatMap((x, k) => {
+        const y = 2.4 - 1.2 * k;
+        return [1.25, 3.75, 6.25, 8.75, 11.25, -6.25, -8.75, -11.25].map((z) => (z === 1.25 ? own('step_flight8_in_a', x, z, -90, y) : own(`edge_retain_h12_${'abc'[(((k + Math.round(z)) % 3) + 3) % 3]}`, x, z, -90, y)));
+      });
+      // the lane's setts on each band; the cell above each flight takes none (the flight climbs into it)
+      const lane = [-13.75, -11.25, -6.25, -1.25].map((x, i) => own(`cobble_tile_${'abac'[i]}`, x, 1.25, 0, ground(x, 1.25)));
+      const brook = [own('stream_reach_b', 11.25, -8.75, 90), own('stream_reach_c', 11.25, -1.25, 90), own('path_stepstones_a', 11.25, -1.25, 0), own('stream_reach_a', 11.25, 6.25, 90)];
+      const lvl = (x: number, z: number) => ground(x, z);
+      const on = (m: string, x: number, z: number, r = 0) => own(m, x, z, r, lvl(x, z));
+      return {
+        props: [
+          ...row, ...edges, ...lane, ...brook,
+          on('fence_span_a', -13.75, 5.0), on('fence_span_b', -11.25, 5.0), on('fence_span_a', -8.75, 5.0), on('fence_span_c', -6.25, 5.0), on('fence_span_a', -3.75, 5.0), on('fence_span_b', -1.25, 5.0),
+          on('bush_round_a', -12.6, 8.4), on('tree_oak_a', -9.6, 9.6), on('heap_logs_a', -5.6, 7.6), on('bush_round_b', -0.6, 9.8), on('barrel_a', -9.4, 1.0),
+          on('crate_a', -4.2, 1.2, 20), on('cart_barrow_a', 4.4, 2.2, 30), on('tree_willow_a', 8.6, 9.2), on('grass_tall_a', 9.4, 3.6), on('tree_birch_a', 7.6, -10.4),
+          on('bush_round_c', -13.4, -9.4), on('tree_oak_a', -3.4, -9.8), on('tuft_grass_a', 2.2, -7.6), on('heap_hay_a', 4.6, -7.2),
+        ],
+        regions: [{ mat: 'cobble', rect: [2.5, 0.0, 15, 2.5], jitter: 0.2 }],
+        levels,
         groundY: -0.08,
       };
     },
