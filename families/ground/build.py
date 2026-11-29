@@ -108,6 +108,8 @@ def retain(L):
     return [('stone', (-h, -0.30, -0.10), (h, 0.0, RT - 0.06), None),
             ('stone.001', (-h, -0.26, RT - 0.06), (h, 0.04, RT + 0.02), 'x')]
 
+exec(open(os.path.join(HERE, 'farm.py')).read())   # more crops and the threshing floor (farm.py)
+
 def build():
     P = []
     # ------------------------------------------------------------ tiles
@@ -327,6 +329,7 @@ def build():
     P += terrain()
     P += rubble()
     P += farm()
+    crops_build(P)
     P += flower_beds()
     P += water()
     P += pier()
@@ -5196,6 +5199,8 @@ _P.update({
 for n_ in ('pier_pile_l', 'pier_pile_mid_a', 'pier_pile_r', 'pier_pile_a', 'dock_span_a', 'dock_span_b', 'dock_end_a', 'dock_junction_a',
            'dock_post_a', 'dock_dolphin_a', 'dock_dolphin_b', 'dock_stilt_deck_a', 'dock_stilt_deck_edge_a', 'dock_boat_row_a', 'dock_punt_a'):
     _P[n_]['in_water'] = True
+
+crops_meta(_P)
 
 def layer(name, m, lo, hi):
     """kit.json `layer`: everything is `ground` but the covered bridge, which carries its own roof."""

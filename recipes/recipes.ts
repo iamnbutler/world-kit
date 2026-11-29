@@ -66,6 +66,13 @@ const tiles = (xs: number[], zs: number[], pick: (i: number, j: number) => strin
 const mix = (base: string, vs: string, i: number, j: number) => `${base}_${vs[(i * 3 + j * 5) % vs.length]}`;
 /** Height of a hanging sign's bracket on a ground storey (the attachments family's rule). */
 const SIGN_Y = 3.3 - 0.4;
+/** The pieces of a house's wall bay (plinth, frame, infill, hole, window, shutters, brace, stains). */
+const BAY_PIECE = /^own:(plinth_|wall_frame_|infill_|hole_|window_grid|shutters_|stain_)/;
+/** Take out the wall bay centred at (x, z) and put other pieces at its origin and turn (gen/landmarks.ts does the same). */
+const swapBay = (ps: Prop[], x: number, z: number, r: number, put: { m: string; y?: number }[]): Prop[] => {
+  const g = ps.find((p) => p.g)?.g;
+  return [...ps.filter((p) => !(BAY_PIECE.test(p.m) && Math.hypot(p.p[0] - x, p.p[1] - z) < 0.05)), ...put.map((q) => ({ m: `own:${q.m}`, p: [x, z] as V2, r, y: q.y ?? 0, g }))];
+};
 
 
 /** Slices laid along a straight run from a to b, each 2.5, outside on the left of travel (lines README): a curtain,
@@ -357,30 +364,208 @@ export const RECIPES: Recipe[] = [
   {
     name: 'smithy',
     title: 'A smithy',
-    blurb: 'A small boarded workshop with its forge, anvil and quench tub in the yard, a horse at the rail.',
-    about: 'A small workshop and its forge yard.',
+    blurb: 'A smith\'s house with its forge built on: a big stone hearth glowing under a pent hood, the anvil, quench trough and a horse in the shoeing frame.',
+    about: 'A smith\'s house with an open forge against its gable: the hearth faces the yard where the work is done.',
     notes: [
-      'house4() with a ridge chimney; a lantern and the anvil sign at the door\'s over_door_lamp points',
-      'The forge stands on its own back wall, the anvil and quench tub in front of it',
-      'The horse stands alongside the hitching rail',
+      'house4() lays the house; forge_hood_a stands on its gable wall at the wall\'s outer face, turned like the wall (-90 for the right gable), in the house\'s style so its roof matches',
+      'forge_b stands under the hood 0.3 off the gable, so its stack clears the verge and rises over the ridge',
+      'The anvil 1.2 in front of the fire, the quench trough beside it; horse_a stands in shoeing_frame_a at the frame\'s origin and turn',
+      'The anvil sign and a lantern at the door\'s over_door_lamp points; goods at wall_base and beside_door',
     ],
-    size: [16, 14],
+    size: [17, 14],
     build: (kit) => {
-      const house = house4(-3.75, -2.5, {
-        front: ['window', 'dl', 'dr'], right: ['window', 'solid'], back: ['solid', 'window'], left: ['solid', 'window'],
-      }, true, { vary: 2, chimney: -1.25, style: 'boarded_shingle' });
+      const house = house4(-3.75, -1.25, {
+        front: ['window+open', 'dl', 'dr'], right: ['solid'], back: ['window', 'solid'], left: ['window'],
+      }, true, { vary: 1, chimney: -1.25, style: 'oak_limewash', lit: true });
       const lamps = points(house, kit, 'over_door_lamp').sort(sortX);
       const base = points(house, kit, 'wall_base', (d) => d.z > 0).sort(sortX);
+      const door = points(house, kit, 'beside_door').sort(sortX);
+      const win = points(house, kit, 'under_window', (d) => d.z > 0);
+      // the right gable's outer face is x = 0; the forge yard is out from it, toward +X
+      const GX = 0;
       return {
         props: [
           ...house, ...aprons(house, 'path'),
-          at('wall_lantern_a', lamps[0], -0.1), { ...at('sign_trade_anvil_a', lamps[1]), y: SIGN_Y }, at('firewood_b', base[0]),
-          own('forge_a', 4.2, -2.6, 180), own('anvil_a', 4.0, -0.2, 170), own('quench_tub_a', 5.6, -0.6), own('tool_rack_a', 6.6, -3.0, 180),
-          own('grindstone_a', 2.2, 1.6, 30), own('wheel_spare_a', 1.6, -2.9, 180), own('crate_a', 6.8, 1.2, 12),
-          own('hitching_rail_a', 3.4, 4.6, 180), own('horse_a', 3.4, 5.3, 180), own('trough_a', 6.4, 4.5, 180),
-          own('bush_round_b', -7.2, 4.8), own('tuft_grass_a', -2.4, 5.8), own('barrel_a', -0.2, 1.1),
+          at('wall_lantern_a', lamps[0], -0.1), { ...at('sign_trade_anvil_a', lamps[1]), y: SIGN_Y }, at('window_box_flowers_a', win[0]),
+          { ...at('weapon_rack_a', base[0]), y: 0 }, { ...at('barrel_a', door[1]), y: 0 },
+          own('forge_hood_a#oak_limewash', GX, -1.25, -90), own('forge_b', GX + 0.32 + 0.65, -1.45, -90),
+          own('anvil_a', GX + 2.3, -1.2, 80), own('trough_quench_a', GX + 2.1, -3.05, 90), own('tool_rack_a', GX + 0.35, 1.0, -90),
+          own('coal_heap_a', GX + 1.4, -4.5, 4), own('bucket_a', GX + 3.0, -2.6, 20), own('wheel_spare_a', -3.4, -4.45, 0),
+          own('shoeing_frame_a', 5.6, 2.9, 90), own('horse_a', 5.6, 2.9, 90), own('cart_barrow_a', 3.4, 3.4, 200),
+          own('grindstone_a', 1.2, 3.3, 30), own('barrel_small_a', 3.3, 0.9), own('crate_a', -0.7, 2.1, 12),
+          own('bush_round_b', -7.4, 4.6), own('tuft_grass_a', -2.0, 5.8), own('tuft_grass_a', 7.4, -4.6, 60), own('bush_round_a', 7.2, -3.2),
         ],
-        regions: [{ mat: 'dirt', rect: [1.0, -4.0, 8.0, 3.0], jitter: 0.5 }, { mat: 'path', line: [[-3.75, 1.2], [-2.5, 4], [0, 7]], width: 1.2, jitter: 0.3 }],
+        regions: [{ mat: 'dirt', rect: [0.2, -5.2, 7.2, 5.2], jitter: 0.5 }, { mat: 'path', line: [[-1.25, 1.6], [-0.8, 4.2], [0.6, 7]], width: 1.2, jitter: 0.3 }],
+      };
+    },
+  },
+  {
+    name: 'lumbermill',
+    title: 'A lumbermill',
+    blurb: 'A sawyer\'s stone house with an open drying shed built on, the saw pit in the yard between the log deck and the stacked boards.',
+    about: 'A sawyer\'s house and its yard: logs come in on the deck, go through the saw pit and dry as boards in the shed.',
+    notes: [
+      'house4() lays the house; two shed_open_end_a (the -X one turned 180) make a two-bay open shed off its gable, in the house\'s style',
+      'Plank stacks under the shed, long axis along it; saw_pit_a out in the yard where the camera sees into it',
+      'log_deck_a beside the pit\'s end, its logs the way they go through the pit',
+      'The saw sign and a lantern at the door\'s over_door_lamp points; firewood at wall_base',
+    ],
+    size: [19, 15],
+    build: (kit) => {
+      const style = 'stone_slate';
+      const house = house4(-4.25, -1.25, {
+        front: ['window', 'dl', 'dr'], right: ['solid'], back: ['window', 'solid'], left: ['window+open'],
+      }, true, { vary: 2, chimney: -1.25, style, lit: true });
+      const lamps = points(house, kit, 'over_door_lamp').sort(sortX);
+      const base = points(house, kit, 'wall_base', (d) => d.z > 0).sort(sortX);
+      const door = points(house, kit, 'beside_door').sort(sortX);
+      return {
+        props: [
+          ...house, ...aprons(house, 'path'),
+          at('lantern_wall_b', lamps[0], -0.1), { ...at('sign_trade_saw_a', lamps[1]), y: SIGN_Y }, at('firewood_a', base[0]), { ...at('barrel_small_a', door[1]), y: 0 },
+          own(`shed_open_end_a#${style}`, 0.85, -1.25, 180), own(`shed_open_end_a#${style}`, 3.35, -1.25, 0),
+          own('plank_stack_a', 2.1, -1.65, 1), own('plank_stack_b', 2.0, -0.35, 179),
+          own('saw_pit_a', 2.6, 3.0, 0), own('log_deck_a', 7.3, 0.6, 92), own('cart_a', 7.2, 4.9, 175),
+          own('plank_stack_b', 2.4, -5.2, 3), own('sawhorse_b', -1.0, 3.6, 20), own('chopping_block_a', -7.6, 3.0, 30), own('woodshed_b', -8.5, -1.25, -90),
+          own('tree_stump_cut_a', 8.4, -4.6), own('bush_round_c', -7.8, -5.4), own('tuft_grass_a', 6.6, -5.6, 30), own('tuft_grass_a', -3.0, 5.8),
+        ],
+        regions: [{ mat: 'dirt', rect: [-0.4, -6.2, 9.0, 6.2], jitter: 0.6 }, { mat: 'path', line: [[-3.0, 1.6], [-2.4, 4.2], [-1.2, 7.5]], width: 1.2, jitter: 0.3 }],
+      };
+    },
+  },
+  {
+    name: 'mine',
+    title: 'A mine entrance',
+    blurb: 'A timbered adit in a rock face, its track running out past a winch to the spoil heaps, carts on the rails and the miners\' hut beside it.',
+    about: 'A mine\'s mouth and its yard: the adit in its bank, the track out of it, and where the spoil goes.',
+    notes: [
+      'mine_adit_a faces the yard; its `track` point is where mine_track_r\'s +X end goes into the mouth',
+      'The track is slices along X: mine_track_r at the mouth, mids, mine_track_l (the buffer stop) at the far end, each centred on its own 2.5',
+      'Carts take a track slice\'s origin and turn; the winch faces the track, spoil heaps are tipped beside it',
+      'The hut is house4(); a lantern at its door\'s over_door_lamp point',
+    ],
+    size: [17, 17],
+    build: (kit) => {
+      const adit = own('mine_adit_a', 0.5, -3.8, 180);
+      const mouth = points([adit], kit, 'track')[0];
+      // the track runs out of the mouth toward +Z; slices are laid with +X pointing into the mouth (turn 90)
+      const z0 = mouth.z, x = mouth.x;
+      const track = ['mine_track_r', 'mine_track_mid_a', 'mine_track_mid_b', 'mine_track_l'].map((m, i) => own(m, x, z0 + 1.25 + 2.5 * i, 90));
+      const hut = house4(-5.75, 3.0, { front: ['dl', 'dr'], right: ['window'], back: ['solid'], left: ['window'] }, true, { vary: 1, chimney: 0, style: 'boarded_shingle', lit: true });
+      const lamp = points(hut, kit, 'over_door_lamp', (d) => d.piece === 'door_slice_l');
+      return {
+        props: [
+          adit, ...track, ...hut, ...aprons(hut, 'path'), at('lantern_wall_b', lamp[0], -0.1),
+          own('mine_cart_a', x, z0 + 3.75, 90), own('mine_cart_b', x, z0 + 7.1, 90),
+          own('mine_winch_a', x - 1.9, z0 + 1.6, -90), own('spoil_heap_a', x + 3.2, z0 + 5.4, 0), own('spoil_heap_b', x + 4.6, z0 + 1.6, 30),
+          own('crate_a', x + 1.4, z0 + 0.7, 12), own('barrel_a', x - 1.5, z0 + 3.6), own('tool_rack_a', -3.4, 0.1, 180), own('sack_slumped_a', x + 1.3, z0 + 3.0, 50),
+          own('rock_b', -5.6, -3.4, 20), own('tree_pine_scots_tall_b', 6.4, -6.2), own('bush_round_c', 7.4, 6.4), own('tuft_grass_a', -7.0, 6.6), own('fern_a', -6.6, -4.0),
+        ],
+        regions: [{ mat: 'dirt', rect: [x - 2.8, z0 - 0.2, x + 6.6, z0 + 10.4], jitter: 0.6 }, { mat: 'path', line: [[-5.75, 5.6], [-4.4, 7.0], [-3.6, 8.5]], width: 1.1, jitter: 0.3 }],
+      };
+    },
+  },
+  {
+    name: 'tavern',
+    title: 'A tavern and its beer garden',
+    blurb: 'A two-storey inn with a gallery along its garden side, casks stacked under it and by the door, tables under a vine pergola in a fenced garden.',
+    about: 'An inn\'s front and garden: the gallery looks over the tables, the casks wait by the door.',
+    notes: [
+      'house2() lays the inn; inn_gallery_a bays stand on the side wall\'s upper face (0.45 out, the jetty), turned like the wall',
+      'The pergola is slices along its run: pergola_l + pergola_mid_a + pergola_r, tables set under it at the slices\' origins',
+      'Cask stacks stand with their backs to the wall at wall_base; the tankard sign and a lantern at the door\'s over_door_lamp points',
+      'lineRun() fences the garden against the inn, a gate in its front run',
+    ],
+    size: [21, 15],
+    build: (kit) => {
+      const style = 'oak_limewash';
+      const inn = house2(-1.5, -2.5,
+        { front: ['window+open', 'dl', 'dr'], right: ['window'], back: ['window', 'solid'], left: ['window'] },
+        { front: ['window+open', 'window+closed'], right: ['udoor'], back: ['window', 'window'], left: ['window+open'] },
+        -2.5, { vary: 1, style: `${style}~p=ochre:plaster2,s=red`, lit: true });
+      const lamps = points(inn, kit, 'over_door_lamp', (d) => d.y < 3).sort(sortX);
+      const base = points(inn, kit, 'wall_base', (d) => d.z > -0.5).sort(sortX);
+      const win = points(inn, kit, 'under_window', (d) => d.z > -0.5 && d.y < 2);
+      // the inn's right wall is x = 2.25, its upper face 0.45 out; the garden runs from there to x = 9.75
+      const RX = 2.25;
+      const pergola = ['pergola_l', 'pergola_mid_a', 'pergola_r'].map((m, i) => own(m, 6.8, 1.25 - 2.5 * i, 90));
+      const fence = lineRun('fence', [[RX + 0.25, -5], [9.75, -5], [9.75, 2.5], [RX + 0.25, 2.5]], { gates: { 6: 'gate_fence_a' } });
+      return {
+        props: [
+          ...inn, ...aprons(inn, 'flag'), ...fence, ...pergola,
+          own(`inn_gallery_a#${style}`, RX + 0.45, -1.25, -90), own(`inn_gallery_a#${style}`, RX + 0.45, -3.75, -90),
+          at('wall_lantern_a', lamps[0], -0.1), { ...at('sign_trade_tankard_a', lamps[1]), y: SIGN_Y }, at('window_box_flowers_a', win[0]),
+          { ...at('cask_stack_b', base[0]), y: 0 }, own('cask_stack_a', RX + 0.45, -3.2, -90), own('barrel_a', RX + 0.5, -0.3), own('barrel_small_a', RX + 0.9, 0.1),
+          own('tavern_table_a', 6.8, 0.9, 90), own('tavern_table_a', 6.9, -1.6, 94), own('tavern_table_b', 6.6, -3.9, 20), own('tavern_table_b', 8.8, 1.4, -30),
+          own('parasol_table_a', 4.2, 1.2), own('dog_lying_a', 0.2, 2.2, 200), own('bush_round_a', 9.0, -4.0), own('urn_planted_a', 3.0, 1.6),
+          own('lamppost_b', -5.6, 2.6, 90), own('noticeboard_a', -7.2, 0.6, 180), own('bush_round_b', -7.4, -4.6), own('tuft_grass_a', 10.4, 4.6), own('cart_barrow_a', -5.0, -5.6, 30),
+        ],
+        regions: [{ mat: 'path', rect: [RX + 0.3, -5.0, 9.7, 2.5], jitter: 0.4 }, { mat: 'cobble', rect: [-9.5, 2.4, 10.5, 6.5], jitter: 0.2 }],
+      };
+    },
+  },
+  {
+    name: 'tithe-barn',
+    title: 'A tithe barn',
+    blurb: 'A long stone barn under one roof, its wagon doors open under a cross gable, slit vents, buttresses along both sides and the harvest coming in.',
+    about: 'A great stone barn where a parish\'s tithe of grain was stored: wagons go in through the tall doors under the porch gable.',
+    notes: [
+      'house4() lays a 12.5 x 7.5 stone house; the front\'s middle two bays become wall_barn_doorway_a (5.0) with its doors, the back\'s the same, closed',
+      'house4\'s cross option puts a 5.0 gable over the doorway; other bays are wall_lancet_a left open as slit vents',
+      'barn_buttress_a stands on the wall\'s outer face at bay joints, turned like the wall, in the barn\'s style',
+      'A loaded wagon at the doors, stooks and a rick in the yard',
+    ],
+    size: [20, 17],
+    build: () => {
+      const style = 'stone_slate';
+      const cz = -1.25, F = cz + 3.75, B = cz - 3.75;
+      let barn = house4(0, cz, { front: ['solid', 'solid', 'solid', 'solid'], right: ['solid', 'solid'], back: ['solid', 'solid', 'solid', 'solid'], left: ['solid', 'solid'] },
+        true, { vary: 1, style, cross: 0 });
+      // the doorways take two bays each, centred on x = 0 (the bays at x +-1.25 go)
+      barn = barn.filter((p) => !(BAY_PIECE.test(p.m) && (Math.abs(p.p[1] - F) < 0.05 || Math.abs(p.p[1] - B) < 0.05) && Math.abs(Math.abs(p.p[0]) - 1.25) < 0.05));
+      barn = swapBay(barn, 0, F, 180, [{ m: `wall_barn_doorway_a#${style}` }, { m: 'barn_doors_open_a' }]);
+      barn = swapBay(barn, 0, B, 0, [{ m: `wall_barn_doorway_a#${style}` }, { m: 'barn_doors_a' }]);
+      for (const x of [-3.75, 3.75]) { barn = swapBay(barn, x, F, 180, [{ m: `wall_lancet_a#${style}` }]); barn = swapBay(barn, x, B, 0, [{ m: `wall_lancet_a#${style}` }]); }
+      barn = swapBay(barn, 6.25, cz + 1.25, -90, [{ m: `wall_lancet_a#${style}` }]);
+      barn = swapBay(barn, -6.25, cz - 1.25, 90, [{ m: `wall_lancet_a#${style}` }]);
+      const buttresses = [
+        ...[-5, 5].map((x) => own(`barn_buttress_a#${style}`, x, F, 180)),
+        ...[-5, -2.5, 2.5, 5].map((x) => own(`barn_buttress_a#${style}`, x, B, 0)),
+      ];
+      return {
+        props: [
+          ...barn, ...buttresses,
+          own('wagon_four_b', 0.4, F + 3.2, 85), own('ox_yoke_pair_a', 0.6, F + 6.6, -5),
+          own('heap_stooks_a', -5.6, F + 2.4, 20), own('heap_stooks_a', -7.6, F + 3.6, 70), own('haystack_a', 7.6, F + 2.8), own('sack_a', -2.6, F + 1.0), own('sack_slumped_a', -2.1, F + 1.3, 40),
+          own('chickens_a', 3.6, F + 1.6, 30), own('cart_a', 8.0, cz - 3.0, 60), own('cart_load_hay_a', 8.0, cz - 3.0, 60),
+          own('bush_round_a', -8.6, cz - 4.6), own('tuft_grass_a', 8.8, F + 5.6), own('tuft_grass_a', -8.4, F + 6.0, 40),
+        ],
+        regions: [{ mat: 'dirt', rect: [-3.4, F + 0.2, 3.4, F + 7.5], jitter: 0.5 }, { mat: 'dirt', rect: [-2.8, B - 3.0, 2.8, B - 0.2], jitter: 0.5 }],
+      };
+    },
+  },
+  {
+    name: 'granary',
+    title: 'A granary on staddle stones',
+    blurb: 'A small boarded granary lifted on nine staddle stones out of the reach of rats, its steps standing free of the door.',
+    about: 'A farm\'s granary, raised on staddle stones so damp and rats stay out.',
+    notes: [
+      'granary_staddles_a carries the floor at 1.00; the granary is a 5.0 x 5.0 house4() lifted 1.00 onto it, its plinths left out',
+      'granary_steps_a stands 0.35 out from the door\'s wall face, turned like the wall',
+      'Sacks and a barrow at the steps; the nearest field\'s stooks beside it',
+    ],
+    size: [13, 12],
+    build: () => {
+      const style = 'boarded_shingle', Y = 1.0;
+      const body = house4(0, 0, { front: ['dl', 'dr'], right: ['window+closed'], back: ['solid'], left: ['solid'] }, true, { vary: 2, style })
+        .filter((p) => !/^own:plinth_/.test(p.m)).map((p) => ({ ...p, y: (p.y ?? 0) + Y }));
+      return {
+        props: [
+          own('granary_staddles_a', 0, 0), ...body, own('granary_steps_a', -0.625, 2.5 + 0.35, 180),
+          own('sack_a', 1.2, 3.4, 20), own('sack_lying_a', 1.9, 3.0, 80), own('sack_slumped_a', 1.5, 3.9, -30), own('cart_barrow_a', -2.6, 4.2, 150),
+          own('heap_stooks_a', 4.6, 2.6, 15), own('chickens_a', -3.6, 2.2, 200), own('bush_round_b', -4.8, -3.4), own('tuft_grass_a', 4.4, -3.6),
+        ],
+        regions: [{ mat: 'dirt', rect: [-3.6, 2.6, 3.6, 5.6], jitter: 0.5 }],
       };
     },
   },
@@ -441,6 +626,66 @@ export const RECIPES: Recipe[] = [
           own('bush_hedge_a', 7.2, -4.4, 90), own('tuft_grass_a', -6.6, 5.4), own('tuft_grass_a', 6.8, 4.8, 50),
         ],
         regions: [{ mat: 'path', rect: [-2.2, 2.7, -0.3, 7], jitter: 0.35 }],
+      };
+    },
+  },
+  {
+    name: 'crop-sampler',
+    title: 'Crops in their three stages',
+    blurb: 'Barley, turnips, pumpkins, hops and flax on furrow tiles: young, growing and ripe, side by side.',
+    about: 'Every newer crop at each of its three stages, one row of tiles per crop.',
+    notes: [
+      'Each crop piece takes its furrow tile\'s origin and turn: crop_<crop>_<stage> on field_furrow_a or _b',
+      'Rows run along the tile\'s local X and continue tile to tile; hop poles stand 1.25 apart so their rows carry on too',
+      'Use one stage per field or per row of cells; barley\'s ripe stage is the crop cut and set up in stooks',
+    ],
+    size: [10, 15],
+    build: () => {
+      const crops = ['barley', 'turnip', 'pumpkin', 'hops', 'flax'];
+      const xs = cells(-2.5, 2.5), zs = cells(-5, 5);
+      return {
+        props: [
+          ...tiles(xs, zs, (i, j) => ((i + j) % 3 === 1 ? 'field_furrow_b' : 'field_furrow_a')),
+          ...tiles(xs, zs, (i, j) => `crop_${crops[j]}_${i + 1}`),
+        ],
+      };
+    },
+  },
+  {
+    name: 'smallholding',
+    title: 'A smallholding',
+    blurb: 'A thatched cottage with a hurdle-fenced vegetable garden, barley in stooks, hops and flax behind, and a threshing floor where the sheaves are beaten.',
+    about: 'A cottager\'s holding: a kitchen garden at the door, a strip of field crops behind, and the threshing floor between.',
+    notes: [
+      'lineRun(\'hurdle\') fences the garden clockwise; gate_hurdle_wicket_a takes a short (1.25) slot, so each side is whole spans and one short',
+      'Beds (field_bed_*) and crop tiles inside the garden; crops take their furrow tile\'s origin and turn',
+      'The field is furrow tiles with field edges round it; one crop per row of cells, at one stage',
+      'ground_threshing_floor_a sits on a grid point (it covers 2 x 2 cells); flail_a and the stooks at its edge',
+    ],
+    size: [22, 16],
+    build: () => {
+      const cot = house4(-5.0, -4.5, { front: ['window+open', 'dl', 'dr'], right: ['window'], back: ['window', 'solid'], left: ['window'] }, true, { vary: 2, chimney: -1.25, style: 'thatch_pink', lit: true });
+      const garden = lineRun('hurdle' as any, [[-2.5, 0], [-2.5, 5], [-8.75, 5], [-8.75, 0]], { closed: true, gates: { 4: 'gate_hurdle_wicket_a', 9: 'gate_hurdle_wicket_a' }, posts: [1, 3, 6, 8] });
+      // the field behind: barley (cut, in stooks) in two columns, hops, then flax in flower
+      const fx = cells(1.25, 8.75), fz = cells(-5, -2.5);
+      const crop = (i: number) => (i < 2 ? 'crop_barley_3' : i === 2 ? 'crop_hops_3' : 'crop_flax_2');
+      const field = tiles(fx, fz, (i, j) => ((i + j) % 3 === 1 ? 'field_furrow_b' : 'field_furrow_a'));
+      const crops = tiles(fx, fz, (i) => crop(i));
+      const edges = [
+        ...fx.map((x) => own('field_edge_a', x, -6.25, 0)), ...fx.map((x, i) => own(i % 2 ? 'field_edge_b' : 'field_edge_a', x, -1.25, 180)),
+        ...fz.map((z) => own('field_edge_b', 0, z, -90)), ...fz.map((z) => own('field_edge_a', 10, z, 90)),
+        ...([[0, -6.25], [10, -6.25], [10, -1.25], [0, -1.25]] as const).map(([x, z]) => own('field_edge_corner_a', x, z)),
+      ];
+      return {
+        props: [
+          ...cot, ...aprons(cot, 'path'), ...garden, ...field, ...crops, ...edges,
+          own('field_bed_a', -7.3, 0.95), own('field_bed_b', -7.3, 2.35), own('field_bed_c', -7.3, 3.75),
+          own('field_furrow_a', -4.0, 1.3), own('crop_turnip_3', -4.0, 1.3), own('field_furrow_b', -4.0, 3.7), own('crop_pumpkin_3', -4.0, 3.7),
+          own('ground_threshing_floor_a', 3.0, 2.6), own('flail_a', 5.9, 1.4, 70), own('heap_stooks_a', 6.2, 3.8, 15), own('heap_stooks_a', 0.4, 4.6, 70),
+          own('cart_a', 8.6, 2.0, 95), own('cart_load_hay_a', 8.6, 2.0, 95), own('beehive_b', -9.6, -6.0, 90), own('cart_barrow_a', -1.6, 0.8, 200),
+          own('chickens_a', -0.8, -1.0, 30), own('tree_apple_a', -9.4, 6.2), own('tuft_grass_a', 9.8, 5.6), own('bush_round_a', 10.2, -0.2),
+        ],
+        regions: [{ mat: 'path', line: [[-3.75, -1.6], [-3.1, 0], [-1.6, 1.4], [0.6, 2.4]], width: 1.0, jitter: 0.3 }, { mat: 'path', line: [[-8.1, 5.2], [-8.0, 7.5]], width: 0.9, jitter: 0.3 }],
       };
     },
   },

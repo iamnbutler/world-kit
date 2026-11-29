@@ -8972,6 +8972,266 @@
    "note": "The head of the stairs at a gateway: one last riser (0.20), then the flags narrow from the stair's width to 1.8 at a sill row of long granite stones on the +X edge, where gate_drystone_piers_a (1.40 clear) stands on the `gateway` point, its line along Z; boulders and turf close in either side under the piers.",
    "layer": "ground"
   },
+  "crop_barley_1": {
+   "slot": "crop",
+   "crop": "barley",
+   "stage": 1,
+   "stages": 3,
+   "fits": "field_furrow",
+   "size": [
+    2.5,
+    0.15
+   ],
+   "origin": "the field tile's origin and turn",
+   "walkable": true,
+   "blocks_sight": false,
+   "note": "shoots",
+   "layer": "ground"
+  },
+  "crop_barley_2": {
+   "slot": "crop",
+   "crop": "barley",
+   "stage": 2,
+   "stages": 3,
+   "fits": "field_furrow",
+   "size": [
+    2.5,
+    0.58
+   ],
+   "origin": "the field tile's origin and turn",
+   "walkable": true,
+   "blocks_sight": false,
+   "note": "standing, green, heads bowing",
+   "layer": "ground"
+  },
+  "crop_barley_3": {
+   "slot": "crop",
+   "crop": "barley",
+   "stage": 3,
+   "stages": 3,
+   "fits": "field_furrow",
+   "size": [
+    2.5,
+    0.8
+   ],
+   "origin": "the field tile's origin and turn",
+   "walkable": false,
+   "blocks_sight": false,
+   "note": "cut and set up in stooks on the stubble",
+   "layer": "ground"
+  },
+  "crop_turnip_1": {
+   "slot": "crop",
+   "crop": "turnip",
+   "stage": 1,
+   "stages": 3,
+   "fits": "field_furrow",
+   "size": [
+    2.5,
+    0.08
+   ],
+   "origin": "the field tile's origin and turn",
+   "walkable": true,
+   "blocks_sight": false,
+   "note": "seedlings",
+   "layer": "ground"
+  },
+  "crop_turnip_2": {
+   "slot": "crop",
+   "crop": "turnip",
+   "stage": 2,
+   "stages": 3,
+   "fits": "field_furrow",
+   "size": [
+    2.5,
+    0.26
+   ],
+   "origin": "the field tile's origin and turn",
+   "walkable": true,
+   "blocks_sight": false,
+   "note": "leafy rosettes",
+   "layer": "ground"
+  },
+  "crop_turnip_3": {
+   "slot": "crop",
+   "crop": "turnip",
+   "stage": 3,
+   "stages": 3,
+   "fits": "field_furrow",
+   "size": [
+    2.5,
+    0.36
+   ],
+   "origin": "the field tile's origin and turn",
+   "walkable": true,
+   "blocks_sight": false,
+   "note": "big leaves, the white and purple roots' shoulders out of the soil, two pulled",
+   "layer": "ground"
+  },
+  "crop_pumpkin_1": {
+   "slot": "crop",
+   "crop": "pumpkin",
+   "stage": 1,
+   "stages": 3,
+   "fits": "field_furrow",
+   "size": [
+    2.5,
+    0.14
+   ],
+   "origin": "the field tile's origin and turn",
+   "walkable": false,
+   "blocks_sight": false,
+   "note": "seed leaves on six hills",
+   "layer": "ground"
+  },
+  "crop_pumpkin_2": {
+   "slot": "crop",
+   "crop": "pumpkin",
+   "stage": 2,
+   "stages": 3,
+   "fits": "field_furrow",
+   "size": [
+    2.5,
+    0.3
+   ],
+   "origin": "the field tile's origin and turn",
+   "walkable": false,
+   "blocks_sight": false,
+   "note": "runners of broad leaves, small green fruit",
+   "layer": "ground"
+  },
+  "crop_pumpkin_3": {
+   "slot": "crop",
+   "crop": "pumpkin",
+   "stage": 3,
+   "stages": 3,
+   "fits": "field_furrow",
+   "size": [
+    2.5,
+    0.42
+   ],
+   "origin": "the field tile's origin and turn",
+   "walkable": false,
+   "blocks_sight": false,
+   "note": "big orange pumpkins under leaves going yellow, one cut",
+   "layer": "ground"
+  },
+  "crop_hops_1": {
+   "slot": "crop",
+   "crop": "hops",
+   "stage": 1,
+   "stages": 3,
+   "fits": "field_furrow",
+   "size": [
+    2.5,
+    1.3
+   ],
+   "origin": "the field tile's origin and turn",
+   "walkable": false,
+   "blocks_sight": false,
+   "note": "poles leant in pairs, strings, shoots a third of the way up. Poles 1.25 apart in two rows, so rows run on tile to tile.",
+   "layer": "ground",
+   "occludes": true
+  },
+  "crop_hops_2": {
+   "slot": "crop",
+   "crop": "hops",
+   "stage": 2,
+   "stages": 3,
+   "fits": "field_furrow",
+   "size": [
+    2.5,
+    3.55
+   ],
+   "origin": "the field tile's origin and turn",
+   "walkable": false,
+   "blocks_sight": true,
+   "note": "bines most of the way up. Poles 1.25 apart in two rows, so rows run on tile to tile.",
+   "layer": "ground",
+   "occludes": true
+  },
+  "crop_hops_3": {
+   "slot": "crop",
+   "crop": "hops",
+   "stage": 3,
+   "stages": 3,
+   "fits": "field_furrow",
+   "size": [
+    2.5,
+    3.6
+   ],
+   "origin": "the field tile's origin and turn",
+   "walkable": false,
+   "blocks_sight": true,
+   "note": "bines to the pole tops, pale cones hanging. Poles 1.25 apart in two rows, so rows run on tile to tile.",
+   "layer": "ground",
+   "occludes": true
+  },
+  "crop_flax_1": {
+   "slot": "crop",
+   "crop": "flax",
+   "stage": 1,
+   "stages": 3,
+   "fits": "field_furrow",
+   "size": [
+    2.5,
+    0.15
+   ],
+   "origin": "the field tile's origin and turn",
+   "walkable": true,
+   "blocks_sight": false,
+   "note": "fine shoots",
+   "layer": "ground"
+  },
+  "crop_flax_2": {
+   "slot": "crop",
+   "crop": "flax",
+   "stage": 2,
+   "stages": 3,
+   "fits": "field_furrow",
+   "size": [
+    2.5,
+    0.72
+   ],
+   "origin": "the field tile's origin and turn",
+   "walkable": true,
+   "blocks_sight": false,
+   "note": "in flower, blue",
+   "layer": "ground"
+  },
+  "crop_flax_3": {
+   "slot": "crop",
+   "crop": "flax",
+   "stage": 3,
+   "stages": 3,
+   "fits": "field_furrow",
+   "size": [
+    2.5,
+    0.74
+   ],
+   "origin": "the field tile's origin and turn",
+   "walkable": true,
+   "blocks_sight": false,
+   "note": "ripe: tan stalks with seed bolls",
+   "layer": "ground"
+  },
+  "ground_threshing_floor_a": {
+   "slot": "ground_feature",
+   "size": [
+    5.0,
+    0.3
+   ],
+   "footprint": [
+    5.1,
+    5.1
+   ],
+   "walkable": true,
+   "surface": "flag",
+   "trade": "farm",
+   "origin": "the floor's centre at ground (a grid point: it covers 2 x 2 cells)",
+   "note": "An open threshing floor: a round of flagstones 4.6 across in a kerb of stones 0.11-0.15 high, threshed straw lying in drifts, the grain swept into a heap with its chaff at one side. Near the barn or the field's gate, with flail_a and stooks (heap_stooks_a) waiting at its edge.",
+   "layer": "ground"
+  },
   "stream_reach_a": {
    "slot": "water_stream",
    "size": [

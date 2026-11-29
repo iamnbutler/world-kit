@@ -878,6 +878,209 @@
    "note": "an ox pen of wattle hurdles 5.0 x 5.0 (two spans a side): the gate in the front (-Z) side's right span, a cratch of hay against the back and a plank water trough along the left side; room for two oxen (ox_a, ox_b at the animal points). Laid from the hurdle line pieces, so a bigger or odd-shaped pen is lineRun of the same",
    "layer": "ground"
   },
+  "hurdle_span_c": {
+   "slot": "line_span",
+   "line": "hurdle",
+   "size": [
+    2.5,
+    1.12
+   ],
+   "depth": 0.84,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      0.0
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      0.84
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "variant_of": "hurdle_span_a",
+   "note": "a newer hurdle, eleven sails, a little taller, its top falling slightly to +X",
+   "snow": [
+    {
+     "at": [
+      0,
+      0.98,
+      0.075
+     ],
+     "size": [
+      2.44,
+      0.09
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "hurdle_span_short_a": {
+   "slot": "line_span",
+   "line": "hurdle",
+   "size": [
+    1.25,
+    1.06
+   ],
+   "depth": 0.84,
+   "open": [
+    "left",
+    "right"
+   ],
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "line_base",
+     "side": "outside",
+     "at": [
+      0.0,
+      0,
+      0.0
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "line_base",
+     "side": "inside",
+     "at": [
+      0.0,
+      0,
+      0.84
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "note": "a half-length hurdle, five sails: fills the 1.25 left at a run's end",
+   "snow": [
+    {
+     "at": [
+      0,
+      0.98,
+      0.075
+     ],
+     "size": [
+      1.19,
+      0.09
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "hurdle_end_a": {
+   "slot": "line_end",
+   "line": "hurdle",
+   "size": [
+    0.15,
+    1.12
+   ],
+   "origin": "the run end on the panel line; symmetric, closes either end",
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      0,
+      1.12,
+      0.075
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "snow": [
+    {
+     "at": [
+      0,
+      1.12,
+      0.075
+     ],
+     "size": [
+      0.1,
+      0.1
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "gate_hurdle_wicket_a": {
+   "slot": "line_gate",
+   "line": "hurdle",
+   "size": [
+    1.25,
+    1.12
+   ],
+   "depth": 0.2,
+   "open": [
+    "left",
+    "right"
+   ],
+   "opening": 0.95,
+   "faces": "two-sided",
+   "decor": [
+    {
+     "name": "post_top",
+     "at": [
+      -0.595,
+      1.12,
+      0.075
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "post_top",
+     "at": [
+      0.595,
+      1.12,
+      0.075
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "note": "replaces a short span: a garden wicket of split ash with a woven panel, hung on withy rings between two stakes, a latch on its +X stile, shut. For kitchen gardens fenced with hurdles",
+   "layer": "ground"
+  },
   "fence_iron_span_a": {
    "slot": "line_span",
    "line": "fence_iron",
