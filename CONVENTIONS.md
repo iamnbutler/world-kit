@@ -44,6 +44,7 @@ Every piece is built from parts placed by hand in its family's build script (box
 | Storey | **3.30** (top of the top plate; 3.90 before kit 1.0). Corner and end posts cap to 3.38. Read it, don't write it: `STOREY_GROUND` (kitlib), `STOREY.ground` (`families/houses/builders.ts`), `storeys.ground` (kit.json) |
 | Upper storey | **2.80** (3.20 before kit 1.0), standing 0.20 above the lower storey on the jetty joists. `STOREY_UPPER`, `STOREY.upper`, `storeys.upper`. Wall tops: 3.30 / 6.30 / 9.10 for 1 / 2 / 3 storeys (one jetty; a third storey stands flush on the second) = `wall_top(n)` (kitlib), `wallTop(n)` (builders.ts), `storeys.wall_top` (kit.json) |
 | Roof pitch | **40°** for every gable, hip and thatch roof (45° before kit 1.0; pieces renamed `roof_gable40_*`, `roof_thatch40_*`). Slab underside 0.24 above the wall-top plane at the wall line. `ROOF_PITCH`, `ROOF.pitch`, `roof.pitch`. Each roof piece in kit.json has `apex` (top of the slab at the ridge, above the wall-top plane; `roof_apex(span)` / `roofApex(span)`) and strips have `ridge_cap_top`. Porch and dormer gables are their own 45° |
+| Low wall-top | **2.20** for a low range (an outshot under a catslide or a lean-to, a byre, a privy): `wall_low_*`, `storeys.low` (kit.json). Its roof stands on 2.20, 1.1 under a full storey's all along, so where it runs into a full range it is hidden under it |
 | Jetty | 0.45 out on every jettied side. Upper corner arms are 1.70 (1.25 + 0.45) |
 | Wall thickness | 0.30, outer face to inner face |
 | Plinth | 0.48 tall: body 0.20 proud, cap 0.26 proud |
@@ -68,6 +69,9 @@ Every piece is built from parts placed by hand in its family's build script (box
 | Hole | Width | Height | Sill (from the bay origin) |
 |---|---|---|---|
 | `window` | 1.00 | 1.20 | 1.50 |
+| `window_small` (glazing built in: rubble, cob, weatherboard) | 0.80 | 1.00 | 1.50 |
+| `window_low` (in a low wall) | 0.60 | 0.70 | 1.10 |
+| `door_low` (leaf built in) | 0.90 | 1.85 | 0.10 |
 | door, two slices (L + R) | 1.43 | 2.60 | 0.15 (on the stone step) |
 | each extra middle slice | +1.25 | | |
 
@@ -118,7 +122,7 @@ A one-piece convenience version carries `slice_set` and `assembly`, the slices t
 ## Naming
 
 Piece names are unique across the kit (`make index` fails on a duplicate). Each family keeps to its own prefixes:
-- **houses:** `wall_`, `infill_`, `hole_`, `window_`, `door_`, `shutters_`, `plinth_`, `jetty_`, `roof_`, `chimney_`, `shopfront_`, `porch_`, `stair_`, `dormer_`, `leanto_`, `gable_` (stepped and ruined gables), `balcony_`, `oriel_`, `stain_` (plaster stains);
+- **houses:** `wall_`, `infill_`, `hole_`, `window_`, `door_`, `shutters_`, `plinth_`, `jetty_`, `roof_`, `chimney_`, `shopfront_`, `porch_`, `stair_`, `dormer_`, `leanto_`, `gable_` (stepped, ruined, cottage and cruck gables), `balcony_`, `oriel_`, `stain_` (plaster stains), `oven_` (a bread oven on a gable);
 - **lines:** `fence_`, `lowwall_`, `drystone_wall_`, `hedge_`, `townwall_`, `gate_`;
 - **ground:** `ground_`, `path_` (stepping stones too), `cobble_`, `kerb_`, `edge_`, `step_`, `apron_`, `field_` (furrows, plot edges, beds), `crop_`, `bridge_`, `dock_`, `cliff_` (sea and inland cliffs), `hill_` (hills and slopes), `scree_`, `cistern_`, `cellar_` (hatches), `rubble_` (heaps and blocks), `tide_` (rock pools), `stream_`, `river_`, `pond_`, `waterfall_` (inland water);
 - **props:** the object's name (`barrel_`, `crate_`, `sack_`, `cart_`, `stall_`, `well_` ...);

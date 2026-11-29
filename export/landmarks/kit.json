@@ -3853,6 +3853,48 @@
    ],
    "layer": "whole",
    "occludes": true
+  },
+  "privy_a": {
+   "slot": "landmark",
+   "landmark": "privy",
+   "front": true,
+   "place": [
+    "garden",
+    "yard"
+   ],
+   "origin": "bottom centre of its 1.3 square; the door on the -Z side in glTF",
+   "note": "A privy at the bottom of a cottage garden, 1.3 square and 2.4 to the roof's front edge: boarded on corner posts, its roof boards falling to the back; a plank door with a diamond cut in it. Set it well back from the house, its door to a path.",
+   "size": [
+    1.6,
+    2.45
+   ],
+   "footprint": [
+    1.6,
+    1.7
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "privy_b": {
+   "slot": "landmark",
+   "landmark": "privy",
+   "front": true,
+   "place": [
+    "garden",
+    "yard"
+   ],
+   "origin": "bottom centre of its 1.3 square; the door on the -Z side in glTF",
+   "note": "A privy at the bottom of a cottage garden, 1.3 square and 2.4 to the roof's front edge: rubble walls under a stone slab roof falling to the back; a plank door with a diamond cut in it. Set it well back from the house, its door to a path.",
+   "size": [
+    1.6,
+    2.47
+   ],
+   "footprint": [
+    1.6,
+    1.7
+   ],
+   "layer": "whole",
+   "occludes": true
   }
  },
  "family": "landmarks"

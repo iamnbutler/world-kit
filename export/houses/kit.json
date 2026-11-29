@@ -16,7 +16,8 @@
    3.3,
    6.1,
    8.9
-  ]
+  ],
+  "low": 2.2
  },
  "roof": {
   "pitch": 40,
@@ -94,6 +95,18 @@
     1.5,
     0
    ]
+  },
+  "door_low": {
+   "width": 0.9,
+   "height": 1.85,
+   "sill": 0.1,
+   "note": "a low plank door, its leaf built in"
+  },
+  "window_low": {
+   "width": 0.6,
+   "height": 0.7,
+   "sill": 1.1,
+   "note": "glazing built in, 0.20 back"
   }
  },
  "pieces": {
@@ -7695,6 +7708,1177 @@
     }
    ],
    "layer": "whole"
+  },
+  "wall_cob_a": {
+   "size": [
+    2.5,
+    3.3
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "bay bottom centre, outer face",
+   "slot": "wall_bay",
+   "hole": null,
+   "note": "cob: a whitewashed earth wall (role plaster, so a style or a swatch tints it) on a stone footing (role rubble), its foot battered 0.05 out, no timber but lintels and door frames; replaces frame + infill + plinth",
+   "decor": [
+    {
+     "name": "wall_base",
+     "at": [
+      0,
+      0.48,
+      -0.26
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "wall_cob_b": {
+   "size": [
+    2.5,
+    3.3
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "bay bottom centre, outer face",
+   "slot": "wall_bay",
+   "variant_of": "wall_cob_a",
+   "hole": null,
+   "note": "as wall_cob_a with other footing stones",
+   "decor": [
+    {
+     "name": "wall_base",
+     "at": [
+      0,
+      0.48,
+      -0.26
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "wall_cob_half_a": {
+   "size": [
+    1.25,
+    3.3
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "half-bay bottom centre, outer face",
+   "slot": "wall_bay",
+   "variant_of": "wall_cob_a",
+   "hole": null,
+   "decor": [
+    {
+     "name": "wall_base",
+     "at": [
+      0,
+      0.48,
+      -0.26
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "note": "half a cob bay (1.25): a doorway centred in a 5.0 end wall, or the full-height wall beside a catslide outshot",
+   "layer": "ground"
+  },
+  "wall_cob_window_a": {
+   "size": [
+    2.5,
+    3.3
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "bay bottom centre, outer face",
+   "slot": "wall_bay",
+   "variant_of": "wall_cob_a",
+   "hole": "window_small",
+   "note": "a small window 0.80 x 1.00 at sill 1.50, glazing 0.20 back, an oak lintel and a slate sill; glazing built in",
+   "decor": [
+    {
+     "name": "under_window",
+     "at": [
+      0,
+      1.5,
+      -0.09
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "wall_base",
+     "at": [
+      0,
+      0.48,
+      -0.26
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "wall_cob_window_b": {
+   "size": [
+    2.5,
+    3.3
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "bay bottom centre, outer face",
+   "slot": "wall_bay",
+   "variant_of": "wall_cob_a",
+   "hole": "window_small",
+   "note": "as wall_cob_window_a, 0.35 right of the bay centre seen from outside and 0.15 lower (sill 1.35): mix with _a so windows don't line up",
+   "decor": [
+    {
+     "name": "under_window",
+     "at": [
+      -0.35,
+      1.35,
+      -0.09
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "wall_base",
+     "at": [
+      0,
+      0.48,
+      -0.26
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "wall_rubble_blocked_a": {
+   "slot": "wall_bay",
+   "variant_of": "wall_rubble_a",
+   "size": [
+    2.5,
+    3.3
+   ],
+   "hole": null,
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "bay bottom centre, outer face",
+   "note": "a rubble window blocked up: its granite lintel and sill left in the wall, the hole filled with smaller stones a little behind the face",
+   "decor": [
+    {
+     "name": "wall_base",
+     "at": [
+      0,
+      0.3,
+      -0.05
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "wall_cob_blocked_a": {
+   "size": [
+    2.5,
+    3.3
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "bay bottom centre, outer face",
+   "slot": "wall_bay",
+   "variant_of": "wall_cob_a",
+   "hole": null,
+   "note": "a window blocked up: its lintel still in the wall, the hole filled with rubble a little behind the whitewash",
+   "decor": [
+    {
+     "name": "wall_base",
+     "at": [
+      0,
+      0.48,
+      -0.26
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "wall_cob_door_l": {
+   "slot": "wall_slice",
+   "size": [
+    1.25,
+    3.3
+   ],
+   "open": [
+    "right"
+   ],
+   "pair": "wall_cob_door_r",
+   "origin": "slice bottom centre, outer face",
+   "note": "left as seen from outside; the door_2slice opening (1.43 x 2.60 at 0.15), so door_plank_l fits; an oak post and lintel, a stone step",
+   "decor": [
+    {
+     "name": "beside_door",
+     "at": [
+      0.4,
+      0.0,
+      -0.3
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "over_door_lamp",
+     "at": [
+      0.4,
+      2.6,
+      -0.06
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "wall_cob_door_m": {
+   "slot": "wall_slice",
+   "size": [
+    1.25,
+    3.3
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "repeat": true,
+   "origin": "slice bottom centre, outer face",
+   "note": "widens a cob door by 1.25; door_plank_m fits",
+   "layer": "ground"
+  },
+  "wall_cob_door_r": {
+   "slot": "wall_slice",
+   "size": [
+    1.25,
+    3.3
+   ],
+   "open": [
+    "left"
+   ],
+   "pair": "wall_cob_door_l",
+   "origin": "slice bottom centre, outer face",
+   "note": "right as seen from outside; door_plank_r fits",
+   "decor": [
+    {
+     "name": "beside_door",
+     "at": [
+      -0.4,
+      0.0,
+      -0.3
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "over_door_lamp",
+     "at": [
+      -0.4,
+      2.6,
+      -0.06
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "wall_corner_out_cob_a": {
+   "slot": "corner_outside",
+   "size": [
+    1.25,
+    1.25,
+    3.3
+   ],
+   "origin": "outer corner of the footprint, ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "note": "cob arms 1.25, the corner rounded on a 0.34 radius, the batter and footing carried round it",
+   "decor": [
+    {
+     "name": "corner_base",
+     "at": [
+      0.2,
+      0.0,
+      -0.2
+     ],
+     "facing": [
+      0.707,
+      0,
+      -0.707
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "chimney_gable_s50_a": {
+   "slot": "chimney",
+   "size": [
+    1.8,
+    7.42
+   ],
+   "origin": "end wall outer face at ground, centred",
+   "fits": "roof_thatch40_s50_end",
+   "note": "an outside stack against a cottage's end wall, its cap 0.90 over a 5.0 thatch ridge (sparks); fits the tile s50 end too, standing a little taller",
+   "layer": "roof"
+  },
+  "gable_rubble_s50_a": {
+   "slot": "roof_gable",
+   "pitch": 40,
+   "span": 5.0,
+   "finish": "tile",
+   "size": [
+    1.55,
+    5.0
+   ],
+   "apex": 2.547,
+   "origin": "end wall outer face plane at the ridge line, wall-top height (as the gable end)",
+   "replaces": "roof_gable40_s50_end",
+   "covers_inward": 1.25,
+   "note": "roof_gable40_s50_end with a rubble gable triangle (role rubble) in place of the plaster and timbers, granite kneelers and through-stones: the gable of a rubble cottage",
+   "layer": "roof"
+  },
+  "gable_rubble_thatch_s50_a": {
+   "slot": "roof_gable",
+   "pitch": 40,
+   "span": 5.0,
+   "finish": "thatch",
+   "size": [
+    1.65,
+    5.0
+   ],
+   "apex": 2.86,
+   "origin": "end wall outer face plane at the ridge line, wall-top height (as the gable end)",
+   "replaces": "roof_thatch40_s50_end",
+   "covers_inward": 1.25,
+   "note": "roof_thatch40_s50_end with a rubble gable triangle (role rubble) in place of the plaster and timbers, granite kneelers and through-stones: the gable of a rubble cottage",
+   "layer": "roof"
+  },
+  "gable_cob_s50_a": {
+   "slot": "roof_gable",
+   "pitch": 40,
+   "span": 5.0,
+   "finish": "thatch",
+   "size": [
+    1.65,
+    5.0
+   ],
+   "apex": 2.86,
+   "origin": "end wall outer face plane at the ridge line, wall-top height (as the gable end)",
+   "replaces": "roof_thatch40_s50_end",
+   "covers_inward": 1.25,
+   "note": "roof_thatch40_s50_end with a plain plaster triangle and no timbers: the gable of a cob or whitewashed cottage",
+   "layer": "roof"
+  },
+  "gable_cob_s75_a": {
+   "slot": "roof_gable",
+   "pitch": 40,
+   "span": 7.5,
+   "finish": "thatch",
+   "size": [
+    1.65,
+    7.5
+   ],
+   "apex": 3.909,
+   "origin": "end wall outer face plane at the ridge line, wall-top height (as the gable end)",
+   "replaces": "roof_thatch40_s75_end",
+   "covers_inward": 1.25,
+   "note": "roof_thatch40_s75_end with a plain plaster triangle and no timbers: the gable of a cob or whitewashed cottage",
+   "layer": "roof"
+  },
+  "roof_thatch40_s50_strip_sag_l": {
+   "slot": "roof",
+   "variant_of": "roof_thatch40_s50_strip",
+   "size": [
+    2.5,
+    5.0
+   ],
+   "pitch": 40,
+   "span": 5.0,
+   "finish": "thatch",
+   "thickness": 0.4,
+   "apex": 2.86,
+   "origin": "ridge line on the wall-top plane",
+   "open": [
+    "left",
+    "right"
+   ],
+   "sag": 0.24,
+   "pair": "roof_thatch40_s50_strip_sag_r",
+   "note": "an old roof's ridge sagging: _l then _r (left to right seen from the front) bend down to meet 0.24 low at their seam, the eave about a third of that; their outer seams are straight, so they sit between any strips",
+   "layer": "roof"
+  },
+  "roof_thatch40_s50_strip_sag_r": {
+   "slot": "roof",
+   "variant_of": "roof_thatch40_s50_strip",
+   "size": [
+    2.5,
+    5.0
+   ],
+   "pitch": 40,
+   "span": 5.0,
+   "finish": "thatch",
+   "thickness": 0.4,
+   "apex": 2.86,
+   "origin": "ridge line on the wall-top plane",
+   "open": [
+    "left",
+    "right"
+   ],
+   "sag": 0.24,
+   "pair": "roof_thatch40_s50_strip_sag_l",
+   "note": "an old roof's ridge sagging: _l then _r (left to right seen from the front) bend down to meet 0.24 low at their seam, the eave about a third of that; their outer seams are straight, so they sit between any strips",
+   "layer": "roof"
+  },
+  "wall_low_cob_a": {
+   "slot": "wall_bay",
+   "size": [
+    2.5,
+    2.2
+   ],
+   "hole": null,
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "bay bottom centre, outer face",
+   "wall_top": 2.2,
+   "note": "cob at the low wall-top (2.20): an outshot under a catslide or a lean-to, a byre, a privy",
+   "decor": [
+    {
+     "name": "wall_base",
+     "at": [
+      0,
+      0.48,
+      -0.26
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "wall_low_cob_half_a": {
+   "slot": "wall_bay",
+   "variant_of": "wall_low_cob_a",
+   "size": [
+    1.25,
+    2.2
+   ],
+   "hole": null,
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "half-bay bottom centre, outer face",
+   "wall_top": 2.2,
+   "note": "cob at the low wall-top (2.20): an outshot under a catslide or a lean-to, a byre, a privy; half a bay",
+   "decor": [
+    {
+     "name": "wall_base",
+     "at": [
+      0,
+      0.48,
+      -0.26
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "wall_low_cob_window_a": {
+   "slot": "wall_bay",
+   "variant_of": "wall_low_cob_a",
+   "size": [
+    2.5,
+    2.2
+   ],
+   "hole": "window_low",
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "bay bottom centre, outer face",
+   "wall_top": 2.2,
+   "note": "cob at the low wall-top (2.20): an outshot under a catslide or a lean-to, a byre, a privy; a small window 0.60 x 0.70 at sill 1.10 under an oak lintel",
+   "decor": [
+    {
+     "name": "under_window",
+     "at": [
+      0,
+      1.1,
+      -0.09
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "wall_base",
+     "at": [
+      0,
+      0.48,
+      -0.26
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "wall_low_cob_door_a": {
+   "slot": "wall_bay",
+   "variant_of": "wall_low_cob_a",
+   "size": [
+    2.5,
+    2.2
+   ],
+   "hole": "door_low",
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "bay bottom centre, outer face",
+   "wall_top": 2.2,
+   "note": "cob at the low wall-top (2.20): an outshot under a catslide or a lean-to, a byre, a privy; a low plank door 0.90 x 1.85 (leaf built in) in an oak frame, on a stone step",
+   "decor": [
+    {
+     "name": "beside_door",
+     "at": [
+      0.8,
+      0.0,
+      -0.3
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "beside_door",
+     "at": [
+      -0.8,
+      0.0,
+      -0.3
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "wall_corner_out_low_cob_a": {
+   "slot": "corner_outside",
+   "size": [
+    1.25,
+    1.25,
+    2.2
+   ],
+   "origin": "outer corner of the footprint, ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "wall_top": 2.2,
+   "note": "wall_corner_out_cob_a at the low wall-top",
+   "decor": [
+    {
+     "name": "corner_base",
+     "at": [
+      0.2,
+      0.0,
+      -0.2
+     ],
+     "facing": [
+      0.707,
+      0,
+      -0.707
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "roof_thatch40_s50_catslide_strip": {
+   "slot": "roof",
+   "size": [
+    2.5,
+    7.5
+   ],
+   "pitch": 40,
+   "span": 5.0,
+   "finish": "thatch",
+   "shape": "catslide",
+   "reach": 2.5,
+   "pitch_out": 23.7,
+   "apex": 2.86,
+   "origin": "ridge line on the wall-top plane (front wall outer face at +2.5, the outshot's back wall at -5.0)",
+   "open": [
+    "left",
+    "right"
+   ],
+   "note": "a 5.0 span whose back slope carries on past the back wall, at 23.7\u00b0, over an outshot 2.5 deep of low walls (wall_low_*, 2.20): the cottage's back kitchen or dairy under the main roof. Ends: roof_thatch40_s50_catslide_end_l / _r",
+   "layer": "roof"
+  },
+  "roof_thatch40_s50_catslide_end_l": {
+   "slot": "roof_gable",
+   "size": [
+    1.65,
+    7.5
+   ],
+   "pitch": 40,
+   "span": 5.0,
+   "finish": "thatch",
+   "shape": "catslide",
+   "reach": 2.5,
+   "pitch_out": 23.7,
+   "apex": 2.86,
+   "side": "l",
+   "origin": "end wall outer face plane at the ridge line, wall-top height; placed turned 180\u00b0 at the left end seen from the front",
+   "open": [
+    "inward"
+   ],
+   "covers_inward": 1.25,
+   "note": "the left end of a catslide: the gable's plaster triangle (no timbers) and a plaster cheek over the outshot's low end wall",
+   "layer": "roof"
+  },
+  "roof_thatch40_s50_catslide_end_r": {
+   "slot": "roof_gable",
+   "size": [
+    1.65,
+    7.5
+   ],
+   "pitch": 40,
+   "span": 5.0,
+   "finish": "thatch",
+   "shape": "catslide",
+   "reach": 2.5,
+   "pitch_out": 23.7,
+   "apex": 2.86,
+   "side": "r",
+   "origin": "end wall outer face plane at the ridge line, wall-top height; placed unturned at the right end",
+   "open": [
+    "inward"
+   ],
+   "covers_inward": 1.25,
+   "note": "roof_thatch40_s50_catslide_end_l mirrored front to back",
+   "layer": "roof"
+  },
+  "roof_gable40_s50_catslide_strip": {
+   "slot": "roof",
+   "size": [
+    2.5,
+    7.5
+   ],
+   "pitch": 40,
+   "span": 5.0,
+   "finish": "tile",
+   "shape": "catslide",
+   "reach": 2.5,
+   "pitch_out": 23.7,
+   "apex": 2.547,
+   "origin": "ridge line on the wall-top plane (front wall outer face at +2.5, the outshot's back wall at -5.0)",
+   "open": [
+    "left",
+    "right"
+   ],
+   "note": "a 5.0 span whose back slope carries on past the back wall, at 23.7\u00b0, over an outshot 2.5 deep of low walls (wall_low_*, 2.20): the cottage's back kitchen or dairy under the main roof. Ends: roof_gable40_s50_catslide_end_l / _r",
+   "layer": "roof"
+  },
+  "roof_gable40_s50_catslide_end_l": {
+   "slot": "roof_gable",
+   "size": [
+    1.65,
+    7.5
+   ],
+   "pitch": 40,
+   "span": 5.0,
+   "finish": "tile",
+   "shape": "catslide",
+   "reach": 2.5,
+   "pitch_out": 23.7,
+   "apex": 2.547,
+   "side": "l",
+   "origin": "end wall outer face plane at the ridge line, wall-top height; placed turned 180\u00b0 at the left end seen from the front",
+   "open": [
+    "inward"
+   ],
+   "covers_inward": 1.25,
+   "note": "the left end of a catslide: the gable's plaster triangle (no timbers) and a plaster cheek over the outshot's low end wall",
+   "layer": "roof"
+  },
+  "roof_gable40_s50_catslide_end_r": {
+   "slot": "roof_gable",
+   "size": [
+    1.65,
+    7.5
+   ],
+   "pitch": 40,
+   "span": 5.0,
+   "finish": "tile",
+   "shape": "catslide",
+   "reach": 2.5,
+   "pitch_out": 23.7,
+   "apex": 2.547,
+   "side": "r",
+   "origin": "end wall outer face plane at the ridge line, wall-top height; placed unturned at the right end",
+   "open": [
+    "inward"
+   ],
+   "covers_inward": 1.25,
+   "note": "roof_gable40_s50_catslide_end_l mirrored front to back",
+   "layer": "roof"
+  },
+  "porch_bench_a": {
+   "slot": "extension",
+   "size": [
+    2.6,
+    3.4
+   ],
+   "reach": 1.85,
+   "origin": "wall outer face at ground, centred on the door",
+   "fits": "door_2slice",
+   "note": "a cottage porch: rubble dwarf walls each side with a plank bench inside along each, oak posts and a boarded front gable, a small 40\u00b0 roof (role roof) whose ridge runs back into the main roof",
+   "layer": "whole"
+  },
+  "oven_bread_a": {
+   "slot": "extension",
+   "size": [
+    1.52,
+    2.1
+   ],
+   "reach": 1.35,
+   "origin": "wall outer face at ground, centred",
+   "note": "a bake oven's cob dome bulging from a gable end (put it beside a gable stack), on a rubble base, under a small lean-to roof (role roof) on two posts",
+   "layer": "whole"
+  },
+  "dormer_eyebrow_s50_a": {
+   "slot": "roof_extension",
+   "size": [
+    4.0,
+    2.4
+   ],
+   "reach_in": 2.2,
+   "origin": "roof wall line: host wall outer face at the wall-top height, dormer centre",
+   "fits": "roof_thatch40_s50_strip",
+   "finish": "thatch",
+   "note": "a loft window under an eyebrow of thatch lifted 1.35 over the roof and run level back into it: a cottage of a storey and a half. Centre it on a strip; the strip needs no cut",
+   "decor": [
+    {
+     "name": "under_window",
+     "at": [
+      0,
+      1.116,
+      0.35
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "roof"
+  },
+  "gable_cruck_s50_a": {
+   "slot": "gable_frame",
+   "span": 5.0,
+   "size": [
+    4.66,
+    5.54
+   ],
+   "origin": "end wall outer face at ground, centred (as a gable stack)",
+   "fits": "gable_cob_s50_a",
+   "note": "a cruck frame showing on a 5.0 end wall: two curved oak blades (role timber) on padstones near the corners, meeting under the ridge, a tie beam at the wall-top and a collar; 0.12 proud of the wall and the plain gable over it (gable_cob_s50_a). The end of an old longhouse or cruck cottage",
+   "layer": "whole"
+  },
+  "wall_board_a": {
+   "slot": "wall_bay",
+   "size": [
+    2.5,
+    3.3
+   ],
+   "hole": null,
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "bay bottom centre, outer face",
+   "note": "weatherboard: lapped horizontal boards (wood.004, the timber drawing; colourways tarred, white, weathered) on a plinth (role plinth); replaces frame + infill + plinth",
+   "decor": [
+    {
+     "name": "wall_base",
+     "at": [
+      0,
+      0.48,
+      -0.26
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "wall_board_half_a": {
+   "slot": "wall_bay",
+   "variant_of": "wall_board_a",
+   "size": [
+    1.25,
+    3.3
+   ],
+   "hole": null,
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "half-bay bottom centre, outer face",
+   "note": "weatherboard: lapped horizontal boards (wood.004, the timber drawing; colourways tarred, white, weathered) on a plinth (role plinth); half a bay",
+   "decor": [
+    {
+     "name": "wall_base",
+     "at": [
+      0,
+      0.48,
+      -0.26
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "wall_board_window_a": {
+   "slot": "wall_bay",
+   "variant_of": "wall_board_a",
+   "size": [
+    2.5,
+    3.3
+   ],
+   "hole": "window_small",
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "bay bottom centre, outer face",
+   "note": "weatherboard: lapped horizontal boards (wood.004, the timber drawing; colourways tarred, white, weathered) on a plinth (role plinth); a small window 0.80 x 1.00 at sill 1.50 in an oak casing, glazing built in",
+   "decor": [
+    {
+     "name": "under_window",
+     "at": [
+      0,
+      1.5,
+      -0.09
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "wall_base",
+     "at": [
+      0,
+      0.48,
+      -0.26
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "wall_board_door_l": {
+   "slot": "wall_slice",
+   "size": [
+    1.25,
+    3.3
+   ],
+   "open": [
+    "right"
+   ],
+   "pair": "wall_board_door_r",
+   "origin": "slice bottom centre, outer face",
+   "note": "left as seen from outside; the door_2slice opening, so door_plank_l fits",
+   "decor": [
+    {
+     "name": "beside_door",
+     "at": [
+      0.4,
+      0.0,
+      -0.3
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "over_door_lamp",
+     "at": [
+      0.4,
+      2.6,
+      -0.08
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "wall_board_door_m": {
+   "slot": "wall_slice",
+   "size": [
+    1.25,
+    3.3
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "repeat": true,
+   "origin": "slice bottom centre, outer face",
+   "note": "widens a weatherboard door by 1.25",
+   "layer": "ground"
+  },
+  "wall_board_door_r": {
+   "slot": "wall_slice",
+   "size": [
+    1.25,
+    3.3
+   ],
+   "open": [
+    "left"
+   ],
+   "pair": "wall_board_door_l",
+   "origin": "slice bottom centre, outer face",
+   "note": "right as seen from outside",
+   "decor": [
+    {
+     "name": "beside_door",
+     "at": [
+      -0.4,
+      0.0,
+      -0.3
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "over_door_lamp",
+     "at": [
+      -0.4,
+      2.6,
+      -0.08
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "wall_corner_out_board_a": {
+   "slot": "corner_outside",
+   "size": [
+    1.25,
+    1.25,
+    3.3
+   ],
+   "origin": "outer corner of the footprint, ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "note": "weatherboard arms 1.25 closed by two oak corner boards",
+   "decor": [
+    {
+     "name": "corner_base",
+     "at": [
+      0.2,
+      0.0,
+      -0.2
+     ],
+     "facing": [
+      0.707,
+      0,
+      -0.707
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "gable_board_s50_a": {
+   "slot": "roof_gable",
+   "pitch": 40,
+   "span": 5.0,
+   "finish": "tile",
+   "size": [
+    1.55,
+    5.0
+   ],
+   "apex": 2.547,
+   "replaces": "roof_gable40_s50_end",
+   "covers_inward": 1.25,
+   "origin": "end wall outer face plane at the ridge line, wall-top height (as the gable end)",
+   "note": "roof_gable40_s50_end with a weatherboarded gable (wood.004, as the wall_board_* set) in place of plaster and timbers",
+   "layer": "roof"
+  },
+  "gable_board_thatch_s50_a": {
+   "slot": "roof_gable",
+   "pitch": 40,
+   "span": 5.0,
+   "finish": "thatch",
+   "size": [
+    1.65,
+    5.0
+   ],
+   "apex": 2.86,
+   "replaces": "roof_thatch40_s50_end",
+   "covers_inward": 1.25,
+   "origin": "end wall outer face plane at the ridge line, wall-top height (as the gable end)",
+   "note": "roof_thatch40_s50_end with a weatherboarded gable",
+   "layer": "roof"
+  },
+  "window_small_lit_a": {
+   "slot": "insert",
+   "fits": "window_small",
+   "origin": "hole bottom centre",
+   "note": "a lit pane for the built-in glazing of window_small walls (wall_cob_window_*, wall_rubble_window_a), for dusk",
+   "layer": "ground"
+  },
+  "window_low_lit_a": {
+   "slot": "insert",
+   "fits": "window_low",
+   "origin": "hole bottom centre",
+   "note": "a lit pane for wall_low_cob_window_a, for dusk",
+   "layer": "ground"
   }
  },
  "roles": {

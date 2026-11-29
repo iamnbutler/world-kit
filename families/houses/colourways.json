@@ -114,6 +114,38 @@
      }
     }
    ]
+  },
+  {
+   "pieces": [
+    "wall_board_*",
+    "wall_corner_out_board_a",
+    "gable_board_*"
+   ],
+   "colourways": [
+    {
+     "name": "oak",
+     "ramps": {}
+    },
+    {
+     "name": "tarred",
+     "ramps": {
+      "wood.004": "ink"
+     },
+     "note": "black tarred boards, the Essex and Kent way"
+    },
+    {
+     "name": "white",
+     "ramps": {
+      "wood.004": "bone"
+     }
+    },
+    {
+     "name": "weathered",
+     "ramps": {
+      "wood.004": "dirt"
+     }
+    }
+   ]
   }
  ]
 }
