@@ -7268,6 +7268,433 @@
    "variant_of": "shopfront_shutter_a",
    "note": "The shutter shop front shut for the night: both leaves closed in the opening (closed role) with an iron bar across on staples.",
    "layer": "ground"
+  },
+  "plinth_found_h12_a": {
+   "slot": "foundation",
+   "rise": 1.2,
+   "fits": "under a ground-storey wall bay (plinth_rubble_a and what stands on it)",
+   "origin": "bottom centre of the outer face line at the LOWER ground; the house wall's bay (its plinth) stands on the top at the rise",
+   "faces": {
+    "outside": "rubble on a footing course, a dressed top course lit under the plinth (-Z)"
+   },
+   "size": [
+    2.5,
+    1.2
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "note": "a house's foundation wall down to lower ground, one level (1.20): rubble (role rubble, so a style takes it) between a footing course and a dressed top course",
+   "layer": "ground"
+  },
+  "plinth_found_h12_half_a": {
+   "slot": "foundation",
+   "rise": 1.2,
+   "fits": "under a ground-storey wall bay (plinth_rubble_a and what stands on it)",
+   "origin": "bottom centre of the outer face line at the LOWER ground; the house wall's bay (its plinth) stands on the top at the rise",
+   "faces": {
+    "outside": "rubble on a footing course, a dressed top course lit under the plinth (-Z)"
+   },
+   "size": [
+    1.25,
+    1.2
+   ],
+   "closed": [
+    "left",
+    "right"
+   ],
+   "variant_of": "plinth_found_h12_a",
+   "note": "half a bay, ends closed: the ground's level edges fall on the 2.5 grid, the middle of a house's bay, so a bay over a step stands on two halves of different rises",
+   "layer": "ground"
+  },
+  "plinth_found_h12_corner_a": {
+   "slot": "foundation_corner",
+   "rise": 1.2,
+   "fits": "under a ground-storey wall bay (plinth_rubble_a and what stands on it)",
+   "origin": "the footprint's outer corner at the lower ground, as wall_corner_out_a; turn it as that piece",
+   "faces": {
+    "outside": "rubble on a footing course, a dressed top course lit under the plinth (-Z)"
+   },
+   "size": [
+    1.25,
+    1.25,
+    1.2
+   ],
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "note": "the foundation wrapping an outer corner, arms 1.25, quoins up the arris",
+   "layer": "ground"
+  },
+  "plinth_found_h24_a": {
+   "slot": "foundation",
+   "rise": 2.4,
+   "fits": "under a ground-storey wall bay (plinth_rubble_a and what stands on it)",
+   "origin": "bottom centre of the outer face line at the LOWER ground; the house wall's bay (its plinth) stands on the top at the rise",
+   "faces": {
+    "outside": "rubble on a footing course, a dressed top course lit under the plinth (-Z)"
+   },
+   "size": [
+    2.5,
+    2.4
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "note": "a house's foundation wall down to lower ground, two levels (2.40): rubble (role rubble, so a style takes it) between a footing course and a dressed top course",
+   "layer": "ground"
+  },
+  "plinth_found_h24_half_a": {
+   "slot": "foundation",
+   "rise": 2.4,
+   "fits": "under a ground-storey wall bay (plinth_rubble_a and what stands on it)",
+   "origin": "bottom centre of the outer face line at the LOWER ground; the house wall's bay (its plinth) stands on the top at the rise",
+   "faces": {
+    "outside": "rubble on a footing course, a dressed top course lit under the plinth (-Z)"
+   },
+   "size": [
+    1.25,
+    2.4
+   ],
+   "closed": [
+    "left",
+    "right"
+   ],
+   "variant_of": "plinth_found_h24_a",
+   "note": "half a bay, ends closed: the ground's level edges fall on the 2.5 grid, the middle of a house's bay, so a bay over a step stands on two halves of different rises",
+   "layer": "ground"
+  },
+  "plinth_found_h24_corner_a": {
+   "slot": "foundation_corner",
+   "rise": 2.4,
+   "fits": "under a ground-storey wall bay (plinth_rubble_a and what stands on it)",
+   "origin": "the footprint's outer corner at the lower ground, as wall_corner_out_a; turn it as that piece",
+   "faces": {
+    "outside": "rubble on a footing course, a dressed top course lit under the plinth (-Z)"
+   },
+   "size": [
+    1.25,
+    1.25,
+    2.4
+   ],
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "note": "the foundation wrapping an outer corner, arms 1.25, quoins up the arris",
+   "layer": "ground"
+  },
+  "plinth_found_h36_a": {
+   "slot": "foundation",
+   "rise": 3.6,
+   "fits": "under a ground-storey wall bay (plinth_rubble_a and what stands on it)",
+   "origin": "bottom centre of the outer face line at the LOWER ground; the house wall's bay (its plinth) stands on the top at the rise",
+   "faces": {
+    "outside": "rubble on a footing course, a dressed top course lit under the plinth (-Z)"
+   },
+   "size": [
+    2.5,
+    3.6
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "note": "an undercroft storey (3.60): rubble with a slit vent and put-log holes; the house stands on it at the street above",
+   "layer": "ground"
+  },
+  "plinth_found_h36_half_a": {
+   "slot": "foundation",
+   "rise": 3.6,
+   "fits": "under a ground-storey wall bay (plinth_rubble_a and what stands on it)",
+   "origin": "bottom centre of the outer face line at the LOWER ground; the house wall's bay (its plinth) stands on the top at the rise",
+   "faces": {
+    "outside": "rubble on a footing course, a dressed top course lit under the plinth (-Z)"
+   },
+   "size": [
+    1.25,
+    3.6
+   ],
+   "closed": [
+    "left",
+    "right"
+   ],
+   "variant_of": "plinth_found_h36_a",
+   "note": "half a bay, ends closed: the ground's level edges fall on the 2.5 grid, the middle of a house's bay, so a bay over a step stands on two halves of different rises",
+   "layer": "ground"
+  },
+  "plinth_found_h36_corner_a": {
+   "slot": "foundation_corner",
+   "rise": 3.6,
+   "fits": "under a ground-storey wall bay (plinth_rubble_a and what stands on it)",
+   "origin": "the footprint's outer corner at the lower ground, as wall_corner_out_a; turn it as that piece",
+   "faces": {
+    "outside": "rubble on a footing course, a dressed top course lit under the plinth (-Z)"
+   },
+   "size": [
+    1.25,
+    1.25,
+    3.6
+   ],
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "note": "the foundation wrapping an outer corner, arms 1.25, quoins up the arris",
+   "layer": "ground"
+  },
+  "plinth_found_h12_b": {
+   "slot": "foundation",
+   "rise": 1.2,
+   "fits": "under a ground-storey wall bay (plinth_rubble_a and what stands on it)",
+   "origin": "bottom centre of the outer face line at the LOWER ground; the house wall's bay (its plinth) stands on the top at the rise",
+   "faces": {
+    "outside": "rubble on a footing course, a dressed top course lit under the plinth (-Z)"
+   },
+   "size": [
+    2.5,
+    1.2
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "note": "one level, a barred cellar light in a dressed frame under the bay's middle",
+   "variant_of": "plinth_found_h12_a",
+   "layer": "ground"
+  },
+  "plinth_found_h24_window_a": {
+   "slot": "foundation",
+   "rise": 2.4,
+   "fits": "under a ground-storey wall bay (plinth_rubble_a and what stands on it)",
+   "origin": "bottom centre of the outer face line at the LOWER ground; the house wall's bay (its plinth) stands on the top at the rise",
+   "faces": {
+    "outside": "rubble on a footing course, a dressed top course lit under the plinth (-Z)"
+   },
+   "size": [
+    2.5,
+    2.4
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "note": "two levels, a small barred cellar window (0.70 x 0.80, sill 1.00)",
+   "variant_of": "plinth_found_h24_a",
+   "layer": "ground"
+  },
+  "plinth_found_h36_window_a": {
+   "slot": "foundation",
+   "rise": 3.6,
+   "fits": "under a ground-storey wall bay (plinth_rubble_a and what stands on it)",
+   "origin": "bottom centre of the outer face line at the LOWER ground; the house wall's bay (its plinth) stands on the top at the rise",
+   "faces": {
+    "outside": "rubble on a footing course, a dressed top course lit under the plinth (-Z)"
+   },
+   "size": [
+    2.5,
+    3.6
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "note": "an undercroft bay with a barred window (0.70 x 0.90, sill 1.70), the casement deep in",
+   "variant_of": "plinth_found_h36_a",
+   "layer": "ground"
+  },
+  "plinth_found_h36_door_a": {
+   "slot": "foundation",
+   "rise": 3.6,
+   "fits": "under a ground-storey wall bay (plinth_rubble_a and what stands on it)",
+   "origin": "bottom centre of the outer face line at the LOWER ground; the house wall's bay (its plinth) stands on the top at the rise",
+   "faces": {
+    "outside": "rubble on a footing course, a dressed top course lit under the plinth (-Z)"
+   },
+   "size": [
+    2.5,
+    3.6
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "note": "an undercroft door onto the lower ground: round-headed plank door 1.20 x 2.60 in dressed jambs and voussoirs, a step out front",
+   "variant_of": "plinth_found_h36_a",
+   "hole": "door_arched",
+   "decor": [
+    {
+     "name": "beside_door",
+     "at": [
+      -1.0,
+      0.0,
+      -0.3
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "over_door_lamp",
+     "at": [
+      -0.98,
+      2.45,
+      -0.24
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "ground"
+  },
+  "plinth_found_h36_arch_a": {
+   "slot": "foundation",
+   "rise": 3.6,
+   "fits": "under a ground-storey wall bay (plinth_rubble_a and what stands on it)",
+   "origin": "bottom centre of the outer face line at the LOWER ground; the house wall's bay (its plinth) stands on the top at the rise",
+   "faces": {
+    "outside": "rubble on a footing course, a dressed top course lit under the plinth (-Z)"
+   },
+   "size": [
+    2.5,
+    3.6
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "note": "an open arch 1.90 wide, 2.90 high into the undercroft (a store, a byre, a cart bay as in a bank barn): dark within, setts through it",
+   "variant_of": "plinth_found_h36_a",
+   "layer": "ground"
+  },
+  "stair_ext_stone_a": {
+   "slot": "extension",
+   "size": [
+    4.2,
+    4.52
+   ],
+   "reach": 1.29,
+   "variant_of": "stair_ext_wood_a",
+   "origin": "ground below the landing wall edge, on the upper wall face plane; flight runs down along +X (as stair_ext_wood_a)",
+   "note": "a solid stone outside stair to an upper door (door_upper_a): landing at 3.70 on a block with a round-headed store under it, 13 dressed treads, a raking parapet with a dressed coping on the open side; rubble in role rubble, so a style takes it",
+   "decor": [
+    {
+     "name": "landing",
+     "at": [
+      0,
+      3.7,
+      -0.62
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "beside_door",
+     "at": [
+      0.0,
+      0.0,
+      -1.5
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layer": "whole"
+  },
+  "stair_bridge_stone_a": {
+   "slot": "extension",
+   "storey": "upper",
+   "fits": "door_upper_a",
+   "size": [
+    1.48,
+    1.12
+   ],
+   "reach": 1.55,
+   "origin": "upper bay origin (as door_upper_a): bottom centre of the upper wall's outer face, at the upper floor; it runs out along -Z",
+   "note": "a bridge to an upper door from a raised path: across the 1.25 area between a house's wall and a level's edge, its deck at 0.30 over the upper floor (a flush house on the lower ground: 3.30 + 0.30 = the 3.60 level), 0.30 onto the edge's coping, a threshold step down to the door: a flagged slab on a segmental arch, a parapet each side",
+   "decor": [
+    {
+     "name": "deck",
+     "at": [
+      0,
+      0.3,
+      -0.8
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "layer": "whole"
+  },
+  "stair_bridge_wood_a": {
+   "slot": "extension",
+   "storey": "upper",
+   "fits": "door_upper_a",
+   "size": [
+    1.48,
+    1.12
+   ],
+   "reach": 1.55,
+   "variant_of": "stair_bridge_stone_a",
+   "origin": "upper bay origin (as door_upper_a): bottom centre of the upper wall's outer face, at the upper floor; it runs out along -Z",
+   "note": "a bridge to an upper door from a raised path: across the 1.25 area between a house's wall and a level's edge, its deck at 0.30 over the upper floor (a flush house on the lower ground: 3.30 + 0.30 = the 3.60 level), 0.30 onto the edge's coping, a threshold step down to the door: planks on two beams, a post rail each side",
+   "decor": [
+    {
+     "name": "deck",
+     "at": [
+      0,
+      0.3,
+      -0.8
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "layer": "whole"
   }
  },
  "roles": {

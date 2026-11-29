@@ -2074,6 +2074,7 @@ def build():
     P.append(piece('townwall_tall_stair_a', tt_stair(1)))
     P.append(piece('townwall_tall_stair_b', tt_stair(-1)))
     P += castle_line_pieces()
+    P += wallhouse_pieces()          # houses against the wall, footings down a level's edge (wallhouse.py)
     garden_build(P)
     return P
 
@@ -2476,6 +2477,8 @@ for k, m in M.items():
 
 exec(open(os.path.join(HERE, 'castle.py')).read())   # the castle's curtain, hoarding, portcullis, barbican and round towers
 castle_line_meta(M)
+exec(open(os.path.join(HERE, 'wallhouse.py')).read())   # houses against the town wall, and its footings
+wallhouse_meta(M)
 
 def layer(name, m, lo, hi):
     """kit.json `layer`: the town wall's own pieces (spans, posts, corners, ends, towers, gatehouses, stairs) are

@@ -2287,6 +2287,7 @@ def build():
              ('wood.001', (-0.85, 0.06, 0.58), (0.85, 0.44, 0.66), 'x')]                                                          # seat
     pieces.append(piece('wall_bank_front_b', bank_body(-0.95, 0.95, holes_b) + bank_frame(1.25)
                         + bank_window(0.0, 0.48, 1.20, 2.20) + bench + bank_stack(-0.55, -0.25)))
+    pieces += found_pieces()          # foundations and undercrofts down to lower ground (slopes.py)
     pieces += wedge_pieces(hip_cap, roof_params, roof)
     pieces += market_houses()
     return pieces
@@ -2868,10 +2869,13 @@ for tag, span, end_w in (('s100', 10.0, 1.55), ('s84', 8.4, 2.0)):
 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'market.py')).read())   # the market district's shop fronts (market.py)
 market_houses_meta(META['pieces'])
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'slopes.py')).read())   # houses on changes of level
+found_meta(META['pieces'])
 
 def layer(name, m, lo, hi):
     """kit.json `layer` (kitlib LAYERS). Window and door inserts, shutters and ground stains are `ground`, as
     built for the ground storey; the builders tag the ones they set upstairs `upper` on the placed prop."""
+    if name.startswith('plinth_found_'): return 'ground'                     # under the ground storey (slopes.py)
     if name.startswith(('roof_', 'chimney_', 'dormer_', 'gable_')): return 'roof'
     if name.startswith('wall_turret_corner_cap'): return 'roof'                # the turret's cone
     if name.startswith(('leanto_', 'porch_', 'stair_', 'wall_bank_front_')): return 'whole'
