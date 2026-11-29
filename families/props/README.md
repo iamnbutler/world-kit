@@ -65,3 +65,4 @@ Pieces with `front: true` (notice boards, pumps, the small fountain and the hitc
 - **Farm:** a haystack, a coop with hens, a beehive, a woodshed against the house, and a scarecrow out in the field.
 - **Smithy:** the forge against a wall, the anvil and quench tub in front of it, the tool rack and grindstone to one side.
 - **Wheelwright or carpenter:** spare wheels, sawhorses, a woodshed.
+- **Castle yard** (`trade: arms`, `place: castle_yard`): `trebuchet_a` with `shot_stack_a` beside it (it throws toward -Z), `pike_rack_a` and `weapon_rack_a` against a barracks, `armour_stand_*`, `training_dummy_*`, `statue_knight_a` facing the gate. `ballista_a` stands on a tower top or a curtain walk.

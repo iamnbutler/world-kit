@@ -151,6 +151,27 @@
      ]
     },
     {
+     "id": "castle",
+     "label": "Castle",
+     "match": [
+      "townwall_curtain_*",
+      "townwall_hoarding_*",
+      "gate_barbican_*",
+      "gate_townwall_portcullis*",
+      "townwall_tower_round*",
+      "townwall_tower_corner_round*",
+      "townwall_tower_spike_*",
+      "ballista_*",
+      "trebuchet_*",
+      "shot_stack_*",
+      "pike_rack_*",
+      "statue_knight_*",
+      "torch_sconce_*",
+      "shields_wall_*",
+      "guardbox_*"
+     ]
+    },
+    {
      "id": "mills",
      "label": "Mills & cranes",
      "match": [
@@ -297,7 +318,8 @@
       "gate_city_*",
       "gate_arch_*",
       "gate_townwall_*",
-      "gate_bricked_*"
+      "gate_bricked_*",
+      "gate_barbican_*"
      ]
     }
    ]

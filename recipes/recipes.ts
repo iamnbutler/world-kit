@@ -67,6 +67,15 @@ const mix = (base: string, vs: string, i: number, j: number) => `${base}_${vs[(i
 /** Height of a hanging sign's bracket on a ground storey (the attachments family's rule). */
 const SIGN_Y = 3.3 - 0.4;
 
+
+/** Slices laid along a straight run from a to b, each 2.5, outside on the left of travel (lines README): a curtain,
+ *  a hoarding over it. `null` leaves a slot empty (a gatehouse or a tower takes it). */
+function sliceRun(a: V2, b: V2, slices: (string | null)[], y = 0): Prop[] {
+  const L = Math.hypot(b[0] - a[0], b[1] - a[1]), u: V2 = [(b[0] - a[0]) / L, (b[1] - a[1]) / L];
+  const r = Math.round((Math.atan2(-u[1], u[0]) * 180) / Math.PI);
+  return slices.flatMap((m, k) => (m ? [{ m: `own:${m}`, p: [a[0] + u[0] * (k * 2.5 + 1.25), a[1] + u[1] * (k * 2.5 + 1.25)] as V2, r, y, g: 'curtain' }] : []));
+}
+
 // ---------------------------------------------------------------------------------------------- recipes
 export const RECIPES: Recipe[] = [
   {
@@ -603,6 +612,76 @@ export const RECIPES: Recipe[] = [
         regions: [{ mat: 'path', line: [[13.2, -1.6], [8.0, 0.4], [3.0, 5.2], [X + 1.4, 7.5]], width: 1.1, jitter: 0.3 }, { mat: 'path', line: [[X - 1.4, 7.5], [-6.0, 9.0], [-15, 10.4]], width: 1.1, jitter: 0.3 }],
         levels: [{ rect: [-15, -11.25, 15, E], y: T }],
         groundY: -0.08,
+      };
+    },
+  },
+  {
+    name: 'castle',
+    title: 'A castle yard',
+    blurb: 'A walled castle yard: curtain and drum towers, hoardings, a barbican at the gate, barracks, stables and siege engines.',
+    about: 'A curtain wall with drum towers, a gatehouse and barbican, and the yard buildings and engines of a garrison.',
+    notes: [
+      'The curtain is townwall_curtain_* slices on the town wall\'s section, so gate_townwall_a, the towers and the corners fit it; hoardings are slices laid on the same origins',
+      'The portcullis is an insert at the gate\'s origin; the barbican stands on the same origin, out in front',
+      'Barracks and stable are house4() in stone with slate, dressed with shields, a hoist and stable doors at their decoration points; torches at the gates and doors',
+    ],
+    size: [36, 36],
+    build: (kit) => {
+      const C = 'townwall_curtain_';
+      const X = 15, Z = 12.5;
+      // the curtain, clockwise from above so its outside faces out; slots under the gatehouse and towers left empty
+      const wall = [
+        ...sliceRun([-X, -Z], [X, -Z], [C + 'l', C + 'mid_slit', C + 'key_a', C + 'mid_b', C + 'r', null, null, C + 'l', C + 'mid_a', C + 'mid_slit', C + 'mid_a', C + 'r']),
+        ...sliceRun([X, -Z], [X, Z], [C + 'l', C + 'mid_a', C + 'r', null, null, C + 'l', C + 'mid_b', C + 'mid_slit', C + 'mid_a', C + 'r']),
+        ...sliceRun([X, Z], [-X, Z], [C + 'l', C + 'mid_a', C + 'mid_slit', C + 'mid_b', C + 'mid_a', C + 'mid_slit', C + 'mid_a', C + 'mid_b', C + 'mid_a', C + 'mid_slit', C + 'mid_a', C + 'r']),
+        ...sliceRun([-X, Z], [-X, -Z], [C + 'l', C + 'mid_slit', C + 'mid_a', C + 'mid_b', C + 'r', null, null, C + 'l', C + 'mid_a', C + 'r']),
+      ];
+      const H = 'townwall_hoarding_';
+      const hoard = [
+        ...sliceRun([-X, -Z], [X, -Z], [null, null, null, null, null, null, null, H + 'l', H + 'mid_a', H + 'mid_b', H + 'r', null]),
+        ...sliceRun([-X, Z], [-X, -Z], [null, H + 'l', H + 'mid_b', H + 'r', null, null, null, null, null, null]),
+      ];
+      const towers = [
+        own('townwall_tower_corner_round_a', X, -Z, 0), own('townwall_tower_corner_round_cone_a', X, -Z, 0),
+        own('townwall_tower_corner_round_a', X, Z, -90), own('townwall_tower_corner_round_cone_a', X, Z, -90),
+        own('townwall_tower_corner_round_a', -X, Z, 180), own('townwall_tower_corner_round_cone_a', -X, Z, 180),
+        own('townwall_tower_corner_round_a', -X, -Z, 90), own('townwall_tower_corner_round_cone_a', -X, -Z, 90),
+        own('townwall_tower_round_a', X, -2.5, -90), own('ballista_a', X - 0.4, -2.5, -90, 7.6),
+        own('townwall_tower_a', -X, -2.5, 90), own('townwall_tower_spike_a', -X, -2.5, 90),
+      ];
+      const gate = [own('gate_townwall_a', 0, -Z, 0), own('gate_townwall_portcullis_up_a', 0, -Z, 0), own('gate_townwall_doors_open_a', 0, -Z, 0), own('gate_barbican_a', 0, -Z, 0)];
+      // the barracks: a stone range along the west wall, its front to the yard (+X)
+      const barracks = placeProps(house4(0, 0, { front: ['window', 'dl', 'dr'], right: ['window'], back: ['solid', 'window'], left: ['window'] }, true, { style: 'stone_slate', vary: 1, chimney: -1.25 }), -10.7, 5.25, 90);
+      const bFront = (d: DecorPoint) => d.fx > 0.5;
+      const bLamp = points(barracks, kit, 'over_door_lamp', bFront);
+      const bEave = points(barracks, kit, 'under_eave', bFront);
+      // the stable: a stone range along the south wall with a lean-to of stalls on its front
+      const stable0 = house4(0, 0, { front: ['solid', 'solid'], right: ['solid'], back: ['window', 'solid'], left: ['window'] }, true, { style: 'stone_slate', vary: 2 });
+      const stalls: Prop[] = [];
+      for (const x of [-1.25, 1.25]) stalls.push({ m: 'own:leanto_bay_door_a#stone_slate', p: [x, 2.5], r: 180 }, { m: 'own:stable_door_a', p: [x, 2.5 + 2.40], r: 180 });
+      for (const x of [-2.5, 2.5]) stalls.push({ m: 'own:leanto_end_a#stone_slate', p: [x, 2.5], r: 180 });
+      const stable = placeProps([...stable0, ...stalls], 8.0, -8.1, 0);
+      const apex = points(stable, kit, 'gable_apex').sort((p, q) => q.x - p.x);
+      const lamp = (x: number, z: number, y: number, r: number, k = 'a'): Prop => ({ m: `own:torch_sconce_${k}`, p: [x, z], y, r });
+      return {
+        // the castle spans z -21 (the barbican's mouth) to 13 (the back wall): moved 4 toward +Z to centre it on the plot
+        props: shift([
+          ...wall, ...hoard, ...towers, ...gate, ...barracks, ...stable,
+          ...bEave.slice(0, 1).map((d) => at('shields_wall_a', d, -0.55)), ...bLamp.map((d) => at('torch_sconce_a', d, -0.1)),
+          ...apex.slice(0, 1).map((d) => at('hoist_hayloft_a', d, -1.3)),
+          // torches either side of the gate passage on the town side and at the barbican's mouth
+          lamp(-1.9, -Z + 2.12, 2.4, 180), lamp(1.9, -Z + 2.12, 2.4, 180), lamp(-1.75, -Z - 7.71, 2.3, 0, 'b'), lamp(1.75, -Z - 7.71, 2.3, 0, 'b'),
+          own('guardbox_a', -3.4, -Z + 3.0, 0), own('guardbox_b', 3.9, -Z - 9.6, 0), own('guardbox_b', -3.9, -Z - 9.6, 0),
+          own('statue_knight_a', 0.0, 2.0, 0), own('trebuchet_a', -7.0, -4.2, 20), own('shot_stack_a', -3.6, -6.6, 20),
+          own('pike_rack_a', -7.6, 3.6, 90), own('weapon_rack_a', -7.7, 7.6, 90), own('armour_stand_a', -7.4, 0.9, 90), own('training_dummy_a', -4.6, 9.8, 200),
+          own('horse_a', 6.6, -1.8, 0), own('trough_horse_a', 10.6, -2.4, 0), own('heap_hay_a', 12.0, -4.0, 30), own('cart_a', 10.0, 1.6, 120),
+          own('barrel_a', 6.3, 9.6), own('crate_a', 7.2, 10.2, 12), own('well_base_a', 8.6, 5.4), own('well_frame_a', 8.6, 5.4),
+          own('brazier_a', 2.6, -8.6), own('flagpole_a', -12.0, -8.0),
+        ], 0, 4),
+        regions: [
+          { mat: 'dirt', rect: [-13.2, -6.8, 13.2, 14.8], jitter: 0.5 },
+          { mat: 'cobble', rect: [-1.6, -17, 1.6, 3.4], jitter: 0.2 },
+        ],
       };
     },
   },

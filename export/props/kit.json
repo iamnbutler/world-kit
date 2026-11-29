@@ -8641,6 +8641,170 @@
     0.69
    ],
    "layer": "ground"
+  },
+  "ballista_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "ballista",
+   "state": "loaded",
+   "attach": [
+    "yard",
+    "walk",
+    "tower_top"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "states": [
+    "ballista_a"
+   ],
+   "place": [
+    "castle_yard",
+    "wall_walk",
+    "tower_top"
+   ],
+   "trade": "arms",
+   "front": true,
+   "note": "A great crossbow 2.9 long on a cross-footed turning post: torsion skeins, swept arms, the string drawn, a bolt laid. It shoots toward -Z (glTF). Small enough for a tower top (tower_top) or a curtain's walk (walk point).",
+   "size": [
+    2.95,
+    1.84
+   ],
+   "footprint": [
+    2.95,
+    3.29
+   ],
+   "layer": "ground"
+  },
+  "trebuchet_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "trebuchet",
+   "state": "cocked",
+   "attach": [
+    "yard"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "states": [
+    "trebuchet_a"
+   ],
+   "place": [
+    "castle_yard",
+    "siege_camp",
+    "field_edge"
+   ],
+   "trade": "arms",
+   "front": true,
+   "note": "A counterweight trebuchet at rest, cocked: 3.0 x 7.6, 6.4 tall. The counterweight box raised at the front (-Z in glTF), the arm pulled down to the rear with a stone in the sling in its trough, the windlass at the back. Needs a yard or a field; it throws toward -Z.",
+   "size": [
+    2.74,
+    5.39
+   ],
+   "footprint": [
+    2.74,
+    7.35
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "shot_stack_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "shot",
+   "state": "stacked",
+   "attach": [
+    "yard",
+    "wall_base"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "states": [
+    "shot_stack_a"
+   ],
+   "place": [
+    "castle_yard",
+    "siege_camp"
+   ],
+   "trade": "arms",
+   "note": "Stone shot in a pyramid on two planks (4 x 3, 3 x 2, 2 x 1, each 0.44 across), two loose beside it: set it by trebuchet_a or a tower door.",
+   "size": [
+    2.5,
+    1.12
+   ],
+   "footprint": [
+    2.5,
+    1.56
+   ],
+   "layer": "ground"
+  },
+  "pike_rack_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "pike_rack",
+   "state": "full",
+   "attach": [
+    "yard",
+    "wall_base",
+    "line_base"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "states": [
+    "pike_rack_a"
+   ],
+   "place": [
+    "castle_yard",
+    "gate",
+    "guardhouse"
+   ],
+   "trade": "arms",
+   "note": "Eight pikes 4.2 long stood in a trestle rack 2.4 wide, one leant against its end: against a barracks or a curtain wall's town side.",
+   "size": [
+    2.91,
+    4.57
+   ],
+   "footprint": [
+    2.91,
+    0.94
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "statue_knight_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "statue",
+   "state": "knight",
+   "attach": [
+    "street"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "states": [
+    "statue_knight_a"
+   ],
+   "place": [
+    "castle_yard",
+    "square",
+    "gate"
+   ],
+   "front": true,
+   "note": "A knight in a great helm on a moulded plinth 1.6 square, his hands on the pommel of a sword stood point down, a kite shield at his side: 4.0 tall, the plaque facing out (-Z in glTF). Beside statue_a; for a castle yard or a gate.",
+   "size": [
+    1.6,
+    3.8
+   ],
+   "footprint": [
+    1.6,
+    1.6
+   ],
+   "layer": "ground",
+   "occludes": true
   }
  },
  "family": "props"

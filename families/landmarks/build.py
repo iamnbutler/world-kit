@@ -2961,6 +2961,7 @@ def build():
     for k_ in 'abcd': B(f'headstone_granite_{k_}', headstone_granite(k_))
     B('grave_variety_a', grave_slate()); B('grave_variety_b', grave_cross()); B('grave_variety_c', grave_mound()); B('grave_variety_d', grave_yew())
     B('windmill_tower_a', windmill_tower()); B('windmill_cap_a', windmill_cap()); B('windmill_sails_a', windmill_sails()); B('windmill_gallery_a', windmill_gallery())
+    castle_pieces(B)
     return ps
 
 def meta():
@@ -3188,7 +3189,9 @@ def meta():
         'cottage_ruin_gable_c': L('hamlet_ruin', set=GABLE, variant_of='cottage_ruin_gable_a', origin='bottom centre of the front wall (the corner is at -1.5 along X)', place=GP,
                                   note='A corner: a front wall 3.0 long to 3.25 with a round-arched window (0.63 wide, sill at 1.1), meeting a side wall running 2.2 back (+Z in glTF) at its -X end, dressed quoins up the corner; both heads broken and grassed, heather inside the angle.'),
     })
+    M.update(castle_meta(L))
     return M
+exec(open(os.path.join(HERE, 'castle.py')).read())   # the castle's keep and yard buildings, in their own file
 META['pieces'] = meta()
 
 LAYER = {
@@ -3208,6 +3211,7 @@ LAYER = {
     'crane_derrick_a': 'whole', 'crane_derrick_b': 'whole',
     'ship_deck_a': 'whole', 'ship_deck_hull_a': 'whole', 'ship_deck_rig_a': 'roof',   # the cargo stands on the deck: ground
 }
+LAYER.update(CASTLE_LAYER)
 def layer(name, m, lo, hi):
     """kit.json `layer`: doors, the market hall's posts and plates (the ground storey's frame), the wheel, stones: `ground`."""
     return LAYER.get(name, 'ground')

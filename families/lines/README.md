@@ -111,3 +111,13 @@ Every `townwall_*` piece and the gates share one massing:
 - `gate_townwall_drawbridge_a` (down) and `_up_a` (raised) are inserts on `gate_townwall_a`. Hinged at the gatehouse's face, they span a moat 5.0 wide that starts 1.25 out.
 
 The builders still take the finish as a parameter (`STY`), so a later change of finish swaps one line.
+
+## The castle
+
+Castle pieces keep the town wall's section (1.60 thick, the walk at 4.20, merlons 0.75 wide on a 1.25 rhythm), so they take the town wall's gatehouse, towers, corners and stairs.
+
+- **Curtain** (`townwall_curtain_*`, slices, `slice_set: townwall_curtain`): `l` and `r` carry a pilaster buttress at their outer end; `mid_a` (plain), `mid_slit` (slits in the face, crosslets in the merlons), `mid_b` (worn: a broken merlon, a patched crack, a spout) and `key_a` (a garderobe, for the middle of an odd count). A battered talus stands 0.55 out at the foot. Lay a run from one tower or corner to the next: `l, mid…, r`, each at its slot's centre like a span.
+- **Hoarding** (`townwall_hoarding_*`, slices): a timber gallery 1.3 out over the outer face, with a drop slot along the wall and a slate roof falling outward from posts on the walk. Each slice goes at the origin and turn of the span or curtain slice under it; `l` and `r` close the gallery's ends.
+- **Portcullis**: `gate_townwall_portcullis_a` (down) and `_up_a` (raised) are inserts on `gate_townwall_a`, in a groove 0.45 out from its run line, between the drawbridge and the doors, so all three can be placed together.
+- **Barbican**: `gate_barbican_a` stands on the gate's origin and turn and runs 8.6 out in front of it: side walls to an outer gate between two drums.
+- **Drum towers**: `townwall_tower_round_a` stands over a span joint like `townwall_tower_a` (the walk tunnels through); `townwall_tower_corner_round_a` replaces `townwall_corner_out_a` on an outside corner, both runs butting into it, with a door where each walk meets it. Caps go on the tower's origin: `townwall_tower_round_cone_a` and `townwall_tower_corner_round_cone_a` (slate cones), and `townwall_tower_spike_a` (a spiked pyramid) for the square `townwall_tower_a`. A tower top without a cap takes a ballista at its `tower_top` point.
