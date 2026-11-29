@@ -9944,14 +9944,62 @@
     "hill_slope"
    ],
    "trade": "farm",
-   "note": "Three goats loose, 2.0 x 1.4: a white billy with horns and a beard (0.80 at the head), a brown nanny grazing, a black and white kid. On a verge, a common, a farm yard or a hill. Any turn.",
+   "note": "Three goats loose, 2.4 x 1.6: a white billy with horns and a beard (1.15 to its horn tips), a brown nanny grazing, a black and white kid. On a verge, a common, a farm yard or a hill. Any turn.",
+   "loop": [
+    {
+     "kind": "flick",
+     "pivot": [
+      -0.362,
+      0.725,
+      0.097
+     ],
+     "axis": [
+      0.966,
+      0,
+      -0.259
+     ],
+     "amp": 20,
+     "freq": 0.3,
+     "box": [
+      -0.462,
+      0.685,
+      -0.003,
+      -0.262,
+      0.865,
+      0.197
+     ]
+    },
+    {
+     "kind": "flick",
+     "pivot": [
+      -0.867,
+      0.493,
+      -0.74
+     ],
+     "axis": [
+      0.342,
+      0,
+      0.94
+     ],
+     "amp": 20,
+     "freq": 0.3,
+     "box": [
+      -0.967,
+      0.453,
+      -0.84,
+      -0.767,
+      0.633,
+      -0.64
+     ]
+    }
+   ],
    "size": [
-    1.87,
-    1.01
+    2.36,
+    1.16
    ],
    "footprint": [
-    1.87,
-    1.24
+    2.36,
+    1.58
    ],
    "layer": "ground"
   },
@@ -9976,14 +10024,88 @@
     "river_slow",
     "mill_pond"
    ],
-   "note": "Four ducks afloat (two green-headed drakes, two brown ducks) over about 1.3 x 1.0. Built for water at -0.30; at height 0 on inland water they ride up to its surface. Keep them 0.6 in from a bank. Each bobs on its own.",
+   "note": "Four ducks afloat (two green-headed drakes, two brown ducks), each 0.45 long, over about 1.6 x 1.4. Built for water at -0.30; at height 0 on inland water they ride up to its surface. Keep them 0.6 in from a bank. Each bobs on its own.",
+   "loop": [
+    {
+     "kind": "bob",
+     "pivot": [
+      0.0,
+      -0.3,
+      0.0
+     ],
+     "amp": 1,
+     "freq": 0.1,
+     "box": [
+      -0.325,
+      -0.4,
+      -0.325,
+      0.325,
+      0.1,
+      0.325
+     ]
+    },
+    {
+     "kind": "bob",
+     "pivot": [
+      0.525,
+      -0.3,
+      -0.275
+     ],
+     "amp": 1,
+     "freq": 0.125,
+     "box": [
+      0.2,
+      -0.4,
+      -0.6,
+      0.85,
+      0.1,
+      0.05
+     ]
+    },
+    {
+     "kind": "bob",
+     "pivot": [
+      -0.575,
+      -0.3,
+      -0.375
+     ],
+     "amp": 1,
+     "freq": 0.15,
+     "box": [
+      -0.9,
+      -0.4,
+      -0.7,
+      -0.25,
+      0.1,
+      -0.05
+     ]
+    },
+    {
+     "kind": "bob",
+     "pivot": [
+      0.225,
+      -0.3,
+      0.6
+     ],
+     "amp": 1,
+     "freq": 0.175,
+     "box": [
+      -0.1,
+      -0.4,
+      0.275,
+      0.55,
+      0.1,
+      0.925
+     ]
+    }
+   ],
    "size": [
-    1.31,
-    0.25
+    1.64,
+    0.32
    ],
    "footprint": [
-    1.31,
-    1.09
+    1.64,
+    1.36
    ],
    "layer": "ground"
   },
@@ -10007,13 +10129,84 @@
    ],
    "in_water": false,
    "note": "Three ducks standing out of the water on orange legs: on a pond's or a river's bank, near ducks_a, or in a farm yard. Any turn.",
+   "loop": [
+    {
+     "kind": "peck",
+     "pivot": [
+      0.0,
+      0.04,
+      0.0
+     ],
+     "axis": [
+      -0.5,
+      0,
+      -0.866
+     ],
+     "amp": 20,
+     "freq": 0.3,
+     "box": [
+      -0.275,
+      -0.01,
+      -0.275,
+      0.275,
+      0.5,
+      0.275
+     ]
+    },
+    {
+     "kind": "peck",
+     "pivot": [
+      0.425,
+      0.04,
+      -0.225
+     ],
+     "axis": [
+      0.866,
+      0,
+      0.5
+     ],
+     "amp": 20,
+     "freq": 0.35,
+     "box": [
+      0.15,
+      -0.01,
+      -0.5,
+      0.7,
+      0.5,
+      0.05
+     ]
+    },
+    {
+     "kind": "peck",
+     "pivot": [
+      -0.375,
+      0.04,
+      -0.275
+     ],
+     "axis": [
+      0.866,
+      0,
+      -0.5
+     ],
+     "amp": 20,
+     "freq": 0.4,
+     "box": [
+      -0.65,
+      -0.01,
+      -0.55,
+      -0.1,
+      0.5,
+      0.0
+     ]
+    }
+   ],
    "size": [
-    0.86,
-    0.31
+    1.08,
+    0.39
    ],
    "footprint": [
-    0.86,
-    0.57
+    1.08,
+    0.71
    ],
    "layer": "ground"
   },
@@ -10243,6 +10436,513 @@
    "footprint": [
     4.38,
     1.72
+   ],
+   "layer": "ground"
+  },
+  "gibbet_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "gibbet",
+   "state": "empty cage",
+   "attach": [
+    "street",
+    "road_edge"
+   ],
+   "cluster": [
+    "road"
+   ],
+   "states": [
+    "gibbet_a"
+   ],
+   "place": [
+    "crossroads",
+    "roadside",
+    "town_approach",
+    "hill_top"
+   ],
+   "note": "A gibbet 4.0 tall: a grey weathered post on a heap of stones, braced at its foot, its arm out 1.3 toward +X with an empty iron cage hung on a chain, the door hanging open, bones on its floor, a crow on the arm. At a crossroads or on a rise by the road into town, 2 or more off the road; turn the arm over the verge, not the road.",
+   "size": [
+    2.19,
+    4.16
+   ],
+   "footprint": [
+    2.19,
+    1.3
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "cross_roadside_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "cross_roadside",
+   "state": "stone",
+   "attach": [
+    "street",
+    "road_edge"
+   ],
+   "cluster": [
+    "road"
+   ],
+   "states": [
+    "cross_roadside_a",
+    "cross_roadside_b"
+   ],
+   "front": true,
+   "place": [
+    "crossroads",
+    "roadside",
+    "green",
+    "churchyard_gate"
+   ],
+   "note": "A dressed stone cross 2.8 tall on three square steps 1.5 across, lichened, flowers left on the top step (the front, -Z in glTF). In the corner of a crossroads or on a village green, its front to the road.",
+   "size": [
+    1.51,
+    2.84
+   ],
+   "footprint": [
+    1.51,
+    1.5
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "cross_roadside_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "cross_roadside",
+   "state": "timber",
+   "attach": [
+    "street",
+    "road_edge"
+   ],
+   "cluster": [
+    "road"
+   ],
+   "variant_of": "cross_roadside_a",
+   "front": true,
+   "place": [
+    "crossroads",
+    "roadside",
+    "field_edge",
+    "path_edge"
+   ],
+   "note": "A timber wayside cross 2.9 tall under a small gabled board roof, on a heap of stones, a painted board on its shaft (-Z in glTF) and a wreath on its arm. Humbler than cross_roadside_a: a field corner, a hill path, a lane end.",
+   "size": [
+    1.56,
+    2.91
+   ],
+   "footprint": [
+    1.56,
+    0.75
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "tollgate_bar_a": {
+   "slot": "prop_ground",
+   "origin": "the foot of the pivot post; the bar reaches 4.2 along +X to the rest post",
+   "prop": "tollgate",
+   "state": "closed",
+   "attach": [
+    "street",
+    "road_edge"
+   ],
+   "cluster": [
+    "road"
+   ],
+   "states": [
+    "tollgate_bar_a",
+    "tollgate_bar_b",
+    "tollgate_booth_a"
+   ],
+   "place": [
+    "road",
+    "bridge_end",
+    "town_approach"
+   ],
+   "set": [
+    "tollgate_bar_a | tollgate_bar_b with tollgate_booth_a beside the pivot post, its hatch to the road"
+   ],
+   "note": "A toll bar across a road up to 3.8 wide: a squared pivot post at the road's edge, a pole banded red and white to a forked rest post on the far edge, its short end weighted with a box of stones. Set the pivot post 0.2 off one road edge and turn the bar across the road.",
+   "size": [
+    5.33,
+    1.24
+   ],
+   "footprint": [
+    5.33,
+    0.44
+   ],
+   "layer": "ground"
+  },
+  "tollgate_bar_b": {
+   "slot": "prop_ground",
+   "origin": "as tollgate_bar_a",
+   "prop": "tollgate",
+   "state": "raised",
+   "attach": [
+    "street",
+    "road_edge"
+   ],
+   "cluster": [
+    "road"
+   ],
+   "variant_of": "tollgate_bar_a",
+   "note": "The same toll bar swung up to 70 degrees, the road open; the rest post stands empty.",
+   "size": [
+    4.67,
+    5.23
+   ],
+   "footprint": [
+    4.67,
+    0.44
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "tollgate_booth_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "tollgate",
+   "state": "booth",
+   "attach": [
+    "street",
+    "road_edge"
+   ],
+   "cluster": [
+    "road"
+   ],
+   "variant_of": "tollgate_bar_a",
+   "front": true,
+   "place": [
+    "road",
+    "bridge_end",
+    "town_approach"
+   ],
+   "lights": [
+    {
+     "at": [
+      -0.8,
+      1.78,
+      -1.06
+     ],
+     "color": "#ffc070",
+     "intensity": 6,
+     "distance": 5
+    }
+   ],
+   "note": "The toll keeper's booth, 1.6 x 1.4 and 2.9 tall: a boarded timber box, open over a counter at 1.05 on its road side (-Z in glTF) under a propped red shutter, a red door at +X, a gabled roof, a lantern by the hatch and the toll board. Set it beside tollgate_bar_*'s pivot post, its hatch to the road.",
+   "size": [
+    2.68,
+    2.96
+   ],
+   "footprint": [
+    2.68,
+    2.24
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "scale_steelyard_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "scale",
+   "state": "steelyard",
+   "attach": [
+    "street",
+    "yard"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "states": [
+    "scale_steelyard_a",
+    "scale_balance_a"
+   ],
+   "place": [
+    "market_square",
+    "market_street",
+    "quay",
+    "shambles",
+    "mill",
+    "granary",
+    "weighhouse"
+   ],
+   "note": "A steelyard hung in a pole tripod 1.9 across and 2.4 tall, a sack on its hook and two more at its feet; the beam runs along X, so turn it to show. For a weighhouse, a mill door, a granary or a market's corner.",
+   "size": [
+    1.73,
+    2.44
+   ],
+   "footprint": [
+    1.73,
+    1.59
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "scale_balance_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "scale",
+   "state": "balance",
+   "attach": [
+    "street",
+    "yard"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "variant_of": "scale_steelyard_a",
+   "front": true,
+   "place": [
+    "market_square",
+    "market_street",
+    "quay",
+    "shambles",
+    "weighhouse",
+    "spice_stall"
+   ],
+   "top": 0.775,
+   "note": "A merchant's brass balance on a small table 1.2 x 0.6 (top 0.78), spice heaped in one pan, a box of weights, an open sack and a basket at its feet. The buyer's side is -Z in glTF.",
+   "size": [
+    1.61,
+    1.46
+   ],
+   "footprint": [
+    1.61,
+    1.1
+   ],
+   "layer": "ground"
+  },
+  "table_fish_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "table_fish",
+   "state": "fish on ice",
+   "attach": [
+    "street",
+    "wall_base"
+   ],
+   "cluster": [
+    "market",
+    "quay"
+   ],
+   "states": [
+    "table_fish_a"
+   ],
+   "front": true,
+   "place": [
+    "market_square",
+    "market_street",
+    "quay",
+    "fish_market"
+   ],
+   "note": "A fishwife's trestle table 1.9 x 0.8 at 0.85 with a rimmed bed of crushed ice, fish laid head to tail on it, a big one across the end and a knife on the rim; a basket of fish and a bucket of water under it. Front -Z in glTF. On a quay or in a fish market, two or three end to end.",
+   "size": [
+    1.94,
+    1.0
+   ],
+   "footprint": [
+    1.94,
+    0.84
+   ],
+   "layer": "ground"
+  },
+  "rack_meat_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "rack_meat",
+   "state": "hung",
+   "attach": [
+    "street",
+    "wall_base",
+    "yard"
+   ],
+   "cluster": [
+    "market"
+   ],
+   "states": [
+    "rack_meat_a"
+   ],
+   "place": [
+    "shambles",
+    "market_street",
+    "butcher_yard",
+    "inn_yard"
+   ],
+   "note": "A butcher's hook rack 2.3 wide and 2.2 tall: two A-frame ends and a rail along X hung with two hams, a side of pork, sausages and a brace of fowl; a chopping block with a cleaver in front (-Z in glTF) and a drip board under. Outside a butcher's shop or in a shambles.",
+   "size": [
+    2.32,
+    2.2
+   ],
+   "footprint": [
+    2.32,
+    1.3
+   ],
+   "layer": "ground"
+  },
+  "deer_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "animal",
+   "state": "stag",
+   "attach": [
+    "yard",
+    "street"
+   ],
+   "cluster": [
+    "wild"
+   ],
+   "states": [
+    "deer_a",
+    "deer_b"
+   ],
+   "place": [
+    "forest_edge",
+    "clearing",
+    "hill_slope",
+    "meadow"
+   ],
+   "note": "A red deer stag standing alert, 1.65 long, 1.28 at the withers and 2.4 to the antler tips, head toward +X. At a wood's edge looking out, by itself or with deer_b behind it.",
+   "size": [
+    1.89,
+    2.44
+   ],
+   "footprint": [
+    1.89,
+    0.75
+   ],
+   "layer": "ground",
+   "occludes": true
+  },
+  "deer_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "animal",
+   "state": "hind grazing",
+   "attach": [
+    "yard",
+    "street"
+   ],
+   "cluster": [
+    "wild"
+   ],
+   "variant_of": "deer_a",
+   "place": [
+    "forest_edge",
+    "clearing",
+    "meadow"
+   ],
+   "note": "A red deer hind, no antlers, grazing with her head down. Two or three near the trees, turned different ways.",
+   "size": [
+    1.8,
+    1.22
+   ],
+   "footprint": [
+    1.8,
+    0.5
+   ],
+   "layer": "ground"
+  },
+  "dog_sitting_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "animal",
+   "state": "dog sitting",
+   "attach": [
+    "yard",
+    "street",
+    "beside_door"
+   ],
+   "cluster": [
+    "yard"
+   ],
+   "states": [
+    "dog_sitting_a"
+   ],
+   "place": [
+    "doorstep",
+    "farm_yard",
+    "inn_yard",
+    "cart_side",
+    "gate"
+   ],
+   "note": "A brown farm dog sitting up, 0.8 to the ears, a pale chest and a black saddle, head toward +X: by a door, a cart or a gate, looking out. With dog_lying_a.",
+   "size": [
+    0.6,
+    0.82
+   ],
+   "footprint": [
+    0.6,
+    0.38
+   ],
+   "layer": "ground"
+  },
+  "donkey_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "animal",
+   "state": "with panniers",
+   "attach": [
+    "yard",
+    "street"
+   ],
+   "cluster": [
+    "yard",
+    "market",
+    "road"
+   ],
+   "states": [
+    "donkey_a",
+    "donkey_b"
+   ],
+   "place": [
+    "road",
+    "market_street",
+    "inn_yard",
+    "farm_yard",
+    "mill"
+   ],
+   "note": "A grey donkey under a pack saddle, 1.4 long and 1.05 at the withers, head toward +X: wicker panniers of apples and cabbages, a blue blanket roll, a lead rope to the ground. On a road or by a market stall or an inn door.",
+   "size": [
+    1.83,
+    1.56
+   ],
+   "footprint": [
+    1.83,
+    1.17
+   ],
+   "layer": "ground"
+  },
+  "donkey_b": {
+   "slot": "prop_ground",
+   "origin": "bottom centre",
+   "prop": "animal",
+   "state": "grazing",
+   "attach": [
+    "yard",
+    "street"
+   ],
+   "cluster": [
+    "yard",
+    "market",
+    "road"
+   ],
+   "variant_of": "donkey_a",
+   "place": [
+    "verge",
+    "paddock",
+    "farm_yard",
+    "common"
+   ],
+   "note": "The donkey bare, grazing on a verge or in a paddock.",
+   "size": [
+    1.71,
+    1.05
+   ],
+   "footprint": [
+    1.71,
+    0.52
    ],
    "layer": "ground"
   }

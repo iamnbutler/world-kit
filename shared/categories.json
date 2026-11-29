@@ -628,7 +628,10 @@
       "stall_*",
       "awning_pole_*",
       "goods_spill_*",
-      "awning_span_*"
+      "awning_span_*",
+      "scale_*",
+      "table_fish_*",
+      "rack_meat_*"
      ]
     },
     {
@@ -661,7 +664,10 @@
      "match": [
       "milestone_*",
       "signpost_*",
-      "shrine_wayside_*"
+      "shrine_wayside_*",
+      "gibbet_*",
+      "cross_roadside_*",
+      "tollgate_*"
      ]
     },
     {

@@ -933,36 +933,51 @@ export const RECIPES: Recipe[] = [
   {
     name: 'crossroads',
     title: 'A crossroads outside a village',
-    blurb: 'Two roads meeting past the last houses: a milestone, a signpost, a cart on the road, goats on the verge and ducks on the pond.',
-    about: 'Where two country roads cross outside a village, with the road furniture and the animals that collect there.',
+    blurb: 'Two country roads meet past the last cottage: a cross and a signpost at the corners, a toll bar on the east road, a gibbet off the east road, animals on the verges and ducks on the pond.',
+    about: 'Where two roads cross just outside a village, with the road furniture and the beasts that collect there.',
     notes: [
-      'Road furniture faces the road it serves: milestone_* and cross_roadside_* have a front (-Z in glTF), set 0.6 off the road edge',
-      'horse_cart_* stands on a road\'s centre line, heading along it; its origin is the middle of horse and cart',
-      'ducks_a floats: place it on the pond at height 0.14 (built for water at -0.30, inland water is at -0.16)',
+      'Road furniture faces the road it serves: milestone_*, cross_roadside_* and tollgate_booth_a have a front (-Z in glTF), set 0.6 off the road edge',
+      'tollgate_bar_*: the pivot post 0.2 off one road edge, the bar turned across the road to its rest post; the booth beside the pivot post, its hatch to the road',
+      'horse_cart_* and donkey_a stand on a road, heading along it; the cart\'s origin is the middle of horse and cart',
+      'ducks_a floats: place it on the pond at height 0.14 (built for water at -0.30; inland water is at -0.16). ducks_b stands on the bank',
+      'The gibbet stands well off the road on open ground, its arm turned over the grass, not the road',
     ],
-    size: [24, 22],
-    build: () => ({
-      props: [
-        own('signpost_a', 1.9, -1.9, 45), own('milestone_a', -8.6, -1.6, 180), own('milestone_b', 1.6, 8.4, 90),
-        own('horse_cart_a', -4.8, 0.25, 0), own('goats_a', -6.6, 4.4, 20),
-        own('pond_shape_a', 7.5, 6.5), own('ducks_a', 6.4, 6.0, 30, 0.14), own('ducks_b', 4.6, 3.6, 0),
-        own('campfire_spit_a', -6.4, -6.0, 15), own('torch_standing_a', -4.6, -4.4), own('torch_standing_c', -8.0, -4.8),
-        own('torch_standing_b', 2.0, 2.2), own('brazier_b', -2.0, -2.2),
-        own('tree_oak_a', -9.4, -8.6), own('tree_birch_a', -11.0, -4.8), own('tree_pine_scots_tall_a', 9.6, -8.4), own('bush_round_b', 6.0, -6.4),
-        own('tuft_grass_a', -3.0, 6.6), own('tuft_grass_a', 3.4, -4.4, 60), own('rock_b', -10.4, 7.6), own('bush_round_c', -1.8, 9.4),
-      ],
-      regions: [
-        // the roads wander and change width: wider where carts pass and turn, narrower between, worn wide at the crossing
-        { mat: 'path', line: [[-12, 0.9], [-8, 0.5], [-4, 0.0], [0, 0], [4, -0.6], [8, -0.5], [12, 0.1]], width: 1.9, jitter: 0.5 },
-        { mat: 'path', line: [[-10.5, 0.6], [-6, 0.3]], width: 2.7, jitter: 0.6 },
-        { mat: 'path', line: [[3, -0.5], [6.5, -0.7]], width: 2.5, jitter: 0.6 },
-        { mat: 'path', line: [[0.6, -11], [0.9, -7], [0.2, -3], [0, 0], [-0.7, 4], [-0.5, 7.5], [0.4, 11]], width: 1.6, jitter: 0.5 },
-        { mat: 'path', line: [[0.5, -6], [0.1, -2]], width: 2.2, jitter: 0.5 },
-        { mat: 'path', circle: [0.2, -0.2, 2.4], jitter: 0.8 },
-        { mat: 'dirt', circle: [-1.6, 1.8, 1.1], jitter: 0.6 }, { mat: 'dirt', circle: [9.6, -1.4, 0.9], jitter: 0.5 },
-        { mat: 'dirt', circle: [-6.4, -6.0, 1.8], jitter: 0.5 },
-      ],
-    }),
+    size: [26, 24],
+    build: () => {
+      const cot = house4(-7.0, -6.25, { front: ['window', 'dl', 'dr'], right: ['window'], back: ['window', 'solid'], left: ['window'] }, true, { vary: 3, chimney: 1.25, style: 'thatch_pink' });
+      return {
+        props: [
+          ...cot, ...aprons(cot, 'path'), own('dog_sitting_a', -5.6, -3.0, 110), own('barrel_a', -10.0, -3.3), own('bush_round_a', -11.6, -5.0),
+          // the corners of the crossing
+          own('cross_roadside_a', 2.9, -2.9, 225), own('signpost_a', -2.1, 2.3, 45), own('milestone_a', -9.6, 2.2, 0), own('milestone_b', 2.0, 8.6, 90),
+          // the toll on the east road
+          own('tollgate_bar_a', 7.6, -2.7, -90), own('tollgate_booth_a', 9.3, -3.5, 180), own('torch_standing_b', 6.7, -3.4), own('brazier_a', 10.9, -2.4),
+          own('horse_cart_a', 2.8, -0.4, 0), own('donkey_a', -0.5, 6.0, 90), own('dog_lying_a', 11.0, 1.8, 200),
+          // the gibbet up the north road's verge, its arm over the grass; goats on the verge below it
+          own('gibbet_a', 8.8, -8.0, 160), own('rock_b', 11.0, -9.6), own('tuft_grass_a', 7.4, -9.8), own('goats_a', 4.6, -6.2, 30),
+          // the pond and its verge
+          own('pond_shape_a', 8.0, 7.2), own('ducks_a', 6.8, 6.6, 20, 0.14), own('ducks_b', 4.9, 4.4, 10), own('donkey_b', 11.4, 3.4, 200),
+          // the wood's edge, the travellers' fire
+          own('tree_oak_a', -11.8, 10.6), own('tree_birch_a', -12.4, 6.4), own('tree_pine_scots_tall_b', -8.6, 11.6), own('tree_birch_a', -5.0, 11.8),
+          own('bush_round_b', -12.2, 3.4), own('fern_a', -10.4, 8.6), own('fern_c', -7.0, 10.4), own('tree_stump_cut_a', -8.0, 6.2),
+          own('deer_a', -8.4, 8.4, 30), own('deer_b', -10.6, 5.6, 150),
+          own('campfire_spit_b', -4.4, 5.2, 10), own('torch_standing_a', -3.0, 4.2), own('torch_standing_c', -5.8, 4.0),
+          own('cross_roadside_b', -12.0, -1.6, 90), own('tuft_grass_a', 3.4, 10.4, 60), own('tuft_grass_a', -2.6, -10.6), own('rock_b', 12.2, 10.6),
+        ],
+        regions: [
+          // the roads wander and change width: wider where carts pass and turn, narrower between, worn wide at the crossing
+          { mat: 'path', line: [[-13, 0.9], [-8, 0.5], [-4, 0.0], [0, 0], [4, -0.6], [8, -0.5], [13, 0.1]], width: 1.9, jitter: 0.5 },
+          { mat: 'path', line: [[-10.5, 0.6], [-6, 0.3]], width: 2.7, jitter: 0.6 },
+          { mat: 'path', line: [[3, -0.5], [7.5, -0.6]], width: 2.5, jitter: 0.6 },
+          { mat: 'path', line: [[0.6, -12], [0.9, -7], [0.2, -3], [0, 0], [-0.7, 4], [-0.5, 7.5], [0.4, 12]], width: 1.6, jitter: 0.5 },
+          { mat: 'path', line: [[0.5, -6], [0.1, -2]], width: 2.2, jitter: 0.5 },
+          { mat: 'path', circle: [0.2, -0.2, 2.4], jitter: 0.8 },
+          { mat: 'path', line: [[-5.6, -3.6], [-4.8, -1.6], [-3.6, 0]], width: 1.0, jitter: 0.3 },
+          { mat: 'dirt', circle: [9.0, -2.2, 1.3], jitter: 0.6 }, { mat: 'dirt', circle: [-4.4, 5.2, 1.6], jitter: 0.6 },
+          { mat: 'dirt', circle: [-1.6, 1.8, 1.0], jitter: 0.6 },
+        ],
+      };
+    },
   },
 ];
 
