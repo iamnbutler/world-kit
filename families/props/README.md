@@ -53,6 +53,8 @@ Give each prop a random turn and a jitter of up to 0.1, so a row doesn't look pl
 
 Pieces with `front: true` (notice boards, pumps, the small fountain and the hitching rails) face −Z like a wall.
 
+**Square bollards:** `bollard_square_a` (dressed stone, a domed cap), `_b` (an older, worn post) and `_c` (an old cannon set muzzle-up) each have a `chain` point on both ±X faces at 0.62. Stand them 2.5 apart round a dais, a sunken court or a fountain, or across a square's mouth, and hang `bollard_square_chain_a` between two neighbours: its origin is the midpoint at ground, the chain along X. The mooring bollards (`bollard_a/b/c`) are for quays.
+
 ## Farmyard, smithy, workshop and stall themes
 
 | Field | Meaning |

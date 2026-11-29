@@ -135,6 +135,7 @@ EXEMPT = {  # large, but their joints are the material: judged on lighter marks 
     'd32/style/brick@': 'brick: the mortar courses are the material',
     'd32/style/boards@': 'boards: the joints between boards are the material',
     'ground/square_herringbone': 'herringbone brick paving: the joints are the pattern',
+    'ground/square_basket': 'basketweave brick paving: the joints are the pattern',
 }
 
 OPENINGS = ('d32/blue_glass', 'd32/ink_glass', 'd32/wood_planks', 'd32/red_planks', 'd32/blue_planks', 'd32/style/planks@')

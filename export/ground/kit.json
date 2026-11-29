@@ -4809,7 +4809,7 @@
    ],
    "origin": "centre of the top face (y = 0)",
    "variant_of": "ground_square_paving_a",
-   "note": "herringbone brick, as in Siena's Campo: two steps of the roof ramp; turn freely (a quarter turn mirrors the herringbone)",
+   "note": "herringbone brick, as in Siena's Campo: two steps of the dirt ramp, old brick weathered brown (colourways red and grey); turn freely (a quarter turn mirrors the herringbone)",
    "layer": "ground"
   },
   "ground_square_paving_strip_a": {
@@ -45753,6 +45753,821 @@
     10.0
    ],
    "note": "A hill with two summits and a saddle between, 5 x 4 cells",
+   "layer": "ground"
+  },
+  "ground_square_basket_a": {
+   "slot": "ground_tile",
+   "size": [
+    2.5,
+    0.0
+   ],
+   "thickness": 0.06,
+   "top": 0.0,
+   "walkable": true,
+   "open": [
+    "left",
+    "right",
+    "front",
+    "back"
+   ],
+   "origin": "centre of the top face",
+   "surface": "brick",
+   "note": "basketweave brick: pairs of bricks laid along X and along Y in turn, cells 0.31 across; two steps of the dirt ramp (old brick weathered brown; colourways red and grey), like ground_square_paving_b (herringbone). A quarter turn shifts the weave by a cell, so turn freely",
+   "layer": "ground"
+  },
+  "ground_square_basket_worn_a": {
+   "slot": "ground_tile",
+   "size": [
+    2.5,
+    0.0
+   ],
+   "thickness": 0.06,
+   "top": 0.0,
+   "walkable": true,
+   "open": [
+    "left",
+    "right",
+    "front",
+    "back"
+   ],
+   "origin": "centre of the top face",
+   "surface": "brick",
+   "variant_of": "ground_square_basket_a",
+   "note": "the weave worn smooth in the middle of the tile: joints filled, a few bricks a step lighter. Where feet go: the square's middle, a door, a stall front",
+   "layer": "ground"
+  },
+  "ground_square_herring_worn_a": {
+   "slot": "ground_tile",
+   "size": [
+    2.5,
+    0.0
+   ],
+   "thickness": 0.06,
+   "top": 0.0,
+   "walkable": true,
+   "open": [
+    "left",
+    "right",
+    "front",
+    "back"
+   ],
+   "origin": "centre of the top face",
+   "surface": "brick",
+   "variant_of": "ground_square_paving_b",
+   "note": "ground_square_paving_b (herringbone) worn smooth in the middle of the tile",
+   "layer": "ground"
+  },
+  "ground_square_setts_worn_a": {
+   "slot": "ground_tile",
+   "size": [
+    2.5,
+    0.0
+   ],
+   "thickness": 0.06,
+   "top": 0.0,
+   "walkable": true,
+   "open": [
+    "left",
+    "right",
+    "front",
+    "back"
+   ],
+   "origin": "centre of the top face",
+   "surface": "cobble",
+   "variant_of": "ground_square_setts_a",
+   "note": "ground_square_setts_a worn smooth in the middle of the tile; turn it as setts_a (bands parallel to the nearest side)",
+   "layer": "ground"
+  },
+  "ground_square_fan_a": {
+   "slot": "ground_tile",
+   "size": [
+    2.5,
+    0.0
+   ],
+   "thickness": 0.06,
+   "top": 0.0,
+   "walkable": true,
+   "open": [
+    "left",
+    "right",
+    "front",
+    "back"
+   ],
+   "origin": "centre of the top face",
+   "surface": "cobble",
+   "note": "fan setts: setts laid in segmental arcs, one fan 2.5 across per tile width, rows of fans 1.25 apart and staggered. The arcs open toward -Z (glTF); turn the whole square's fan tiles alike, arcs facing the square's main approach",
+   "layer": "ground"
+  },
+  "ground_square_fan_worn_a": {
+   "slot": "ground_tile",
+   "size": [
+    2.5,
+    0.0
+   ],
+   "thickness": 0.06,
+   "top": 0.0,
+   "walkable": true,
+   "open": [
+    "left",
+    "right",
+    "front",
+    "back"
+   ],
+   "origin": "centre of the top face",
+   "surface": "cobble",
+   "variant_of": "ground_square_fan_a",
+   "note": "the fan setts worn smooth in the middle of the tile",
+   "layer": "ground"
+  },
+  "ground_square_floor_hall_a": {
+   "slot": "ground_tile",
+   "size": [
+    2.5,
+    0.0
+   ],
+   "thickness": 0.06,
+   "top": 0.0,
+   "walkable": true,
+   "open": [
+    "left",
+    "right",
+    "front",
+    "back"
+   ],
+   "origin": "centre of the top face",
+   "surface": "flag",
+   "note": "big flags in courses (0.6-0.8 deep, 0.6-1.1 long) for the floor of a market hall or an arcade; courses run along X",
+   "layer": "ground"
+  },
+  "ground_square_floor_hall_b": {
+   "slot": "ground_tile",
+   "size": [
+    2.5,
+    0.0
+   ],
+   "thickness": 0.06,
+   "top": 0.0,
+   "walkable": true,
+   "open": [
+    "left",
+    "right",
+    "front",
+    "back"
+   ],
+   "origin": "centre of the top face",
+   "surface": "flag",
+   "variant_of": "ground_square_floor_hall_a",
+   "note": "the hall floor worn smooth toward one corner (joints filled), for the hall's busy side",
+   "layer": "ground"
+  },
+  "ground_square_pitch_a": {
+   "slot": "ground_tile",
+   "size": [
+    2.5,
+    0.006
+   ],
+   "thickness": 0.06,
+   "top": 0.0,
+   "walkable": true,
+   "open": [
+    "left",
+    "right",
+    "front",
+    "back"
+   ],
+   "origin": "centre of the top face",
+   "surface": "cobble",
+   "note": "banded setts with a shallow drain channel 0.46 wide along the -Z edge (glTF): lay it under a row of stalls with the channel on the customers' side",
+   "layer": "ground"
+  },
+  "ground_square_compass_a": {
+   "slot": "ground_tile",
+   "top": 0.0,
+   "walkable": true,
+   "origin": "centre of the piece (a grid point), top at y = 0",
+   "decor": [
+    {
+     "name": "square_centre",
+     "at": [
+      0,
+      0.024,
+      0
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "surface": "flag",
+   "footprint_cells": [
+    2,
+    2
+   ],
+   "note": "a compass rose for a square's middle: an eight-point star of pale and dressed stone (the long points north-south-east-west, -Z north in glTF) on a disc of radial setts in a dressed ring, square flags to a dressed border. A grid point; stand nothing on it, or a market cross or a flagpole at its centre",
+   "size": [
+    5.0,
+    0.024
+   ],
+   "layer": "ground"
+  },
+  "ground_square_band_a": {
+   "slot": "ground_edge",
+   "edge": "band",
+   "walkable": true,
+   "surface": "brick",
+   "open": [
+    "left",
+    "right"
+   ],
+   "width": 0.8,
+   "origin": "middle of the edge line, at ground; the band lies on +Z (glTF), inside the square",
+   "note": "a banded border just inside a square's edge: a pale dressed kerb, a soldier course of brick, a row of flags, 0.80 wide, laid over the paving tiles. Run it round the square with ground_square_band_corner_a at each turn; b has moss along the kerb",
+   "size": [
+    2.5,
+    0.01
+   ],
+   "layer": "ground"
+  },
+  "ground_square_band_b": {
+   "slot": "ground_edge",
+   "edge": "band",
+   "walkable": true,
+   "surface": "brick",
+   "open": [
+    "left",
+    "right"
+   ],
+   "width": 0.8,
+   "origin": "middle of the edge line, at ground; the band lies on +Z (glTF), inside the square",
+   "note": "a banded border just inside a square's edge: a pale dressed kerb, a soldier course of brick, a row of flags, 0.80 wide, laid over the paving tiles. Run it round the square with ground_square_band_corner_a at each turn; b has moss along the kerb",
+   "variant_of": "ground_square_band_a",
+   "size": [
+    2.5,
+    0.012
+   ],
+   "layer": "ground"
+  },
+  "ground_square_band_corner_a": {
+   "slot": "ground_edge_corner",
+   "edge": "band",
+   "walkable": true,
+   "origin": "corner of the two edge lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "turns": [
+    "out",
+    "in"
+   ],
+   "legs": {
+    "out": [
+     [
+      -1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "in": [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      -1
+     ]
+    ]
+   },
+   "note": "a dressed corner stone with a pale inset, 0.80 square, closing the band at a turn (either turn)",
+   "size": [
+    0.8,
+    0.014
+   ],
+   "layer": "ground"
+  },
+  "ground_square_drain_mid_a": {
+   "slot": "ground_decal",
+   "walkable": true,
+   "origin": "centre of its run, at ground; the channel runs along X",
+   "note": "a drain line across a square: a dished channel between dressed stones, 0.44 wide. l starts it at a rounded head stone, r ends it at a grated catch pit, mid_b has a grate on the way. Run it down the square's fall, away from the middle, and lay it on the cell centre line",
+   "slice": "mid",
+   "slice_set": "ground_square_drain",
+   "module": 2.5,
+   "run": 2.5,
+   "size": [
+    2.5,
+    0.008
+   ],
+   "layer": "ground"
+  },
+  "ground_square_drain_mid_b": {
+   "slot": "ground_decal",
+   "walkable": true,
+   "origin": "centre of its run, at ground; the channel runs along X",
+   "note": "a drain line across a square: a dished channel between dressed stones, 0.44 wide. l starts it at a rounded head stone, r ends it at a grated catch pit, mid_b has a grate on the way. Run it down the square's fall, away from the middle, and lay it on the cell centre line",
+   "variant_of": "ground_square_drain_mid_a",
+   "slice": "mid",
+   "slice_set": "ground_square_drain",
+   "module": 2.5,
+   "run": 2.5,
+   "size": [
+    2.5,
+    0.012
+   ],
+   "layer": "ground"
+  },
+  "ground_square_drain_l": {
+   "slot": "ground_decal",
+   "walkable": true,
+   "origin": "centre of its run, at ground; the channel runs along X",
+   "note": "a drain line across a square: a dished channel between dressed stones, 0.44 wide. l starts it at a rounded head stone, r ends it at a grated catch pit, mid_b has a grate on the way. Run it down the square's fall, away from the middle, and lay it on the cell centre line",
+   "slice": "l",
+   "slice_set": "ground_square_drain",
+   "module": 2.5,
+   "run": 2.5,
+   "size": [
+    2.32,
+    0.01
+   ],
+   "layer": "ground"
+  },
+  "ground_square_drain_r": {
+   "slot": "ground_decal",
+   "walkable": true,
+   "origin": "centre of its run, at ground; the channel runs along X",
+   "note": "a drain line across a square: a dished channel between dressed stones, 0.44 wide. l starts it at a rounded head stone, r ends it at a grated catch pit, mid_b has a grate on the way. Run it down the square's fall, away from the middle, and lay it on the cell centre line",
+   "slice": "r",
+   "slice_set": "ground_square_drain",
+   "module": 2.5,
+   "run": 2.5,
+   "size": [
+    2.43,
+    0.012
+   ],
+   "layer": "ground"
+  },
+  "apron_square_mid_a": {
+   "slot": "ground_apron",
+   "walkable": true,
+   "surface": "flag",
+   "fits": "a bay of a house's front (its origin)",
+   "origin": "the bay's origin on the wall's outer face, at ground; the apron runs out along -Z (glTF) from 0.28 to 2.20",
+   "note": "flagstones 2 cm proud in front of an important building (a hall, a church, an inn) with a dressed kerb on its outer edge. One slice per bay of the front: l, mids, r; l and r turn the kerb back to the wall and carry moss in the corner at the wall's foot. mid_b is worn smooth before a door",
+   "slice": "mid",
+   "slice_set": "apron_square",
+   "module": 2.5,
+   "run": 2.5,
+   "size": [
+    2.5,
+    0.022
+   ],
+   "layer": "ground"
+  },
+  "apron_square_mid_b": {
+   "slot": "ground_apron",
+   "walkable": true,
+   "surface": "flag",
+   "fits": "a bay of a house's front (its origin)",
+   "origin": "the bay's origin on the wall's outer face, at ground; the apron runs out along -Z (glTF) from 0.28 to 2.20",
+   "note": "flagstones 2 cm proud in front of an important building (a hall, a church, an inn) with a dressed kerb on its outer edge. One slice per bay of the front: l, mids, r; l and r turn the kerb back to the wall and carry moss in the corner at the wall's foot. mid_b is worn smooth before a door",
+   "variant_of": "apron_square_mid_a",
+   "slice": "mid",
+   "slice_set": "apron_square",
+   "module": 2.5,
+   "run": 2.5,
+   "size": [
+    2.5,
+    0.022
+   ],
+   "layer": "ground"
+  },
+  "apron_square_l": {
+   "slot": "ground_apron",
+   "walkable": true,
+   "surface": "flag",
+   "fits": "a bay of a house's front (its origin)",
+   "origin": "the bay's origin on the wall's outer face, at ground; the apron runs out along -Z (glTF) from 0.28 to 2.20",
+   "note": "flagstones 2 cm proud in front of an important building (a hall, a church, an inn) with a dressed kerb on its outer edge. One slice per bay of the front: l, mids, r; l and r turn the kerb back to the wall and carry moss in the corner at the wall's foot. mid_b is worn smooth before a door",
+   "slice": "l",
+   "slice_set": "apron_square",
+   "module": 2.5,
+   "run": 2.5,
+   "size": [
+    2.5,
+    0.06
+   ],
+   "layer": "ground"
+  },
+  "apron_square_r": {
+   "slot": "ground_apron",
+   "walkable": true,
+   "surface": "flag",
+   "fits": "a bay of a house's front (its origin)",
+   "origin": "the bay's origin on the wall's outer face, at ground; the apron runs out along -Z (glTF) from 0.28 to 2.20",
+   "note": "flagstones 2 cm proud in front of an important building (a hall, a church, an inn) with a dressed kerb on its outer edge. One slice per bay of the front: l, mids, r; l and r turn the kerb back to the wall and carry moss in the corner at the wall's foot. mid_b is worn smooth before a door",
+   "slice": "r",
+   "slice_set": "apron_square",
+   "module": 2.5,
+   "run": 2.5,
+   "size": [
+    2.5,
+    0.06
+   ],
+   "layer": "ground"
+  },
+  "ground_square_moss_corner_a": {
+   "slot": "ground_decal",
+   "walkable": true,
+   "note": "moss on paving where nobody walks: in a square's corners, at the foot of a blank wall, behind a fountain",
+   "origin": "corner of a square or a court where two walls meet, at ground; the moss spreads into the quadrant on -X and +Z (glTF)",
+   "size": [
+    1.3,
+    0.07
+   ],
+   "layer": "ground"
+  },
+  "ground_square_moss_a": {
+   "slot": "ground_decal",
+   "walkable": true,
+   "note": "moss on paving where nobody walks: in a square's corners, at the foot of a blank wall, behind a fountain",
+   "open": [
+    "left",
+    "right"
+   ],
+   "origin": "middle of a wall's foot, at ground; the moss lies along X on +Z (glTF), away from the wall",
+   "size": [
+    2.3,
+    0.05
+   ],
+   "layer": "ground"
+  },
+  "edge_dais_a": {
+   "slot": "ground_edge",
+   "edge": "dais",
+   "rise": 0.45,
+   "walkable": false,
+   "origin": "middle of the edge line, at the lower ground; the dais on +Z (glTF), the square on -Z",
+   "note": "the dressed face of a dais 0.45 up: ashlar on a proud plinth course, a pale moulded coping 2 cm over the dais's tiles (laid at y 0.45). b has a chipped coping stone and moss at its foot. A dais stands in the middle of a square, with steps (step_dais_*) on two or more sides",
+   "open": [
+    "left",
+    "right"
+   ],
+   "size": [
+    2.5,
+    0.47
+   ],
+   "layer": "ground"
+  },
+  "edge_dais_b": {
+   "slot": "ground_edge",
+   "edge": "dais",
+   "rise": 0.45,
+   "walkable": false,
+   "origin": "middle of the edge line, at the lower ground; the dais on +Z (glTF), the square on -Z",
+   "note": "the dressed face of a dais 0.45 up: ashlar on a proud plinth course, a pale moulded coping 2 cm over the dais's tiles (laid at y 0.45). b has a chipped coping stone and moss at its foot. A dais stands in the middle of a square, with steps (step_dais_*) on two or more sides",
+   "open": [
+    "left",
+    "right"
+   ],
+   "variant_of": "edge_dais_a",
+   "size": [
+    2.5,
+    0.47
+   ],
+   "layer": "ground"
+  },
+  "edge_dais_corner_a": {
+   "slot": "ground_edge_corner",
+   "edge": "dais",
+   "rise": 0.45,
+   "origin": "corner of the two edge lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "turns": [
+    "out",
+    "in"
+   ],
+   "legs": {
+    "out": [
+     [
+      -1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "in": [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      -1
+     ]
+    ]
+   },
+   "note": "a dressed pier on the corner of two dais faces (either turn)",
+   "size": [
+    0.4,
+    0.48
+   ],
+   "layer": "ground"
+  },
+  "step_dais_a": {
+   "slot": "ground_step",
+   "rise": 0.45,
+   "risers": 3,
+   "riser": 0.15,
+   "going": 0.3,
+   "walkable": true,
+   "origin": "middle of the dais's edge line, at the lower ground; the steps stand out 0.90 along -Z (glTF), the dais on +Z",
+   "note": "three steps the full 2.5 up onto a dais, in place of an edge_dais_* span: runs of them side by side make one wide flight; step_dais_corner_a wraps an outer corner, step_dais_cheek_l/_r close a flight beside a plain face. b is worn in the middle of its two lower treads",
+   "open": [
+    "left",
+    "right"
+   ],
+   "size": [
+    2.5,
+    0.45
+   ],
+   "layer": "ground"
+  },
+  "step_dais_b": {
+   "slot": "ground_step",
+   "rise": 0.45,
+   "risers": 3,
+   "riser": 0.15,
+   "going": 0.3,
+   "walkable": true,
+   "origin": "middle of the dais's edge line, at the lower ground; the steps stand out 0.90 along -Z (glTF), the dais on +Z",
+   "note": "three steps the full 2.5 up onto a dais, in place of an edge_dais_* span: runs of them side by side make one wide flight; step_dais_corner_a wraps an outer corner, step_dais_cheek_l/_r close a flight beside a plain face. b is worn in the middle of its two lower treads",
+   "open": [
+    "left",
+    "right"
+   ],
+   "variant_of": "step_dais_a",
+   "size": [
+    2.5,
+    0.45
+   ],
+   "layer": "ground"
+  },
+  "step_dais_corner_a": {
+   "slot": "ground_step",
+   "rise": 0.45,
+   "risers": 3,
+   "walkable": true,
+   "origin": "corner of the two edge lines, at ground",
+   "outward": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "legs": [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "turn": "out",
+   "note": "the dais steps wrapped round an outer corner: three square treads out 0.90 on both faces, between two step_dais_* runs",
+   "size": [
+    1.0,
+    0.45
+   ],
+   "layer": "ground"
+  },
+  "step_dais_cheek_l": {
+   "slot": "ground_step",
+   "rise": 0.45,
+   "walkable": false,
+   "origin": "the end of a step_dais_* run, on the edge line at the lower ground",
+   "note": "a cheek block with a sloped top closing the end of a flight of dais steps beside a plain face: _l at the run's -X end (it stands on -X), _r at its +X end",
+   "size": [
+    0.34,
+    0.47
+   ],
+   "layer": "ground"
+  },
+  "step_dais_cheek_r": {
+   "slot": "ground_step",
+   "rise": 0.45,
+   "walkable": false,
+   "origin": "the end of a step_dais_* run, on the edge line at the lower ground",
+   "note": "a cheek block with a sloped top closing the end of a flight of dais steps beside a plain face: _l at the run's -X end (it stands on -X), _r at its +X end",
+   "size": [
+    0.34,
+    0.47
+   ],
+   "layer": "ground"
+  },
+  "edge_dais_parapet_a": {
+   "slot": "ground_edge",
+   "edge": "dais",
+   "walkable": false,
+   "origin": "the edge_dais_* span's origin; it stands on the dais's coping",
+   "note": "a low wall at seat height (0.50 over the dais) on a dais edge, its coping a step lighter: round a dais's back and sides, or a terrace over a sunken court",
+   "open": [
+    "left",
+    "right"
+   ],
+   "size": [
+    2.5,
+    0.95
+   ],
+   "layer": "ground"
+  },
+  "step_terrace_h12_mid_a": {
+   "slot": "ground_step",
+   "risers": 8,
+   "riser": 0.15,
+   "going": 0.3,
+   "walkable": true,
+   "origin": "middle of the level's edge line, at the lower ground; the flight stands out 2.40 along -Z (glTF), the 1.20 level on +Z",
+   "note": "a broad flight of eight steps the full 2.5 up to a 1.20 level (a raised level, or tiles at 1.20 edged with edge_retain_h12_*), in place of edge spans: l + mid\u2026 + r makes a stair of any width, the ends carrying rubble cheek walls under a dressed coping. The cell in front of each slice gets no tile",
+   "rise": 1.2,
+   "slice": "mid",
+   "slice_set": "step_terrace_h12",
+   "module": 2.5,
+   "run": 2.5,
+   "size": [
+    2.5,
+    1.2
+   ],
+   "layer": "ground"
+  },
+  "step_terrace_h12_l": {
+   "slot": "ground_step",
+   "risers": 8,
+   "riser": 0.15,
+   "going": 0.3,
+   "walkable": true,
+   "origin": "middle of the level's edge line, at the lower ground; the flight stands out 2.40 along -Z (glTF), the 1.20 level on +Z",
+   "note": "a broad flight of eight steps the full 2.5 up to a 1.20 level (a raised level, or tiles at 1.20 edged with edge_retain_h12_*), in place of edge spans: l + mid\u2026 + r makes a stair of any width, the ends carrying rubble cheek walls under a dressed coping. The cell in front of each slice gets no tile",
+   "rise": 1.2,
+   "slice": "l",
+   "slice_set": "step_terrace_h12",
+   "module": 2.5,
+   "run": 2.5,
+   "size": [
+    2.5,
+    1.44
+   ],
+   "layer": "ground"
+  },
+  "step_terrace_h12_r": {
+   "slot": "ground_step",
+   "risers": 8,
+   "riser": 0.15,
+   "going": 0.3,
+   "walkable": true,
+   "origin": "middle of the level's edge line, at the lower ground; the flight stands out 2.40 along -Z (glTF), the 1.20 level on +Z",
+   "note": "a broad flight of eight steps the full 2.5 up to a 1.20 level (a raised level, or tiles at 1.20 edged with edge_retain_h12_*), in place of edge spans: l + mid\u2026 + r makes a stair of any width, the ends carrying rubble cheek walls under a dressed coping. The cell in front of each slice gets no tile",
+   "rise": 1.2,
+   "slice": "r",
+   "slice_set": "step_terrace_h12",
+   "module": 2.5,
+   "run": 2.5,
+   "size": [
+    2.5,
+    1.44
+   ],
+   "layer": "ground"
+  },
+  "ground_square_sunk_a": {
+   "slot": "ground_tile",
+   "walkable": true,
+   "origin": "centre of its 3 x 3 cells (a cell centre), top of the rim at y 0",
+   "note": "a sunken court 3 x 3 cells: a rim of flags at ground round a pit 5.9 square and 0.60 deep, dressed retaining walls, a herringbone floor with a drain grate, four-step flights down (+X, -X) with bollards at their heads, a low wall with a seat-height coping along the other sides, moss in the floor's corners. Lay no tiles under it; it cuts the lawn over its pit (lawn_cut)",
+   "footprint_cells": [
+    3,
+    3
+   ],
+   "floor": -0.6,
+   "lawn_cut": [
+    {
+     "poly": [
+      [
+       -2.95,
+       2.95
+      ],
+      [
+       2.95,
+       2.95
+      ],
+      [
+       2.95,
+       -2.95
+      ],
+      [
+       -2.95,
+       -2.95
+      ]
+     ],
+     "y": 0.0
+    }
+   ],
+   "flights": [
+    "+X",
+    "-X"
+   ],
+   "size": [
+    7.5,
+    0.72
+   ],
+   "layer": "ground"
+  },
+  "ground_square_sunk_b": {
+   "slot": "ground_tile",
+   "walkable": true,
+   "origin": "centre of its 3 x 3 cells (a cell centre), top of the rim at y 0",
+   "note": "a sunken court 3 x 3 cells: a rim of flags at ground round a pit 5.9 square and 0.60 deep, dressed retaining walls, a herringbone floor with a drain grate, four-step flights down (+Z, +X, -Z, -X) with bollards at their heads, a low wall with a seat-height coping along the other sides, moss in the floor's corners. Lay no tiles under it; it cuts the lawn over its pit (lawn_cut)",
+   "footprint_cells": [
+    3,
+    3
+   ],
+   "floor": -0.6,
+   "lawn_cut": [
+    {
+     "poly": [
+      [
+       -2.95,
+       2.95
+      ],
+      [
+       2.95,
+       2.95
+      ],
+      [
+       2.95,
+       -2.95
+      ],
+      [
+       -2.95,
+       -2.95
+      ]
+     ],
+     "y": 0.0
+    }
+   ],
+   "flights": [
+    "+Z",
+    "+X",
+    "-Z",
+    "-X"
+   ],
+   "size": [
+    7.5,
+    0.72
+   ],
    "layer": "ground"
   }
  },

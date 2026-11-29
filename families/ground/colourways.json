@@ -85,6 +85,36 @@
      "note": "a darker, older rope"
     }
    ]
+  },
+  {
+   "pieces": [
+    "ground_square_paving_b",
+    "ground_square_basket_a",
+    "ground_square_basket_worn_a",
+    "ground_square_herring_worn_a",
+    "ground_square_band_a",
+    "ground_square_band_b"
+   ],
+   "colourways": [
+    {
+     "name": "weathered",
+     "ramps": {}
+    },
+    {
+     "name": "red",
+     "ramps": {
+      "dirt": "red"
+     },
+     "note": "new red brick: for a square that should be loud, or a small court"
+    },
+    {
+     "name": "grey",
+     "ramps": {
+      "dirt": "stone"
+     },
+     "note": "grey engineering brick or clinker"
+    }
+   ]
   }
  ]
 }

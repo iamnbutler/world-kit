@@ -36,7 +36,7 @@ MATS['stone.206'] = 'ground/square_radial_5'; kitlib.TILE_FOR['stone.206'] = 5.0
 MATS['stone.207'] = 'ground/square_radial_10'; kitlib.TILE_FOR['stone.207'] = 10.0  # radial setts round a 10.0 centre
 MATS['stone.210'] = 'ground/square_flags'; kitlib.TILE_FOR['stone.210'] = 2.5        # quiet flags in random bond, one per tile
 MATS['stone.211'] = 'ground/square_strip'; kitlib.TILE_FOR['stone.211'] = 2.5        # pale dressed stone for the strips
-MATS['roof.201'] = 'ground/square_herringbone'; kitlib.TILE_FOR['roof.201'] = 2.5    # herringbone brick, one per tile
+MATS['dirt.230'] = 'ground/square_herringbone'; kitlib.TILE_FOR['dirt.230'] = 2.5    # herringbone brick, one per tile: old brick weathered brown (red is a colourway)
 MATS['dirt.204'] = 'ground/tilled'; kitlib.TILE_FOR['dirt.204'] = 2.5   # ploughed soil, one drawing per field tile
 MATS['dirt.205'] = 'ground/sand_dry'; kitlib.TILE_FOR['dirt.205'] = 2.5   # dry sea sand
 MATS['dirt.206'] = 'ground/sand_wet'; kitlib.TILE_FOR['dirt.206'] = 2.5   # wet sand, ripple marks
@@ -353,6 +353,8 @@ def build():
     P += inland_water()
     P += land()
     land_meta()
+    P += square_pieces()
+    square_meta()
     P.append(piece('bridge_lane_footbridge_a', lane_footbridge()))
     P.append(piece('bridge_skyway_a', skyway(5.0)))
     P.append(piece('bridge_skyway_s25_a', skyway(2.5)))
@@ -1822,7 +1824,7 @@ def squares():
     # (a), herringbone brick (b), and a strip of dressed stones, 0.40 wide, laid over either to cut a
     # square into sections (strip_a), with its crossing (strip_cross_a). Stones 9 mm proud, as the border.
     P.append(piece('ground_square_paving_a', tile('stone.210')))
-    P.append(piece('ground_square_paving_b', tile('roof.201')))
+    P.append(piece('ground_square_paving_b', tile('dirt.230')))
     def strip(lens, x0=-H, w=0.20):
         p = []; x = x0
         for l in lens:
@@ -4598,6 +4600,7 @@ def iw_meta():
         META['pieces'][n] = dict(notes.get(n) or META['pieces'][n], **{k: v for k, v in mm.items() if v is not None and k != 'note'})
 
 exec(open(os.path.join(HERE, 'land.py')).read())     # inland cliffs, hills, scree
+exec(open(os.path.join(HERE, 'square.py')).read())   # a city square's patterned paving, dais, steps and sunken court
 
 # ================================================================ metadata
 UP = [0, 1, 0]
@@ -4921,7 +4924,7 @@ META = {'pieces': {
     'ground_gutter_a': {'slot': 'ground_decal', 'size': [2.5, 0.007], 'walkable': True, 'origin': 'centre, at ground; runs along X down a street\'s centre line', 'open': ['left', 'right']},
     'ground_drain_a': {'slot': 'ground_decal', 'size': [0.72, 0.011], 'walkable': True, 'origin': 'centre, at ground; on a gutter or in a yard'},
     'ground_square_paving_a': t('flag', note='quiet flags in random bond for the body of a big square: two steps of stone, no joint crosses the tile, so 500 tiles make no pattern; turn freely'),
-    'ground_square_paving_b': t('brick', variant_of='ground_square_paving_a', note='herringbone brick, as in Siena\'s Campo: two steps of the roof ramp; turn freely (a quarter turn mirrors the herringbone)'),
+    'ground_square_paving_b': t('brick', variant_of='ground_square_paving_a', note='herringbone brick, as in Siena\'s Campo: two steps of the dirt ramp, old brick weathered brown (colourways red and grey); turn freely (a quarter turn mirrors the herringbone)'),
     'ground_square_paving_strip_a': {'slot': 'ground_decal', 'size': [2.5, 0.009], 'width': 0.40, 'walkable': True, 'surface': 'flag', 'open': ['left', 'right'],
         'origin': 'centre, at ground; runs along X over the paving, so lines of it cut a square into sections (the Campo\'s travertine lines)'},
     'ground_square_paving_strip_cross_a': {'slot': 'ground_decal', 'size': [2.5, 0.010], 'width': 0.40, 'walkable': True, 'surface': 'flag', 'variant_of': 'ground_square_paving_strip_a',
