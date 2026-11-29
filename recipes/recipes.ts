@@ -18,7 +18,7 @@ import { rng } from '../gen/types';
 
 type Kit = { pieces: Record<string, any> };
 type V2 = [number, number];
-export type Built = { props: Prop[]; regions?: Region[]; water?: WaterRegion[] };
+export type Built = { props: Prop[]; regions?: Region[]; water?: WaterRegion[]; levels?: SceneDesc['levels']; groundY?: number };
 export type Recipe = {
   name: string;
   title: string;
@@ -477,6 +477,93 @@ export const RECIPES: Recipe[] = [
       regions: [{ mat: 'dirt', circle: [0, -1, 3.4], jitter: 0.6 }, { mat: 'path', line: [[0, 2], [0.6, 4.5], [-0.6, 7.5]], width: 1.4, jitter: 0.3 }],
     }),
   },
+  {
+    name: 'hill-brook',
+    title: 'A brook in the hills',
+    blurb: 'A spring among tors on a rise, the brook tumbling off it into a rock pool, over stepping stones past a ruined croft, forking into bog.',
+    about: 'A brook from its spring to where it leaves the map, laid from shaped water pieces that carry their own water, dressed with the outskirts.',
+    notes: [
+      'Each water piece is a block of whole cells carrying its water (kit.json `water`) and its mouths (`ends`); a stream mouth is 1.25 wide on a cell edge',
+      'Lay the next piece so its mouth meets the last one\'s: turn it (or mirror it) until the `ends` line up',
+      'On the rise (a raised level at 0.60) the brook sits at the level\'s height; stream_fall_a takes one ground_slope_a span',
+      'stream_reach_c has a shallow ford in its middle cell: path_stepstones_a stands on it, turned across the flow',
+    ],
+    size: [25, 25],
+    build: () => {
+      const w = (m: string, x: number, z: number, r = 0, y = 0, s?: [number, number, number]): Prop => ({ m: `own:${m}`, p: [x, z], r, y, g: 'brook', ...(s ? { s } : {}) });
+      const RISE = 0.6, up = (m: string, x: number, z: number, r = 0) => own(m, x, z, r, RISE);
+      const rise = [
+        w('ground_slope_a', -11.25, -5, 180), w('ground_slope_b', -8.75, -5, 180), w('ground_slope_a', -3.75, -5, 180),
+        w('ground_slope_a', -2.5, -11.25, -90), w('ground_slope_b', -2.5, -8.75, -90), w('ground_slope_corner_out_a', -2.5, -5),
+      ];
+      const brook = [
+        w('stream_source_a', -5, -10, -90, RISE), w('stream_fall_a', -6.25, -5, 180), w('stream_bend_a', -5, 2.5, -90),
+        w('stream_reach_c', 1.25, 3.75), w('path_stepstones_a', 1.25, 3.75, 90), w('stream_fork_a', 8.75, 3.75), w('stream_end_a', 7.5, -2.5, 90),
+        w('pond_shape_a', -8.75, 8.75), own('lily_pad_a', -9.4, 9.4, 0, 0.14), own('lily_pad_c', -7.4, 8.2, 40, 0.14), own('lily_pad_b', -10.6, 8.0, 0, 0.14),
+      ];
+      const wall = [own('drystone_wall_end_a', 2.5, 9.0, 0), own('drystone_wall_span_a', 3.75, 9.0), own('drystone_wall_span_b', 6.25, 9.0), own('drystone_wall_collapsed_a', 8.75, 9.0), own('drystone_wall_span_c', 11.25, 9.0)];
+      return {
+        props: [
+          ...rise, ...brook, ...wall,
+          up('rock_tor_a', -10.6, -11.2, 20), up('rock_tor_b', -9.4, -7.8, -30), up('tree_pine_scots_tall_a', -11.6, -6.2), up('tree_pine_scots_tall_b', -7.6, -12.0),
+          up('tree_pine_scots_tall_c', -3.6, -11.8), up('gorse_drift_a', -8.6, -6.0), up('heather_drift_a', -12.0, -9.0), up('bracken_coastal_a', -3.4, -7.2), up('heather_b', -6.8, -7.4),
+          own('cottage_ruin_a', 6.0, -9.2, 0), own('bramble_a', 1.6, -6.0), own('grass_tall_a', 10.8, -5.2), own('mushrooms_a', -1.8, -1.4),
+          own('log_fallen_a', -4.2, -1.8, 20), own('rock_halfburied_a', -1.0, 1.2), own('signpost_old_a', 2.6, -1.2, 0), own('fern_a', -3.6, 0.4), own('fern_b', 0.2, 6.6),
+          own('fern_c', 4.4, 1.2), own('bush_round_a', -11.2, 4.4), own('bush_round_b', -3.6, 8.4), own('bush_round_c', 11.6, -1.6), own('bush_round_a', 11.0, 11.0),
+          own('tree_pine_scots_tall_b', -3.0, 11.6), own('tree_pine_scots_tall_a', 11.4, -11.6), own('tree_pine_scots_tall_c', -0.6, -8.0), own('bramble_b', -11.8, 1.6),
+          own('larkspur_a', -1.4, 9.8), own('larkspur_b', -2.4, 10.6), own('haystack_a', 6.6, 11.2), own('cart_barrow_a', 4.0, 10.8, 30), own('heather_drift_b', 11.6, -4.0),
+          own('grass_tall_a', 5.8, 7.4), own('tuft_grass_a', 3.4, -3.2), own('tuft_grass_a', -6.8, 5.6), own('rock_b', 3.8, -4.6, 40), own('gorse_a', -12.0, 0.0),
+        ],
+        regions: [{ mat: 'path', line: [[0.8, -12.5], [1.0, -6.0], [1.25, 1.6], [1.25, 6.0], [0.6, 8.0], [-0.6, 12.5]], width: 1.2, jitter: 0.3 }],
+        levels: [{ rect: [-12.5, -12.5, -2.5, -5], y: RISE }],
+        groundY: -0.08,
+      };
+    },
+  },
+  {
+    name: 'river-gorge',
+    title: 'A river over a waterfall',
+    blurb: 'A river falls between boulder banks into its plunge pool, runs under an arch bridge past a mill wheel and bends away round a backwater.',
+    about: 'A river laid from shaped reaches, falling over a rock edge, bridged, with a mill on its bank.',
+    notes: [
+      'River pieces meet at mouths 5.0 wide on a grid line; each carries its water, flow and depth',
+      'The fall replaces the edge\'s spans across the river: waterfall_lip_* on the top at the upper reach\'s mouth, waterfall_sheet_* (one per 1.20 of drop), waterfall_pool_* at the foot; edge_rock_h12_* runs on either side',
+      'A fall as wide as the river is l + mid + r',
+      'bridge_arch_span_a crosses the 5.0 river with bridge_arch_end_a at each end, 3.75 out',
+    ],
+    size: [35, 32.5],
+    build: () => {
+      const D = 1.25;   // laid out on a grid from z -17.5, shifted to centre the plot
+      const w = (m: string, x: number, z: number, r = 0, y = 0, s?: [number, number, number]): Prop => ({ m: `own:${m}`, p: [x, z + D], r, y, g: 'river', ...(s ? { s } : {}) });
+      const o = (m: string, x: number, z: number, r = 0, y = 0) => own(m, x, z + D, r, y);
+      const TOP = 1.2, EDGE = -7.5;
+      const edge = [-16.25, -13.75, -11.25, -8.75, -6.25, -3.75, 3.75, 6.25, 8.75, 11.25, 13.75, 16.25].map((x, i) => w(`edge_rock_h12_${'abcab'[i % 5]}`, x, EDGE, 180));
+      const fall = [
+        w('waterfall_lip_l', 1.875, EDGE, 180, TOP), w('waterfall_lip_mid_b', 0, EDGE, 180, TOP), w('waterfall_lip_r', -1.875, EDGE, 180, TOP),
+        w('waterfall_sheet_l', 1.875, EDGE, 180), w('waterfall_sheet_mid_a', 0, EDGE, 180), w('waterfall_sheet_r', -1.875, EDGE, 180),
+        w('waterfall_pool_l', 1.875, EDGE, 180), w('waterfall_pool_mid_a', 0, EDGE, 180), w('waterfall_pool_r', -1.875, EDGE, 180),
+      ];
+      const river = [w('river_reach_b', 0, -12.5, -90, TOP), w('river_reach_a', 0, -2.5, -90), w('river_bend_a', 1.25, 8.75, -90), w('river_reach_b', 12.5, 10)];
+      const bridge = [w('bridge_arch_end_a', -3.75, -0.6, 0), w('bridge_arch_span_a', 0, -0.6, 0), w('bridge_arch_end_a', 3.75, -0.6, 180)];
+      const mill = [o('waterwheel_a', 3.0, -4.4, -90, 0.14), o('shed_open_bay_a', 5.4, -4.4, 90), o('millstone_a', 5.6, -2.0, 20), o('heap_sacks_a', 6.8, -5.6), o('cart_a', 7.6, -2.4, 70)];
+      return {
+        props: [
+          ...edge, ...fall, ...river, ...bridge, ...mill,
+          o('rock_outcrop_mass_b', -9.4, -12.6, 0, TOP), o('rock_tor_a', 8.6, -13.4, 30, TOP), o('tree_pine_scots_tall_a', -5.6, -10.4, 0, TOP), o('tree_pine_scots_tall_c', 5.4, -9.6, 0, TOP),
+          o('tree_pine_scots_tall_b', 12.8, -10.8, 0, TOP), o('tree_pine_scots_tall_a', -14.2, -9.2, 0, TOP), o('bracken_coastal_a', -4.4, -8.6, 0, TOP), o('gorse_drift_a', 4.6, -14.0, 0, TOP),
+          o('heather_drift_a', -12.6, -15.4, 0, TOP), o('bracken_coastal_b', 14.6, -14.4, 0, TOP),
+          o('rock_outcrop_ledge_a', -10.6, -5.4, 10), o('fern_a', -4.4, -6.0), o('fern_b', 4.6, -6.6), o('bush_round_b', -8.6, -1.4), o('tree_pine_scots_tall_b', -13.4, 1.8),
+          o('log_fallen_a', -6.6, 3.2, -30), o('mushrooms_b', -5.8, 4.2), o('bramble_a', -10.6, 6.4), o('tree_pine_scots_tall_c', -9.2, 11.6), o('bush_round_a', -2.6, 13.6),
+          o('boat_landing_a', -1.6, 8.8, 120, 0.14), o('lily_pad_a', -2.4, 6.0, 0, 0.14), o('lily_pad_c', -3.4, 5.2, 50, 0.14), o('reeds_water_a', -4.0, 6.6, 0, 0.14),
+          o('grass_tall_a', 9.8, 4.8), o('bush_round_c', 12.6, 3.6), o('tree_pine_scots_tall_a', 15.4, 2.6), o('heather_drift_b', 8.6, 12.4), o('tuft_grass_a', 6.6, 5.2),
+          o('rock_halfburied_b', 3.6, 3.0), o('larkspur_c', 14.2, 6.2), o('fern_c', -12.4, -3.0),
+        ],
+        regions: [{ mat: 'path', line: [[-17.5, -0.4], [-6.0, -0.6], [-3.75, -0.6]], width: 1.6, jitter: 0.3 }, { mat: 'path', line: [[3.75, -0.6], [8.0, -0.8], [17.5, -1.6]], width: 1.6, jitter: 0.3 }],
+        levels: [{ rect: [-17.5, -17.5 + D, 17.5, EDGE + D], y: TOP }],
+        groundY: -0.08,
+      };
+    },
+  },
 ];
 
 /** A recipe as a rig scene: its plot of grass and what build() placed, at the game camera by day. Pieces the
@@ -486,8 +573,8 @@ export function recipeScene(r: Recipe, kit: Kit): SceneDesc {
   // on kit ground tiles, drop the procedural ground just below their y = 0 tops so the two never z-fight
   const onTiles = b.props.some((p) => /^(ground_tile|field_tile)$/.test(kit.pieces[pieceOf(p.m)]?.slot ?? ''));
   return {
-    ...(onTiles ? { groundY: -0.08 } : {}),
-    name: `recipe:${r.name}`, size: r.size, base: 'grass', regions: b.regions ?? [], water: b.water,
+    ...(onTiles ? { groundY: -0.08 } : {}), ...(b.groundY !== undefined ? { groundY: b.groundY } : {}),
+    name: `recipe:${r.name}`, size: r.size, base: 'grass', regions: b.regions ?? [], water: b.water, levels: b.levels,
     props: b.props.filter((p) => !p.m.startsWith('own:') || kit.pieces[pieceOf(p.m)]),
     lights: [], actors: [], focus: [0, 0], time: 'day',
     times: { day: { ...DAY, bg: BG }, dusk: { ...DUSK, bg: BG } },

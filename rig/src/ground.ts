@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { RAMPS, rampId } from './palette';
 import { writeRamp, SPLIT_FRAG, SPLIT_END, NI_VERT, NI_FRAG } from './materials';
 import { band, snow } from './materials';
-import { flatShape } from './water';
+import { cutGround } from './water';
 
 // Ground: one mesh with a painted material map instead of repeating tiles. The scene
 // paints regions (cobble, grass, dirt, path) into a small map; the shader draws a
@@ -178,7 +178,7 @@ ${SPLIT_END}`,
   mat.customProgramCacheKey = () => 'ground';
   // holes: water outlines (water.ts), cut out of the plane so water below shows in
   // both the colour and the normal/id pass
-  const geo = holes.length ? flatShape([[-W / 2, -D / 2], [W / 2, -D / 2], [W / 2, D / 2], [-W / 2, D / 2]], 0, holes) : new THREE.PlaneGeometry(W, D, 1, 1);
+  const geo = holes.length ? cutGround([[-W / 2, -D / 2], [W / 2, -D / 2], [W / 2, D / 2], [-W / 2, D / 2]], holes, 0) : new THREE.PlaneGeometry(W, D, 1, 1);
   if (!holes.length) geo.rotateX(-Math.PI / 2);
   const mesh = new THREE.Mesh(geo, mat);
   mesh.receiveShadow = true;

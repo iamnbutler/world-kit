@@ -93,7 +93,7 @@ A piece that spans a gap or runs along a line (an arch, a gate, an arcade, a bri
 |---|---|---|
 | houses | 2.5 (the bay) | arcades, arcaded or galleried fronts |
 | lines | 2.5; 1.25 for narrow sets (stair-head arches) | lane arches, gatehouses, walls with features (the spans, posts and ends were always sliced) |
-| ground | 2.5; 5.0 where a bridge's arch repeats at 5.0 | bridge spans, skyways, docks, balustrades, retaining-wall arches |
+| ground | 2.5; 5.0 where a bridge's arch repeats at 5.0 | bridge spans, skyways, docks, balustrades, retaining-wall arches, waterfalls (lip, sheet, pool) |
 | attachments | 2.5 along the line | banners, lantern strings, bunting, laundry, long benches |
 | props, landmarks | 2.5 (one stall bay, one gallery bay) | stall rows, canopies, galleries |
 
@@ -120,7 +120,7 @@ A one-piece convenience version carries `slice_set` and `assembly`, the slices t
 Piece names are unique across the kit (`make index` fails on a duplicate). Each family keeps to its own prefixes:
 - **houses:** `wall_`, `infill_`, `hole_`, `window_`, `door_`, `shutters_`, `plinth_`, `jetty_`, `roof_`, `chimney_`, `shopfront_`, `porch_`, `stair_`, `dormer_`, `leanto_`, `gable_` (stepped and ruined gables), `balcony_`, `oriel_`, `stain_` (plaster stains);
 - **lines:** `fence_`, `lowwall_`, `drystone_wall_`, `hedge_`, `townwall_`, `gate_`;
-- **ground:** `ground_`, `path_` (stepping stones too), `cobble_`, `kerb_`, `edge_`, `step_`, `apron_`, `field_` (furrows, plot edges, beds), `crop_`, `bridge_`, `dock_`, `cliff_`, `cistern_`, `cellar_` (hatches), `rubble_` (heaps and blocks), `tide_` (rock pools);
+- **ground:** `ground_`, `path_` (stepping stones too), `cobble_`, `kerb_`, `edge_`, `step_`, `apron_`, `field_` (furrows, plot edges, beds), `crop_`, `bridge_`, `dock_`, `cliff_`, `cistern_`, `cellar_` (hatches), `rubble_` (heaps and blocks), `tide_` (rock pools), `stream_`, `river_`, `pond_`, `waterfall_` (inland water);
 - **props:** the object's name (`barrel_`, `crate_`, `sack_`, `cart_`, `stall_`, `well_` ...);
 - **attachments:** `lantern_`, `sign_`, `awning_`, `windowbox_`, `downpipe_`, `ivy_`, `bunting_`, `street_` (banners over a street), `flag_`, `guild_` ... (the earlier `wall_lantern_a` and `window_box_flowers_a` keep their names, and the roof decals keep `roof_patch_` and `roof_moss_`);
 - **landmarks:** the structure's name (`windmill_`, `tower_`, `spire_`, `hall_`, `barn_`, `hull_`, `shed_`, `cottage_`, `standing_stone_` ...);
@@ -244,6 +244,7 @@ Per piece:
 - `categories`: the ids of the categories the piece is browsed under (see Categories), from `shared/categories.json`
 - `slice`, `slice_set`, `module`, `run`, `axis` (slices) and `assembly` (a one-piece version made of slices): see "Spanning pieces: slices"
 - `in_water`: whether the piece stands in open water: see "Pieces in water"
+- `water`: the water a piece carries (streams, rivers, ponds), and `ends`, its mouths: see "Inland water"
 
 The top level carries `kit_version`, `holes`, `units`, the shared numbers and `categories` (the groups and their categories, in order).
 
@@ -268,6 +269,7 @@ With a `box`, only the triangles whose centre lies in it move, so give each bird
 | `vane` | Swings to a new heading now and then | `amp` degrees |
 | `flock` | **The whole piece** flies up and away, stays gone, comes back. Only for a piece that is nothing but the birds (`pigeons_a`); never on one with a rock or a post | `freq` |
 | `flyoff` (1.6.0) | **One bird** (its `box`) crouches, flies off along its heading with its wings beating, stays away, then flies in from behind and lands where it stood | `dir` [x, z] its heading in glTF (default +X); `away` seconds gone (default 6); `freq` how often it may go; `chance` of going each time (default 0.6); `amp` wingbeat rock in degrees (`gulls_a`, `pigeons_a`) |
+| `pour` (1.8.0) | Falling water: the part in `box` slides along `dir` (glTF, default straight down) at `speed` units a second by whole pixels and jumps back every `period` units. Its marks repeat every `period` along `dir`, so the jump never shows, and every instance runs in step, so stacked waterfall sheets join | `dir`, `speed`, `period`, `box` |
 | `bob` (1.6.0) | A floating thing rises up to `amp` whole art pixels (default 1) and settles back, slowly. It never sinks below where it rests, so a pad on the surface stays out of the water. Each instance and each boxed part has its own phase | `amp` pixels, `freq` about 0.1–0.2. Without a box the whole piece bobs (boats at moorings); give a set (`boat_canopy_a` and `_cloth_a`) the same spec and spot, and its parts move as one. With a box per pad, each pad bobs on its own (lily pads) |
 
 Anything that sits on the water surface (y −0.30, `attach: ['water']`) and floats should `bob`. Things stuck fast in the water don't bob: reeds, posts, bank and weir pieces, wrecks in the mud. `flotsam_a` stays still too: it lies washed up against the landing stones, not afloat.
@@ -279,6 +281,18 @@ A piece that stands in the sea, a harbour or a pond, with water round it on ever
 - **Which pieces:** `in_water: true` in kit.json, or else `attach: ['water']` (ships, boats, lily pads, water reeds, rocks and reefs in the water). Set `in_water: true` on what stands in water without that attach point (piers, dock spans, posts and dolphins, the dock boats), in the family's `meta()`.
 - **`in_water: false`** turns it off for a piece with `attach: ['water']` that doesn't stand in the water itself but on something that does: a ship's rig or deck cargo, a boat's canopy cloth. Alone they're staged dry.
 - Not for pieces with land on one side (banks, quays, shores, fords, weirs, `dock_abutment_a`): one sheet of water across the whole stage would drown their land side. Nor for what lies under the surface (`tide_weed_bed_*`): the water is opaque, so it would be hidden.
+
+### Inland water (kit 1.8)
+
+Streams, rivers, ponds and waterfalls (`stream_*`, `river_*`, `pond_*`, `waterfall_*` in ground) are shaped pieces, blocks of whole cells whose banks are curves through hand-placed points, not tiles: a stream that is a row of identical cells reads as a road. They carry their own water.
+
+- **`water`:** a list of regions in the piece's glTF frame, each `{ poly: [[x, z], …], y, flow?, inland, depth? }`. `y` is the surface relative to the piece's origin; `flow` is `[x, z]`, the current times its speed in units a second (still water has none); `depth` (0–1) is how deep it looks (a ford 0.1, a stream 0.25, a pond 0.7, a plunge pool 1). A renderer places each region with its piece (turned, mirrored, raised with it) and cuts the lawn round it, including a raised level's lawn when the water lies on one (`rig/src/water.ts`, `pieceWater`). A scene draws no outline for them.
+- **Level:** inland water sits at **−0.16**, just under the lawn (the lawn's shader is at −0.08), so a bank is a thin earth lip under a turf edge, or stacked boulders where a piece wants rock. The sea, harbours and the existing banks stay at −0.30.
+- **Look:** `inland` regions are drawn on the `shallows` ramp in layers by distance to the shore: depth in hard ragged steps (lighter at the edge, darker toward the middle, sooner and to a darker core for deeper water), the near side a step lighter, a dark band under the far bank (its reflection; the far bank is worked out from the camera's yaw), a light rim at the waterline, lapping dashes. One distance field covers all inland water in a scene, so the bands run across the joins between pieces. Pieces don't paint any of this.
+- **Mouths (`ends`):** each `{ at, facing, width }`. A stream mouth is **1.25** wide, centred on a cell edge; a river mouth is **5.0**, centred on a grid line. Within 0.5 of a stream mouth (1.0 of a river's) the banks run straight and square to the edge, so two pieces meet without a kink. Lay the next piece so its mouth meets the last one's, turned or mirrored (scale x −1).
+- **Flow when turned or mirrored:** a region's `flow` turns and mirrors with its piece. A piece that reads both ways (a fork and a confluence) comes as two pieces with the same banks.
+- **Ponds of any shape:** `pond_shape_*` are whole ponds. For a pond from a cell map, draw its region `{ rect or poly, y: -0.16, inland: true, depth: 0.7 }` and edge it with `pond_edge_*` and `pond_corner_*` (the edge frame, water on +Z).
+- **Waterfalls** are slices in width (`l`, `mid`, `r`, module 2.5, so a 5.0 river's fall is `l + mid + r`) and in height (one `waterfall_sheet_*` per 1.20 of drop: one for `edge_rock_h12_*` or `edge_cliff_*`, two for `cliff_sea_h24_*`). The lip sits on the upper level at the upper reach's mouth, the pool at the lower reach's.
 
 ## Versioning
 

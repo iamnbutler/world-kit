@@ -11,7 +11,7 @@ import { loadScene, sceneNames, type SceneDesc } from './scene';
 import { STOREY } from '../../families/houses/builders';
 import { kitIndex } from './assets';
 import { mergeStatic } from './merge';
-import { makeWater, waterHoles, waterTime } from './water';
+import { makeWater, waterHoles, waterTime, waterView, pieceWater } from './water';
 type SceneName = string;
 import { GLOW, GLOW_ID, rampId, entry } from './palette';
 
@@ -81,14 +81,17 @@ async function build(name: SceneName) {
     else if (/^own:bush_/.test(m)) marks.shade.push([p.p[0], p.p[1], 1.4]);
     if (/^own:[a-z_]*gate[a-z_]*/.test(m) && !/townwall_(water|drawbridge)/.test(m)) marks.wear.push([p.p[0], p.p[1], 1.6]);
   }
-  if (!desc.noGround) { const gm = makeGround(desc.size, desc.base, desc.regions, waterHoles(desc.water ?? []), marks); gm.position.y = desc.groundY ?? 0; scene.add(gm); }
-  if (desc.water?.length) scene.add(makeWater(desc.water));
+  // the scene's own water, and each placed piece's (kit.json `water`: streams, rivers, ponds, falls)
+  const water = [...(desc.water ?? []), ...pieceWater(props as any, await kitIndex())];
+  if (!desc.noGround) { const gm = makeGround(desc.size, desc.base, desc.regions, waterHoles(water), marks); gm.position.y = desc.groundY ?? 0; scene.add(gm); }
+  if (water.length) scene.add(makeWater(water));
   // raised lawn for each upper level: its own ground plane at the level's height (the kit's
   // retaining walls hide its edges)
   for (const L of desc.levels ?? []) {
     const [x0, z0, x1, z1] = L.rect;
     const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
-    const gm = makeGround([x1 - x0, z1 - z0], desc.base, [], (L.holes ?? []).map((h) => h.map(([x, z]) => [x - cx, z - cz] as [number, number])));
+    const holes = [...(L.holes ?? []), ...waterHoles(water, L.y)];   // a stream or a river on the level cuts its lawn
+    const gm = makeGround([x1 - x0, z1 - z0], desc.base, [], holes.map((h) => h.map(([x, z]) => [x - cx, z - cz] as [number, number])));
     gm.position.set(cx, L.y + (desc.groundY ?? 0), cz); scene.add(gm);
   }
   oid = 1;
@@ -414,6 +417,7 @@ function tick(dt: number) {
   if (!world) return;
   simTime += dt;
   waterTime.value = simTime;   // ripples (water.ts) on the sim clock
+  waterView.value.set(Math.sin(rig.yaw), Math.cos(rig.yaw));   // toward the camera: which bank of inland water is the far one
   for (const r of worldRotors) r.pivot.quaternion.setFromAxisAngle(r.axis, (simTime * r.rpm / 60) * Math.PI * 2);
   tickMotion(simTime, state.time, rig);
   if (rain.visible) {

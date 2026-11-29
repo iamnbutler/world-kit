@@ -32,7 +32,7 @@ LAYERS = {'ground', 'upper', 'roof', 'crown', 'whole'}   # kitlib LAYERS (kit 1.
 WALL_SLOTS = {'frame', 'frame_addon', 'infill', 'plinth', 'hole', 'wall_slice'}
 EPS = 0.002
 errors = []
-MOTION = {'sway', 'lean', 'flutter', 'flick', 'peck', 'shift', 'hop', 'vane', 'flock', 'flyoff', 'bob'}
+MOTION = {'sway', 'lean', 'flutter', 'flick', 'peck', 'shift', 'hop', 'vane', 'flock', 'flyoff', 'bob', 'pour'}
 def fail(piece, msg): errors.append(f'{piece}: {msg}')
 
 def glb_json(path):

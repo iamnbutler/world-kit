@@ -19,14 +19,18 @@
 // beating as a rock of `amp` degrees, stays away `away` seconds (default 6) and flies back in from behind to
 // land where it stood; `freq` is how often it may go, `chance` the share of those times it does, default 0.6),
 // bob (a floating thing rises up to `amp` whole art pixels, default 1, and settles back, slowly, never below
-// where it rests, so a pad on the surface stays out of the water; with a `box` only that part bobs).
+// where it rests, so a pad on the surface stays out of the water; with a `box` only that part bobs),
+// pour (falling water: the part in `box` slides along `dir`, glTF, default straight down, at `speed` units a
+// second by whole art pixels, and jumps back every `period` units; its marks repeat every `period` along dir,
+// so the jump never shows. Every instance runs in step, so stacked sheets line up: the marks one sheet slides
+// out of its foot are the ones the sheet below has slid away from its head).
 //
 // Pixel safety: every angle is stepped (sway to quarters of its amplitude) and only changes on an
 // 8 Hz clock, so the pixel filter shows deliberate one- or two-pixel moves, never sub-pixel shimmer.
 // Pieces without `sway`/`loop` return at once and cost nothing.
 import * as THREE from 'three';
 
-type Spec = { pivot?: number[]; axis?: number[] | 'wind'; amp?: number; freq?: number; box?: number[]; kind?: string; dir?: number[]; away?: number; chance?: number };
+type Spec = { pivot?: number[]; axis?: number[] | 'wind'; amp?: number; freq?: number; box?: number[]; kind?: string; dir?: number[]; away?: number; chance?: number; speed?: number; period?: number };
 type Mover = { pivot: THREE.Group; axis: THREE.Vector3; spec: Spec; kind: string; phase: number; root: THREE.Object3D; base?: THREE.Vector3; scale?: THREE.Vector3 };
 const movers: Mover[] = [];
 const split = new Map<string, { inside: THREE.BufferGeometry; outside: THREE.BufferGeometry } | null>();
@@ -130,6 +134,13 @@ export function tickMotion(t: number, time = 'day', rig?: { right: THREE.Vector3
         m.pivot.position.copy(m.base!);
         if (px && rig) m.pivot.position.add(off.copy(UP).multiplyScalar(px / (rig.ppu * Math.cos(rig.elevation ?? 0.5585)))
           .applyQuaternion(inv.copy(m.root.quaternion).invert()).divide(m.root.scale));
+        continue;
+      }
+      case 'pour': {
+        const per = s.period ?? 0.3, d = s.dir ?? [0, -1, 0];
+        let dist = (T * (s.speed ?? 1.2)) % per;
+        if (rig) { const k = rig.ppu * Math.cos(rig.elevation ?? 0.5585); dist = Math.floor(dist * k) / k; }   // whole pixels on screen
+        m.pivot.position.copy(m.base!).add(off.set(d[0], d[1], d[2]).normalize().multiplyScalar(dist));
         continue;
       }
       case 'flyoff': {

@@ -11,8 +11,12 @@ import type { V2 } from './types';
 import { edgeFor } from './edges';
 
 /** y: the surface height, default -0.30 (ground water). Raised surfaces (fountain basins, troughs:
- *  props) give their own y and cut no hole in the ground. */
-export type WaterRegion = ({ poly: V2[] } | { rect: [number, number, number, number] }) & { y?: number };
+ *  props) give their own y and cut no hole in the ground. flow: [x, z] the current's direction times its
+ *  speed in units a second (a stream about 0.5, a river 0.3); none for still water (ponds, the sea). inland: a stream's
+ *  or a pond's water, which sits just under the lawn (pieces put it at -0.16) and is drawn clear teal on the
+ *  `shallows` ramp, lighter in open water; depth (0..1, default 0.6): how deep it
+ *  looks, a ford 0.1, a stream 0.25, a pond 0.7, a plunge pool 1; it fades across joins. */
+export type WaterRegion = ({ poly: V2[] } | { rect: [number, number, number, number] }) & { y?: number; flow?: V2; inland?: boolean; depth?: number };
 // river: with ?river=1, two columns of cells (kinds 'river') crossing the whole town and the
 // street, kept clear for a river; x is the band's centre line. The street's cells there stay
 // 'street': the bridge goes on them.
