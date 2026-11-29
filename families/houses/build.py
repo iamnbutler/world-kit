@@ -2290,6 +2290,7 @@ def build():
     pieces += found_pieces()          # foundations and undercrofts down to lower ground (slopes.py)
     pieces += wedge_pieces(hip_cap, roof_params, roof)
     pieces += market_houses()
+    pieces += cottage_pieces(roof, gable_chimney, rim, GR, rub_face, rub_body)   # cottages.py
     return pieces
 
 # ---------------------------------------------------------------- metadata (kit.json)
@@ -2871,11 +2872,14 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'market.py'))
 market_houses_meta(META['pieces'])
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'slopes.py')).read())   # houses on changes of level
 found_meta(META['pieces'])
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cottages.py')).read())   # village cottages: cob walls, cottage gables, chimneys and roofs
+cottage_meta(META); cottage_meta_low(META); cottage_meta_home(META)
 
 def layer(name, m, lo, hi):
     """kit.json `layer` (kitlib LAYERS). Window and door inserts, shutters and ground stains are `ground`, as
     built for the ground storey; the builders tag the ones they set upstairs `upper` on the placed prop."""
     if name.startswith('plinth_found_'): return 'ground'                     # under the ground storey (slopes.py)
+    if name.startswith(('oven_', 'gable_cruck_')): return 'whole'          # cottages.py: a bread oven, a cruck frame (ground to the gable)
     if name.startswith(('roof_', 'chimney_', 'dormer_', 'gable_')): return 'roof'
     if name.startswith('wall_turret_corner_cap'): return 'roof'                # the turret's cone
     if name.startswith(('leanto_', 'porch_', 'stair_', 'wall_bank_front_')): return 'whole'

@@ -87,6 +87,32 @@
      ]
     },
     {
+     "id": "cottages",
+     "label": "Cottages",
+     "match": [
+      "wall_cob_*",
+      "wall_low_*",
+      "wall_board_*",
+      "wall_corner_out_board_*",
+      "gable_board_*",
+      "wall_corner_out_cob_*",
+      "wall_corner_out_low_*",
+      "gable_cob_*",
+      "gable_rubble_s50_*",
+      "gable_rubble_thatch_*",
+      "gable_cruck_*",
+      "chimney_gable_s50_*",
+      "*_catslide_*",
+      "*_strip_sag_*",
+      "dormer_eyebrow_*",
+      "porch_bench_*",
+      "oven_*",
+      "privy_*",
+      "window_small_lit_*",
+      "window_low_lit_*"
+     ]
+    },
+    {
      "id": "house-decals",
      "label": "Weathering",
      "match": [
@@ -195,7 +221,8 @@
       "landmark=granary",
       "woodshed_*",
       "slot:extension* leanto_*",
-      "landmark=weighhouse"
+      "landmark=weighhouse",
+      "landmark=privy"
      ]
     },
     {

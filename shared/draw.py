@@ -535,6 +535,26 @@ def thatch_budget(n=256, b=2, seed=0):
             if c.get(x, y + t) == b: c.set(x, y + t, b + 1)
     return c.g
 
+def thatch_combed(n=256, b=2, seed=0):
+    """Thatch near one value, combed: body b; short streaks a step darker running down the slope (the drawing's V
+    runs up it), one texel wide, some with a shorter second strand beside them, scattered at random so no shape repeats
+    or can be counted (thatch_budget's big soft patches read as the same stamp on every roof); short lighter straw
+    strands (b+1). About 4% dark and 2% light, inside the roof budget (<= 8% off the body, one step either way).
+    Seeded random, not _h(): _h's x and y from one index always fall on one diagonal."""
+    import random
+    r = random.Random(4101 + seed)
+    c = Canvas(n, b)
+    for k in range(250):
+        x, y, L = r.randrange(n), r.randrange(n), 5 + r.randrange(9)
+        for t in range(L): c.set(x, y + t, b - 1)
+        if r.randrange(3) == 0:
+            for t in range(L // 2): c.set(x + 1, y + 1 + t, b - 1)
+    for k in range(260):
+        x, y, L = r.randrange(n), r.randrange(n), 3 + r.randrange(4)
+        for t in range(L):
+            if c.get(x, y + t) == b: c.set(x, y + t, b + 1)
+    return c.g
+
 def thatch_chunky(n=256, seed=0):
     """Thatch as a smooth mass with a few clumps: broad soft patches a step either way, a scatter of
     clumps (rounded blobs a step lighter with a darker underside), and sparse straw strands."""
@@ -724,7 +744,7 @@ def main():
         'tiles_dark': (lambda: roof_quiet(256, 2, seed=3), ['roof', 'clay']),
         'slate': (lambda: roof_quiet(256, 2, widths=(18, 30), uh=16, seed=5), ['steel', 'stone']),
         'shingle': (lambda: roof_quiet(256, 2, widths=(10, 14), uh=16, seed=7), ['wood', 'stone']),
-        'thatch': (lambda: thatch_budget(256, 2), ['gold', 'autumn', 'dirt']),
+        'thatch': (lambda: thatch_combed(256, 2), ['gold', 'autumn', 'dirt']),   # combed streaks: thatch_budget's soft patches read as one stamp on every roof
         'timber': (lambda: wood(64), ['wood', 'stone', 'ink', 'dirt']),
         # plaster colours (request plaster_colours_a, kit 1.4): the same quiet drawing (1% off-step) in the colours towns were
         # painted: gold (ochre yellow), blue (sky blue), pine (sage green), red (rose at 3, oxblood at 1-2), cloth (green).

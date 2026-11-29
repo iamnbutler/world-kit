@@ -25,6 +25,14 @@ Common compositions of kit pieces: a house, a shop front, a terrace, a market co
 | `harbour-quay` | A quay with a jetty |
 | `field-plot` | A field with a scarecrow |
 | `smallholding` | A cottage, its kitchen garden, field and threshing floor |
+| `cob-cottage` | A dairywoman's cob cottage: an L with a low dairy wing, a sagging thatch, an eyebrow loft, a bake oven, a bench porch and a flower garden |
+| `rubble-cottage` | A shepherd's stone cottage with a timber lean-to and a hurdle sheep pen |
+| `catslide-cottage` | A carter's cob cottage whose thatch sweeps down over a back outshot |
+| `longhouse` | A cruck longhouse: a dwelling and a lower byre under one line of thatch |
+| `crosswing-cottage` | A beekeeper's L of two builds: a rubble range and a cob cross wing gable-on to the lane |
+| `board-cottage` | A wheelwright's tarred weatherboard T-plan with a lean-to workshop |
+| `hamlet` | Five households along a bending lane |
+| `village-green` | Four households round a green with a pond, a well, an oak and the stocks |
 | `crop-sampler` | The newer crops in their three stages |
 | `campsite` | A camp in a clearing |
 | `windmill` | A windmill on its rise |

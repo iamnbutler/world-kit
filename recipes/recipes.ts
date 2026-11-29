@@ -16,6 +16,7 @@ import { lineRun } from '../families/lines/scenes';
 import { onGround, groundOf, backToWall, splitLevel, type Level } from '../families/houses/slopes';
 import { wallHouse, leanTo } from '../families/houses/walls';
 import { chapel, windmill } from '../gen/landmarks';
+import { cottage, longhouse, range } from '../families/houses/cottages';
 import { rng } from '../gen/types';
 
 type Kit = { pieces: Record<string, any> };
@@ -105,6 +106,192 @@ function hallMarket(bays: number, o: { stone?: boolean; mids: string[]; style?: 
 }
 
 // ---------------------------------------------------------------------------------------------- recipes
+/** A plot (built round the origin, front +Z) turned deg about Y and moved to (x, z): its props and its ground. A rect
+ *  region turns into a wide line along its longer side, since a turned rect is no longer a rect. edge: keep the plot's
+ *  own bushes, tufts and rocks at its edges (a recipe that places several plots dresses the ground between them itself). */
+function placePlot(b: Built, x: number, z: number, deg: number, edge = false): Built {
+  const t = (deg * Math.PI) / 180, c = Math.cos(t), sn = Math.sin(t);
+  const rot = ([px, pz]: V2): V2 => [px * c + pz * sn + x, -px * sn + pz * c + z];
+  const regions = (b.regions ?? []).map((r): Region => {
+    if ('rect' in r) {
+      const [x0, z0, x1, z1] = r.rect, wide = x1 - x0 >= z1 - z0;
+      const line: V2[] = wide ? [[x0, (z0 + z1) / 2], [x1, (z0 + z1) / 2]] : [[(x0 + x1) / 2, z0], [(x0 + x1) / 2, z1]];
+      return { mat: r.mat, line: line.map(rot), width: wide ? z1 - z0 : x1 - x0, jitter: r.jitter };
+    }
+    if ('line' in r) return { ...r, line: r.line.map(rot) };
+    return { ...r, circle: [...rot([r.circle[0], r.circle[1]]), r.circle[2]] as [number, number, number] };
+  });
+  const props = b.props.filter((p) => edge || !/^own:(bush_|tuft_|rock_)/.test(p.m));
+  return { props: placeProps(props, x, z, deg), regions };
+}
+
+// ---------------------------------------------------------------------------------------------- cottage plots
+// Each village cottage is a plot of its own, built round the origin with its front to +Z: the cottage recipes show
+// one each, and the hamlet and the green place the same plots, so a household is composed once.
+
+/** The dairywoman's cottage: whitewashed cob under an old thatch, 10 x 5, its front wall at z = 1, and a low dairy
+ *  wing off the back (an L), inset 1.25 from the left gable, its door on the yard. */
+function cobCottagePlot(kit: Kit): Built {
+  const CZ = -1.5, FZ = 1.0, BZ = -4.0, ST = 'thatch_pink~p=bone:plaster3';
+  const house = cottage(0, CZ, { front: ['window_b', 'dl', 'dr', 'window'], right: ['blocked'], back: ['window', 'solid', 'solid'], left: ['solid'] },
+    { set: 'cob', stack: 'left', oven: 'left', sag: 1, dormers: [-2.5], porch: true, style: ST, vary: 0, lit: true });
+  // the dairy: a low range 5 out from the back wall (turned 90, so its left end meets the house), x -3.75 to 1.25
+  const dairy = range({ at: [-1.25, BZ - 2.5], turn: 90, len: 5, span: 5, low: true, front: ['half', 'window'], back: ['door', 'half'], right: ['solid'],
+    ends: { left: 'into:1.25' }, style: ST, vary: 1, lit: true, g: house[0].g });
+  const fence = lineRun('fence', [[3.75, FZ], [3.75, FZ + 3.75], [-3.75, FZ + 3.75], [-3.75, FZ]], { gates: { 3: 'gate_fence_a' } });
+  const win = points(house, kit, 'under_window', (d) => d.z > FZ - 0.1 && d.x > 1);
+  const end = points(dairy, kit, 'wall_base', (d) => d.z < BZ - 4.9);
+  const corner = points(house, kit, 'corner_base', (d) => d.x > 0 && d.z < CZ);
+  return {
+    props: [
+      ...house, ...dairy, ...fence, ...aprons(dairy, 'path'),
+      // the front garden: flower beds either side of the path, short beds along the fence
+      own('field_bed_flowers_a', -2.05, FZ + 2.65), own('field_bed_flowers_a', 2.05, FZ + 2.65),
+      own('field_bed_flowers_short_a', -3.15, FZ + 1.0, 90), own('field_bed_flowers_short_a', 3.15, FZ + 1.0, 90),
+      at('window_box_flowers_a', win[0]), own('cat_sitting_a', 0.55, FZ + 2.15, 200), own('bucket_a', -0.95, FZ + 2.05, 10),
+      // the yard behind: firewood against the dairy's end, the rain barrel, washing out on the line, hives under the apple tree
+      at('firewood_a', end[0]), at('downpipe_barrel_a', corner[0]),
+      own('laundry_poles_l', 3.75, -7.4), own('laundry_poles_r', 6.25, -7.4), own('basket_a', 5.2, -6.2, 30),
+      own('tree_apple_a', -7.2, -6.4), own('beehive_b', -7.2, -3.6, 90), own('chickens_a', 3.4, -5.4, 120),
+      own('bush_round_a', 7.4, 2.6), own('tuft_grass_a', -6.2, 4.4), own('tuft_grass_a', 6.6, 5.6, 70),
+    ],
+    regions: [{ mat: 'path', line: [[0, FZ + 1.85], [0, FZ + 3.75], [0.3, 8.5]], width: 1.1, jitter: 0.25 },
+      { mat: 'dirt', rect: [1.4, -8.6, 7.4, BZ - 0.2], jitter: 0.5 }, { mat: 'path', line: [[-4.0, -6.5], [-5.0, -8.0], [-5.6, -9.6]], width: 0.9, jitter: 0.25 }],
+  };
+}
+
+/** The shepherd's cottage: rubble under stone slates, 7.5 x 5, its front wall at z = 1.5, a timber lean-to on its right gable. */
+function rubbleCottagePlot(kit: Kit): Built {
+  const CZ = -1.0, FZ = 1.5, EX = 3.75, ST = 'stone_slate~r=stone:slate';
+  const house = cottage(0, CZ, { front: ['window', 'dl', 'dr'], right: ['solid'], back: ['window', 'solid'], left: ['solid'] },
+    { set: 'rubble', finish: 'tile', stack: 'left', style: ST, vary: 1, lit: true });
+  // the lean-to on the right gable (r -90: its outer face +X), two bays, a run end at each end
+  const lean = [own(`leanto_bay_door_a#${ST}`, EX, CZ + 1.25, -90), own(`leanto_bay_a#${ST}`, EX, CZ - 1.25, -90),
+    own(`leanto_end_a#${ST}`, EX, CZ + 2.5, -90), own(`leanto_end_a#${ST}`, EX, CZ - 2.5, -90)].map((p) => ({ ...p, g: house[0].g }));
+  // the rubble set's wall_base point is on its footing (0.30 up, 0.05 out): stand wall_base attachments where they expect it
+  const lift = (p: Prop): Prop => { const t = ((p.r ?? 0) * Math.PI) / 180; return { ...p, y: 0.48, p: [p.p[0] - Math.sin(t) * 0.21, p.p[1] - Math.cos(t) * 0.21] }; };
+  const front = points(house, kit, 'wall_base', (d) => d.z > FZ - 0.1).sort(sortX);
+  const back = points(house, kit, 'wall_base', (d) => d.z < CZ - 2.4).sort(sortX);
+  const door = points(house, kit, 'beside_door', (d) => d.z > FZ - 0.1).sort(sortX);
+  const lamp = points(house, kit, 'over_door_lamp', (d) => d.z > FZ - 0.1).sort(sortX);
+  // the pen: hurdles from x -10.5 to -5.5, clear of the stack (to x -4.6), its gate on the side toward the house
+  const pen = lineRun('hurdle' as any, [[-5.5, 2.5], [-10.5, 2.5], [-10.5, -2.5], [-5.5, -2.5]], { closed: true, gates: { 7: 'hurdle_gate_a' } });
+  return {
+    props: [
+      ...house, ...lean, ...aprons(house, 'path'), ...pen,
+      lift(at('bench_b', front[0])), at('lantern_wall_b', lamp[1], -0.1), { ...outFrom('dog_lying_a', door[0], 0.9, -0.3, 20), y: 0 },
+      lift(at('firewood_b', back[0])), own('crate_a', EX + 1.7, CZ + 2.9, 8), own('sack_a', EX + 2.3, CZ + 3.0, -20),
+      own('sheep_flock_a', -8.0, 0.2, 30), own('trough_a', -8.3, -1.6, 90), own('haystack_a', -9.0, -5.2),
+      own('bush_round_b', 8.6, -4.0), own('tuft_grass_a', 6.5, 4.6), own('tuft_grass_a', -3.0, 5.2, 50), own('rock_a', 8.2, 3.6, 30),
+    ],
+    regions: [{ mat: 'path', line: [[1.25, FZ + 0.5], [1.6, 4.0], [2.6, 7.0]], width: 1.0, jitter: 0.3 }, { mat: 'dirt', rect: [-10.3, -2.3, -5.7, 2.3], jitter: 0.6 }],
+  };
+}
+
+/** The carter's cottage: ochre cob under thatch with a catslide over a back outshot, 10 x 5 + 2.5, its front wall at z = 3. */
+function catslideCottagePlot(kit: Kit): Built {
+  const CZ = 0.5, FZ = 3.0, OZ = -4.5, EX = 5.0;   // centre, front wall, the outshot's back wall, end walls at +-EX
+  const house = cottage(0, CZ, { front: ['window_b', 'dl', 'dr', 'blocked'], right: ['solid'], back: ['solid', 'solid', 'solid'], left: ['window_b'] },
+    { set: 'cob', stack: 'right', catslide: { back: ['lowwin', 'lowdoor', 'low'] }, style: 'thatch_pink~p=ochre:plaster2', vary: 2, lit: true });
+  const door = points(house, kit, 'beside_door', (d) => d.z > FZ - 0.1).sort(sortX);
+  const corner = points(house, kit, 'corner_base', (d) => d.x > 0 && d.z < OZ + 0.1);
+  return {
+    props: [
+      ...house, ...aprons(house, 'path'),
+      own('climber_rose_a', 0, FZ, 180), ...door.map((d, i) => ({ ...at(i ? 'pot_plant_b' : 'pot_plant_a', d), y: 0 })),
+      // the left gable: the hay cart drawn up beside it, a spare wheel against the wall
+      own('cart_a', -6.6, 1.2, 90), own('cart_load_hay_a', -6.6, 1.2, 90), own('wheel_spare_a', -5.35, -1.2, 90),
+      // the right gable: logs stacked behind the stack
+      own('heap_logs_a', 5.75, -1.5, -90),
+      // the yard: the privy down the end of it facing the back door, the sty, hens, the rain barrel off the outshot
+      own('privy_a', -3.2, -8.0, 180), own('pig_pen_a', 3.4, -7.6, 0), own('chickens_a', 0.9, -6.4, 70), own('bucket_a', 1.9, -5.3, 30),
+      at('downpipe_barrel_a', corner[0]),
+      own('bush_round_b', -8.0, -6.0), own('tuft_grass_a', 7.4, 5.0), own('tuft_grass_a', -7.6, 6.2, 40), own('bush_round_a', 8.0, 1.0),
+    ],
+    regions: [
+      { mat: 'path', line: [[0, FZ + 0.3], [-0.4, 5.5], [-1.2, 8.5]], width: 1.1, jitter: 0.3 },
+      { mat: 'dirt', rect: [-4.6, -9.2, 4.6, OZ - 0.2], jitter: 0.6 },
+      { mat: 'path', line: [[0, OZ - 0.2], [-1.6, -6.4], [-3.2, -7.0]], width: 0.9, jitter: 0.25 },
+    ],
+  };
+}
+
+/** The longhouse: a cob dwelling and byre, 10 x 5 in all (x -5 to 5), its front wall at z = 1. */
+function longhousePlot(kit: Kit): Built {
+  const CZ = -1.5, FZ = 1.0, BZ = -4.0;
+  const house = longhouse(0, CZ, { style: 'thatch_pink~p=dirt:plaster2', vary: 1, lit: true });
+  const byreDoor = points(house, kit, 'beside_door', (d) => d.z > FZ - 0.1).sort(sortX);
+  const back = points(house, kit, 'wall_base', (d) => d.z < BZ + 0.1 && d.x > 0).sort(sortX);
+  return {
+    props: [
+      ...house, ...aprons(house, 'path'),
+      // the byre end: the cow out on the grass, its hay, a trough and a barrow by the cattle door
+      own('cow_a', 8.2, 1.2, 250), own('haystack_a', 8.6, -4.6), own('trough_a', 6.4, -1.6, 90), own('cart_barrow_a', 6.6, 2.4, 160),
+      { ...outFrom('bucket_a', byreDoor[1], 0.5), y: 0 },
+      // the dwelling: a bench at the back door, a woodpile, a churn and kale beds at the front
+      at('firewood_b', back[0]), own('field_bed_a', -3.75, 3.2), own('field_bed_b', -1.25, 3.2),
+      own('bush_round_a', -7.6, 3.4), own('tuft_grass_a', 3.2, 4.8), own('tuft_grass_a', -6.4, -5.6, 60), own('tree_apple_a', -7.6, -4.4),
+    ],
+    regions: [{ mat: 'path', line: [[1.25, FZ + 0.4], [1.6, 4.0], [2.6, 7.4]], width: 1.0, jitter: 0.3 }, { mat: 'dirt', rect: [4.4, -6.6, 8.8, 3.6], jitter: 0.6 },
+      { mat: 'path', line: [[-2.5, BZ - 0.4], [-2.2, -6.0], [-1.0, -7.4]], width: 0.9, jitter: 0.25 }],
+  };
+}
+
+/** The beekeeper's cottage: an L of a rubble range (x -6.25 to 0) and a cob cross wing (x 0 to 5, z -3.75 to 5),
+ *  the wing's gable and door to the lane (+Z). */
+function crossWingPlot(kit: Kit): Built {
+  const ST = 'thatch_pink~p=rose:plaster2', g = 'crosswing';
+  const old = range({ at: [-3.125, 0], len: 6.25, span: 5, set: 'rubble', front: ['window_b', 'window'], back: ['solid', 'window'], left: ['solid'],
+    ends: { right: 'into:2.5' }, stack: 'left', style: ST, vary: 2, lit: true, g });
+  const wing = range({ at: [2.5, 0.625], turn: -90, len: 8.75, span: 5, front: ['gap:5', 'half'], back: ['window', 'half', 'solid'], left: ['window'], right: ['door'],
+    ends: { left: 'hip' }, dormers: [], style: ST, vary: 0, lit: true, g });
+  const house = [...old, ...wing];
+  const garden = lineRun('lowwall', [[0, 5], [-6.25, 5], [-6.25, 2.5]], { gates: { 1: 'gate_lowwall_a' } });
+  const win = points(wing, kit, 'under_window', (d) => d.x > 4.9);
+  const back = points(old, kit, 'wall_base', (d) => d.z < -2.4).sort(sortX);
+  const corner = points(wing, kit, 'corner_base', (d) => d.z > 4.9 && d.x > 4);
+  return {
+    props: [
+      ...house, ...garden, ...aprons(house, 'path'), own(`porch_bench_a#${ST}`, 2.5, 5, 180),
+      // the walled garden in the angle: skeps along the wall, herbs drying
+      own('beehive_a', -1.2, 4.1, 10), own('beehive_a', -2.4, 4.2, -15), own('beehive_a', -5.2, 4.0, 5), own('herb_rack_a', -3.8, 3.3, 0),
+      at('window_box_herbs_a', win[0]), at('downpipe_barrel_a', corner[0]),
+      // behind: firewood on the old range, the privy down the yard, the hives' spare stools
+      at('firewood_a', back[0]), own('privy_b', 4.8, -7.0, 180), own('beehive_b', -4.8, -5.6, 0), own('cart_barrow_a', 0.8, -5.4, 30),
+      own('tree_apple_a', -8.4, -5.6), own('bush_round_b', 7.6, 2.2), own('tuft_grass_a', -8.2, 6.6), own('tuft_grass_a', 7.0, -3.0, 60),
+    ],
+    regions: [{ mat: 'path', line: [[2.5, 7.0], [2.6, 8.0], [3.0, 9.0]], width: 1.1, jitter: 0.25 }, { mat: 'path', line: [[-2.5, 5.6], [-2.8, 9.0]], width: 0.9, jitter: 0.25 },
+      { mat: 'path', line: [[2.5, -3.9], [3.6, -5.4], [4.8, -6.1]], width: 0.9, jitter: 0.25 }],
+  };
+}
+
+/** The wheelwright's cottage: tarred weatherboard under red tiles, a T (main range 7.5 x 5, its front at z = 1, a
+ *  kitchen wing 5 x 6.25 behind), a lean-to workshop on the left gable. */
+function boardCottagePlot(kit: Kit): Built {
+  const CZ = -1.5, FZ = 1.0, BZ = -4.0, ST = 'redtile_ochre', g = 'wheelwright';
+  const main = range({ at: [0, CZ], len: 7.5, span: 5, set: 'board', finish: 'tile', front: ['window', 'door'], back: ['gap:5'], left: ['solid'], right: ['window'],
+    chimney: 1.25, style: ST, paint: 'tarred', vary: 0, lit: true, g });
+  const wing = range({ at: [0, BZ - 3.125], turn: 90, len: 6.25, span: 5, set: 'board', finish: 'tile', front: ['window', 'solid'], back: ['door', 'solid'], right: ['window'],
+    ends: { left: 'into:2.5' }, style: ST, paint: 'tarred', vary: 1, lit: true, g });
+  const lean = [own(`leanto_bay_a#${ST}`, -3.75, CZ + 1.25, 90), own(`leanto_bay_a#${ST}`, -3.75, CZ - 1.25, 90),
+    own(`leanto_end_a#${ST}`, -3.75, CZ + 2.5, 90), own(`leanto_end_a#${ST}`, -3.75, CZ - 2.5, 90)].map((p) => ({ ...p, g }));
+  const house = [...main, ...wing];
+  const base = points(main, kit, 'wall_base', (d) => d.z > FZ - 0.1);
+  const lamp = points(main, kit, 'over_door_lamp', (d) => d.z > FZ - 0.1).sort(sortX);
+  const corner = points(house, kit, 'corner_base', (d) => d.x > 2 && d.z < -9);
+  return {
+    props: [
+      ...house, ...lean, ...aprons(house, 'flag'),
+      at('bench_a', base[0]), at('lantern_wall_b', lamp[1], -0.1), at('downpipe_barrel_a', corner[0]),
+      // the workshop: wheels against the lean-to, a cart waiting for one, timber and the sawhorse in the yard
+      own('wheel_spare_a', -6.75, CZ + 2.2, 90), own('wheel_spare_b', -6.75, CZ + 1.3, 95), own('cart_a', -8.0, 3.4, 30), own('sawhorse_a', -6.8, -5.4, 80),
+      own('plank_stack_a', -5.0, -7.6, 90), own('grindstone_a', -7.6, -3.6, 20), own('log_deck_a', -6.4, -9.0, 0),
+      own('chickens_a', 4.6, -6.8, 200), own('bush_round_b', 7.6, 0.8), own('tuft_grass_a', 6.8, 5.8), own('tree_apple_a', 6.6, -8.4),
+    ],
+    regions: [{ mat: 'dirt', rect: [-9.4, -9.8, -4.0, 4.4], jitter: 0.6 }, { mat: 'path', line: [[1.25, FZ + 0.4], [1.6, 4.4], [2.2, 9.8]], width: 1.1, jitter: 0.3 }],
+  };
+}
+
 export const RECIPES: Recipe[] = [
   {
     name: 'timber-house',
@@ -1407,6 +1594,162 @@ export const RECIPES: Recipe[] = [
           own('crate_stack_b', 9.6, 0.4, 10), own('sacks_spilled_a', -9.6, -0.6, 40),
           own('rack_meat_a', 8.4, -3.2, 0), own('table_fish_a', -7.0, 5.2, 180),
           own('lamppost_a', -9.8, -6.4), own('lamppost_a', 9.8, 6.4),
+        ],
+      };
+    },
+  },
+  {
+    name: 'cob-cottage',
+    title: 'A cob cottage',
+    blurb: 'A whitewashed cob cottage under an old sagging thatch, a low dairy wing off the back, a loft window in an eyebrow, a bake oven by the stack, a bench porch and a fenced flower garden.',
+    about: 'A cottage a family has lived in for a hundred years: the thatch has sagged, a window at the back was blocked up, the garden is full.',
+    notes: [
+      'cottage() lays the cob wall set (wall_cob_*) on the bay grid; window_b sits off the bay centre so the windows don\'t line up',
+      'The dairy is a low range() turned 90° off the back wall: its walls are wall_low_cob_*, its roof 1.1 under the house\'s, running 1.25 into it (ends.left \'into:1.25\')',
+      'The ridge sags over two strips (roof_thatch40_s50_strip_sag_l, _r); the eyebrow dormer sits on a straight strip',
+      'chimney_gable_s50_a and oven_bread_a stand on the gable wall\'s outer face, the oven toward the front beside the stack',
+      'The porch is centred on the door; lineRun() closes the garden fence against the front wall, its gate in the slot in front of the porch',
+    ],
+    size: [19, 21],
+    build: (kit) => cobCottagePlot(kit),
+  },
+  {
+    name: 'rubble-cottage',
+    title: 'A shepherd\'s rubble cottage',
+    blurb: 'A fieldstone cottage under stone slates, a timber lean-to added on one gable, a gable stack on the other, sheep in a hurdle pen and the dog at the door.',
+    about: 'A shepherd\'s cottage: stone from footing to gable, a boarded lean-to built on later for the lambing gear, the flock penned beside it.',
+    notes: [
+      'cottage() with the rubble set (wall_rubble_*) and a tile finish; the style\'s swatch r=stone:slate gives stone slates, the gables are gable_rubble_s50_a',
+      'leanto_bay_door_a and leanto_bay_a stand on the right gable\'s outer face, a bay each, closed by leanto_end_a at both run ends',
+      'The rubble set\'s wall_base points sit on its footing: the bench is lifted to the 0.48 its attachments expect',
+      'lineRun(\'hurdle\') pens the sheep clockwise, a hurdle gate toward the house',
+    ],
+    size: [21, 14],
+    build: (kit) => rubbleCottagePlot(kit),
+  },
+  {
+    name: 'catslide-cottage',
+    title: 'A catslide cottage',
+    blurb: 'An ochre-washed cob cottage whose thatch sweeps down at the back over a lean outshot, roses round the door, a hay cart by the gable and a privy, pigsty and hens in the yard.',
+    about: 'A carter\'s cottage: the back kitchen is an outshot under the main roof carried on low, its own low door opening on the yard.',
+    notes: [
+      'cottage() with catslide: the end walls run on past the back wall, full height to its line then low (wall_low_cob_*), the outshot\'s back wall low between low corners',
+      'The roof is roof_thatch40_s50_catslide_strip between catslide_end_l (left, turned 180) and _end_r (right), each with a plaster cheek over the low end wall',
+      'climber_rose_a frames the door from the door\'s centre on the wall face; pots stand at the beside_door points',
+      'The privy stands well back down the yard, its door turned to the outshot\'s low door',
+    ],
+    size: [19, 19],
+    build: (kit) => catslideCottagePlot(kit),
+  },
+  {
+    name: 'longhouse',
+    title: 'A cruck longhouse',
+    blurb: 'An old cob longhouse: the family at one end under a cruck frame, the cow at the other in a lower byre, one long line of thatch stepping down between them.',
+    about: 'The oldest house in the village: people and beasts under one roof, the cruck blades of its first frame still showing on its end.',
+    notes: [
+      'longhouse() lays a 5 x 5 cob dwelling with cottage() and a byre of low walls (wall_low_cob_*, 2.20) on its right; the byre\'s roof stands on the low wall-top, 1.1 under the dwelling\'s',
+      'gable_cruck_s50_a stands on the dwelling\'s left end wall\'s outer face, under its plain gable (gable_cob_s50_a)',
+      'The cross passage is the byre\'s low front door beside the dwelling; the dwelling\'s own door is at the back',
+      'A ridge stack over the hearth; the cow, its trough and the hay are by the byre end',
+    ],
+    size: [18, 15],
+    build: (kit) => longhousePlot(kit),
+  },
+  {
+    name: 'crosswing-cottage',
+    title: 'A beekeeper\'s cross-wing cottage',
+    blurb: 'An L of two builds: an old rubble range under thatch and a taller cob cross wing turned gable-on to the lane, its door under a bench porch, skeps along a walled garden.',
+    about: 'A cottage rebuilt by halves: the stone range is the old house, the cob wing was raised later, gable to the lane, the front door moved into it.',
+    notes: [
+      'Two range()s: the rubble range\'s right end runs into the wing (ends.right \'into:2.5\'), its strips meeting the wing\'s ridge so the slopes make their own valleys',
+      'The wing is turned -90° (its ridge along the lane\'s normal); its side toward the range is \'gap:5\' where the range meets it, a half bay past it',
+      'The wing\'s back is a hip, its front a plain cob gable with the door, porch_bench_a over it',
+      'lineRun(\'lowwall\') walls the garden in the angle of the L, a gate toward the lane',
+    ],
+    size: [19, 18],
+    build: (kit) => crossWingPlot(kit),
+  },
+  {
+    name: 'board-cottage',
+    title: 'A wheelwright\'s weatherboarded cottage',
+    blurb: 'A tarred weatherboard cottage under red tiles, a T of two ranges with the kitchen wing behind, a lean-to workshop on its gable, wheels and timber in the yard.',
+    about: 'The wheelwright\'s house and shop: boards tarred black against the weather, the workshop a lean-to on the gable where the wheels stand waiting.',
+    notes: [
+      'range() with the weatherboard set (wall_board_*, gable_board_s50_a); paint: \'tarred\' is the boards\' colourway, kept apart from the style\'s timber and roof',
+      'The kitchen wing is a range() turned 90° off the back wall, its roof running to the main ridge (\'into:2.5\'); the main back wall is \'gap:5\' where the wing opens into it',
+      'leanto_bay_a stands on the gable wall\'s outer face, a bay each, leanto_end_a at both ends',
+      'A ridge stack; the yard keeps its wheels, sawhorse and planks by the workshop',
+    ],
+    size: [20, 20],
+    build: (kit) => boardCottagePlot(kit),
+  },
+  {
+    name: 'hamlet',
+    title: 'A hamlet on a lane',
+    blurb: 'Five households along a bending lane: an L-shaped dairy cottage, an old longhouse, a carter\'s catslide cottage, a shepherd\'s stone cottage and a beekeeper\'s cross-wing.',
+    about: 'A hamlet grown one house at a time: no two cottages alike in plan, height or material, each set to the lane at its own angle.',
+    notes: [
+      'Each household is its own plot (the cottage recipes), placed with placePlot(): turned a few degrees and set back by different amounts, so the row never lines up',
+      'Plans differ: an L (a low wing off the back), a stepped longhouse, a catslide over an outshot, a lean-to on a gable, a cross wing turned gable-on',
+      'The far side\'s plots are turned 180° to face the lane; their paths run out to it',
+      'The lane is a wide path line bending between them; verges, a stile and a few trees fill the gaps',
+    ],
+    size: [54, 46],
+    build: (kit) => {
+      const plots = [
+        placePlot(cobCottagePlot(kit), -17.0, -13.0, 4),          // north side, fronts to the lane (+Z)
+        placePlot(longhousePlot(kit), 1.0, -11.0, -3),
+        placePlot(crossWingPlot(kit), 19.5, -13.0, 5),
+        placePlot(catslideCottagePlot(kit), -11.0, 13.0, 177),    // south side, turned to face it
+        placePlot(rubbleCottagePlot(kit), 11.0, 12.0, 184),
+      ];
+      return {
+        props: [
+          ...plots.flatMap((b) => b.props),
+          own('tree_oak_a', -25.0, 1.5), own('tree_apple_a', -1.5, 9.0), own('tree_birch_a', 25.0, 3.8),
+          own('bush_round_a', -6.6, -2.8), own('bush_round_b', 10.6, -3.4), own('bush_round_c', 22.6, 5.4), own('bush_round_a', -23.6, 6.2),
+          own('tuft_grass_a', -19.0, 3.0), own('tuft_grass_a', 0.4, 3.4, 60), own('tuft_grass_a', 14.8, -2.6, 20), own('tuft_grass_a', -3.0, -3.4, 80),
+          own('signpost_a', 24.0, -1.8, 200), own('cart_barrow_a', -4.2, 2.6, 160),
+        ],
+        regions: [
+          { mat: 'path', line: [[-26, -0.6], [-16, 0.4], [-6, -0.4], [4, 0.8], [14, -0.2], [26, 1.2]], width: 3.4, jitter: 0.5 },
+          ...plots.flatMap((b) => b.regions ?? []),
+        ],
+      };
+    },
+  },
+  {
+    name: 'village-green',
+    title: 'Cottages round a village green',
+    blurb: 'Four households facing a green from all four sides: a pond with its geese, the well, an old oak with a bench round it, the stocks and the notice board.',
+    about: 'The middle of a village: the green is common ground, and every cottage round it turns its front to it.',
+    notes: [
+      'Each household is its own plot (the cottage recipes), placed with placePlot() and turned to face the green: 0°, 90°, -90° and 180°',
+      'A plot\'s front path runs out to the track round the green, so every door is reached from it',
+      'The pond is pond_shape_a, which carries its own water; set it on whole cells (its centre on the 2.5 grid, offset 1.25 along its odd side)',
+      'The green keeps what the village shares: the well (well_base_a, well_frame_a, well_bucket_a at one origin), the oak with bench_tree_ring_a round it, the stocks',
+    ],
+    size: [58, 56],
+    build: (kit) => {
+      const plots = [
+        placePlot(boardCottagePlot(kit), 0.5, -18.0, 2),         // north, facing the green (+Z)
+        placePlot(cobCottagePlot(kit), -18.0, 0.5, 92),          // west, turned to face +X
+        placePlot(crossWingPlot(kit), 18.5, -0.5, -88),          // east, turned to face -X
+        placePlot(longhousePlot(kit), -1.0, 18.5, 181),          // south, turned to face -Z
+      ];
+      const well = ['well_base_a', 'well_frame_a', 'well_bucket_a'].map((m) => own(m, -5.0, -4.0, 15));
+      return {
+        props: [
+          ...plots.flatMap((b) => b.props), ...well,
+          own('pond_shape_a', 3.75, 2.5), own('geese_a', 0.6, 5.6, 40), own('geese_a', 7.6, -0.4, 200),
+          own('tree_oak_a', -4.6, 4.2), own('bench_tree_ring_a', -4.6, 4.2), own('stocks_a', 7.4, -5.4, -10), own('noticeboard_a', -1.2, -7.2, 180),
+          own('tuft_grass_a', 2.0, -4.0), own('tuft_grass_a', -8.4, -1.2, 70), own('tuft_grass_a', 10.0, 4.6, 20), own('bush_round_a', -10.4, -9.6), own('bush_round_b', 10.6, 9.8),
+          own('tree_birch_a', -11.0, 10.6), own('tree_willow_a', 11.6, 6.6),
+        ],
+        regions: [
+          // the track round the green
+          { mat: 'path', line: [[-9.5, -8.0], [0, -8.6], [9.5, -8.0], [10.0, 0], [9.4, 8.4], [0, 9.0], [-9.6, 8.2], [-10.2, 0], [-9.5, -8.0]], width: 2.4, jitter: 0.45 },
+          ...plots.flatMap((b) => b.regions ?? []),
         ],
       };
     },
