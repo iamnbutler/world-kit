@@ -163,6 +163,10 @@ Large surfaces stay quiet so facades, doors and the street carry the eye ([style
 
 `python3 shared/quiet.py` prints every drawing's numbers; `make check` fails a large-surface drawing over the budget.
 
+## Categories
+
+How pieces are sorted for browsing (the gallery's sidebar, any tool's picker), across families: groups of categories in `shared/categories.json`, each category a list of rules (name globs, `slot:`, `family:`, `<field>=<value>`, `has:<field>`, with `except`). A piece is in every category that names it, so a ruined gable is in Ruins and in Chimneys & gables. `make index` writes each piece's list as `categories` in `export/kit.json`, and fails if a piece is in none or a rule matches nothing: a new piece that no rule covers needs a rule. Categories aren't part of a piece's render fingerprint (`rig/render/plan.ts`), so re-sorting renders nothing.
+
 ## Colourways
 
 A **colourway** is a named recolouring of one piece: a map from its materials to other ramps, applied by the renderer at load. There's still one GLB per piece and no new drawings, so colourways cost nothing to add. Use them for what a town repeats: carts, barrels and crates, stall cloths, awnings, flags, bunting, laundry, signs, doors, shutters, boats, fences, hedges, animals, flowers and leaves. Leave alone pieces whose colour is the point (stone, roofs, walls; houses vary by style).
@@ -237,10 +241,11 @@ Per piece:
 - `fade_box` (trees): `[x0, y0, z0, x1, y1, z1]` in the glTF frame, the crown above the sway pivot (the same box as `sway.box`); fade what's inside it to show what's under the tree.
 - `sway` / `loop`: ambient motion (see Motion below)
 - `colourways`: named recolourings (see Colourways), merged in from `families/<family>/colourways.json`
+- `categories`: the ids of the categories the piece is browsed under (see Categories), from `shared/categories.json`
 - `slice`, `slice_set`, `module`, `run`, `axis` (slices) and `assembly` (a one-piece version made of slices): see "Spanning pieces: slices"
 - `in_water`: whether the piece stands in open water: see "Pieces in water"
 
-The top level carries `kit_version`, `holes`, `units` and the shared numbers.
+The top level carries `kit_version`, `holes`, `units`, the shared numbers and `categories` (the groups and their categories, in order).
 
 ### Metadata generators read
 
