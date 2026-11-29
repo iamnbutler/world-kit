@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { LEVEL_STEP } from './terrain';
 import { RAMP_NAMES, rampTable, warmTable } from './palette';
 import { normalMaterial, normalMaterialMerged, MRT } from './materials';
 
@@ -34,6 +35,7 @@ const post = new THREE.ShaderMaterial({
     uTint: { value: new THREE.Vector3(1, 1, 1) }, uLightGain: { value: 1 },
     uHalo: { value: Array.from({ length: 8 }, () => new THREE.Vector4(0, 0, 0, 0)) }, uHaloCol: { value: Array.from({ length: 8 }, () => new THREE.Vector3()) },
     uTexel: { value: new THREE.Vector2() }, uRange: { value: 100 },
+    uHaze: { value: 0 }, uHazeTop: { value: 0 }, uHazeCol: { value: new THREE.Vector3(0.6, 0.66, 0.78) }, uCamM: { value: new THREE.Matrix4() }, uOrtho: { value: new THREE.Vector4(-1, 1, -1, 1) },
     uMist: { value: 0 }, uMistCol: { value: new THREE.Vector3(0.8, 0.75, 0.78) }, uMistNear: { value: 0 }, uMistFar: { value: 1 }, uNear: { value: 0.1 },
     uPalRGB: { value: v3(T0.rgb) }, uPalLab: { value: v3(T0.lab) },
     uWarmRGB: { value: v3(W0.rgb) }, uWarmLab: { value: v3(W0.lab) }, uWarmPen: { value: 0.004 },
@@ -49,6 +51,7 @@ varying vec2 vUv;
 uniform sampler2D tColor, tDepth, tNormal, tLight;
 uniform vec3 uTint; uniform float uLightGain; uniform vec4 uHalo[8]; uniform vec3 uHaloCol[8];
 vec3 toLin(vec3 c){ return mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(0.04045, c)); }
+uniform float uHaze, uHazeTop; uniform vec3 uHazeCol; uniform mat4 uCamM; uniform vec4 uOrtho;
 uniform vec2 uTexel; uniform float uRange; uniform float uMist, uMistNear, uMistFar, uNear; uniform vec3 uMistCol;
 uniform vec3 uPalRGB[${N}]; uniform vec3 uPalLab[${N}];
 uniform vec3 uWarmRGB[3]; uniform vec3 uWarmLab[3]; uniform float uWarmPen;
@@ -156,6 +159,17 @@ void main(){
   }
   // mist: after quantising, so it never splits a colour between ramp steps (three.js fog did). Its
   // strength steps in six dithered bands by view depth past the focus, so it reads as layers of haze.
+  // height haze (terrain.ts haze, CONVENTIONS "Levels"): each pixel's world height from the ortho camera and the
+  // depth; every half level below the top a dithered step further toward the haze colour, dithered on the pixel grid like
+  // the mist. After quantising, so it never splits a colour between ramp steps (a tint before quantising speckles setts)
+  if (uHaze > 0.0 && texture2D(tColor, vUv).a > 0.0) {
+    float zv = uNear + texture2D(tDepth, vUv).r * uRange;
+    vec4 wp = uCamM * vec4(mix(uOrtho.x, uOrtho.y, vUv.x), mix(uOrtho.z, uOrtho.w, vUv.y), -zv, 1.0);
+    float below = max(0.0, (uHazeTop - wp.y) / ${LEVEL_STEP.toFixed(2)});
+    vec2 q4 = mod(floor(vUv / uTexel), 4.0);
+    float bz = mod(q4.x * 8.0 + q4.y * 4.0 + mod(q4.x + q4.y, 2.0) * 2.0 + floor(q4.y / 2.0), 16.0) / 16.0;
+    lin = mix(lin, uHazeCol, clamp(floor(below * 2.0 + bz) / 2.0 * uHaze, 0.0, 0.22));
+  }
   if (uMist > 0.0) {
     float zw = uNear + texture2D(tDepth, vUv).r * uRange;
     float m = clamp((zw - uMistNear) / (uMistFar - uMistNear), 0.0, 1.0);
@@ -255,6 +269,7 @@ export class PixelPipeline {
     u.tNormal.value = MRT.on ? this.color.textures[2] : this.normal.texture;
     u.uTexel.value.set(1 / this.w, 1 / this.h);
     u.uRange.value = cam.far - cam.near; u.uNear.value = cam.near;
+    if ((cam as THREE.OrthographicCamera).isOrthographicCamera) { const oc = cam as THREE.OrthographicCamera; u.uCamM.value.copy(oc.matrixWorld); u.uOrtho.value.set(oc.left / oc.zoom, oc.right / oc.zoom, oc.bottom / oc.zoom, oc.top / oc.zoom); }
     u.uOutline.value = +params.outline; u.uInner.value = +params.inner; u.uQuant.value = +params.quantize; u.uClean.value = +params.cleanup;
     u.uDepthT.value = params.depthThresh; u.uNormT.value = params.normalThresh; u.uOutInk.value = params.outlineInk; u.uInInk.value = params.innerInk;
     quad.material = post;

@@ -1,11 +1,12 @@
 // Check every recipe against the kit: each piece it places is in export/kit.json (run `make index` first), no two
-// copies of a piece stand at the same spot, and the scene builds. Prints each recipe's pieces.
+// copies of a piece stand at the same spot, its terrain grid (if any) is well formed, and the scene builds. Prints each recipe's pieces.
 //
 //   bun recipes/check.ts            check, and list each recipe's piece count
 //   bun recipes/check.ts --pieces   also list the pieces each one uses
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { RECIPES, recipePieces } from './recipes';
+import { terrainProblems } from '../rig/src/terrain';
 
 const kit = JSON.parse(readFileSync(join(import.meta.dir, '../export/kit.json'), 'utf8'));
 const names = new Set<string>();
@@ -16,6 +17,7 @@ for (const r of RECIPES) {
   if (names.has(r.name)) fail(`${r.name}: two recipes have this name`); names.add(r.name);
   if (!r.title || !r.blurb || !r.about || !r.notes?.length) fail(`${r.name}: needs a title, a blurb, an about and notes`);
   const built = r.build(kit);
+  if (built.terrain) for (const e of terrainProblems(built.terrain)) fail(`${r.name}: ${e}`);
   const missing = recipePieces(r, kit).filter((p) => !kit.pieces[p.piece]);
   if (missing.length) fail(`${r.name}: not in the kit: ${missing.map((p) => p.piece).join(', ')}`);
   const seen = new Set<string>();

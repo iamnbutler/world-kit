@@ -7,6 +7,7 @@ import type { Region, Mat } from './ground';
 import type { ActorDesc } from './actors';
 import type { Remap } from './assets';
 import type { WaterRegion } from '../../gen/water';
+import type { Terrain } from './terrain';
 
 // Scene descriptions: assets placed on a ground mesh. Positions are world units
 // (x east, z south). r = yaw in degrees (KayKit models face +Z = toward the default camera).
@@ -27,6 +28,7 @@ export type SceneDesc = {
   groundY?: number;     // or drop it, e.g. -0.08, just below kit tiles' y = 0 tops
   water?: WaterRegion[];
   levels?: { rect: [number, number, number, number]; y: number; holes?: [number, number][][] }[];
+  terrain?: Terrain;    // the ground as levels on the cell grid (terrain.ts): its lawns, the rig's masonry drops, the height haze
   season?: string;      // 'winter' snows every up-facing face (materials.ts)
   trodden?: { rects: [number, number, number, number][]; circles: [number, number, number][] };   // where snow is worn away   // raised lawn planes (two-level towns)   // water surfaces, drawn by water.ts
 };

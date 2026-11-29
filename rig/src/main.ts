@@ -1,10 +1,12 @@
 import * as THREE from 'three';
+import { levelRects, topLevel, LEVEL_STEP } from './terrain';
+import { makeFaces } from './levels';
 import { loadManifest, instance, remapLog } from './assets';
 import { band, glowMaterial, occl, split, litMaterial, snow, MRT } from './materials';
 import { decorPoints } from './dress';
 import { PixelPipeline, params, setPaletteVariant, smooth } from './pixel';
 import { Rig } from './camera';
-import { makeGround } from './ground';
+import { makeGround, type Region } from './ground';
 import { attachMotion, tickMotion, resetMotion } from './anim';   // C's ambient motion (sway, animal loops)
 import { Actor, actorParams } from './actors';
 import { loadScene, sceneNames, type SceneDesc } from './scene';
@@ -14,6 +16,11 @@ import { mergeStatic } from './merge';
 import { makeWater, waterHoles, waterTime, waterView, pieceWater, floatOn, pieceLawnCuts, lawnHoles } from './water';
 type SceneName = string;
 import { GLOW, GLOW_ID, rampId, entry } from './palette';
+
+/** Regions moved by (dx, dz): a raised lawn paints the scene's regions in its own frame. */
+const shiftRegions = (rs: Region[], dx: number, dz: number): Region[] => rs.map((r) => 'rect' in r ? { ...r, rect: [r.rect[0] + dx, r.rect[1] + dz, r.rect[2] + dx, r.rect[3] + dz] as [number, number, number, number] }
+  : 'circle' in r ? { ...r, circle: [r.circle[0] + dx, r.circle[1] + dz, r.circle[2]] as [number, number, number] } : { ...r, line: r.line.map(([x, z]) => [x + dx, z + dz] as [number, number]) });
+let haze = { on: 0, top: 0 };
 
 const qs = new URLSearchParams(location.search);
 const canvas = document.getElementById('view') as HTMLCanvasElement;
@@ -88,13 +95,19 @@ async function build(name: SceneName) {
   if (water.length) scene.add(makeWater(water));
   // raised lawn for each upper level: its own ground plane at the level's height (the kit's
   // retaining walls hide its edges)
-  for (const L of desc.levels ?? []) {
+  // A terrain grid lays one lawn per run of cells on a level, with the scene's regions painted on it (a street on a
+  // terrace), and the rig's masonry on its open drops (levels.ts). Level rects (older scenes) get a bare lawn.
+  const T = desc.terrain;
+  const lawns = [...(desc.levels ?? []).map((l) => ({ ...l, regions: [] as Region[] })), ...(T ? levelRects(T).map((l) => ({ ...l, holes: [] as [number, number][][], regions: desc.regions })) : [])];
+  if (T) { const f = makeFaces(T, desc.groundY ?? 0); if (f) scene.add(f); }
+  for (const L of lawns) {
     const [x0, z0, x1, z1] = L.rect;
     const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
     const holes = [...(L.holes ?? []), ...waterHoles(water, L.y), ...lawnHoles(cuts, L.y)];   // a stream or a river on the level cuts its lawn
-    const gm = makeGround([x1 - x0, z1 - z0], desc.base, [], holes.map((h) => h.map(([x, z]) => [x - cx, z - cz] as [number, number])));
+    const gm = makeGround([x1 - x0, z1 - z0], desc.base, shiftRegions(L.regions, -cx, -cz), holes.map((h) => h.map(([x, z]) => [x - cx, z - cz] as [number, number])), undefined, [cx, cz]);
     gm.position.set(cx, L.y + (desc.groundY ?? 0), cz); scene.add(gm);
   }
+  haze = { on: T?.haze ?? 0, top: (T ? topLevel(T) * LEVEL_STEP : 0) + (desc.groundY ?? 0) };
   oid = 1;
   const rotors: { pivot: THREE.Group; axis: THREE.Vector3; rpm: number }[] = [];
   resetMotion();
@@ -337,6 +350,9 @@ function applyTime() {
   world.scene.fog = null;   // three.js fog fights the palette pass (speckle on the setts): mist is a post pass (pixel.ts)
   const mist = state.time === 'dawn' ? { a: 0.45, c: '#d8c8cc' } : state.time === 'rain' ? { a: 0.4, c: '#9aa2b4' } : null;
   smooth.uMist.value = mist ? mist.a : 0;
+  // the scene's height haze (terrain.ts): cool by day, violet at dusk, so lower levels sit back in both
+  smooth.uHaze.value = haze.on; smooth.uHazeTop.value = haze.top;
+  { const c = new THREE.Color(state.time === 'dusk' ? '#2a2846' : '#a8b4c8'); smooth.uHazeCol.value.set(c.r, c.g, c.b); }
   if (mist) { const c = new THREE.Color(mist.c); smooth.uMistCol.value.set(c.r, c.g, c.b); smooth.uMistNear.value = camD - 6; smooth.uMistFar.value = camD + 40; }
   for (const p of world.points) { p.l.visible = !!on; if (!p.flicker) p.l.intensity = p.base * (state.time === 'night' ? 1.9 : 1); }   // pools of light do the work at night
   for (const f of world.flames) f.visible = !!on;
