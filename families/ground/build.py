@@ -2990,19 +2990,9 @@ def gangways():
 
 def water():
     P = []
-    P.append(piece('edge_bank_a', bank(stones([(-0.80, -0.34, 0.20, 0.16, WS + 0.06), (0.10, -0.30, 0.16, 0.13, WS + 0.04), (0.85, -0.36, 0.22, 0.17, WS + 0.07)], z0=BED))))
-    P.append(piece('edge_bank_b', bank(reeds([(-0.75, -0.32, 5), (-0.45, -0.36, 3), (0.60, -0.30, 4)]) + stones([(0.05, -0.33, 0.18, 0.14, WS + 0.05)], z0=BED))))
-    P.append(piece('edge_bank_c', bank(stones([(-1.00, -0.32, 0.16, 0.13, WS + 0.04), (0.45, -0.35, 0.20, 0.16, WS + 0.06)], z0=BED)
-                                       + tufts([(-0.30, 0.02, 0.30, 0.16, -0.01), (0.80, 0.0, 0.24, 0.14, -0.02)]))))
-    P.append(piece('edge_bank_short_a', bank(stones([(0.15, -0.33, 0.18, 0.14, WS + 0.05)], z0=BED), L=1.25)))
+    P += banks_inland()                                      # the bank set, on inland water's style (below, by the shaped pieces)
     P.append(piece('edge_bank_stone_a', bank_stone()))
     P.append(piece('edge_bank_stone_short_a', bank_stone(1.25)))
-    # Corners. Outer (the water turns a convex corner, the lawn wraps round): the two runs' earth
-    # faces already meet in a valley, so the piece only dresses it. Inner (a spit of lawn into the
-    # water): the runs leave a notch at the point; a stepped cone of earth fills it.
-    P.append(piece('edge_bank_corner_out_a', stones([(-0.25, -0.25, 0.22, 0.18, WS + 0.06)], z0=BED) + reeds([(-0.32, -0.12, 4)])))
-    P.append(piece('edge_bank_corner_in_a', [('pxy', 'dirt.204', octo_(0.0, 0.0, r), BED, top) for r, top in ((0.40, -0.46), (0.31, -0.32), (0.21, -0.18), (0.12, -0.06))]
-                   + [('pxy', 'grass.202', octo_(0.05, 0.05, 0.14), -0.12, -0.02)] + stones([(-0.30, -0.18, 0.16, 0.13, WS + 0.05)], z0=BED)))
     st_c = [('stone', (-0.34, -0.34, BED), (0.30, 0.30, -0.02), None), ('stone.001', (-0.38, -0.38, -0.04), (0.32, 0.32, 0.03), None)]
     P.append(piece('edge_bank_stone_corner_a', st_c))
     # Stepping stones across a 2.5 cell, along X: flat-topped, tops at -0.05, set from the bed.
@@ -3182,13 +3172,13 @@ def water():
            ('wood.001', (-2.47, -0.60, -0.10), (-2.41, 0.60, 0.40), 'y'), ('steel', (-2.47, -0.05, 0.40), (-2.41, 0.05, 1.10), 'z')]  # the gate, raised, on its rod
     P.append(piece('edge_millrace_a', mr))
     # Weir across a river 5.0 wide (banks at x = +-2.5), flow along +Z (Blender -Y): a dressed crest
-    # 8 cm above the water, foam spilling over it and broken foam below; abutments on both banks.
-    wr = [('stone.001', (-2.62, -0.30, BED), (2.62, 0.30, WS + 0.08), 'x'), ('stone', (-2.62, -1.0, BED), (2.62, -0.30, WS - 0.10), None)]
+    # 8 cm above inland water (WSI), foam spilling over it and broken foam below; abutments on both banks.
+    wr = [('stone.001', (-2.62, -0.30, BED), (2.62, 0.30, WSI + 0.08), 'x'), ('stone', (-2.62, -1.0, BED), (2.62, -0.30, WSI - 0.10), None)]
     for sx in (-1, 1):
         a, b = sorted((sx * 2.45, sx * 2.95)); wr.append(('stone.001', (a, -1.2, BED), (b, 0.6, 0.12), None))
-    wr += [('bone.209', (-2.45, -0.62, WS + 0.004), (2.45, -0.30, WS + 0.012), None)]          # the spill, foam
+    wr += [('bone.201', (-2.45, -0.62, WSI + 0.004), (2.45, -0.30, WSI + 0.012), None)]        # the spill, foam
     for x, y, w, d in ((-1.9, -0.85, 0.6, 0.14), (-0.8, -0.95, 0.9, 0.12), (0.4, -0.82, 0.7, 0.14), (1.6, -0.98, 0.6, 0.12), (-1.2, -1.25, 0.4, 0.10), (0.9, -1.30, 0.5, 0.10)):
-        wr.append(('pxy', 'bone.209', hexa(x, y, w, d), WS - 0.02, WS + 0.006))                   # broken foam below
+        wr.append(('pxy', 'bone.201', hexa(x, y, w, d), WSI - 0.02, WSI + 0.006))                 # broken foam below
     P.append(piece('edge_weir_a', wr))
     # Quay wall: dressed stone from the bed to the paving, a coping 8 cm over the water; the water
     # on +Z (Blender -Y) as with banks. b: a bollard and an iron ring; an iron ladder down.
@@ -3388,42 +3378,8 @@ def ragged_e(x):
     w = lambda c, h: math.cos(math.pi / 2 * min(1.0, abs(x - c) / h)) ** 2
     return -0.30 * w(-0.50, 0.50) + 0.24 * w(0.62, 0.38) + 0.04 * math.sin(math.pi * (x + 1.25) / 2.5) * math.sin(5.0 * x)
 def curved_banks():
-    P, R = [], 2.5
-    # Outer curve: the pond's corner rounded. Origin on the corner of the two edge lines, legs along
-    # -X and -Y (as edge_bank_corner_out_a); the edge line is a quarter circle of radius 2.5 round
-    # (-2.5, -2.5), tangent to the runs at (-2.5, 0) and (0, -2.5), so it takes the place of both
-    # runs' last 2.5 and the corner piece. Turf fills the cell corner the curve leaves dry, so it
-    # works over a rectangular water region as well as a polygon one.
-    C, a0, a1 = -R, 0.0, math.pi / 2
-    co = bank_sweep(arc_path(C, C, R, a0, a1))
-    for k in range(12):
-        q0, q1 = (min(0.0, v) for v in on_arc(C, C, 2.62, a0 + (a1 - a0) * k / 12)), (min(0.0, v) for v in on_arc(C, C, 2.62, a0 + (a1 - a0) * (k + 1) / 12))
-        co.append(('pxy', 'grass.202', [tuple(q0), tuple(q1), (0.0, 0.0)], -0.14, -0.06))
-    st = [(0.20, 0.20, 0.16, WS + 0.06), (0.62, 0.16, 0.13, WS + 0.04), (1.05, 0.22, 0.17, WS + 0.07), (1.40, 0.18, 0.14, WS + 0.05)]
-    co += stones([(*on_arc(C, C, R - 0.34, a), w, d, top) for a, w, d, top in st], z0=BED)
-    co += reeds([(*on_arc(C, C, R - 0.33, 0.85), 5), (*on_arc(C, C, R - 0.36, 1.12), 3)])
-    co += tufts([(*on_arc(C, C, R + 0.10, 0.45), 0.28, 0.16, -0.01), (*on_arc(C, C, R + 0.12, 1.30), 0.22, 0.14, -0.02)])
-    P.append(piece('edge_bank_curve_out_a', co))
-    # Inner curve: a lawn corner (a spit or a bay's mouth) rounded, the water outside the circle.
-    # Origin on the corner of the two edge lines, legs along +X and +Y (as edge_bank_corner_in_a);
-    # the edge line runs round (2.5, 2.5) from (0, 2.5) to (2.5, 0). The water the curve takes from
-    # the lawn cell needs a polygon water region traced along it.
-    C, a0, a1 = R, math.pi, 1.5 * math.pi
-    ci = bank_sweep(arc_path(C, C, R, a0, a1, inward=True))
-    st = [(3.40, 0.17, 0.14, WS + 0.05), (3.95, 0.21, 0.16, WS + 0.07), (4.45, 0.15, 0.12, WS + 0.04)]
-    ci += stones([(*on_arc(C, C, R + 0.34, a), w, d, top) for a, w, d, top in st], z0=BED)
-    ci += reeds([(*on_arc(C, C, R + 0.32, 3.70), 4)])
-    ci += tufts([(*on_arc(C, C, R - 0.10, 3.95), 0.26, 0.15, -0.01)])
-    P.append(piece('edge_bank_curve_in_a', ci))
-    # Ragged run: a straight 2.5 run (edge_bank_a's frame) whose edge line wanders: a spit 0.30
-    # into the water, a bite 0.24 into the lawn, a little wobble. Mirror it (scale x -1) for a second.
-    rg = bank_sweep([(x, ragged_e(x), 0.0, 1.0) for x in (-1.25 + 0.125 * k for k in range(21))])
-    rg += stones([(-0.55, ragged_e(-0.55) - 0.34, 0.20, 0.16, WS + 0.06), (-0.20, ragged_e(-0.20) - 0.33, 0.15, 0.12, WS + 0.04),
-                  (0.95, ragged_e(0.95) - 0.34, 0.18, 0.14, WS + 0.05)], z0=BED)
-    rg += reeds([(0.62, ragged_e(0.62) - 0.32, 5), (0.35, ragged_e(0.35) - 0.35, 3)])
-    rg += tufts([(-0.55, ragged_e(-0.55) + 0.04, 0.30, 0.16, -0.01)])
-    P.append(piece('edge_bank_ragged_a', rg))
-    return P
+    """edge_bank_curve_out_a, edge_bank_curve_in_a, edge_bank_ragged_a: built with the bank set (banks_inland)."""
+    return []
 
 # ================================================================ rock pool (request tide_pool_a)
 # A rock pool on the shore, 2.5 x 2.0, 0.5 high at most: a low shelf of wet rock, a ring of
@@ -4285,6 +4241,52 @@ def streams():
     return P
 
 # ---------------------------------------------------------------- ponds: shaped ponds, and an edge set for any rectangle
+def bank_edge(L, seed, reach=0.45, extra=()):
+    """A low turf bank along X (the edge frame, water on Blender -Y): its shore wanders out over the water up to
+    `reach` and back to the tile line at both ends, turf covering the water region's straight edge behind it."""
+    w = wob(seed, 1.0, (1, 2, 3))
+    pts = [(-L / 2 + L * i / 16, -reach * math.sin(math.pi * i / 16) ** 2 * (0.6 + 0.4 * w(i / 16))) for i in range(17)]
+    p = turf_shore(shore_path(pts, False, True), seed)
+    p += [('pxy', 'grass.202', [(a[0], a[1] + 0.02), (b[0], b[1] + 0.02), (b[0], 0.02), (a[0], 0.02)], -0.13, -0.072) for a, b in zip(pts, pts[1:]) if min(a[1], b[1]) < -0.02]
+    return p + list(extra)
+
+def turf_fillet(r=0.7):
+    """The water turning a convex corner at the origin (water in the -X, -Y quadrant): turf rounds it over the water."""
+    arc = [(-r + r * math.cos(a), -r + r * math.sin(a)) for a in (math.pi / 2 * k / 8 for k in range(9))]
+    fan = [('pxy', 'grass.202', [(0.02, 0.02), a, b], -0.13, -0.071) for a, b in zip(arc, arc[1:])]
+    fan += [('pxy', 'grass.202', [(0.02, 0.02), (0.02, -r - 0.02), arc[0]], -0.13, -0.071), ('pxy', 'grass.202', [(0.02, 0.02), arc[-1], (-r - 0.02, 0.02)], -0.13, -0.071)]
+    return turf_shore(shore_path(arc, False, False), 591) + fan
+
+def banks_inland():
+    """The kit's bank set (edge_bank_*) on inland water's style: water at WSI under a low turf bank. Same names,
+    frames and origins as before: the edge frame with the water on +Z glTF (Blender -Y); corners on the corner of
+    the two edge lines."""
+    P = []
+    P.append(iw_piece('edge_bank_a', bank_edge(2.5, 701, 0.40, mossy(-0.55, -0.35, 0.22, 0.18, 0.22, 702) + pebbles(0.6, -0.30, 0.45, 0.12, 8, 703))))
+    P.append(iw_piece('edge_bank_b', bank_edge(2.5, 705, 0.50, inland_reeds([(-0.75, -0.55, 5), (-0.45, -0.62, 3), (0.60, -0.50, 4)]))))
+    P.append(iw_piece('edge_bank_c', bank_edge(2.5, 707, 0.30, tufts([(-0.30, 0.04, 0.30, 0.16, -0.01), (0.80, 0.02, 0.24, 0.14, -0.02)]) + pebbles(-0.7, -0.25, 0.4, 0.12, 7, 708))))
+    P.append(iw_piece('edge_bank_short_a', bank_edge(1.25, 709, 0.25)))
+    P.append(iw_piece('edge_bank_corner_out_a', turf_fillet() + inland_reeds([(-0.75, -0.55, 4)])))
+    P.append(iw_piece('edge_bank_corner_in_a', mossy(-0.20, -0.20, 0.22, 0.18, 0.22, 711) + inland_reeds([(-0.55, -0.15, 3)])))
+    # the pond's corner rounded: the shore on a quarter circle of radius 2.5 round (-2.5, -2.5), taking the place of
+    # both runs' last 2.5 and the outer corner; turf fills the cell corner the curve leaves dry, so a rectangular
+    # water region still works
+    C = -2.5
+    arc = cr_spline([on_arc(C, C, 2.5, math.pi / 2 * k / 6) for k in range(7)])
+    co = turf_shore(shore_path(arc, False, False), 713)
+    for k in range(12):
+        q0 = tuple(min(0.0, v) for v in on_arc(C, C, 2.62, math.pi / 2 * k / 12)); q1 = tuple(min(0.0, v) for v in on_arc(C, C, 2.62, math.pi / 2 * (k + 1) / 12))
+        co.append(('pxy', 'grass.202', [q0, q1, (0.0, 0.0)], -0.14, -0.06))
+    co += mossy(*on_arc(C, C, 2.2, 0.5), 0.22, 0.18, 0.22, 714) + inland_reeds([(*on_arc(C, C, 1.95, 1.1), 5)])
+    P.append(iw_piece('edge_bank_curve_out_a', co))
+    # a lawn corner (a spit or a bay's mouth) rounded: the shore round (2.5, 2.5), the water outside the circle
+    C = 2.5
+    arc = cr_spline([on_arc(C, C, 2.5, math.pi + math.pi / 2 * k / 6) for k in range(7)])
+    P.append(iw_piece('edge_bank_curve_in_a', turf_shore(shore_path(arc, False, True), 715) + mossy(*on_arc(C, C, 2.75, 3.95), 0.20, 0.16, 0.20, 716)))
+    # a run whose shore wanders further out, in a spit, with reeds: mirror it (scale x -1) for a second
+    P.append(iw_piece('edge_bank_ragged_a', bank_edge(2.5, 717, 0.65, inland_reeds([(0.3, -0.8, 5), (0.6, -0.7, 3)]) + mossy(-0.4, -0.55, 0.20, 0.16, 0.20, 718))))
+    return P
+
 def ponds():
     P = []
     # a: three cells by two, a bay on its north shore, an island of turf with a stone and reeds; no mouths
@@ -4318,12 +4320,7 @@ def ponds():
     # The edge set, for a pond of any shape on the cell grid: the pond's water is the scene's region (inland, at
     # WSI), and these dress its sides. Edge frame (as edge_bank_a: the water on +Z glTF, Blender -Y). The shore wanders
     # out over the water up to `reach` and back to the tile line at both ends, turf covering the region's edge.
-    def edge(L, seed, reach=0.45, extra=()):
-        w = wob(seed, 1.0, (1, 2, 3))
-        pts = [(-L / 2 + L * i / 16, -reach * math.sin(math.pi * i / 16) ** 2 * (0.6 + 0.4 * w(i / 16))) for i in range(17)]
-        p = turf_shore(shore_path(pts, False, True), seed)
-        p += [('pxy', 'grass.202', [(a[0], a[1] + 0.02), (b[0], b[1] + 0.02), (b[0], 0.02), (a[0], 0.02)], -0.13, -0.072) for a, b in zip(pts, pts[1:]) if min(a[1], b[1]) < -0.02]
-        return p + list(extra)
+    edge = bank_edge
     P.append(iw_piece('pond_edge_a', edge(2.5, 581, extra=mossy(0.6, -0.40, 0.22, 0.18, 0.22, 582))))
     P.append(iw_piece('pond_edge_b', edge(2.5, 583, 0.55, inland_reeds([(-0.6, -0.70, 5), (-0.25, -0.75, 4), (0.4, -0.65, 5)]))))
     P.append(iw_piece('pond_edge_c', edge(2.5, 585, 0.30, pebbles(0.0, -0.45, 0.6, 0.15, 12, 586) + mossy(-0.8, -0.35, 0.20, 0.16, 0.20, 587))))
@@ -4592,8 +4589,8 @@ def iw_meta():
         'waterfall_pool_mid_a': dict(WF, size=[2.5, 0.70], footprint=[2.5, 2.0], **POO, **slice_meta('mid', 'waterfall_pool', 2.5), note='The boil, foam rings and spray'),
         'waterfall_pool_r': dict(WF, size=[1.25, 0.70], footprint=[1.25, 2.0], **POO, **slice_meta('r', 'waterfall_pool', 1.25), note='The right side'),
     })
-    for n, mm in IW_META.items():
-        META['pieces'][n] = dict(notes[n], **{k: v for k, v in mm.items() if v is not None and k != 'note'})
+    for n, mm in IW_META.items():                # the restyled bank set keeps its own entries in META
+        META['pieces'][n] = dict(notes.get(n) or META['pieces'][n], **{k: v for k, v in mm.items() if v is not None and k != 'note'})
 
 # ================================================================ metadata
 UP = [0, 1, 0]
@@ -4626,28 +4623,28 @@ META = {'pieces': {
     **{f'ground_passage_{k}_a': {'slot': 'ground_passage', 'surface': k, 'walkable': True, 'size': [2.6, 0.02], 'footprint': [2.6, 3.1], 'fits': 'gate_townwall_a',
         'origin': 'the gate\'s origin and turn (on the wall line, centre of the passage)', 'note': 'floor through the gatehouse; 6 mm over any lane tile beneath'} for k in ('cobble', 'path')},
     **{f'edge_bank_{v}': dict({'slot': 'ground_edge', 'edge': 'bank', 'size': [2.5, 0.60], 'open': ['left', 'right'], 'origin': EDGE_ORIGIN.replace('the bordered surface', 'the water'),
-        'surface': 'water', 'outside': 'grass', 'water_surface': WS, 'bed': BED, 'walkable': False, 'note': note}, **({'variant_of': 'edge_bank_a'} if v != 'a' else {}))
-        for v, note in (('a', 'earth bank, stones at the waterline'), ('b', 'reeds'), ('c', 'tufts on the lip'))},
-    'edge_bank_short_a': {'slot': 'ground_edge', 'edge': 'bank', 'size': [1.25, 0.60], 'open': ['left', 'right'], 'origin': EDGE_ORIGIN, 'surface': 'water', 'outside': 'grass', 'walkable': False},
+        'surface': 'water', 'outside': 'grass', 'water_surface': WSI, 'bed': BED, 'walkable': False, 'note': note}, **({'variant_of': 'edge_bank_a'} if v != 'a' else {}))
+        for v, note in (('a', 'a low turf bank on inland water (-0.16), its shore wandering out over the water and back to the tile line at both ends; a mossy boulder, pebbles'),
+                        ('b', 'reed beds'), ('c', 'tufts on the lip, pebbles'))},
+    'edge_bank_short_a': {'slot': 'ground_edge', 'edge': 'bank', 'size': [1.25, 0.40], 'open': ['left', 'right'], 'origin': EDGE_ORIGIN, 'surface': 'water', 'outside': 'grass', 'water_surface': WSI, 'walkable': False},
     'edge_bank_stone_a': {'slot': 'ground_edge', 'edge': 'bank_stone', 'size': [2.5, 0.63], 'open': ['left', 'right'], 'origin': EDGE_ORIGIN, 'surface': 'water', 'outside': 'paving or grass', 'walkable': True,
                           'note': 'a plumb rubble revetment with coping, for town channels'},
     'edge_bank_stone_short_a': {'slot': 'ground_edge', 'edge': 'bank_stone', 'size': [1.25, 0.63], 'open': ['left', 'right'], 'origin': EDGE_ORIGIN, 'surface': 'water', 'walkable': True},
-    'edge_bank_corner_out_a': dict({'slot': 'ground_edge_corner', 'edge': 'bank', 'size': [0.5, 0.6], 'walkable': False, 'note': 'water turns a convex corner: dresses the valley the two banks make'}, **CORNER_OUT_G),
-    'edge_bank_corner_in_a': dict({'slot': 'ground_edge_corner', 'edge': 'bank', 'size': [0.8, 0.6], 'walkable': False, 'note': 'a spit of lawn into the water: fills the notch with a stepped cone'}, **CORNER_IN_G),
+    'edge_bank_corner_out_a': dict({'slot': 'ground_edge_corner', 'edge': 'bank', 'size': [0.5, 0.6], 'walkable': False, 'note': 'the water turns a convex corner: turf rounds it over the water (radius 0.7), reeds'}, **CORNER_OUT_G),
+    'edge_bank_corner_in_a': dict({'slot': 'ground_edge_corner', 'edge': 'bank', 'size': [0.8, 0.6], 'walkable': False, 'note': 'a spit of lawn into the water: the runs meet at the tip; a boulder and reeds dress it'}, **CORNER_IN_G),
     'edge_bank_curve_out_a': dict({'slot': 'ground_edge_corner', 'edge': 'bank', 'size': [2.5, 0.6], 'footprint': [2.8, 2.8], 'radius': 2.5, 'walkable': False,
-        'surface': 'water', 'outside': 'grass', 'water_surface': WS, 'bed': BED,
+        'surface': 'water', 'outside': 'grass', 'water_surface': WSI, 'bed': BED,
         'replaces': 'the last 2.5 of both runs and edge_bank_corner_out_a: the runs stop 2.5 short of the corner',
-        'note': "a pond's corner rounded: edge_bank_a's lip on a quarter circle of radius 2.5 round (-2.5, -2.5) in the corner water cell, tangent to both runs; "
+        'note': "a pond's corner rounded: edge_bank_a's bank on a quarter circle of radius 2.5 round (-2.5, -2.5) in the corner water cell, tangent to both runs; "
                 'turf fills the cell corner it leaves dry, so a rectangular water region works, and a polygon one traced on the arc too'}, **CORNER_OUT_G),
     'edge_bank_curve_in_a': dict({'slot': 'ground_edge_corner', 'edge': 'bank', 'size': [2.5, 0.6], 'footprint': [2.8, 2.8], 'radius': 2.5, 'walkable': False,
-        'surface': 'water', 'outside': 'grass', 'water_surface': WS, 'bed': BED,
+        'surface': 'water', 'outside': 'grass', 'water_surface': WSI, 'bed': BED,
         'replaces': 'the first 2.5 of both runs and edge_bank_corner_in_a',
-        'note': 'a lawn corner into the water rounded (a spit, a bay\'s mouth): the lip on a quarter circle of radius 2.5 round (2.5, 2.5), the lawn inside it; '
+        'note': 'a lawn corner into the water rounded (a spit, a bay\'s mouth): the bank on a quarter circle of radius 2.5 round (2.5, 2.5), the lawn inside it; '
                 'needs a polygon water region traced along the arc (the curve takes water out of the lawn cell)'}, **CORNER_IN_G),
     'edge_bank_ragged_a': {'slot': 'ground_edge', 'edge': 'bank', 'size': [2.5, 0.60], 'open': ['left', 'right'], 'origin': EDGE_ORIGIN.replace('the bordered surface', 'the water'),
-        'surface': 'water', 'outside': 'grass', 'water_surface': WS, 'bed': BED, 'walkable': False, 'variant_of': 'edge_bank_a', 'mirror': True,
-        'note': 'edge_bank_a with a wandering edge line: a spit 0.30 into the water left of centre, a bite 0.24 into the lawn right of it, back on the tile line at both ends; '
-                'mirror it (scale x -1) for a second run. The bite shows fully over a polygon water region that follows it'},
+        'surface': 'water', 'outside': 'grass', 'water_surface': WSI, 'bed': BED, 'walkable': False, 'variant_of': 'edge_bank_a', 'mirror': True,
+        'note': 'edge_bank_a with its shore wandering further out (0.65) in a spit with reed beds, back on the tile line at both ends; mirror it (scale x -1) for a second run'},
     'edge_shore_a': {'slot': 'ground_edge', 'edge': 'shore', 'size': [2.5, 0.60], 'footprint': [2.5, 1.5], 'open': ['left', 'right'],
         'origin': 'middle of the tile edge, at ground; the piece lies wholly on the sea side (+Z, 1.5 out), the land cell on -Z',
         'surface': 'water', 'outside': 'sand or grass', 'water_surface': WS, 'bed': BED, 'waterline': 1.2, 'walkable': True,
@@ -4717,11 +4714,12 @@ META = {'pieces': {
     'bridge_road_side_a': {'slot': 'ground_bridge', 'size': [7.5, 1.02], 'width': 2.5, 'deck': 0.40, 'spans': 5.0, 'walkable': True, 'module': True,
         'origin': 'as bridge_road_mid_a; its parapet, arch faces and cutwater are on the outer side (-Z): turn 180 for the far side of the street',
         'decor': [{'name': 'bridge_end', 'at': g(-3.9, 1.0, 0), 'facing': [-1, 0, 0]}, {'name': 'bridge_end', 'at': g(3.9, 1.0, 0), 'facing': [1, 0, 0]}]},
-    'edge_millrace_a': {'slot': 'water_channel', 'size': [5.0, 1.22], 'width': 1.2, 'water_surface': WS, 'bank_top': 0.10, 'walkable': False,
-        'origin': 'centre of the race at ground; runs along X, the sluice at -X; give it a water region x +-2.5, z +-0.6',
-        'decor': [{'name': 'water_edge', 'at': [0.8, WS, 0.0], 'facing': UP, 'flow': [1, 0, 0], 'note': 'a wheel goes here: axle 1.0 above, along Z'},
+    'edge_millrace_a': {'slot': 'water_channel', 'size': [5.0, 1.22], 'width': 1.2, 'water_surface': WSI, 'bank_top': 0.10, 'walkable': False,
+        'origin': 'centre of the race at ground; runs along X, the sluice at -X; it carries its water (inland, x +-2.5, z +-0.6)',
+        'water': [iw_reg([(-2.5, -0.6), (2.5, -0.6), (2.5, 0.6), (-2.5, 0.6)], WSI, (0.5, 0), 0.4)],
+        'decor': [{'name': 'water_edge', 'at': [0.8, WSI, 0.0], 'facing': UP, 'flow': [1, 0, 0], 'note': 'a wheel goes here: axle 1.0 above, along Z'},
                   {'name': 'beside_race', 'at': g(0.8, 1.0, 0.10), 'facing': OUT_}]},
-    'edge_weir_a': {'slot': 'water_weir', 'size': [5.9, 0.12], 'spans': 5.0, 'water_surface': WS, 'walkable': False,
+    'edge_weir_a': {'slot': 'water_weir', 'size': [5.9, 0.12], 'spans': 5.0, 'water_surface': WSI, 'walkable': False,
         'origin': 'on the river\'s centre line, crossing it along X (banks at x = +-2.5); the flow runs to +Z', 'note': 'a dressed crest with foam over it and broken foam below'},
     **{f'edge_quay_{v}': dict({'slot': 'ground_edge', 'edge': 'quay', 'size': [2.5, 0.66], 'open': ['left', 'right'], 'origin': EDGE_ORIGIN.replace('the bordered surface', 'the water'),
         'surface': 'water', 'outside': 'paving', 'walkable': True, 'note': note}, **({'variant_of': 'edge_quay_a'} if v != 'a' else {})) for v, note in (('a', 'dressed quay wall'), ('b', 'a bollard, an iron ring, a ladder'))},

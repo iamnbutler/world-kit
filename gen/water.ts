@@ -17,6 +17,10 @@ import { edgeFor } from './edges';
  *  `shallows` ramp, lighter in open water; depth (0..1, default 0.6): how deep it
  *  looks, a ford 0.1, a stream 0.25, a pond 0.7, a plunge pool 1; it fades across joins. */
 export type WaterRegion = ({ poly: V2[] } | { rect: [number, number, number, number] }) & { y?: number; flow?: V2; inland?: boolean; depth?: number };
+/** A river, a stream, a pond or a moat: inland water at -0.16, drawn by distance to its shore (CONVENTIONS
+ *  "Inland water"). The sea and harbours keep the default -0.30. */
+export const INLAND_Y = -0.16;
+export const inland = <R extends WaterRegion>(r: R, depth = 0.6, flow?: V2): R => ({ ...r, y: INLAND_Y, inland: true, depth, ...(flow ? { flow } : {}) });
 // river: with ?river=1, two columns of cells (kinds 'river') crossing the whole town and the
 // street, kept clear for a river; x is the band's centre line. The street's cells there stay
 // 'street': the bridge goes on them.
@@ -34,7 +38,7 @@ export function waterPieces(L: WaterLayout, R: () => number): { props: Prop[]; r
   const { W, H, X, Z, kinds } = L, B = 2.5, EXT = 7.5;
   const x0 = L.river.x - B, x1 = L.river.x + B;
   const put = (m: string, p: V2, r = 0) => props.push({ m: `own:${m}`, p, r, g: 'river' });
-  regions.push({ rect: [x0, Z - EXT, x1, Z + H * B + EXT] });
+  regions.push(inland({ rect: [x0, Z - EXT, x1, Z + H * B + EXT] }, 0.7, [0, 0.3]));
   // which rows are the street (the bridge) and which are river
   const col = L.river.cols[0];
   const isBridge = (y: number) => y >= 0 && y < H && kinds[y * W + col] === 'street';

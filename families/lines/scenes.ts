@@ -8,6 +8,7 @@
 // outside outward.
 import type { Prop, SceneDesc } from '../houses/scenes';
 import { DAY, DUSK, ground, sheet } from '../../rig/src/kitscene';
+import { inland } from '../../gen/water';
 
 type V2 = [number, number];
 const deg = (rad: number) => (rad * 180) / Math.PI;
@@ -95,7 +96,7 @@ function waterGate(cx: number, z0: number): { props: Prop[]; water: { rect: [num
   for (const x of [cx - 5, cx + 5, cx + 12.5]) put('townwall_moat_edge_a', x, z0 - 6.25, 0);
   put('townwall_moat_edge_a', cx + 8.75, z0 - 6.25, 0);
   for (let z = z0 + 1.25; z < z0 + 12; z += 2.5) { put('edge_bank_a', cx - 2.5, z, 90); put('edge_bank_b', cx + 2.5, z, -90); }
-  return { props: P, water: [{ rect: [cx - 2.5, z0 - 16, cx + 2.5, z0 + 12] }, { rect: [cx - 6.25, z0 - 6.25, cx - 2.5, z0 - 1.25] }, { rect: [cx + 2.5, z0 - 6.25, cx + 13.75, z0 - 1.25] }] };
+  return { props: P, water: [inland({ rect: [cx - 2.5, z0 - 16, cx + 2.5, z0 + 12] }, 0.7, [0, 0.3]), inland({ rect: [cx - 6.25, z0 - 6.25, cx - 2.5, z0 - 1.25] }), inland({ rect: [cx + 2.5, z0 - 6.25, cx + 13.75, z0 - 1.25] })] };
 }
 const WG = [waterGate(-6, 0)];
 export const scenes: Record<string, SceneDesc> = {

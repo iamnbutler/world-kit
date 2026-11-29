@@ -120,6 +120,24 @@ export function cutGround(outline: P2[], holes: P2[][], y: number): THREE.Buffer
 }
 
 type Placed = { m: string; p: [number, number]; r?: number; y?: number; s?: number | number[] };
+const inPoly = (pt: P2, poly: P2[]) => {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [xi, zi] = poly[i], [xj, zj] = poly[j];
+    if ((zi > pt[1]) !== (zj > pt[1]) && pt[0] < ((xj - xi) * (pt[1] - zi)) / (zj - zi) + xi) inside = !inside;
+  }
+  return inside;
+};
+/** A floating piece (kit.json `in_water`, or `attach: ['water']`: lily pads, water reeds, boats) is built to sit on
+ *  water at -0.30. Placed at height 0 in water whose surface is elsewhere (inland water at -0.16), it rides up to
+ *  that surface: the height to place it at, or undefined to leave it. */
+export function floatOn(p: Placed, pc: any, regions: WaterRegion[]): number | undefined {
+  if (!pc || (p.y ?? 0) !== 0) return undefined;
+  if (!(pc.in_water ?? [pc.attach ?? []].flat().includes('water'))) return undefined;
+  let y: number | undefined;
+  for (const r of regions) { const ry = r.y ?? WATER_Y; if (ry > -0.6 && ry < -0.08 && inPoly(p.p, outlineOf(r)) && (y === undefined || ry > y)) y = ry; }
+  return y === undefined || Math.abs(y - WATER_Y) < 1e-3 ? undefined : y - WATER_Y;
+}
 /** Each placed kit piece's own water (kit.json `water`: regions in its glTF frame, y relative to its
  *  origin), moved into the world with the prop: turned by r about Y, scaled by s, raised by its y. */
 export function pieceWater(props: Placed[], kit: { pieces: Record<string, any> }): WaterRegion[] {

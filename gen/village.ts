@@ -18,6 +18,7 @@ import { stable } from './landmarks';
 import { lanePaving } from './paving';
 import { wearPieces } from './wear';
 import { outskirtsPieces } from './outskirts';
+import { inland } from './water';
 
 type Side = 'N' | 'E' | 'S' | 'W';
 type Season = 'spring' | 'summer' | 'autumn' | 'winter';
@@ -150,7 +151,7 @@ export function composeVillage(seed: number, o: { form?: VillageForm; season?: S
   // ---- the green: a pond, a well, the rest left for the greenery
   if (green) {
     const px = green.x + 2, py = green.y + 1, x0 = X + px * BAY, z0 = Z + py * BAY, x1 = x0 + 2 * BAY, z1 = z0 + 2 * BAY;
-    water.push({ rect: [x0, z0, x1, z1] });
+    water.push(inland({ rect: [x0, z0, x1, z1] }, 0.7));
     for (const x of [x0 + 1.25, x0 + 3.75]) { put('edge_bank_b', [x, z0], 0); put('edge_bank_a', [x, z1], 180); }
     for (const z of [z0 + 1.25, z0 + 3.75]) { put('edge_bank_a', [x0, z], 90); put('edge_bank_c', [x1, z], -90); }
     put('edge_bank_corner_out_a', [x0, z0], 90); put('edge_bank_corner_out_a', [x1, z0], 0); put('edge_bank_corner_out_a', [x1, z1], -90); put('edge_bank_corner_out_a', [x0, z1], 180);
