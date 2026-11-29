@@ -12,6 +12,8 @@ Common compositions of kit pieces: a house, a shop front, a terrace, a market co
 | `well-square` | A well in a small square |
 | `chapel` | A small chapel and its yard |
 | `stream-bridge` | A bridge over a stream |
+| `hill-brook` | A brook from a spring on a rise to a bog, past a ruined croft |
+| `river-gorge` | A river over a waterfall, under an arch bridge, past a mill |
 | `town-gate` | A gate in the town wall |
 | `smithy` | A smithy |
 | `harbour-quay` | A quay with a jetty |

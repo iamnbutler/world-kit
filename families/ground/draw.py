@@ -469,6 +469,19 @@ def foam():
         c.set((i * 7) % N, (i * 11 // N) % N, 3)
     return c.g
 
+def falls():
+    """Falling water (the shallows ramp, 64 px = 2 units, seamless): a light body (3) with runs of the top step a
+    texel wide down it and a few darker threads (2). Kept within the quiet budget (it covers a sheet's face): the
+    pour streaks that move over it carry the rest of the brightness."""
+    n = 64; c = Canvas(n, 3)
+    for x in range(0, n, 3):
+        y0 = (x * 37 + (x * x) % 17) % n; L = 5 + (x * 7) % 9
+        for y in range(y0, y0 + L): c.set(x, y % n, 4)
+    for x in range(1, n, 5):
+        y0 = (x * 13) % n
+        for y in range(y0, y0 + 10 + x % 11): c.set(x, y % n, 2)
+    return c.g
+
 def shallows():
     """Shallow water over sand (steel, a step over the renderer's sea): body 2 with lit glints of 3 in short runs along X."""
     c = Canvas(N, 2)
@@ -612,6 +625,8 @@ if True:   # build.py runs this file to draw
     write('sand_wet', 'dirt', sand_wet())
     write('foam', 'bone', foam())
     write('shallows', 'steel', shallows())
+    write('falls', 'shallows', falls())
+
     write('rock_wet', 'stone', rock_wet())
     write('granite', 'stone', granite())
     write('granite_wet', 'stone', [[max(0, v - 1) for v in row] for row in granite()])   # the wet foot: a step darker

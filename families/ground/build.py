@@ -347,6 +347,7 @@ def build():
     P += path_steps()
     P += step_path_stone()
     P += outcrops()
+    P += inland_water()
     P.append(piece('bridge_lane_footbridge_a', lane_footbridge()))
     P.append(piece('bridge_skyway_a', skyway(5.0)))
     P.append(piece('bridge_skyway_s25_a', skyway(2.5)))
@@ -3909,6 +3910,690 @@ def skyway_l():
         p.append(('wood', (w0, yy - 0.09, 2.45), (w0 + 0.14, yy + 0.09, 3.30), 'z'))
         p.append(('beam', 'wood', (w0 + 0.14, 2.60), (w0 + 0.80, 3.30), 0.12, (yy - 0.07, yy + 0.07)))
     return p
+
+# ================================================================ inland water: streams, ponds, rivers, waterfalls
+# Water features shaped by hand, several cells across, not tiles: each bank is a smooth curve through hand-placed
+# points (cr_spline), so a stream pinches between boulders, opens into pools, splits round islands. Every piece
+# carries its own water (kit.json `water`: regions in its glTF frame with the surface y, a `flow` for running water,
+# `inland` and a `depth`), which the rig places with the prop and draws in layers by distance to the shore (depth
+# bands, the far bank's reflection, the light rim: rig/src/water.ts). Pieces join at mouths (README "Inland water"):
+# a stream mouth is 1.25 wide on a cell edge's centre, a river mouth 5.0 wide on a grid line, and within 0.5 of a
+# mouth (1.0 for a river) the banks run straight and square to the edge, so two pieces meet without a kink.
+# Inland water sits just under the lawn (WSI; the lawn's shader is at -0.08): a bank is a thin earth lip under a
+# turf edge, or stacked boulders where the piece wants rock.
+IW_STREAM, IW_RIVER = 0.5, 0.3                 # flow speeds, units a second
+WSI = -0.16
+INLAND_PROF = [('dirt.202', [((-0.10, -0.40), (-0.03, -0.18), 0.06), ((-0.03, -0.18), (0.0, -0.075), 0.05)]),
+               ('grass.202', [((-0.025, -0.078), (0.0, -0.066), 0.04), ((0.0, -0.066), (0.22, -0.12), 0.03)])]
+SAND_PROF = [('dirt.206', [((-0.30, -0.40), (-0.10, -0.20), 0.06), ((-0.10, -0.20), (0.0, -0.075), 0.05)]),
+             ('dirt.205', [((-0.02, -0.078), (0.0, -0.066), 0.04), ((0.0, -0.066), (0.22, -0.10), 0.03)])]
+
+def iw_sweep(path, prof=INLAND_PROF, body=True):
+    """Bank profiles along a path of samples (x, y, nx, ny), n the unit normal toward the land: each profile segment
+    between two samples is a slab; under the face, a body of earth from the bed."""
+    def at(s, d, z): return (s[0] + s[2] * d, s[1] + s[3] * d, z)
+    out = []
+    for s0, s1 in zip(path, path[1:]):
+        if math.hypot(s1[0] - s0[0], s1[1] - s0[1]) < 1e-4: continue
+        for mat, segs in prof:
+            for A, B, th in segs:
+                out.append(('slab', mat, [at(s0, *A), at(s1, *A), at(s1, *B), at(s0, *B)], th, 3))
+        if body:
+            f = prof[0][1][0][0]
+            out.append(('pxy', 'dirt.204', [at(s0, f[0], 0)[:2], at(s1, f[0], 0)[:2], at(s1, -0.02, 0)[:2], at(s0, -0.02, 0)[:2]], BED, f[1] + 0.02))
+    return out
+
+def iw_reg(poly, y=None, flow=None, depth=None, inland=True):
+    """A water region for kit.json from a Blender-frame outline: glTF (x, z), y relative to the origin, flow [x, z]."""
+    r = {'poly': [[round(x, 3) + 0.0, round(-y_, 3) + 0.0] for x, y_ in poly]}
+    if y is not None: r['y'] = round(y, 3)
+    if flow: r['flow'] = [round(flow[0], 3) + 0.0, round(-flow[1], 3) + 0.0]
+    if inland: r['inland'] = True
+    if depth is not None: r['depth'] = round(depth, 2)
+    return r
+
+def iw_foam(lst, z0=WSI + 0.004, top=WSI + 0.012, mat='bone.209'):
+    """Flat foam on the water: (x, y, w, d) blobs, each a mm higher than the last so overlaps never z-fight."""
+    return [('pxy', mat, hexa(x, y, w, d), z0, top + 0.001 * (i % 5)) for i, (x, y, w, d) in enumerate(lst)]
+
+def iw_bob(x, y, w, d, z0, z1, amp=1, freq=0.5, mat='bone.209'):
+    """A foam or spray blob that bobs on its own (CONVENTIONS "Motion": bob, with its own box): a low wide tier and
+    a smaller crown. Returns (parts, loop spec)."""
+    p = [('pxy', mat, hexa(x, y, w, d), z0, z0 + (z1 - z0) * 0.6), ('pxy', mat, hexa(x, y, w * 0.6, d * 0.6), z0 + (z1 - z0) * 0.5, z1)]
+    box = [round(v, 3) for v in (x - w / 2 - 0.01, z0 - 0.01, -(y + d / 2) - 0.01, x + w / 2 + 0.01, z1 + 0.01, -(y - d / 2) + 0.01)]
+    return p, {'kind': 'bob', 'box': box, 'amp': amp, 'freq': freq, 'pivot': [round(x, 3), round(z0, 3), round(-y, 3)]}
+
+def iw_wet_rock(x, y, w, d, z0, z1, mat='stone.215', cap='stone.214'):
+    """A block of rock standing in the water: wet granite below, a dry chamfered top a step lighter."""
+    c = min(w, d) * 0.28
+    return [('pxy', mat, chamfer(x - w / 2, y - d / 2, x + w / 2, y + d / 2, c), z0, z1 - 0.05),
+            ('pxy', cap, chamfer(x - w * 0.42, y - d * 0.42, x + w * 0.42, y + d * 0.42, c * 0.8), z1 - 0.07, z1)]
+
+def iw_pour_streaks(x0, x1, z0, z1, yf, seed, period=0.30, mat='bone.201', gap=(0.10, 0.16), ln=(0.08, 0.16)):
+    """Light streaks on a falling sheet's face (yf, Blender), in columns across x0..x1, each column a dash every
+    `period` up the sheet so the `pour` loop can slide them down and jump back a period unseen. They start a period
+    under the sheet's foot (hidden in the water below) and stop a dash short of its head."""
+    rnd = random.Random(seed); out = []
+    x = x0 + rnd.uniform(0.0, 0.06)
+    while x < x1 - 0.06:
+        w = rnd.uniform(0.06, 0.09); o = rnd.uniform(0.0, period); L_ = rnd.uniform(*ln)
+        z = z0 + o - period
+        while z < z1 - L_:
+            out.append((mat, (x, yf, max(z, z0 - period)), (min(x + w, x1), yf + 0.008, z + L_), None))
+            z += period
+        x += w + rnd.uniform(*gap)
+    return out
+
+def iw_pour_spec(x0, x1, y0, y1, yf, speed=1.6, period=0.30):
+    """The `pour` loop over the streak layer at yf..yf+0.008 (Blender), x0..x1, heights y0..y1 (glTF)."""
+    return {'kind': 'pour', 'box': [round(x0 - 0.02, 3), round(y0 - 0.02, 3), round(-(yf + 0.011), 3), round(x1 + 0.02, 3), round(y1 + 0.02, 3), round(-(yf - 0.002), 3)],
+            'dir': [0, -1, 0], 'speed': speed, 'period': period}
+
+IW_META = {}                                   # filled as the pieces are built, merged into META by iw_meta()
+def iw_piece(name, parts, **meta):
+    IW_META[name] = meta
+    ob = piece(name, [q for q in parts if q[0] != 'hull'])
+    hs = [q for q in parts if q[0] == 'hull']
+    if hs: add_hulls(ob, hs)                     # rounded boulders (the props family's hulls)
+    return ob
+
+def rhexa(cx, cy, nx, ny, w, d):
+    """A hexa blob turned square to a bank: w along the bank, d across it (n the bank's normal)."""
+    tx, ty = ny, -nx
+    return [(cx + tx * u + nx * v, cy + ty * u + ny * v) for u, v in hexa(0, 0, w, d)]
+
+def round_stone(x, y, z0, rx, ry, rz, seed, mat='stone.209', n=40):
+    """A rounded boulder (a hull of a jittered ellipsoid) sitting on z0, its crown rz up."""
+    r = random.Random(seed); pts = []
+    for dx, dy, dz in oc_spiral(n):
+        k = 0.85 + 0.25 * r.random()
+        pts.append((x + dx * rx * k, y + dy * ry * k, max(z0, z0 + rz * 0.45 + dz * rz * 0.55 * k)))
+    return hull(mat, pts)
+
+def mossy(x, y, rx, ry, rz, seed, z0=WSI - 0.10):
+    """A boulder sitting half in the water or on the bank, moss on its crown."""
+    return [round_stone(x, y, z0, rx, ry, rz, seed, mat='stone.209' if seed % 2 else 'stone.217'),
+            ('pxy', 'pine', hexa(x - rx * 0.1, y + ry * 0.1, rx * 1.1, ry * 0.9), z0 + rz * 0.86, z0 + rz * 0.86 + 0.035)]
+
+def inland_reeds(lst):
+    """Reed clumps standing in shallow inland water: (x, y, n)."""
+    return [('grass', (b[1][0], b[1][1], WSI - 0.10), b[2], b[3]) for b in reeds(lst)]
+
+def pebbles(cx, cy, rx, ry, n, seed, z=WSI):
+    """A gravel bar or a pebble beach: n small stones in an ellipse, just breaking the surface."""
+    r = random.Random(seed); out = []
+    for k in range(n):
+        a, t = r.uniform(0, 2 * math.pi), math.sqrt(r.random()); w = r.uniform(0.06, 0.12)
+        out.append(('pxy', 'stone.214' if k % 3 == 0 else 'stone.209', hexa(cx + rx * t * math.cos(a), cy + ry * t * math.sin(a), w, w * 0.8), z - 0.06, z + r.uniform(0.012, 0.03)))
+    return out
+
+def wob(seed, amp, waves=(1, 2, 3)):
+    """A smooth wander of up to about amp along u 0..1, zero and level at both ends."""
+    r = random.Random(seed); ph = [r.uniform(0, 2 * math.pi) for _ in waves]; a = [r.uniform(0.4, 1.0) for _ in waves]
+    return lambda u: amp * math.sin(math.pi * u) ** 2 * sum(ai * math.sin(2 * math.pi * w * u + p) for ai, w, p in zip(a, waves, ph)) / sum(a)
+
+def cr_spline(ctrl, closed=False, n_per=8):
+    """A Catmull-Rom curve through the control points (x, y), n_per samples between each pair."""
+    P = list(ctrl); m = len(P); out = []
+    for i in range(m if closed else m - 1):
+        p0 = P[(i - 1) % m] if closed or i > 0 else P[0]; p1 = P[i % m]; p2 = P[(i + 1) % m]
+        p3 = P[(i + 2) % m] if closed or i + 2 < m else P[-1]
+        for k in range(n_per):
+            t = k / n_per; t2, t3 = t * t, t * t * t
+            out.append(tuple(0.5 * ((2 * p1[j]) + (-p0[j] + p2[j]) * t + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * t2 + (-p0[j] + 3 * p1[j] - 3 * p2[j] + p3[j]) * t3) for j in (0, 1)))
+    if not closed: out.append(tuple(P[-1]))
+    return out
+
+def area2(pts):
+    return sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(pts, pts[1:] + pts[:1]))
+
+def shore_path(pts, closed, lawn_left):
+    """Sweep samples (x, y, nx, ny) along a curve, n toward the land (left of travel, or right)."""
+    out, m = [], len(pts)
+    for i, (x, y) in enumerate(pts):
+        a = pts[(i - 1) % m] if closed or i > 0 else pts[i]; b = pts[(i + 1) % m] if closed or i < m - 1 else pts[i]
+        tx, ty = b[0] - a[0], b[1] - a[1]; L = math.hypot(tx, ty) or 1.0; tx, ty = tx / L, ty / L
+        nx, ny = (-ty, tx) if lawn_left else (ty, -tx)
+        out.append((x, y, nx, ny))
+    return out + ([out[0]] if closed else [])
+
+def turf_shore(path, seed, tufts_=0.35, prof=INLAND_PROF):
+    """A low turf bank along a sweep path, grass hanging over the edge here and there."""
+    r = random.Random(seed); out = iw_sweep(path, prof)
+    for s0 in path[:-1]:
+        if prof is INLAND_PROF and r.random() < tufts_:
+            w = r.uniform(0.14, 0.28); cx, cy = s0[0] + s0[2] * r.uniform(-0.04, 0.02), s0[1] + s0[3] * r.uniform(-0.04, 0.02)
+            out += [('pxy', 'grass.201', rhexa(cx, cy, s0[2], s0[3], w, w * 0.5), -0.13, -0.050), ('pxy', 'grass.201', rhexa(cx + s0[2] * 0.03, cy + s0[3] * 0.03, s0[2], s0[3], w * 0.6, w * 0.3), -0.07, -0.032)]
+    return out
+
+def rock_shore(path, seed, tall=0.45):
+    """A rocky bank along a sweep path: the turf lip behind, and dark boulders stacked along the waterline, some in
+    two tiers, moss on a few crowns, ferns of grass in the gaps."""
+    r = random.Random(seed); out = iw_sweep(path)
+    acc, i = 0.0, 0
+    while i < len(path) - 1:
+        s0, s1 = path[i], path[i + 1]; acc += math.hypot(s1[0] - s0[0], s1[1] - s0[1]); i += 1
+        if acc < r.uniform(0.28, 0.42): continue
+        acc = 0.0
+        x, y = s0[0] + s0[2] * r.uniform(-0.12, 0.10), s0[1] + s0[3] * r.uniform(-0.12, 0.10)
+        rx, rz = r.uniform(0.16, 0.30), r.uniform(0.18, tall)
+        out.append(round_stone(x, y, WSI - 0.14, rx, rx * r.uniform(0.75, 0.95), rz, seed * 100 + i, mat='stone.217' if r.random() < 0.5 else 'stone.209'))
+        if r.random() < 0.45:                                       # a second tier, set back
+            bx, by = x + s0[2] * rx * 0.6, y + s0[3] * rx * 0.6
+            out.append(round_stone(bx, by, WSI - 0.14 + rz * 0.55, rx * 0.7, rx * 0.6, rz * 0.8, seed * 100 + i + 50, mat='stone.209'))
+        if r.random() < 0.35:
+            out.append(('pxy', 'pine', hexa(x, y + 0.02, rx * 1.0, rx * 0.7), WSI - 0.14 + rz * 0.86, WSI - 0.14 + rz * 0.86 + 0.035))
+        elif r.random() < 0.4:
+            out += tufts([(x + s0[2] * (rx + 0.06), y + s0[3] * (rx + 0.06), 0.22, 0.12, -0.02)])
+    return out
+
+def clip_rect(poly, x0, y0, x1, y1):
+    """A polygon clipped to a rectangle (Sutherland-Hodgman, one half-plane at a time)."""
+    def half(pts, inside, cut):
+        out = []
+        for i, a in enumerate(pts):
+            b = pts[(i + 1) % len(pts)]
+            if inside(a): out.append(a)
+            if inside(a) != inside(b): out.append(cut(a, b))
+        return out
+    lerp = lambda a, b, t: (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
+    pts = list(poly)
+    for inside, cut in ((lambda p: p[0] >= x0, lambda a, b: lerp(a, b, (x0 - a[0]) / (b[0] - a[0]))), (lambda p: p[0] <= x1, lambda a, b: lerp(a, b, (x1 - a[0]) / (b[0] - a[0]))),
+                        (lambda p: p[1] >= y0, lambda a, b: lerp(a, b, (y0 - a[1]) / (b[1] - a[1]))), (lambda p: p[1] <= y1, lambda a, b: lerp(a, b, (y1 - a[1]) / (b[1] - a[1])))):
+        if not pts: break
+        pts = half(pts, inside, cut)
+    return pts if len(pts) >= 3 and abs(area2(pts)) > 1e-4 else None
+
+def along(*lines, speed=IW_STREAM):
+    """A flow field: the direction of the nearest segment of the guide polylines (x, y) through the water."""
+    segs = [(a, b) for line in lines for a, b in zip(line, line[1:])]
+    def f(p):
+        best, dv = 1e9, (1.0, 0.0)
+        for a, b in segs:
+            vx, vy = b[0] - a[0], b[1] - a[1]; L2 = vx * vx + vy * vy
+            t = max(0.0, min(1.0, ((p[0] - a[0]) * vx + (p[1] - a[1]) * vy) / L2))
+            d = math.hypot(p[0] - a[0] - vx * t, p[1] - a[1] - vy * t)
+            if d < best: best, dv = d, (vx / math.sqrt(L2), vy / math.sqrt(L2))
+        return (dv[0] * speed, dv[1] * speed)
+    return f
+
+def water_piece(name, banks, islands=(), dress=(), flow=None, depth=0.25, y=WSI, depth_at=None, loops=(), extra=(), seed=1, **meta):
+    """A shaped piece of inland water. banks: the shore, in order round the water, as curves of control points,
+    each ('turf' | 'rock' | 'sand', [points]); the gaps between one curve's end and the next's start are the
+    mouths, left open. islands: closed curves of land in the water (turf on top). flow: a flow field (along()) or
+    None for still water; the water is cut into 1.25 cells, each flowing its own way, and each taking depth_at(x, y)
+    if given (a ford shallower, a pool deeper), else `depth`. extra: more regions (another level)."""
+    def smooth(c, keep, passes=3):
+        # soften sharp turns in the hand-placed shore (a bay's corner, a point) so it reads as one smooth bank;
+        # the samples within `keep` of either end (a mouth's straight run) stay put
+        c = list(c)
+        for _ in range(passes):
+            c = [c[i] if i < keep or i >= len(c) - keep else ((c[i - 1][0] + 2 * c[i][0] + c[i + 1][0]) / 4, (c[i - 1][1] + 2 * c[i][1] + c[i + 1][1]) / 4) for i in range(len(c))]
+        return c
+    curves = [(style, smooth(cr_spline(c), 17)) for style, c in banks]
+    outline = [p for _, c in curves for p in c]
+    lawn_left = area2(outline) < 0                  # walked clockwise round the water: the land on the left
+    parts = []
+    for k, (style, c) in enumerate(curves):
+        path = shore_path(c, False, lawn_left)
+        parts += rock_shore(path, seed + k) if style == 'rock' else turf_shore(path, seed + k, prof=SAND_PROF if style == 'sand' else INLAND_PROF)
+    for k, isl in enumerate(islands):
+        e = cr_spline(isl, closed=True)
+        parts += turf_shore(shore_path(e, True, area2(e) > 0), seed + 20 + k, tufts_=0.5) + [('pxy', 'grass.202', e, WSI - 0.10, -0.066)]
+    parts += list(dress)
+    regions = []
+    if flow is None and depth_at is None:
+        regions.append(iw_reg(outline, y, None, depth))
+    else:
+        xs, ys = [p[0] for p in outline], [p[1] for p in outline]
+        gx0, gy0 = math.floor(min(xs) / H) * H, math.floor(min(ys) / H) * H
+        gx = gx0
+        while gx < max(xs):
+            gy = gy0
+            while gy < max(ys):
+                c = clip_rect(outline, gx, gy, gx + H, gy + H)
+                if c:
+                    cx, cy = gx + H / 2, gy + H / 2
+                    regions.append(iw_reg(c, y, flow((cx, cy)) if flow else None, depth_at(cx, cy) if depth_at else depth))
+                gy += H
+            gx += H
+    regions += list(extra)
+    return iw_piece(name, parts, water=regions, loop=list(loops) or None, **meta)
+
+def mouth(x, y, axis, half=0.625, inner=0.5, side=1):
+    """The three straight control points of one bank at a mouth: on the edge at (x, y), and `inner` into the piece.
+    axis: the direction into the piece ((1, 0): the mouth is on the piece's -X edge); side +1 / -1 the bank on the
+    axis's left or right. Returned in order from the edge inward."""
+    ax, ay = axis; lx, ly = -ay, ax
+    bx, by = x + lx * half * side, y + ly * half * side
+    return [(bx, by), (bx + ax * inner / 2, by + ay * inner / 2), (bx + ax * inner, by + ay * inner)]
+
+def rev(pts): return list(reversed(pts))
+
+def foam_bobs(lst, z=WSI, amp=1, freq=0.8):
+    """White water: a flat streak and a bobbing crown for each (x, y, w). Returns (parts, loops)."""
+    parts, loops = [], []
+    for x, y, w in lst:
+        parts += iw_foam([(x + 0.10, y, w * 2.2, 0.06)], z0=z + 0.004, top=z + 0.012)
+        bp, sp = iw_bob(x, y, w, w * 0.7, z + 0.004, z + 0.04, amp=amp, freq=freq); parts += bp; loops.append(sp)
+    return parts, loops
+
+# ---------------------------------------------------------------- streams: mouths 1.25 wide
+def streams():
+    P = []
+    W3 = 3.75
+    # Reach a (3 x 2 cells, mouths at the -X and +X edge centres): a pinch between boulders, a wide pool bulging
+    # north with a rock islet, a narrow chute in white water, a pool south with a gravel bar pushing in from the north.
+    fp, lp = foam_bobs([(1.25, 0.0, 0.10), (1.35, -0.18, 0.09)])
+    P.append(water_piece('stream_reach_a',
+        [('turf', mouth(-W3, 0, (1, 0), side=1) + [(-2.7, 0.55), (-2.2, 0.42), (-1.7, 1.15), (-1.1, 1.90), (-0.5, 2.05), (0.0, 1.30), (0.4, 0.55), (1.0, 0.32), (1.5, 0.45),
+                   (2.0, 0.28), (2.5, 0.55), (2.9, 0.78)] + rev(mouth(W3, 0, (-1, 0), side=-1))),
+         ('turf', mouth(W3, 0, (-1, 0), side=1) + [(2.9, -0.80), (2.5, -1.40), (2.0, -1.55), (1.5, -0.95), (1.0, -0.38), (0.4, -0.46), (0.0, -0.40), (-0.5, -0.62), (-1.1, -0.55),
+                   (-1.7, -0.72), (-2.2, -0.36), (-2.7, -0.50)] + rev(mouth(-W3, 0, (1, 0), side=-1)))],
+        islands=[[(-1.05, 0.85), (-0.70, 0.70), (-0.45, 0.95), (-0.65, 1.20), (-0.95, 1.15)]],
+        dress=mossy(-2.2, 0.38, 0.24, 0.20, 0.26, 431) + mossy(-2.25, -0.40, 0.22, 0.18, 0.22, 432) + mossy(-0.75, 0.95, 0.18, 0.15, 0.20, 433, z0=-0.10)
+              + mossy(0.95, 0.30, 0.20, 0.16, 0.22, 434) + mossy(1.05, -0.36, 0.18, 0.15, 0.20, 435) + mossy(2.7, -1.25, 0.26, 0.20, 0.24, 436)
+              + pebbles(2.05, 0.12, 0.35, 0.18, 9, 437) + inland_reeds([(-1.6, 1.25, 5), (-0.2, 1.65, 4), (2.85, 0.68, 4), (-3.1, -0.52, 3), (0.2, -0.36, 3)]) + fp,
+        flow=along([(-W3, 0), (-2.2, 0.03), (-1.2, 0.6), (0.2, 0.0), (1.2, 0.0), (2.2, -0.6), (W3, 0)]),
+        depth_at=lambda x, y: 0.55 if (x < 0 and y > 0.4) or (x > 1.5 and y < -0.5) else 0.25, loops=lp, seed=441))
+    # Reach b: an island splitting the stream into a narrow northern arm and a wider southern one, a still backwater
+    # on the north bank, the arms joining in a riffle.
+    fp, lp = foam_bobs([(1.75, 0.10, 0.09), (1.95, -0.15, 0.08)])
+    P.append(water_piece('stream_reach_b',
+        [('turf', mouth(-W3, 0, (1, 0), side=1) + [(-2.6, 1.00), (-1.9, 1.70), (-1.0, 1.95), (-0.2, 1.60), (0.6, 1.80), (1.4, 1.25), (2.1, 0.75), (2.75, 0.68)] + rev(mouth(W3, 0, (-1, 0), side=-1))),
+         ('turf', mouth(W3, 0, (-1, 0), side=1) + [(2.75, -0.82), (2.1, -0.95), (1.4, -0.55), (0.6, -0.55), (-0.2, -1.05), (-1.0, -1.30), (-1.9, -0.90), (-2.6, -0.62)] + rev(mouth(-W3, 0, (1, 0), side=-1)))],
+        islands=[[(-1.9, 0.35), (-1.0, 0.12), (0.0, 0.28), (0.6, 0.78), (0.0, 1.00), (-1.0, 0.98), (-1.7, 0.72)]],
+        dress=mossy(-1.85, 0.38, 0.22, 0.18, 0.22, 451, z0=-0.10) + mossy(0.45, 0.80, 0.20, 0.16, 0.20, 452, z0=-0.10) + mossy(1.6, -0.55, 0.24, 0.18, 0.22, 453)
+              + mossy(2.4, 0.70, 0.18, 0.14, 0.18, 454) + mossy(-2.7, -0.62, 0.20, 0.16, 0.20, 455)
+              + inland_reeds([(-1.0, 1.75, 5), (-0.6, 1.80, 4), (0.4, 1.62, 4), (-1.2, 0.55, 3), (2.6, -0.80, 3)]) + fp,
+        flow=along([(-W3, 0), (-1.0, -0.6), (0.6, -0.1), (2.0, 0.0), (W3, 0)], [(-1.9, 0.3), (-1.0, 1.45), (0.4, 1.2), (1.4, 0.4)]),
+        depth_at=lambda x, y: 0.4 if y > 1.0 else 0.25, loops=lp, seed=461))
+    # Reach c, the crossing: a broad shallow over gravel across the middle cell, 2.5 between banks that run straight
+    # for 2.3, so path_stepstones_* (turned 90) or path_ford_a (its road across the stream) stands at the origin.
+    P.append(water_piece('stream_reach_c',
+        [('turf', mouth(-W3, 0, (1, 0), side=1) + [(-2.6, 0.80), (-1.9, 1.15), (-1.15, 1.25), (0.0, 1.25), (1.15, 1.25), (1.9, 1.05), (2.6, 0.75)] + rev(mouth(W3, 0, (-1, 0), side=-1))),
+         ('turf', mouth(W3, 0, (-1, 0), side=1) + [(2.6, -0.85), (1.9, -1.20), (1.15, -1.25), (0.0, -1.25), (-1.15, -1.25), (-1.9, -1.00), (-2.6, -0.75)] + rev(mouth(-W3, 0, (1, 0), side=-1)))],
+        dress=pebbles(-0.6, 0.85, 0.45, 0.25, 10, 471) + pebbles(0.7, -0.9, 0.5, 0.25, 10, 472) + mossy(2.3, 0.75, 0.22, 0.18, 0.22, 473) + mossy(-2.4, -0.72, 0.20, 0.16, 0.20, 474)
+              + inland_reeds([(2.0, -1.0, 4), (-2.0, 0.95, 3)]),
+        flow=along([(-W3, 0), (W3, 0)]), depth_at=lambda x, y: 0.1 if abs(x) < 1.4 else 0.25, seed=481))
+    # Bend (2 x 2 cells): in at the -X edge on the south row (y -1.25), out at the +Y edge (glTF -Z) on the east
+    # column (x 1.25); a gravel point bar on the inside, the outside cut under boulders and a pool.
+    P.append(water_piece('stream_bend_a',
+        [('turf', mouth(-2.5, -1.25, (1, 0), side=1) + [(-1.3, -0.45), (-0.55, 0.15), (0.2, 0.95)] + rev(mouth(1.25, 2.5, (0, -1), side=-1))),
+         ('turf', mouth(1.25, 2.5, (0, -1), side=1) + [(2.15, 1.1), (1.95, 0.0), (1.3, -1.1), (0.2, -1.9), (-1.0, -2.0)] + rev(mouth(-2.5, -1.25, (1, 0), side=-1)))],
+        dress=pebbles(-0.55, -0.35, 0.45, 0.22, 11, 491) + mossy(1.9, 0.5, 0.26, 0.20, 0.26, 492) + mossy(0.85, -1.55, 0.22, 0.18, 0.22, 493) + inland_reeds([(1.55, -0.9, 4), (-1.6, -1.55, 3)]),
+        flow=along([(-2.5, -1.25), (-0.9, -1.0), (0.6, 0.1), (1.25, 1.4), (1.25, 2.5)]), depth_at=lambda x, y: 0.5 if x > 0.8 and y < 0.6 else 0.25, seed=501))
+    # Fork and join (3 x 3 cells): in at the -X edge centre, out at +X and +Y (glTF -Z) edge centres, a pool at the
+    # junction with a gravel islet. The join is the same banks with the +Y arm flowing in.
+    fork_banks = [('turf', mouth(-W3, 0, (1, 0), side=1) + [(-2.5, 0.9), (-1.6, 1.4), (-0.9, 2.2)] + rev(mouth(0, W3, (0, -1), side=-1))),
+                  ('turf', mouth(0, W3, (0, -1), side=1) + [(0.8, 2.5), (1.5, 1.6), (2.5, 1.0)] + rev(mouth(W3, 0, (-1, 0), side=-1))),
+                  ('turf', mouth(W3, 0, (-1, 0), side=1) + [(2.4, -0.95), (1.2, -1.75), (0.0, -1.95), (-1.3, -1.45), (-2.5, -0.8)] + rev(mouth(-W3, 0, (1, 0), side=-1)))]
+    fork_dress = (pebbles(0.65, 0.55, 0.30, 0.22, 10, 511) + mossy(-1.2, -1.35, 0.24, 0.18, 0.24, 512) + mossy(1.75, 1.45, 0.20, 0.16, 0.20, 513)
+                  + inland_reeds([(-1.5, 1.25, 4), (2.2, -0.9, 4), (-0.5, 2.6, 3)]))
+    deep = lambda x, y: 0.55 if math.hypot(x, y + 0.2) < 1.2 else 0.25
+    P.append(water_piece('stream_fork_a', fork_banks, dress=fork_dress, flow=along([(-W3, 0), (0, -0.2), (W3, 0)], [(0, 0.3), (0, W3)]), depth_at=deep, seed=521))
+    P.append(water_piece('stream_join_a', fork_banks, dress=fork_dress, flow=along([(-W3, 0), (0, -0.2), (W3, 0)], [(0, W3), (0, 0.3)]), depth_at=deep, seed=521))
+    # Source (2 x 2 cells): a spring welling up in a deep round pool ringed with mossy boulders at its back, the
+    # stream leaving at the +X edge on the south row.
+    fp, lp = foam_bobs([(-0.75, 0.10, 0.12), (-0.95, -0.15, 0.09), (-0.55, -0.10, 0.08)], amp=1, freq=0.7)
+    P.append(water_piece('stream_source_a',
+        [('turf', mouth(2.5, -1.25, (-1, 0), side=-1) + [(1.2, -0.4), (0.6, 0.4), (0.0, 1.1), (-0.9, 1.35)]),
+         ('rock', [(-0.9, 1.35), (-1.8, 0.9), (-2.0, 0.0), (-1.7, -0.9), (-0.9, -1.3)]),
+         ('turf', [(-0.9, -1.3), (0.0, -1.45), (0.9, -1.8)] + rev(mouth(2.5, -1.25, (-1, 0), side=1)))],
+        dress=inland_reeds([(0.4, 0.55, 4), (1.2, -1.55, 3)]) + fp,
+        flow=along([(-0.8, 0.0), (1.0, -1.0), (2.5, -1.25)], speed=0.3), depth_at=lambda x, y: 0.8 if x < 0.3 else 0.25, loops=lp, seed=531))
+    # End (2 x 2 cells): the stream from the -X edge (south row) running out into bog, the water spreading into
+    # shallow fingers among reeds and bare mud.
+    bog = [('pxy', 'dirt.202', hexa(x, y, w, d), -0.10, -0.068 + 0.001 * i) for i, (x, y, w, d) in enumerate(((1.6, -0.2, 0.9, 0.6), (1.2, 0.6, 0.6, 0.4), (1.9, -1.2, 0.6, 0.5), (0.6, -1.9, 0.7, 0.35)))]
+    P.append(water_piece('stream_end_a',
+        [('turf', mouth(-2.5, -1.25, (1, 0), side=1) + [(-1.3, -0.5), (-0.6, 0.1), (0.0, 0.6), (0.5, 0.4), (0.3, 0.0), (0.9, -0.2), (1.5, 0.2), (1.7, -0.2), (1.2, -0.8),
+                   (1.5, -1.4), (1.0, -1.6), (0.2, -1.3), (-0.6, -1.7), (-1.3, -1.85)] + rev(mouth(-2.5, -1.25, (1, 0), side=-1)))],
+        dress=bog + inland_reeds([(0.3, 0.35, 5), (0.9, 0.0, 4), (1.3, -0.4, 5), (1.1, -1.3, 4), (0.4, -1.4, 5), (-0.3, -1.5, 3), (1.5, -0.05, 3), (-0.4, 0.15, 3)])
+              + [('pxy', 'steel.201', hexa(x, y, w, d), -0.10, -0.062 + 0.001 * i) for i, (x, y, w, d) in enumerate(((1.75, -0.55, 0.30, 0.18), (0.9, 0.85, 0.22, 0.12)))],
+        flow=along([(-2.5, -1.25), (0.0, -0.6), (1.2, -0.5)], speed=0.2), depth=0.1, seed=541))
+    # Fall: the stream coming off a rise (0.60) over a ledge of rock pillars, in two spills, into a deep pool below,
+    # which leaves at the far edge. ground_slope_a's frame and origin (the rise's edge line; the high ground on
+    # Blender -Y, glTF +Z): the upper mouth on the edge line, the slope span with a gully cut through it, then the pool
+    # on the lawn over 3 x 2 cells to the far edge (y 5.0), its mouth at the middle.
+    UP = RISE + WSI
+    fl = [('ext', 'grass.202', [(-0.05, -0.12), (1.25, -0.12), (1.25, -0.095), (0.0, RISE), (-0.05, RISE)], -H, -0.78, 4),
+          ('ext', 'grass.202', [(-0.05, -0.12), (1.25, -0.12), (1.25, -0.095), (0.0, RISE), (-0.05, RISE)], 0.78, H, 4)]
+    for sx in (-1, 1):                                                        # the gully's walls: boulders stepping down
+        for i, (y, rx, ry, z0, rz) in enumerate(((0.05, 0.30, 0.26, 0.10, 0.62), (0.42, 0.28, 0.24, -0.04, 0.55), (0.80, 0.30, 0.24, -0.14, 0.40), (1.15, 0.24, 0.20, -0.14, 0.26))):
+            fl.append(round_stone(sx * (0.80 - 0.05 * (i % 2)), y, z0, rx, ry, rz, 900 + 10 * i + (sx > 0), mat='stone.217' if i % 2 else 'stone.209'))
+        fl += [('pxy', 'pine', hexa(sx * 0.82, 0.08, 0.20, 0.12), 0.68, 0.73)]
+    fl += [('stone.209', (-0.63, -0.02, -0.12), (0.63, 0.36, UP - 0.06), None)]                   # the upper pool's bed
+    for x, rz in ((-0.62, 0.92), (-0.08, 0.98), (0.55, 0.88)):                                     # the ledge: three pillars
+        fl += [round_stone(x, 0.46, -0.30, 0.16, 0.13, rz, 940 + int(x * 10), mat='stone.217'), round_stone(x + 0.05, 0.50, rz - 0.40, 0.12, 0.10, 0.22, 950 + int(x * 10), mat='stone.209')]
+    fl += [('stone.215', (-0.62, 0.36, -0.30), (0.62, 0.44, UP + 0.02), None)]                    # the lip between them
+    loops = []
+    for x0, x1, seed in ((-0.50, -0.20, 3), (0.06, 0.42, 5)):                                     # two spills through the gaps
+        fl += [('shallows.222', (x0, 0.44, WSI - 0.04), (x1, 0.50, UP + 0.01), None), ('bone.209', (x0, 0.38, UP - 0.01), (x1, 0.51, UP + 0.025), None)]
+        fl += iw_pour_streaks(x0, x1, WSI, UP, 0.505, seed, period=0.20)
+        loops.append(iw_pour_spec(x0, x1, WSI - 0.20, UP, 0.505, speed=1.4, period=0.20))
+    fb, lb = foam_bobs([(-0.35, 0.65, 0.14), (0.24, 0.66, 0.15), (-0.05, 0.85, 0.10), (0.45, 0.95, 0.10), (-0.55, 1.0, 0.10)], amp=2, freq=0.7)
+    fl += fb + iw_foam([(-0.2, 1.15, 0.6, 0.08), (0.3, 1.32, 0.4, 0.06), (-0.4, 1.45, 0.3, 0.05)]); loops += lb
+    fall = water_piece('stream_fall_a',
+        [('rock', [(-0.62, 0.55), (-1.4, 0.8), (-2.2, 1.4), (-2.4, 2.4)]),
+         ('turf', [(-2.4, 2.4), (-2.1, 3.3), (-1.3, 3.8)] + rev(mouth(0, 5.0, (0, -1), side=-1))),
+         ('turf', mouth(0, 5.0, (0, -1), side=1) + [(1.3, 3.9), (2.3, 3.2), (2.5, 2.2)]),
+         ('rock', [(2.5, 2.2), (2.0, 1.2), (1.3, 0.75), (0.62, 0.55)])],
+        dress=fl + mossy(-1.9, 2.0, 0.26, 0.20, 0.26, 961) + inland_reeds([(-1.8, 3.2, 4), (1.9, 3.4, 4)]),
+        flow=along([(0, 0.6), (0, 2.4), (0, 5.0)], speed=0.35), depth_at=lambda x, y: 0.1 if y < 1.3 else (1.0 if y < 3.4 else 0.4), loops=loops, seed=971,
+        extra=[iw_reg([(-0.63, 0.0), (0.63, 0.0), (0.63, 0.40), (-0.63, 0.40)], UP, (0, IW_STREAM * 0.6), 0.2)])
+    P.append(fall)
+    return P
+
+# ---------------------------------------------------------------- ponds: shaped ponds, and an edge set for any rectangle
+def ponds():
+    P = []
+    # a: three cells by two, a bay on its north shore, an island of turf with a stone and reeds; no mouths
+    P.append(water_piece('pond_shape_a',
+        [('turf', [(-3.0, -0.6), (-2.6, -1.6), (-1.5, -2.0), (-0.3, -1.7), (0.6, -2.05), (1.9, -1.9), (2.9, -1.2), (3.15, -0.1), (2.7, 0.9), (1.6, 1.3),
+                   (0.9, 1.95), (-0.2, 1.8), (-0.9, 1.0), (-1.9, 1.5), (-2.9, 0.9), (-3.0, -0.6)])],
+        islands=[[(1.0, -0.55), (1.45, -0.95), (1.95, -0.70), (1.85, -0.25), (1.35, -0.15)]],
+        dress=mossy(1.55, -0.55, 0.22, 0.18, 0.22, 413, z0=-0.10) + mossy(-2.7, -0.4, 0.34, 0.26, 0.30, 414) + mossy(2.75, 0.7, 0.24, 0.20, 0.22, 415) + mossy(-0.25, -1.65, 0.18, 0.15, 0.18, 416)
+              + inland_reeds([(-0.9, 1.25, 5), (-0.55, 1.15, 4), (-2.55, 1.10, 4), (2.9, -0.9, 5), (1.2, -0.25, 3)]),
+        depth=0.7, seed=411))
+    # b: four cells by three, a stream in (the -X edge, the middle row) and out (the -Y edge, glTF +Z, on the column
+    # second from +X); coves to the north, a rocky point to the east, an island, reed beds
+    P.append(water_piece('pond_shape_b',
+        [('turf', mouth(-5.0, 0, (1, 0), side=1) + [(-4.1, 0.9), (-3.4, 2.4), (-2.3, 2.85), (-1.5, 2.3), (-0.6, 3.2), (0.8, 3.25), (1.6, 2.55), (2.6, 2.8), (3.7, 2.2), (4.3, 1.1)]),
+         ('rock', [(4.3, 1.1), (3.85, -0.15), (4.5, -1.3), (4.0, -2.4)]),
+         ('turf', [(4.0, -2.4), (2.9, -2.55), (2.3, -2.8)] + rev(mouth(1.25, -3.75, (0, 1), side=-1))),
+         ('turf', mouth(1.25, -3.75, (0, 1), side=1) + [(0.2, -2.75), (-0.8, -2.95), (-1.8, -3.25), (-2.9, -2.70), (-3.4, -1.75), (-4.0, -0.95)] + rev(mouth(-5.0, 0, (1, 0), side=-1)))],
+        islands=[[(1.7, 0.35), (2.2, -0.05), (2.85, 0.25), (2.75, 0.85), (2.1, 1.05)]],
+        dress=mossy(2.3, 0.45, 0.26, 0.20, 0.24, 424, z0=-0.10) + mossy(-3.5, -1.65, 0.28, 0.22, 0.26, 428) + mossy(-1.3, 2.35, 0.20, 0.16, 0.20, 429)
+              + inland_reeds([(-0.5, 2.85, 5), (-0.1, 2.95, 4), (0.4, 2.90, 5), (-2.6, 2.55, 4), (-2.4, -2.95, 5), (-1.9, -3.0, 4), (3.6, 1.95, 4), (2.9, 1.0, 3)]),
+        depth_at=lambda x, y: 0.25 if (x < -3.6 or y < -2.6) else 0.8, seed=421))
+    # c: a rock pool, three cells by three: dark stacked rock round most of it, deep, a stream in at the +Y edge
+    # (glTF -Z) and out at the -Y edge, both at the middle column
+    P.append(water_piece('pond_shape_c',
+        [('rock', mouth(0, 3.75, (0, -1), side=-1) + [(-1.2, 2.6), (-2.4, 2.4), (-3.0, 1.2), (-2.9, -0.4), (-2.3, -1.6)]),
+         ('turf', [(-2.3, -1.6), (-1.3, -2.4)] + rev(mouth(0, -3.75, (0, 1), side=1))),
+         ('turf', mouth(0, -3.75, (0, 1), side=-1) + [(1.4, -2.3), (2.4, -1.9)]),
+         ('rock', [(2.4, -1.9), (3.0, -0.6), (2.8, 0.9), (2.1, 2.2), (1.1, 2.7)] + rev(mouth(0, 3.75, (0, -1), side=1)))],
+        dress=mossy(-1.6, 0.6, 0.30, 0.24, 0.30, 551) + mossy(1.9, -0.3, 0.24, 0.20, 0.24, 552) + inland_reeds([(-1.2, -1.85, 4), (1.1, -2.0, 4)]),
+        flow=along([(0, 3.75), (0, 1.0), (0, -1.5), (0, -3.75)], speed=0.15), depth_at=lambda x, y: 0.25 if abs(y) > 2.3 else 1.0, seed=561))
+    # The edge set, for a pond of any shape on the cell grid: the pond's water is the scene's region (inland, at
+    # WSI), and these dress its sides. Edge frame (as edge_bank_a: the water on +Z glTF, Blender -Y). The shore wanders
+    # out over the water up to `reach` and back to the tile line at both ends, turf covering the region's edge.
+    def edge(L, seed, reach=0.45, extra=()):
+        w = wob(seed, 1.0, (1, 2, 3))
+        pts = [(-L / 2 + L * i / 16, -reach * math.sin(math.pi * i / 16) ** 2 * (0.6 + 0.4 * w(i / 16))) for i in range(17)]
+        p = turf_shore(shore_path(pts, False, True), seed)
+        p += [('pxy', 'grass.202', [(a[0], a[1] + 0.02), (b[0], b[1] + 0.02), (b[0], 0.02), (a[0], 0.02)], -0.13, -0.072) for a, b in zip(pts, pts[1:]) if min(a[1], b[1]) < -0.02]
+        return p + list(extra)
+    P.append(iw_piece('pond_edge_a', edge(2.5, 581, extra=mossy(0.6, -0.40, 0.22, 0.18, 0.22, 582))))
+    P.append(iw_piece('pond_edge_b', edge(2.5, 583, 0.55, inland_reeds([(-0.6, -0.70, 5), (-0.25, -0.75, 4), (0.4, -0.65, 5)]))))
+    P.append(iw_piece('pond_edge_c', edge(2.5, 585, 0.30, pebbles(0.0, -0.45, 0.6, 0.15, 12, 586) + mossy(-0.8, -0.35, 0.20, 0.16, 0.20, 587))))
+    P.append(iw_piece('pond_edge_short_a', edge(1.25, 589, 0.25)))
+    # outer corner (the water turns a convex corner): a quarter of turf rounds it over the water
+    arc = [(-0.7 + 0.7 * math.cos(a), -0.7 + 0.7 * math.sin(a)) for a in (math.pi / 2 * k / 8 for k in range(9))]   # (0, -0.7) round to (-0.7, 0)
+    fan = [('pxy', 'grass.202', [(0.02, 0.02), a, b], -0.13, -0.071) for a, b in zip(arc, arc[1:])] + [('pxy', 'grass.202', [(0.02, 0.02), (0.02, -0.72), arc[0]], -0.13, -0.071),
+                                                                                                    ('pxy', 'grass.202', [(0.02, 0.02), arc[-1], (-0.72, 0.02)], -0.13, -0.071)]
+    P.append(iw_piece('pond_corner_out_a', turf_shore(shore_path(arc, False, False), 591) + fan + inland_reeds([(-0.75, -0.55, 4)])))
+    # inner corner (a spit of lawn into the pond): the runs already meet at the tip; a boulder and reeds dress it
+    P.append(iw_piece('pond_corner_in_a', mossy(-0.20, -0.20, 0.22, 0.18, 0.22, 594) + inland_reeds([(-0.55, -0.15, 3)])))
+    return P
+
+# ---------------------------------------------------------------- rivers: mouths 5.0 wide on a grid line
+def rivers():
+    P = []
+    R5 = 2.5
+    def rmouth(x, y, axis, side): return mouth(x, y, axis, half=R5, inner=1.0, side=side)
+    # Reach a (4 x 3 cells, mouths at the -X and +X edges on the middle grid line): narrowing to 3.6 past a rocky
+    # bank, opening to 6 round a gravel bar with a turf top, reed beds in the slack water
+    P.append(water_piece('river_reach_a',
+        [('turf', rmouth(-5, 0, (1, 0), 1) + [(-3.2, 2.9), (-2.2, 3.3), (-1.0, 2.6)]), ('rock', [(-1.0, 2.6), (0.2, 1.7), (1.2, 1.9)]),
+         ('turf', [(1.2, 1.9), (2.4, 2.9), (3.4, 2.7)] + rev(rmouth(5, 0, (-1, 0), -1))),
+         ('turf', rmouth(5, 0, (-1, 0), 1) + [(3.2, -2.0), (2.2, -1.6), (1.2, -2.4), (0.0, -3.3), (-1.2, -3.0), (-2.4, -2.2), (-3.4, -2.3)] + rev(rmouth(-5, 0, (1, 0), -1)))],
+        islands=[[(0.5, -1.0), (1.3, -1.45), (2.2, -1.25), (2.0, -0.75), (1.1, -0.6)]],
+        dress=pebbles(1.3, -0.95, 1.0, 0.45, 16, 601) + mossy(0.4, 1.55, 0.30, 0.24, 0.32, 602) + mossy(-3.6, -2.0, 0.26, 0.20, 0.24, 603)
+              + inland_reeds([(-2.3, 2.9, 5), (-1.9, 3.0, 4), (-0.6, -2.85, 5), (0.0, -3.0, 4), (3.0, 2.4, 4)]),
+        flow=along([(-5, 0), (0, 0.4), (2.5, 0.6), (5, 0)], [(0, -2.2), (2.5, -1.9)], speed=IW_RIVER), depth_at=lambda x, y: 0.9 if abs(y - 0.2) < 1.3 else 0.5, seed=611))
+    # Reach b: a long pool with a still backwater bay on the north bank and boulders across a riffle at the tail
+    fp, lp = foam_bobs([(2.6, 0.8, 0.12), (2.8, -0.4, 0.12), (2.5, -1.4, 0.10), (2.9, 1.6, 0.10)])
+    P.append(water_piece('river_reach_b',
+        [('turf', rmouth(-5, 0, (1, 0), 1) + [(-3.0, 2.2), (-2.0, 1.7), (-1.0, 2.0), (-0.4, 3.0), (0.6, 3.4), (1.4, 2.9), (2.4, 2.4), (3.4, 2.6)] + rev(rmouth(5, 0, (-1, 0), -1))),
+         ('turf', rmouth(5, 0, (-1, 0), 1) + [(3.2, -2.8), (2.0, -3.3)]), ('rock', [(2.0, -3.3), (1.0, -2.8), (0.0, -2.0), (-1.0, -1.8)]),
+         ('turf', [(-1.0, -1.8), (-2.0, -2.0), (-3.0, -2.4)] + rev(rmouth(-5, 0, (1, 0), -1)))],
+        dress=fp + mossy(2.55, 0.2, 0.26, 0.20, 0.30, 621) + mossy(2.75, -1.0, 0.30, 0.24, 0.32, 622) + mossy(2.45, 1.25, 0.22, 0.18, 0.24, 623) + mossy(2.7, 2.0, 0.20, 0.16, 0.22, 624)
+              + inland_reeds([(0.0, 2.9, 5), (0.5, 3.0, 4), (-0.5, 2.6, 4), (-2.6, -2.1, 4)]) + pebbles(-2.4, 1.6, 0.5, 0.2, 10, 625),
+        flow=along([(-5, 0), (2.0, 0.0), (5, 0)], speed=IW_RIVER), depth_at=lambda x, y: 0.3 if x > 2.0 or y > 2.2 else 0.85, loops=lp, seed=631))
+    # Bend (5 x 5 cells): in at the -X edge (its mouth on the grid line y -1.25), out at the +Y edge (glTF -Z, on
+    # x 1.25), turning left round a gravel point bar; mirror it (scale x -1) for a right turn
+    E = 6.25
+    P.append(water_piece('river_bend_a',
+        [('turf', rmouth(-E, -1.25, (1, 0), 1) + [(-4.0, 1.6), (-2.8, 2.4), (-1.9, 3.4), (-1.4, 4.6)] + rev(rmouth(1.25, E, (0, -1), -1))),
+         ('turf', rmouth(1.25, E, (0, -1), 1) + [(4.2, 3.6), (3.9, 1.6)]), ('rock', [(3.9, 1.6), (3.0, -0.4), (1.4, -2.2)]),
+         ('turf', [(1.4, -2.2), (-0.6, -3.6), (-2.8, -4.2), (-4.4, -3.9)] + rev(rmouth(-E, -1.25, (1, 0), -1)))],
+        dress=pebbles(-2.6, 2.0, 1.0, 0.5, 18, 641) + mossy(3.2, 0.6, 0.32, 0.26, 0.34, 642) + mossy(2.2, -1.4, 0.28, 0.22, 0.28, 643) + mossy(-1.0, -3.6, 0.22, 0.18, 0.22, 644)
+              + inland_reeds([(-4.6, 1.5, 5), (-1.7, 4.3, 4), (0.0, -3.4, 4)]),
+        flow=along([(-E, -1.25), (-2.0, -0.9), (0.6, 1.2), (1.25, 3.4), (1.25, E)], speed=IW_RIVER), depth_at=lambda x, y: 0.4 if math.hypot(x + E, y - E) < 6.0 else 0.9, seed=651))
+    # Fork and join (5 x 5 cells): in at -X (mouth on y -1.25), out at +X (y -1.25) and +Y (glTF -Z, on x 1.25), a
+    # gravel island at the split
+    fork = [('turf', rmouth(-E, -1.25, (1, 0), 1) + [(-3.8, 1.8), (-2.4, 2.9), (-1.5, 4.2)] + rev(rmouth(1.25, E, (0, -1), -1))),
+            ('turf', rmouth(1.25, E, (0, -1), 1) + [(4.0, 4.0), (4.6, 2.6)] + rev(rmouth(E, -1.25, (-1, 0), -1))),
+            ('turf', rmouth(E, -1.25, (-1, 0), 1) + [(3.8, -4.4), (1.8, -4.9)]), ('rock', [(1.8, -4.9), (-0.4, -4.7), (-2.6, -4.3)]),
+            ('turf', [(-2.6, -4.3), (-4.4, -3.9)] + rev(rmouth(-E, -1.25, (1, 0), -1)))]
+    fdress = pebbles(1.2, 0.6, 0.9, 0.6, 18, 661) + mossy(0.0, -4.2, 0.30, 0.24, 0.30, 662) + inland_reeds([(-1.6, 3.6, 5), (4.1, 2.8, 4)])
+    fisl = [[(0.6, 0.2), (1.5, -0.1), (2.2, 0.5), (1.6, 1.2), (0.8, 1.0)]]
+    deepf = lambda x, y: 0.9 if abs(y + 1.25) < 1.6 or (abs(x - 1.25) < 1.6 and y > 0) else 0.45
+    P.append(water_piece('river_fork_a', fork, islands=fisl, dress=fdress, flow=along([(-E, -1.25), (E, -1.25)], [(1.25, 0.5), (1.25, E)], speed=IW_RIVER), depth_at=deepf, seed=671))
+    P.append(water_piece('river_join_a', fork, islands=fisl, dress=fdress, flow=along([(-E, -1.25), (E, -1.25)], [(1.25, E), (1.25, 0.5)], speed=IW_RIVER), depth_at=deepf, seed=671))
+    # Mouth onto a beach (4 cells across by 2): edge_shore_a's frame, the shore line along X at y 0, the sea on
+    # Blender -Y (glTF +Z); the river comes down from the +Y edge (its mouth on x 0, glTF z -5) and runs out over a
+    # bar onto the beach, its banks turning to sand. The beach either side is edge_shore_a's, to the piece's ends
+    # at x +-5, so shore spans carry on from it. The river is inland water down to the bar; below it the channel is
+    # at the sea's level (-0.30), as the sea's region is.
+    ms = []
+    for c in (-3.75, -1.25, 1.25, 3.75):                                                           # the beach, as shore spans, cut back to the channel
+        lo, hi = (-5.0, -1.9) if c < 0 else (1.9, 5.0)
+        ms += clip_x(shift(shore_run(), c), lo, hi)
+    ms += [('slab', 'dirt.206', [(sx * 1.9, 0.6, -0.04), (sx * 1.1, 0.6, WS - 0.10), (sx * 1.1, -1.5, WS - 0.14), (sx * 1.9, -1.5, -0.42)], 0.06, 3) for sx in (-1, 1)]   # the channel's sand flanks
+    fb, lb = foam_bobs([(-0.8, 0.66, 0.14), (0.0, 0.62, 0.16), (0.8, 0.68, 0.14)], z=WSI)
+    ms += fb + iw_foam([(-1.0, 0.55, 0.6, 0.08), (0.4, 0.48, 0.8, 0.08), (0.0, -1.25, 1.8, 0.10)], z0=WS + 0.004, top=WS + 0.012)
+    ms += [('dirt.206', (-1.3, 0.45, WS - 0.20), (1.3, 0.75, WSI - 0.03), None)]                  # the bar the river spills over
+    P.append(water_piece('river_mouth_a',
+        [('sand', [(-1.9, 0.6), (-2.2, 1.6), (-2.5, 2.6)] + rev(rmouth(0, 5.0, (0, -1), -1))),
+         ('sand', rmouth(0, 5.0, (0, -1), 1) + [(2.5, 2.6), (2.2, 1.6), (1.9, 0.6)])],
+        dress=ms, flow=along([(0, 5.0), (0, 1.0)], speed=IW_RIVER), depth_at=lambda x, y: 0.3 if y < 2.0 else 0.7, loops=lb, seed=681,
+        extra=[iw_reg([(-1.9, -1.5), (1.9, -1.5), (1.9, 1.0), (-1.9, 1.0)], WS, (0, -0.15), None, inland=False)]))
+    # Mouth between quays (4 cells across by 2): edge_quay_a's frame, the quay line along X at y 0, the harbour on
+    # Blender -Y; the river comes down between dressed stone walls from the +Y edge and spills over a stone sill into
+    # the harbour. The quay walls either side run to the piece's ends at x +-5, so edge_quay spans carry on from it.
+    mq = []
+    for sx in (-1, 1):
+        lo, hi = sorted((sx * 5.0, sx * 2.9))
+        mq += [('stone.001', (lo, -0.02, BED), (hi, 0.40, -0.02), 'x'), ('stone.001', (lo, -0.08, -0.02), (hi, 0.40, 0.06), 'x')]        # the harbour quay
+        a, b = sorted((sx * 2.5, sx * 2.9))
+        mq += [('stone.001', (a, -0.02, BED), (b, 5.0, -0.02), 'y'), ('stone.001', (min(a, b) - (0.04 if sx < 0 else 0.0), -0.08, -0.02), (max(a, b) + (0.0 if sx < 0 else 0.04), 5.0, 0.06), 'y')]   # the river walls
+        mq += [('pxy', 'stone.001', octo_(sx * 2.7, 0.2, 0.26), -0.02, 0.14)]                    # a pier block on the corner
+    mq += [('stone.001', (-2.5, 0.55, BED), (2.5, 0.85, WSI + 0.03), 'x')]                          # the sill
+    mq += [('shallows.222', (-2.5, 0.48, WS - 0.02), (2.5, 0.55, WSI + 0.01), None)]                   # the spill over it
+    mq += iw_pour_streaks(-2.5, 2.5, WS, WSI, 0.475, 7, period=0.14)
+    fb, lb = foam_bobs([(-1.6, 0.30, 0.14), (-0.5, 0.25, 0.16), (0.6, 0.30, 0.14), (1.7, 0.26, 0.15)], z=WS)
+    mq += fb
+    P.append(iw_piece('river_mouth_quay_a', mq,
+        water=[iw_reg([(-2.5, 0.85), (2.5, 0.85), (2.5, 5.0), (-2.5, 5.0)], WSI, (0, -IW_RIVER), 0.7), iw_reg([(-2.5, -0.3), (2.5, -0.3), (2.5, 0.55), (-2.5, 0.55)], WS, (0, -0.15), None, inland=False)],
+        loop=lb + [iw_pour_spec(-2.5, 2.5, WS - 0.14, WSI, 0.475, speed=1.0, period=0.14)]))
+    return P
+
+RV = 0.625                                     # an end slice's half run
+# ---------------------------------------------------------------- waterfalls: slices in width and height
+# The cliff's frame (edge_cliff_a, cliff_sea_h24_a): the edge line along X, the high ground on Blender -Y (glTF +Z),
+# the face toward glTF -Z. Width: slices like the river's, l and r 1.25, mids 2.5, so a fall is as wide as the river
+# above it. Height: one sheet per 1.20 of cliff. Water to water, the drop is the cliff's height, so:
+# - waterfall_lip_*: on the upper level at the edge line (its origin at y = the cliff's height): the brink, the
+#   river's water rolling over a wet sill in a smooth tongue that curls down 0.32 in front of the face;
+# - waterfall_sheet_*: origin on the edge line at the foot (y 0 for the lowest, + 1.20 each above), the sheet from
+#   -0.16 (the water below, WSI) to 1.04 (the water above, under the lip's tongue), wet rock behind. One for edge_cliff_*
+#   (1.20), two for cliff_sea_h24_* (2.40). Its streaks `pour`; every sheet runs in step, so stacked sheets join;
+# - waterfall_pool_*: on the lower ground at the edge line: the boil, foam rings and spray at the foot. They lie on
+#   the mouth of the river reach below, which carries the water.
+WF_Y0, WF_Y1 = 0.31, 0.37                    # the sheet, plumb so sheets stack
+WF_F = WF_Y1 + 0.005                          # its streak layer
+MATS['shallows.222'] = 'ground/falls'          # falling water: light, streaked down its length
+def wf_tongue(x0, x1, mat='shallows.222', n=6):
+    """The river rolling over the brink: from the surface at the edge line down 0.32, curling to the sheet's face."""
+    pts = [(0.37 * (i / n) ** 0.8, WSI + 0.004 - 0.32 * (i / n) ** 2) for i in range(n + 1)]
+    return [('slab', mat, [(x0, ya, za), (x1, ya, za), (x1, yb, zb), (x0, yb, zb)], 0.05, 3) for (ya, za), (yb, zb) in zip(pts, pts[1:])]
+
+def wf_lip(x0, x1, seed, rocks_=()):
+    """The brink: a wet sill under the water, the tongue, a curl of white breaking along the edge."""
+    r = random.Random(seed)
+    p = [('stone.217', (x0, -0.45, BED), (x1, 0.08, WSI - 0.05), None)] + wf_tongue(x0, x1)
+    x = x0
+    while x < x1 - 0.06:
+        w = r.uniform(0.18, 0.34); cx = min(x + w / 2, x1 - w / 2)
+        p.append(('pxy', 'bone.201', hexa(cx, r.uniform(0.03, 0.10), w, r.uniform(0.09, 0.15)), WSI - 0.03, WSI + 0.02 + 0.025 * r.random()))
+        x += w * 0.8
+    for x, w in rocks_:
+        p.append(round_stone(x, 0.02, WSI - 0.25, w / 2, 0.17, 0.42, 1000 + int(x * 10), mat='stone.217'))
+    return p
+
+def wf_side(sx, z0, z1, seed, turf_top=None):
+    """Stacked dark wet boulders closing a fall's side against the cliff beside it (sx -1 for the _l slices),
+    straddling the sheet's ragged edge, moss on some crowns; on the lip, turf and a tuft on top."""
+    r = random.Random(seed); p = []
+    z = z0
+    while z < z1 - 0.12:
+        for k in range(2):
+            x = sx * r.uniform(0.52, 0.86); y = r.uniform(0.02, 0.46); rx = r.uniform(0.18, 0.30); rz = r.uniform(0.28, 0.46)
+            p.append(round_stone(x, y, z, rx, rx * 0.9, min(rz, z1 - z + 0.05), seed * 31 + int(z * 100) + k, mat='stone.217' if r.random() < 0.6 else 'stone.209'))
+            if r.random() < 0.35:
+                p.append(('pxy', 'pine', hexa(x, y + 0.02, rx, rx * 0.7), z + rz * 0.86, z + rz * 0.86 + 0.035))
+        z += r.uniform(0.30, 0.42)
+    if turf_top is not None:
+        lo, hi = sorted((sx * 1.0, sx * 0.45))
+        p += [('grass.202', (lo, -0.70, turf_top - 0.06), (hi, 0.06, turf_top + 0.03), None)] + tufts([(sx * 0.7, -0.3, 0.26, 0.14, turf_top + 0.05)])
+    return p
+
+def wf_sheet(x0, x1, seed):
+    """A sheet module: dark wet rock behind, the light streaked sheet, long light streaks that pour."""
+    rnd = random.Random(seed); p = []
+    x = x0
+    while x < x1 - 1e-6:
+        w = min(x1 - x, rnd.uniform(0.35, 0.60)); f = rnd.uniform(0.12, 0.24)
+        p.append(('pxy', 'stone.217', chamfer(x, -0.45, x + w, f, 0.05), BED, WSI + 1.20)); x += w
+    p.append(('shallows.222', (x0, WF_Y0, WSI - 0.06), (x1, WF_Y1, WSI + 1.20), None))
+    p += iw_pour_streaks(x0, x1, WSI, WSI + 1.20, WF_F, seed + 7, period=0.60, gap=(0.14, 0.34), ln=(0.26, 0.44))
+    return p, iw_pour_spec(x0, x1, WSI - 0.60, WSI + 1.20, WF_F, speed=2.4, period=0.60)
+
+def wf_pool(x0, x1, seed, rocks_=()):
+    """The foot: a cloud of white foam against the sheet, hiding its foot, spray that bobs over it, broken rings
+    spreading out over the pool, boulders."""
+    rnd = random.Random(seed); p, loops = [], []
+    x = x0
+    while x < x1 - 0.1:                                                                                    # the cloud, in tiers
+        w = rnd.uniform(0.34, 0.52); cx = min(x + w / 2, x1 - 0.1); y = 0.50 + rnd.uniform(-0.04, 0.10)
+        p += [('pxy', 'bone.201', hexa(cx, y, w, 0.40), WSI - 0.02, WSI + 0.10 + 0.002 * (len(p) % 5)),
+              ('pxy', 'bone.201', hexa(cx + 0.03, y - 0.04, w * 0.7, 0.28), WSI + 0.08, WSI + 0.20 + 0.04 * rnd.random())]
+        x += w * 0.7
+    for i in range(max(1, int((x1 - x0) / 0.45))):                                                         # spray crowns that bob
+        xx = x0 + 0.22 + i * 0.45 + rnd.uniform(-0.06, 0.06)
+        bp, sp = iw_bob(xx, 0.48 + rnd.uniform(0, 0.08), 0.24, 0.18, WSI + 0.16, WSI + 0.34 + 0.06 * rnd.random(), amp=2, freq=0.6, mat='bone.201'); p += bp; loops.append(sp)
+    for i in range(int((x1 - x0) / 0.40)):                                                                 # rings drifting off
+        xx = x0 + 0.2 + i * 0.40 + rnd.uniform(-0.1, 0.1)
+        p += iw_foam([(xx, 0.95 + rnd.uniform(0, 0.35), rnd.uniform(0.22, 0.40), 0.07), (xx + 0.15, 1.45 + rnd.uniform(0, 0.4), rnd.uniform(0.14, 0.28), 0.06)], mat='bone.201')
+    for x, y, w, top in rocks_:
+        p += [round_stone(x, y, WSI - 0.14, w / 2, w * 0.4, top - WSI + 0.14, 1100 + int(x * 10 + y), mat='stone.217')]
+    return p, loops
+
+def waterfalls():
+    P = []
+    for side, sx in (('l', -1), ('r', 1)):
+        lo, hi = (-0.45, RV) if sx < 0 else (-RV, 0.45)
+        P.append(iw_piece(f'waterfall_lip_{side}', wf_lip(lo, hi, 3 + (sx > 0)) + wf_side(sx, -0.40, 0.10, 5 + (sx > 0), turf_top=0.0)))
+        sh, spec = wf_sheet(lo, hi, 21 + (sx > 0))
+        P.append(iw_piece(f'waterfall_sheet_{side}', sh + wf_side(sx, WSI - 0.10, WSI + 1.20, 7 + (sx > 0)), loop=[spec]))
+        pl, loops = wf_pool(lo, hi, 41 + (sx > 0), rocks_=((sx * 0.62, 0.70, 0.46, WSI + 0.22), (sx * 0.40, 1.35, 0.28, WSI + 0.10)))
+        P.append(iw_piece(f'waterfall_pool_{side}', pl, loop=loops))
+    P.append(iw_piece('waterfall_lip_mid_a', wf_lip(-H, H, 11)))
+    P.append(iw_piece('waterfall_lip_mid_b', wf_lip(-H, H, 12, rocks_=((-0.55, 0.32), (0.70, 0.26)))))
+    sm_, spec_m = wf_sheet(-H, H, 31)
+    P.append(iw_piece('waterfall_sheet_mid_a', sm_, loop=[spec_m]))
+    pm, loops_m = wf_pool(-H, H, 51, rocks_=((0.85, 1.75, 0.34, WSI + 0.12),))
+    P.append(iw_piece('waterfall_pool_mid_a', pm, loop=loops_m))
+    return P
+
+
+def inland_water():
+    P = streams() + ponds() + rivers() + waterfalls()
+    iw_meta()
+    return P
+
+# ---------------------------------------------------------------- inland water: metadata
+def iw_meta():
+    def E(x, z, f, w): return {'at': [x, 0, z], 'facing': f, 'width': w}
+    W_, E_, N_, S_ = [-1, 0, 0], [1, 0, 0], [0, 0, -1], [0, 0, 1]
+    def m(slot, size, footprint, ends, note, **kw):
+        return dict({'slot': slot, 'size': size, 'footprint': footprint, 'surface': 'water', 'walkable': False, 'water_surface': WSI,
+                     'origin': 'centre of its footprint (a block of whole cells), at ground', 'ends': ends, 'note': note}, **kw)
+    S, R = 1.25, 5.0
+    notes = {
+        'stream_reach_a': m('water_stream', [7.5, 0.4], [7.5, 5.0], [E(-3.75, 0, W_, S), E(3.75, 0, E_, S)],
+            'A stream reach, 3 x 2 cells: a pinch between boulders, a pool bulging north with a rock islet, a narrow chute in white water, a pool south with a gravel bar'),
+        'stream_reach_b': m('water_stream', [7.5, 0.4], [7.5, 5.0], [E(-3.75, 0, W_, S), E(3.75, 0, E_, S)], 'A stream reach split round an island into a narrow arm and a wide one, a still backwater, a riffle where they join'),
+        'stream_reach_c': m('water_stream', [7.5, 0.4], [7.5, 5.0], [E(-3.75, 0, W_, S), E(3.75, 0, E_, S)],
+            'The crossing: the stream broadening to a shallow 2.5 across over gravel in the middle cell, its banks straight there, so path_stepstones_* (turned 90) or path_ford_a (its road across the stream) stands at the origin'),
+        'stream_bend_a': m('water_stream', [5.0, 0.4], [5.0, 5.0], [E(-2.5, 1.25, W_, S), E(1.25, -2.5, N_, S)],
+            'A bend, 2 x 2 cells: in at -X on the +Z row, out at -Z on the +X column; a gravel point bar inside, a pool under boulders outside. Mirror it (scale x -1) for the other hand'),
+        'stream_fork_a': m('water_stream', [7.5, 0.4], [7.5, 7.5], [E(-3.75, 0, W_, S), E(3.75, 0, E_, S), E(0, -3.75, N_, S)], 'A fork, 3 x 3 cells: in at -X, out at +X and -Z, a pool at the split with a gravel islet'),
+        'stream_join_a': m('water_stream', [7.5, 0.4], [7.5, 7.5], [E(-3.75, 0, W_, S), E(3.75, 0, E_, S), E(0, -3.75, N_, S)], 'stream_fork_a as a confluence: the -Z arm flowing in', variant_of='stream_fork_a'),
+        'stream_source_a': m('water_stream', [5.0, 0.6], [5.0, 5.0], [E(2.5, 1.25, E_, S)], 'A spring, 2 x 2 cells: a deep round pool walled with mossy rock at its back, the water boiling up (bob), the stream leaving at +X on the +Z row'),
+        'stream_end_a': m('water_stream', [5.0, 0.6], [5.0, 5.0], [E(-2.5, 1.25, W_, S)], 'The stream from -X (the +Z row) running out into bog: shallow fingers among reeds and bare mud'),
+        'stream_fall_a': m('water_stream_fall', [5.0, 1.0], [7.5, 5.0], [{'at': [0, RISE, 0], 'facing': S_, 'width': S}, E(0, -5.0, N_, S)],
+            'The stream off a rise (0.60): over a ledge of rock pillars in two spills (pour) into a deep pool walled with rock, white water at their feet (bob), the pool leaving at its far edge. '
+            'Above it, a stream piece on the rise\'s level (the scene\'s `levels`, y 0.60) whose mouth meets this one\'s',
+            origin='as ground_slope_a: the middle of the rise\'s edge line, at the foot; the rise on +Z; the pool over 3 x 2 cells to z -5', replaces='one ground_slope_a span', rise=RISE),
+        'pond_shape_a': m('water_pond', [6.6, 0.4], [7.5, 5.0], [], 'A pond, 3 x 2 cells: a bay on its north shore, an island of turf with a stone and reeds'),
+        'pond_shape_b': m('water_pond', [9.5, 0.4], [10.0, 7.5], [E(-5.0, 0, W_, S), E(1.25, 3.75, S_, S)], 'A pond, 4 x 3 cells, a stream in at -X and out at +Z: coves, a rocky point, an island, reed beds'),
+        'pond_shape_c': m('water_pond', [6.4, 0.6], [7.5, 7.5], [E(0, -3.75, N_, S), E(0, 3.75, S_, S)], 'A rock pool, 3 x 3 cells: deep, walled with stacked dark rock, a stream in at -Z and out at +Z'),
+        'river_reach_a': m('water_river', [10.0, 0.5], [10.0, 7.5], [E(-5, 0, W_, R), E(5, 0, E_, R)], 'A river reach, 4 x 3 cells: narrowing past a rocky bank, opening round a gravel bar with a turf top, reed beds in the slack water'),
+        'river_reach_b': m('water_river', [10.0, 0.5], [10.0, 7.5], [E(-5, 0, W_, R), E(5, 0, E_, R)], 'A long deep pool with a backwater bay, a rocky bank, boulders across a riffle at its tail'),
+        'river_bend_a': m('water_river', [12.5, 0.5], [12.5, 12.5], [E(-6.25, 1.25, W_, R), E(1.25, -6.25, N_, R)], 'A bend, 5 x 5 cells, turning left round a gravel point bar under a rocky outer bank. Mirror it (scale x -1) for a right turn'),
+        'river_fork_a': m('water_river', [12.5, 0.5], [12.5, 12.5], [E(-6.25, 1.25, W_, R), E(6.25, 1.25, E_, R), E(1.25, -6.25, N_, R)], 'A fork, 5 x 5 cells: in at -X, out at +X and -Z, a gravel island at the split'),
+        'river_join_a': m('water_river', [12.5, 0.5], [12.5, 12.5], [E(-6.25, 1.25, W_, R), E(6.25, 1.25, E_, R), E(1.25, -6.25, N_, R)], 'river_fork_a as a confluence', variant_of='river_fork_a'),
+        'river_mouth_a': m('water_river_mouth', [10.0, 0.5], [10.0, 6.5], [E(0, -5.0, N_, R)],
+            'The river meeting the sea through a beach: it spills over a sand bar at the shore and runs out at the sea\'s level between sand flanks; edge_shore_a\'s beach either side to the piece\'s ends, so shore spans carry on',
+            origin='as edge_shore_a: on the shore line at ground, the sea on +Z; the river from z -5'),
+        'river_mouth_quay_a': m('water_river_mouth', [10.0, 0.7], [10.0, 5.4], [E(0, -5.0, N_, R)],
+            'The river coming out between dressed stone walls and spilling over a stone sill (pour) into a harbour; the quay either side runs to the piece\'s ends, so edge_quay spans carry on',
+            origin='as edge_quay_a: on the quay\'s edge line at ground, the water on +Z; the river from z -5'),
+    }
+    PD = {'slot': 'ground_edge', 'edge': 'pond', 'surface': 'water', 'outside': 'grass', 'walkable': False, 'water_surface': WSI, 'open': ['left', 'right'],
+          'origin': EDGE_ORIGIN.replace('the bordered surface', 'the water'),
+          'place': 'round a pond the scene draws as a region {rect or poly, y: -0.16, inland: true, depth: 0.7}, the water on the piece\'s +Z'}
+    notes.update({
+        'pond_edge_a': dict(PD, size=[2.5, 0.4], note='A pond\'s side: a low turf bank wandering out over the water up to 0.45 and back to the tile line at both ends, a mossy boulder'),
+        'pond_edge_b': dict(PD, size=[2.5, 0.6], variant_of='pond_edge_a', note='With reed beds, reaching 0.55 out'),
+        'pond_edge_c': dict(PD, size=[2.5, 0.4], variant_of='pond_edge_a', note='With a pebble beach and a boulder'),
+        'pond_edge_short_a': dict(PD, size=[1.25, 0.3], note='1.25 long'),
+        'pond_corner_out_a': dict(PD, slot='ground_edge_corner', size=[0.8, 0.6], **CORNER_OUT_G, note='The pond turns a convex corner: turf rounds it over the water (radius 0.7), reeds'),
+        'pond_corner_in_a': dict(PD, slot='ground_edge_corner', size=[0.5, 0.6], **CORNER_IN_G, note='A spit of lawn into the pond: a boulder and reeds at its tip'),
+    })
+    WF = {'slot': 'water_fall', 'walkable': False, 'water_surface': WSI, 'drop_module': 1.20}
+    WFO = {'origin': 'on the cliff\'s edge line at the upper level (y = the cliff\'s height: 1.20 on edge_cliff_*, 2.40 on cliff_sea_h24_*), centre of its run; the high ground on +Z'}
+    SHO = {'origin': 'on the cliff\'s edge line at the foot of its 1.20 module: y 0 for the lowest, +1.20 for each above; the sheet runs from -0.16 (the water below) to 1.04'}
+    POO = {'origin': 'on the cliff\'s edge line at the lower ground, centre of its run; it lies on the mouth of the river reach below, which carries the water'}
+    notes.update({
+        'waterfall_lip_l': dict(WF, size=[1.25, 0.75], footprint=[1.6, 1.2], **WFO, **slice_meta('l', 'waterfall_lip', 1.25),
+                                note='The brink\'s left end: the river rolling over a wet sill in a smooth tongue, a granite buttress and turf closing the side. A fall as wide as a river mouth (5.0) is l + mid + r'),
+        'waterfall_lip_mid_a': dict(WF, size=[2.5, 0.65], footprint=[2.5, 1.0], **WFO, **slice_meta('mid', 'waterfall_lip', 2.5), note='The brink: the tongue curling down 0.32 in front of the face, foam breaking along the edge'),
+        'waterfall_lip_mid_b': dict(WF, size=[2.5, 0.75], footprint=[2.5, 1.0], **WFO, variant_of='waterfall_lip_mid_a', **slice_meta('mid', 'waterfall_lip', 2.5), note='With two rocks breaking the brink'),
+        'waterfall_lip_r': dict(WF, size=[1.25, 0.75], footprint=[1.6, 1.2], **WFO, **slice_meta('r', 'waterfall_lip', 1.25), note='The right end'),
+        'waterfall_sheet_l': dict(WF, size=[1.25, 1.50], footprint=[1.6, 1.1], **SHO, **slice_meta('l', 'waterfall_sheet', 1.25),
+                                  note='The falling sheet\'s left edge, broken into loose ropes, against a buttress of granite columns. Light streaks pour (CONVENTIONS "Motion": pour), in step with every other sheet so stacked ones join'),
+        'waterfall_sheet_mid_a': dict(WF, size=[2.5, 1.50], footprint=[2.5, 0.85], **SHO, **slice_meta('mid', 'waterfall_sheet', 2.5), note='The falling sheet over wet rock, darker ropes in it, light streaks pouring'),
+        'waterfall_sheet_r': dict(WF, size=[1.25, 1.50], footprint=[1.6, 1.1], **SHO, **slice_meta('r', 'waterfall_sheet', 1.25), note='The right edge'),
+        'waterfall_pool_l': dict(WF, size=[1.25, 0.70], footprint=[1.25, 2.0], **POO, **slice_meta('l', 'waterfall_pool', 1.25), note='The plunge\'s left side: the boil against the sheet, foam rings drifting off, spray that bobs, boulders'),
+        'waterfall_pool_mid_a': dict(WF, size=[2.5, 0.70], footprint=[2.5, 2.0], **POO, **slice_meta('mid', 'waterfall_pool', 2.5), note='The boil, foam rings and spray'),
+        'waterfall_pool_r': dict(WF, size=[1.25, 0.70], footprint=[1.25, 2.0], **POO, **slice_meta('r', 'waterfall_pool', 1.25), note='The right side'),
+    })
+    for n, mm in IW_META.items():
+        META['pieces'][n] = dict(notes[n], **{k: v for k, v in mm.items() if v is not None and k != 'note'})
 
 # ================================================================ metadata
 UP = [0, 1, 0]

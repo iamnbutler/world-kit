@@ -191,6 +191,26 @@ Water is the renderer's region: surface at y = −0.30, bed at −0.60, fogged b
 
 The `water` scene shows streams, a pond, and a river with the road bridge. It's drawn with the water region, the ground cut round it.
 
+## Inland water: streams, rivers, ponds, waterfalls
+
+Shaped pieces, each a block of whole cells whose banks are curves through hand-placed points. They carry their own water (kit.json `water`) and their mouths (`ends`), so a stream or a river is laid by placing pieces: no outline to draw. The rules (level −0.16, mouths 1.25 / 5.0, the water's look) are in CONVENTIONS, "Inland water". `recipe:hill-brook` and `recipe:river-gorge` show them assembled.
+
+| Pieces | What |
+|---|---|
+| `stream_reach_a/b/c` | 3 × 2 cells, mouths at the −X and +X edge centres. a: a pinch between boulders, a pool with a rock islet, a chute in white water, a gravel bar. b: split round an island. c: the crossing, a broad shallow in the middle cell where `path_stepstones_*` (turned 90) or `path_ford_a` stands |
+| `stream_bend_a` | 2 × 2, in at −X (the +Z row), out at −Z (the +X column); mirror it for the other hand |
+| `stream_fork_a`, `stream_join_a` | 3 × 3, a pool at the split; the join is the same banks with the −Z arm flowing in |
+| `stream_source_a`, `stream_end_a` | 2 × 2: a spring in a rock-walled pool; the stream running out into bog |
+| `stream_fall_a` | ground_slope_a's frame: off a 0.60 rise over a ledge of rock pillars in two spills (`pour`) into a deep pool. The rise is a scene `level` at 0.60 with stream pieces on it at that height |
+| `pond_shape_a/b/c` | whole ponds: 3 × 2 with an island; 4 × 3 with a stream in and out; a 3 × 3 rock pool with a stream through |
+| `pond_edge_a/b/c`, `pond_edge_short_a`, `pond_corner_out_a`, `pond_corner_in_a` | the edge set for a pond drawn as a region (inland, at −0.16): a low turf bank wandering out over the water and back to the tile line |
+| `river_reach_a/b` | 4 × 3, 5.0 mouths at −X and +X: a gravel bar island and a rocky bank; a long deep pool, a backwater, a riffle |
+| `river_bend_a`, `river_fork_a`, `river_join_a` | 5 × 5 |
+| `river_mouth_a`, `river_mouth_quay_a` | the river onto a beach (edge_shore_a's frame; over a bar to the sea's level) and between quays (edge_quay_a's frame; over a sill into the harbour) |
+| `waterfall_lip_*`, `waterfall_sheet_*`, `waterfall_pool_*` | slices `l`, `mid_a/b`, `r`: the brink on the upper level, one sheet per 1.20 of drop, the foam at the foot. Set them in `edge_rock_h12_*` (boulders read best beside a fall) or `cliff_sea_h24_*` |
+
+Lily pads and floating reeds (vegetation) sit at −0.30; on inland water place them 0.14 up.
+
 ## Materials
 
 | Material | Drawing |
@@ -204,6 +224,7 @@ The `water` scene shows streams, a pond, and a river with the road bridge. It's 
 | `gold.201` | ripe wheat |
 | `stone.205` | banded square setts (80 px per tile) |
 | `stone.206`, `stone.207` | radial setts for the 5.0 and 10.0 centre pieces |
+| `shallows.222` | falling water: a light body streaked down its length (waterfall sheets, spills) |
 
 - All in `textures/ground/`. The tile drawings are 80 px and repeat every 2.5 (the build sets their UV repeat to 2.5).
 - Other materials:
