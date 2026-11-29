@@ -356,6 +356,55 @@ def cliff_ramp(name, hc, seed, L, run, **meta):
     ym = round(-(y0 + y1) / 2, 2)                                             # the ramp's centre line, glTF
     return land_piece(name, parts, lawn_cut=[cut_reg(cut, hc)], ramp={'from': [round(x0, 2), 0.0, ym], 'to': [round(x1, 2), round(top, 2), ym], 'width': round(y1 - y0 - 0.2, 2)}, **meta)
 
+# ---------------------------------------------------------------- where a cliff stops
+def wall_pier(x0, x1, hc):
+    """A dressed pier on the edge line from x0 to x1, the height of a drop of hc: a rubble body as edge_retain_h12's
+    (face 6 cm battered, on the line), quoins 0.30 tall alternating long and short on the side toward the cliff, a
+    base course, and a coping 4 cm over the level, so masonry (edge_retain_h12_*, or the rig's drawn wall) runs on
+    from it and a rock or earth face stops against it."""
+    p = [('ext', 'stone', [(-0.45, -0.10), (0.06, -0.10), (0.0, hc - 0.06), (-0.45, hc - 0.06)], x0, x1, 4),
+         ('stone.001', (x0, -0.45, -0.10), (x1, 0.12, 0.20), 'x'),
+         ('stone.001', (x0 - 0.04, -0.40, hc - 0.06), (x1, 0.10, hc + 0.04), 'x')]
+    z, k = 0.20, 0
+    while z < hc - 0.07:
+        z1 = min(hc - 0.06, z + 0.30); w = 0.55 if k % 2 == 0 else 0.32
+        p.append(('stone.001', (x0 - 0.02, -0.47, z), (x0 + w, 0.09, z1 - 0.02), 'x')); z = z1; k += 1
+    return p
+
+def cliff_wall_end(name, kind, hc, seed, **meta):
+    """One cell where a cliff stops against masonry: the cliff's face from the -X end (on the line, foot 0.30 out, as
+    every cliff piece's end) to 0.40 short of the +X end, then a dressed pier to the +X end. Lay it at the last cell
+    of a cliff run with its +X end toward the wall; mirror it (scale x -1) for a wall on the cliff's -X side."""
+    xp = 0.35
+    ctrl = [(-1.25, 0.0), (-0.85, 0.0), (-0.50, 0.0), (-0.10, 0.12), (xp - 0.15, 0.0), (xp, 0.0)]
+    piece_, cv, total = cliff_piece(name, kind, hc, ctrl, [(xp, -1.25), (-1.25, -1.25)], [(xp, 1.0), (-1.25, 1.0)], seed,
+                                    extra=wall_pier(xp, 1.25, hc) + [('grass.202', (xp, -1.25, hc - 0.24), (1.25, -0.40, hc + TURF), None)], scree=False)
+    return piece_
+
+def cliff_slope_end(name, kind, seed, **meta):
+    """One cell, an h12 edge, where a cliff gives way to a grassy slope along the same line: rock (or earth) at the -X
+    end, meeting any h12 cliff piece there; the face sinking into a turf shoulder; at the +X end the slope's end
+    profile (crest on the line, the fall 1.6 out), meeting hill_slope_h12_* there."""
+    hc = 1.20; top = hc + TURF; L = 2.5
+    cv, total = crest_curve([(-1.25, 0.0), (-0.85, 0.0), (-0.50, 0.0), (0.0, 0.08), (0.50, 0.0), (0.85, 0.0), (1.25, 0.0)])
+    lean = FACE[kind]['lean'] * hc
+    run = lambda x: lean + (1.6 - lean) * smoothstep(-0.9, 1.05, x)            # the fall's reach out from the crest
+    def hf(x, y):
+        if y <= 0: return top
+        t = y / run(x)
+        return top - (top + 0.30) * (t * t * (3 - 2 * t) if t < 1 else 1.0 + (t - 1) * 0.3)
+    parts = heightfield(-L / 2, -1.25, L / 2, 2.0, 0.2, hf, lambda x, y, z, sl: 'dirt.202' if kind == 'earth' and sl > 50 else 'grass.202')
+    fk = dict(FACE[kind]); fk.pop('lean')
+    # the face over the first half, its tiers dying out as the slope takes over
+    parts += rock_face(cv, total, hc, seed, foot=lean, keep=lambda sv: sv < 1.15, **fk)
+    parts += turf_top(cv, hc, [(L / 2, -1.25), (-L / 2, -1.25)])
+    rnd = random.Random(seed + 3)
+    for k in range(4):                                                         # stones where the face sinks in
+        x = rnd.uniform(-0.1, 0.9); y = rnd.uniform(0.2, run(x) * 0.8)
+        parts.append(round_stone(x, y, hf(x, y) - 0.12, 0.20, 0.16, 0.24, seed * 13 + k, mat='stone.216'))
+    cut = [(c[0], c[1]) for c in cv[::5]] + [cv[-1][:2], (L / 2, 1.4), (-L / 2, 1.4)]
+    return land_piece(name, parts, lawn_cut=[cut_reg(cut, hc)], **meta)
+
 # ---------------------------------------------------------------- slopes: a level's edge as a grassy fall
 def sdist(cv, x, y):
     """Signed distance from (x, y) to a crest curve, positive on its outward side, and the arc length there."""
@@ -467,6 +516,12 @@ def land():
     P.append(cliff_reach('cliff_rock_h36_ledge_a', 'rock', 3.60, REACH['b'], 233, face_kw=dict(shelf=(1.20, 0.75)))[0])
     P.append(cliff_ramp('cliff_rock_h12_ramp_a', 1.20, 241, 7.5, 4.2))
     P.append(cliff_ramp('cliff_rock_h24_ramp_a', 2.40, 251, 10.0, 6.4))
+    # where a cliff stops: against masonry (a pier), or giving way to a grassy slope
+    for hc, tag in ((1.20, 'h12'), (2.40, 'h24'), (3.60, 'h36')):
+        for kind in ('rock', 'earth'):
+            P.append(cliff_wall_end(f'cliff_{kind}_{tag}_wall_end_a', kind, hc, sd('wall_end', kind, tag)))
+    for kind in ('rock', 'earth'):
+        P.append(cliff_slope_end(f'cliff_{kind}_h12_slope_end_a', kind, sd('slope_end', kind)))
     # slopes: a level's edge as a grassy fall, and as scree
     for v, key in (('a', 'a'), ('b', 'c')):
         pts = [(x, y * 0.8) for x, y in REACH[key]]
@@ -508,6 +563,18 @@ def land_meta():
                 notes[f'{base}_corner_{t}_a'] = dict(E, slot='ground_edge_corner', size=[2.9, hc], footprint=[2.9, 2.9],
                     **(CORNER_OUT_G if t == 'out' else CORNER_IN_G),
                     note=f'The {tag} {kind} cliff turning a corner, legs 2.5 along both edge lines: ' + ('a rounded headland round the corner point' if t == 'out' else 'a cove drawn back behind the corner point'))
+    for hc, tag in ((1.20, 'h12'), (2.40, 'h24'), (3.60, 'h36')):
+        for kind in ('rock', 'earth'):
+            notes[f'cliff_{kind}_{tag}_wall_end_a'] = dict(slot='ground_edge', edge=f'cliff_{kind}', rise=hc, walkable=False, layer_y=hc, size=[2.5, hc + 0.04], footprint=[2.5, 2.0],
+                open=['left'], ends={'left': f'cliff_{kind}_{tag}', 'right': 'retain'}, origin=f'{_EDGE}; the upper level at y {hc:.2f}',
+                note=f'The last cell of a {tag} {kind} cliff, stopping against masonry: the face from the -X end (joining any cliff_{kind}_{tag}_* piece) to a dressed pier '
+                     f'at the +X end, flush with the edge line, its coping 4 cm over the level, so edge_retain_h12_* (stacked to {tag}) or the rig\'s drawn wall runs on from it. '
+                     'Mirror it (scale x -1) for masonry on the -X side')
+    for kind in ('rock', 'earth'):
+        notes[f'cliff_{kind}_h12_slope_end_a'] = dict(slot='ground_edge', edge=f'cliff_{kind}', rise=1.20, walkable=False, layer_y=1.20, size=[2.5, 1.20], footprint=[2.5, 2.0],
+            open=['left', 'right'], ends={'left': f'cliff_{kind}_h12', 'right': 'slope'}, origin=f'{_EDGE}; the upper level at y 1.20',
+            note=f'One cell of an h12 edge where the {kind} cliff gives way to a grassy slope: the face at the -X end (joining cliff_{kind}_h12_* and edge_rock_h12_*), '
+                 'sinking into a turf shoulder, the slope\'s end profile at the +X end (joining hill_slope_h12_*). Mirror it (scale x -1) for the slope on the -X side')
     notes.update({
         'cliff_rock_h24_cave_a': dict(slot='ground_edge', edge='cliff_rock', rise=2.40, walkable=False, size=[5.0, 2.40], footprint=[5.0, 3.0], open=['left', 'right'],
             origin=f'{_EDGE}; the upper level at y 2.40; 2 cells along X', note='Two cells of the h24 rock cliff with a cave mouth 1.4 wide and 1.7 high at its middle: dark inside (a mouth only, no interior), boulders at its jambs, a tongue of trodden earth out of it'),

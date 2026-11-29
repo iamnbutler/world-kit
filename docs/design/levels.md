@@ -42,6 +42,7 @@ What the renderer doesn't draw, and why:
 
 - **Rock and earth.** Drawn on a flat face they read as a striped band: no silhouette, no overhang, no crest swinging in and out. The cliff, slope and scree pieces are worth what they cost.
 - **Stairs, ramps, arches, falls, quays.** People walk on them, or they carry detail.
+- **Where a cliff stops.** A cliff ends against masonry at a dressed pier (`cliff_*_wall_end_a`), or gives way to a slope (`cliff_*_h12_slope_end_a`), so a natural edge and a built one can share a line.
 - **Foundations with openings.** A cellar window, an undercroft door, a cart arch: `plinth_found_*`.
 
 ## Reading levels at the game camera

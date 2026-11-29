@@ -1507,6 +1507,54 @@ export const RECIPES: Recipe[] = [
     },
   },
   {
+    name: 'level-edges',
+    title: 'Where level edges meet',
+    blurb: 'A slope that turns to rock, a cliff that stops against a wall, a cart ramp along the wall, and a flight climbing two levels on plinths.',
+    about: 'The joints a level grid needs: a cliff giving way to a slope, a cliff stopping against masonry, a ramp along a wall, and a flight along a 2.40 wall on plinths and landings.',
+    notes: [
+      'cliff_*_h12_slope_end_a joins a cliff at its -X end and hill_slope_h12_* at its +X end; mirrored (s x -1) here, for the slope on its -X side',
+      'cliff_*_wall_end_a is a cliff\'s last cell: its pier at the +X end, flush with the edge line, and the masonry runs on from it (here the rig\'s drawn wall, faces w)',
+      'path_ramp_along_h12_l stands 2.3 out in front of the wall on three cells, its origin on the middle cell\'s centre; it climbs toward +X (_r toward -X)',
+      'Flights along a wall climb more than a level on step_flight8_along_plinth_a: flight, landing, plinth + flight, two landings',
+    ],
+    size: [30, 20],
+    build: () => {
+      const L = (n: number) => n * LEVEL_STEP;
+      const E1 = -5, E2 = 2.5;
+      const terrain: Terrain = {
+        at: [-15, -10],
+        rows: gridOf(12, 8, 0, [{ cells: [0, 2, 12, 5], level: 1 }, { cells: [0, 5, 12, 8], level: 3 }]),
+        faces: ['............', '............', '------wwwwww', '............', '............', '----wwwwwwww', 'wwwwwwwwwwww', 'wwwwwwwwwwww'],
+        rim: 's', haze: 0.025,
+      };
+      const mirror = (p: Prop): Prop => ({ ...p, s: [-1, 1, 1] });
+      const props: Prop[] = [
+        // 0 -> 1.20: slope, the slope turning to rock, rock, the rock stopping at a pier; then the rig's wall and a ramp along it
+        own('hill_slope_h12_reach_a', -11.25, E1), mirror(own('cliff_rock_h12_slope_end_a', -6.25, E1)), own('cliff_rock_h12_a', -3.75, E1), own('cliff_rock_h12_wall_end_a', -1.25, E1),
+        own('path_ramp_along_h12_l', 6.25, E1),
+        // 1.20 -> 3.60: a rock cliff stopping at a pier; the rig's wall, and a flight along it up two levels
+        own('cliff_rock_h24_reach_a', -11.25, E2, 0, L(1)), own('cliff_rock_h24_wall_end_a', -6.25, E2, 0, L(1)),
+        own('step_flight8_along_l', -3.75, E2, 0, L(1)), own('step_landing_a', -1.25, E2 - 1.25, 0, L(1)),
+        own('step_flight8_along_plinth_a', 1.25, E2, 0, L(1)), own('step_flight8_along_l', 1.25, E2, 0, L(2)),
+        own('step_landing_a', 3.75, E2 - 1.25, 0, L(1)), own('step_landing_a', 3.75, E2 - 1.25, 0, L(2)),
+        ...cells(6.25, 13.75).map((x) => own('edge_retain_parapet_a', x, E2, 0, L(2))),
+        // life
+        own('cart_barrow_a', 1.2, E1 - 2.0, 60), own('barrel_a', 9.8, -3.6, 0, L(1)), own('lamppost_a', 4.8, 0.2, 0, L(1)),
+        own('tree_oak_a', -11.0, 6.6, 0, L(3)), own('bush_round_a', -2.0, 5.0, 0, L(3)), own('tree_birch_a', 11.4, 7.2, 0, L(3)),
+        own('crate_a', 8.0, 4.4, 20, L(3)), own('tuft_grass_a', -13.6, -7.6), own('bush_round_b', -12.0, -1.6, 0, L(1)),
+      ];
+      return {
+        props,
+        regions: [
+          { mat: 'path', rect: [-15, -9.0, 15, -7.6], jitter: 0.3 },
+          { mat: 'path', line: [[-6.5, -2.6], [2.0, -1.8], [11.0, -1.6], [15, -1.6]], width: 1.4, jitter: 0.3 },
+          { mat: 'cobble', rect: [-5, 3.2, 15, 5.4], jitter: 0.2 },
+        ],
+        terrain,
+      };
+    },
+  },
+  {
     name: 'castle',
     title: 'A castle yard',
     blurb: 'A walled castle yard: curtain and drum towers, hoardings, a barbican at the gate, barracks, stables and siege engines.',
