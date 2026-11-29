@@ -11,6 +11,13 @@
 // With --index, the recipes render.ts --recipes wrote (<dir>/recipes/) go in the same index under `recipes`: each
 // one's text, pieces and scene, and its images, uploaded the same way.
 //
+//   ... --inputs <plan>/inputs.json --carry <plan>/prev.json
+//                                                            a partial render (plan.ts): every piece and recipe the kit has
+//                                                            that wasn't rendered keeps its entry from the index plan.ts
+//                                                            compared with, so the new index still lists the whole kit; it
+//                                                            fails rather than publish one that doesn't. The fingerprints
+//                                                            go in the index (`inputs`), for the next plan to compare with.
+//
 // Writes go through the gallery's media API (WK_MEDIA_API, default https://world-kit.nate.rip) with the key in
 // WK_MEDIA_KEY. CI holds the keys; nobody else needs this.
 import { createHash } from 'node:crypto';
@@ -30,8 +37,9 @@ if (preview && !/^[a-z0-9][a-z0-9_.\/-]{0,120}$/.test(preview)) { console.error(
 
 type Rendered = Record<string, { v: string; views: Record<string, [number, number]> }>;
 const indexFile = join(DIR, 'index.json');
-if (!existsSync(indexFile)) { console.error(`no ${indexFile}: run render.ts first`); process.exit(1); }
-const rendered: Rendered = JSON.parse(readFileSync(indexFile, 'utf8'));
+// a partial render (--carry) may have rendered no pieces at all, only recipes or nothing
+if (!existsSync(indexFile) && !argv.includes('--carry')) { console.error(`no ${indexFile}: run render.ts first`); process.exit(1); }
+const rendered: Rendered = existsSync(indexFile) ? JSON.parse(readFileSync(indexFile, 'utf8')) : {};
 
 async function put(key: string, body: Uint8Array | string, type: string) {
   for (let i = 0; ; i++) {
@@ -75,14 +83,32 @@ if (kitSha && existsSync(recipesFile)) {
     recipes[name] = { ...e, views };
   }
 }
+// a partial render: the rest of the kit from the index the plan compared with
+const inputsFile = arg('--inputs'), carryFile = arg('--carry');
+if (!inputsFile !== !carryFile || (inputsFile && !kitSha)) { console.error('--inputs and --carry go together, with --index'); process.exit(1); }
+const inputs = inputsFile ? JSON.parse(readFileSync(inputsFile, 'utf8')) as { pieces: Record<string, string>; recipes: Record<string, string> } : null;
+let carried = 0;
+if (inputs) {
+  const prev = JSON.parse(readFileSync(carryFile!, 'utf8')) as { pieces?: Record<string, any>; recipes?: Record<string, any> };
+  const missing: string[] = [];
+  for (const n of Object.keys(inputs.pieces)) if (!out[n]) { if (prev.pieces?.[n]) { out[n] = prev.pieces[n]; carried++; } else missing.push(n); }
+  for (const n of Object.keys(inputs.recipes)) if (!recipes[n]) { if (prev.recipes?.[n]) { recipes[n] = prev.recipes[n]; carried++; } else missing.push(`recipe ${n}`); }
+  if (missing.length) { console.error(`neither rendered nor in the previous index, so the index would be incomplete: ${missing.join(', ')}`); process.exit(1); }
+  // what the kit no longer has goes; pieces by name, recipes in the order recipes.ts lists them
+  for (const n of Object.keys(out)) if (!inputs.pieces[n]) delete out[n];
+  for (const n of Object.keys(recipes)) if (!inputs.recipes[n]) delete recipes[n];
+}
+const piecesOut = Object.fromEntries(Object.entries(out).sort(([a], [b]) => a.localeCompare(b)));
+const recipesOut = inputs ? Object.fromEntries(Object.keys(inputs.recipes).map((n) => [n, recipes[n]])) : recipes;
+
 const queue = [...jobs];
 await Promise.all(Array.from({ length: 8 }, async () => { for (let j = queue.shift(); j; j = queue.shift()) await j(); }));
 
 if (kitSha) {
-  const index = JSON.stringify({ kit: kitSha, made: new Date().toISOString(), base: `${PUB}/cas/sha256/`, pieces: out, recipes }, null, 1) + '\n';
+  const index = JSON.stringify({ kit: kitSha, made: new Date().toISOString(), base: `${PUB}/cas/sha256/`, pieces: piecesOut, recipes: recipesOut, ...(inputs ? { inputs } : {}) }, null, 1) + '\n';
   await put(`renders/index/${kitSha}.json`, index, 'application/json');
   if (argv.includes('--main')) await put('renders/index/main.json', index, 'application/json');   // last, once everything it names is there
-  console.log(`${Object.keys(out).length} pieces and ${Object.keys(recipes).length} recipes: ${sent} images uploaded, ${kept} already there; renders/index/${kitSha}.json${argv.includes('--main') ? ' and main.json' : ''}`);
+  console.log(`${Object.keys(piecesOut).length} pieces and ${Object.keys(recipesOut).length} recipes (${carried} carried over unchanged): ${sent} images uploaded, ${kept} already there; renders/index/${kitSha}.json${argv.includes('--main') ? ' and main.json' : ''}`);
 } else {
   console.log(links.join('\n'));
   console.log(`${sent + kept} images under previews/${preview}/`);

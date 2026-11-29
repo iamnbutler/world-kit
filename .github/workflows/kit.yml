@@ -1,16 +1,36 @@
 # Build every family from source and check the committed models match it, run the generator's checks, and
 # render thumbnails: on main they go to the media store the piece gallery reads; on a pull request, changed
 # pieces are rendered before and after and shown in a comment.
+#
+# Main renders only what changed (rig/render/plan.ts): the pieces and recipes whose inputs differ from the
+# published index (renders/index/main.json), not from the previous commit, so a cancelled or failed run is caught
+# up by the next. Everything else is carried over from that index, so the new one still lists the whole kit.
 name: kit
 on:
   push:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      full: { description: 'Render every piece and recipe', type: boolean, default: false }
+      pieces: { description: 'Also render these pieces or recipes (names, space-separated)', type: string, default: '' }
 concurrency: { group: 'kit-${{ github.ref }}', cancel-in-progress: true }
 permissions: { contents: read }
 env:
   BLENDER_VERSION: 5.3.0
+  # What changes every image, so a change to it renders everything (git pathspecs, fingerprinted by plan.ts):
+  # - rig/src/: the rig itself: the pixel pass and outlines, palette.ts (the ramps), kitscene.ts (day and dusk
+  #   lighting), materials, water, motion;
+  # - rig/render/: the render page and render.ts (camera, crop, the view list), but not the scripts that don't
+  #   draw thumbnails (publish.ts, plan.ts, and the review sheets look.ts, sheet.ts, slices.ts);
+  # - rig/scripts/browser.ts and rig/vite.ts: how the page is driven and served;
+  # - package.json and bun.lock: three.js, Playwright's Chromium and sharp, which draw and encode every image.
+  # A piece's own inputs (its GLB, its drawings, its kit.json entry with its colourway group) and a recipe's (its
+  # definition and the pieces it places) are fingerprinted one by one. family build scripts and shared/ aren't
+  # here: what they change shows up in the GLBs. By hand: Run workflow with `full`, or `pieces` for a few.
+  RENDER_LOOK: >-
+    rig/src rig/render rig/scripts/browser.ts rig/vite.ts package.json bun.lock
+    :!rig/render/publish.ts :!rig/render/plan.ts :!rig/render/look.ts :!rig/render/sheet.ts :!rig/render/slices.ts
 
 jobs:
   build:
@@ -68,15 +88,19 @@ jobs:
       - run: bun install --frozen-lockfile && bunx playwright install --with-deps chromium
       - run: make index
 
-      - name: Render every piece (main)
-        if: github.event_name != 'pull_request'
-        run: bun rig/render/render.ts --all --out renders
-      - name: Render the recipes (main)
-        if: github.event_name != 'pull_request'
-        run: bun rig/render/render.ts --recipes --out renders
-      - name: Upload to the media store (main)
+      - name: What changed since the published renders
+        id: plan
+        env: { FULL: '${{ inputs.full }}', ALSO: '${{ inputs.pieces }}' }
+        run: bun rig/render/plan.ts --look "$RENDER_LOOK" --out renders/plan --also "$ALSO" $([ "$FULL" = true ] && echo --full)
+      - name: Render the changed pieces (main)
+        if: github.event_name != 'pull_request' && steps.plan.outputs.pieces != '0'
+        run: bun rig/render/render.ts --batch renders/plan/pieces.txt --out renders
+      - name: Render the changed recipes (main)
+        if: github.event_name != 'pull_request' && steps.plan.outputs.recipes != '0'
+        run: bun rig/render/render.ts --recipes $(cat renders/plan/recipes.txt) --out renders
+      - name: Upload to the media store, the rest carried over (main)
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && env.WK_MEDIA_KEY != ''
-        run: bun rig/render/publish.ts --dir renders --index ${{ github.sha }} --main
+        run: bun rig/render/publish.ts --dir renders --index ${{ github.sha }} --main --inputs renders/plan/inputs.json --carry renders/plan/prev.json
 
       - name: Pieces this pull request changes
         if: github.event_name == 'pull_request'
