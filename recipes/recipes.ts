@@ -1149,18 +1149,29 @@ export const RECIPES: Recipe[] = [
     notes: [
       'The ground storey is hall_market_stone_l + mids + hall_market_stone_r, each slice centred on its own 2.5 bay',
       'The room above is house2\'s jettied upper storey on jetty_joists_a at 3.30 under an s84 roof (its ground walls left out); hall_turret_a sits on the ridge cap',
-      'Stalls face the hall across a walk of 2.5; the weighhouse takes the house style of the hall\'s room (#style) so its stone and roof match',
+      'Stalls face the hall across a walk of 2.5 on ground_square_pitch_a, the drain to the customers; the weighhouse takes the house style of the hall\'s room (#style) so its stone and roof match',
+      'The hall stands on ground_square_floor_hall_a/b; ground_square_band_a runs round the square\'s edge',
     ],
     size: [30, 22.5],
     build: () => {
       const hall = hallMarket(4, { stone: true, mids: ['c', 'b'], style: 'oak_limewash', vary: 2, turret: -1.25, upper: {
         front: ['window+open', 'window', 'window+closed'], right: ['window', 'solid'],
         back: ['window', 'solid', 'window+open'], left: ['window', 'window'] } });
-      const paving = tiles(cells(-13.75, 13.75), cells(-10, 10), (i, j) => {
-        const x = -13.75 + i * 2.5, z = -10 + j * 2.5;
-        if (Math.abs(x) < 5 && Math.abs(z) < 3.8) return 'ground_flag_tile_a';
-        return mix('ground_square_setts', 'aab', i, j);
-      });
+      // the square's paving (ground_square_*): flags under the hall, a drained pitch under each row of stalls (its channel
+      // on the customers' side, so the north row's is turned), setts worn smooth where feet go, a band round the edge
+      const paving = [
+        ...tiles(cells(-13.75, 13.75), cells(-10, 10), (i, j) => {
+          const x = -13.75 + i * 2.5, z = -10 + j * 2.5;
+          if (Math.abs(x) < 5 && Math.abs(z) < 3.8) return mix('ground_square_floor_hall', 'ab', i, j);
+          if (z === -7.5 && x > -12 && x < 4) return null;
+          if (z === 7.5 && x > -12 && x < 5) return 'ground_square_pitch_a';
+          return (i * 7 + j * 3) % 5 === 0 && Math.abs(z) < 7 ? 'ground_square_setts_worn_a' : mix('ground_square_setts', 'aab', i, j);
+        }),
+        ...tiles(cells(-11.25, 3.75), [-7.5], () => 'ground_square_pitch_a', 180),
+        ...cells(-13.75, 13.75).flatMap((x) => [own('ground_square_band_a', x, -11.25, 0), own('ground_square_band_a', x, 11.25, 180)]),
+        ...cells(-8.75, 8.75).flatMap((z) => [own('ground_square_band_a', -15, z, 90), own('ground_square_band_a', 15, z, -90)]),
+        ...[[-15, -11.25, 90], [15, -11.25, 0], [15, 11.25, -90], [-15, 11.25, 180]].map(([x, z, r]) => own('ground_square_band_corner_a', x, z, r)),
+      ];
       return {
         props: [
           ...paving, ...hall,
