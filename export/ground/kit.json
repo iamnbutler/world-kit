@@ -3852,15 +3852,19 @@
    "slot": "ground_step",
    "size": [
     2.5,
-    1.7
+    1.4
    ],
    "risers": 8,
    "riser": 0.15,
    "going": 0.3,
-   "width": 1.2,
+   "width": 2.3,
    "walkable": true,
    "surface": "flag",
-   "origin": "the retaining edge's origin; stands on the lower side (-Z), 1.4 out, in front of an edge_retain_h12 span",
+   "footprint": [
+    2.5,
+    2.5
+   ],
+   "origin": "the retaining edge's origin; stands on the lower side (-Z), a full cell out (as step_landing_a), in front of an edge_retain_h12 span",
    "rises_toward": [
     1,
     0,
@@ -3872,15 +3876,19 @@
    "slot": "ground_step",
    "size": [
     2.5,
-    1.7
+    1.4
    ],
    "risers": 8,
    "riser": 0.15,
    "going": 0.3,
-   "width": 1.2,
+   "width": 2.3,
    "walkable": true,
    "surface": "flag",
-   "origin": "the retaining edge's origin; stands on the lower side (-Z), 1.4 out, in front of an edge_retain_h12 span",
+   "footprint": [
+    2.5,
+    2.5
+   ],
+   "origin": "the retaining edge's origin; stands on the lower side (-Z), a full cell out (as step_landing_a), in front of an edge_retain_h12 span",
    "rises_toward": [
     -1,
     0,
@@ -3943,16 +3951,16 @@
    "slot": "ground_step",
    "size": [
     7.5,
-    1.83
+    1.4
    ],
    "rise": 1.2,
-   "width": 1.9,
+   "width": 2.3,
    "walkable": true,
    "surface": "cobble",
    "cart": true,
    "footprint": [
     7.5,
-    2.3
+    2.5
    ],
    "rises_toward": [
     1,
@@ -3963,33 +3971,33 @@
     "from": [
      -3.75,
      0.0,
-     -1.0
+     -1.15
     ],
     "to": [
      3.75,
      1.2,
-     -1.0
+     -1.15
     ],
-    "width": 1.9
+    "width": 2.3
    },
-   "origin": "the retaining edge's origin at the middle of its three cells; stands on the lower side (-Z), 2.3 out, in front of the wall (edge_retain_h12_* or the rig's drawn wall)",
-   "note": "a cart ramp along a masonry wall, climbing a level over three cells (about 1 in 6) beside the face, a parapet on its open side; at its head the cobbles meet the wall's coping. Its origin sits on a cell centre (three cells); two, with step_landing_a-like turns or end to end on stacked walls, climb further",
+   "origin": "the retaining edge's origin at the middle of its three cells; stands on the lower side (-Z), a full cell out, in front of the wall (edge_retain_h12_* or the rig's drawn wall)",
+   "note": "a cart ramp along a masonry wall, climbing a level over three cells (about 1 in 6) beside the face, a full cell deep with a low kerb on its open side; at its head the cobbles meet the wall's coping. Its origin sits on a cell centre (three cells); two, with step_landing_a-like turns or end to end on stacked walls, climb further",
    "layer": "ground"
   },
   "path_ramp_along_h12_r": {
    "slot": "ground_step",
    "size": [
     7.5,
-    1.83
+    1.4
    ],
    "rise": 1.2,
-   "width": 1.9,
+   "width": 2.3,
    "walkable": true,
    "surface": "cobble",
    "cart": true,
    "footprint": [
     7.5,
-    2.3
+    2.5
    ],
    "rises_toward": [
     -1,
@@ -4000,17 +4008,17 @@
     "from": [
      3.75,
      0.0,
-     -1.0
+     -1.15
     ],
     "to": [
      -3.75,
      1.2,
-     -1.0
+     -1.15
     ],
-    "width": 1.9
+    "width": 2.3
    },
-   "origin": "the retaining edge's origin at the middle of its three cells; stands on the lower side (-Z), 2.3 out, in front of the wall (edge_retain_h12_* or the rig's drawn wall)",
-   "note": "a cart ramp along a masonry wall, climbing a level over three cells (about 1 in 6) beside the face, a parapet on its open side; at its head the cobbles meet the wall's coping. Its origin sits on a cell centre (three cells); two, with step_landing_a-like turns or end to end on stacked walls, climb further",
+   "origin": "the retaining edge's origin at the middle of its three cells; stands on the lower side (-Z), a full cell out, in front of the wall (edge_retain_h12_* or the rig's drawn wall)",
+   "note": "a cart ramp along a masonry wall, climbing a level over three cells (about 1 in 6) beside the face, a full cell deep with a low kerb on its open side; at its head the cobbles meet the wall's coping. Its origin sits on a cell centre (three cells); two, with step_landing_a-like turns or end to end on stacked walls, climb further",
    "layer": "ground"
   },
   "step_flight8_along_plinth_a": {
@@ -4022,7 +4030,7 @@
    "rise": 1.2,
    "walkable": false,
    "fits": "step_flight8_along",
-   "origin": "the retaining edge's origin, as step_flight8_along_*; stands on the lower side (-Z), 1.4 out",
+   "origin": "the retaining edge's origin, as step_flight8_along_*; stands on the lower side (-Z), a full cell out",
    "note": "a rubble plinth one level high under step_flight8_along_l/_r (placed on it at y 1.20), so a flight along the wall can start a level up; stack plinths, and stack step_landing_a at the turns, to climb a 2.40 or 3.60 wall: flight, landing, plinth + flight, two landings, two plinths + flight",
    "layer": "ground"
   },
@@ -4699,7 +4707,7 @@
     2.5,
     2.35
    ],
-   "origin": "step_flight8_along_l's origin and turn; stands over the flight's stepped parapet on its open side (-Z, 1.3 out)",
+   "origin": "step_flight8_along_l's origin and turn; stands on the flight's kerb on its open side (-Z, 2.4 out)",
    "rises_toward": [
     1,
     0,
@@ -4712,7 +4720,7 @@
      "at": [
       -1.13,
       1.37,
-      -1.3
+      -2.4
      ],
      "facing": [
       0,
@@ -4725,7 +4733,7 @@
      "at": [
       1.1,
       2.35,
-      -1.3
+      -2.4
      ],
      "facing": [
       0,
@@ -4744,7 +4752,7 @@
     2.5,
     2.35
    ],
-   "origin": "step_flight8_along_r's origin and turn; stands over the flight's stepped parapet on its open side (-Z, 1.3 out)",
+   "origin": "step_flight8_along_r's origin and turn; stands on the flight's kerb on its open side (-Z, 2.4 out)",
    "rises_toward": [
     -1,
     0,
@@ -4757,7 +4765,7 @@
      "at": [
       1.13,
       1.37,
-      -1.3
+      -2.4
      ],
      "facing": [
       0,
@@ -4770,7 +4778,7 @@
      "at": [
       -1.1,
       2.35,
-      -1.3
+      -2.4
      ],
      "facing": [
       0,

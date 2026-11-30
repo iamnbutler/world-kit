@@ -1982,6 +1982,7 @@ def rubble():
 # use the edge frame (upper level on +Z, the drop on -Z): a battered rubble face on a dressed base
 # course, a dressed coping 4 cm over the upper tiles that hides their edge.
 LV = 1.20
+ALONG_W, KERB = 2.30, 0.20   # a flight or ramp along a wall: its tread, and the kerb on its open side (a full cell with it)
 def retain12(L, extra=()):
     h = L / 2
     return [('ext', 'stone', [(-0.45, -0.10), (0.06, -0.10), (0.0, LV - 0.06), (-0.45, LV - 0.06)], -h, h, 4),   # rubble, battered 6 cm
@@ -2027,16 +2028,17 @@ def terraces():
                 ('stone.001', (a - 0.02, -0.10, -0.10), (b + 0.02, 0.12, 0.20), None),
                 ('stone.001', (a - 0.02, -2.52, LV - 0.10), (b + 0.02, -2.38, LV + 0.08), None)]   # a dressed course where the upper cheek rises
     P.append(piece('step_flight8_in_tall_a', st2))
-    # Stair along the wall face, on the lower side: climbs 8 risers along X in one span, 1.2 wide,
-    # with a stepped parapet on its open side; at the top you step across the coping.
+    # Stair along the wall face, on the lower side: climbs 8 risers along X in one span, a full cell deep like
+    # step_landing_a (treads 2.3, a kerb 0.2 high on the open side), so flights and landings line up. A kerb, not a
+    # parapet: the camera looks down a flight's length from the front, and a parapet hid most of each tread.
+    # At the top you step across the coping.
     def along(sign):
         out = []
         for k in range(8):
             xa, xb = sorted((sign * (-1.25 + 0.30 * k), sign * 1.25))
-            out.append(('stone.001', (xa, 0.0, -0.06), (xb, 1.20, 0.15 * (k + 1)), 'x'))
+            out.append(('stone.001', (xa, 0.0, -0.06), (xb, ALONG_W, 0.15 * (k + 1)), 'x'))
             xa2, xb2 = sorted((sign * (-1.25 + 0.30 * k), sign * (-1.25 + 0.30 * (k + 1))))
-            out.append(('stone', (xa2, 1.20, -0.10), (xb2, 1.40, 0.15 * (k + 1) + 0.50), None))
-        xa, xb = sorted((sign * 1.15, sign * 1.25)); out.append(('stone', (xa, 1.20, -0.10), (xb, 1.40, 1.70), None))
+            out.append(('stone', (xa2, ALONG_W, -0.10), (xb2, ALONG_W + 0.20, 0.15 * (k + 1) + KERB), None))
         return out
     P.append(piece('step_flight8_along_l', along(1)))
     P.append(piece('step_flight8_along_r', along(-1)))
@@ -2063,31 +2065,27 @@ def terraces():
                ('ext', 'stone.001', [(0.0, -0.06), (-7.5, -0.06), (-7.5, LV + 0.04), (0.0, 0.04)], k0, k1, 4)]
     P.append(piece('path_ramp_cobble_a', rp))
     # Cart ramp along the wall face, on the lower side (as step_flight8_along_*): cobbles rising 1.2 along X over
-    # three cells, 1.9 wide in front of the wall, a parapet on its open side following the slope, piers at its foot
-    # and head. At the head the cobbles meet the wall's coping and you cross onto the level.
+    # three cells, a full cell deep (2.3 of cobbles and the kerb), a dressed kerb on its open side following the
+    # slope. At the head the cobbles meet the wall's coping and you cross onto the level.
     def ramp_along(sign):
-        X = 3.75; zs = lambda x: LV * (sign * x + X) / (2 * X)                      # the surface's height at x
+        X = 3.75
         e = [sign * -X, sign * X]
         sl = lambda d0, d1: [(e[0], d0), (e[1], LV + d0), (e[1], LV + d1), (e[0], d1)]
         poly = lambda pts: pts if sign > 0 else [(x, z) for x, z in reversed(pts)]
-        out = [('pxz', 'stone', poly([(e[0], -0.10), (e[1], -0.10), (e[1], LV - 0.06), (e[0], -0.06)]), 0.0, 2.0),          # rubble body
-               ('pxz', 'stone.201', poly(sl(-0.06, 0.0)), 0.0, 1.96, 4),                                                      # cobbles
-               ('pxz', 'stone', poly([(e[0], -0.10), (e[1], LV - 0.10), (e[1], LV + 0.55), (e[0], 0.55)]), 1.96, 2.24),       # parapet
-               ('pxz', 'stone.001', poly(sl(0.55, 0.63)), 1.92, 2.28, 4),                                                     # its coping
-               ('stone.001', (-X - 0.02, 1.90, -0.10), (X + 0.02, 2.30, 0.20), 'x')]                                       # base course
-        for x in e:                                                                                                    # piers, inside the run
-            a, b = sorted((x, x + sign * 0.28 * (1 if x == e[0] else -1)))
-            out.append(('stone.001', (a, 1.88, -0.10), (b, 2.32, zs(x) + 0.74), 'z'))
-        return out
+        W = ALONG_W
+        return [('pxz', 'stone', poly([(e[0], -0.10), (e[1], -0.10), (e[1], LV - 0.06), (e[0], -0.06)]), 0.0, W + 0.20),   # rubble body
+                ('pxz', 'stone.201', poly(sl(-0.06, 0.0)), 0.0, W, 4),                                                     # cobbles
+                ('pxz', 'stone.001', poly(sl(-0.06, KERB)), W, W + 0.22, 4),                                               # kerb
+                ('stone.001', (-X - 0.02, W + 0.06, -0.10), (X + 0.02, W + 0.26, 0.20), 'x')]                            # base course
     P.append(piece('path_ramp_along_h12_l', ramp_along(1)))
     P.append(piece('path_ramp_along_h12_r', ramp_along(-1)))
-    # A plinth for a flight along the wall one level up: a rubble block 1.4 out under step_flight8_along_*, its open
-    # face battered on a base course, a dressed course under the flight. Stacked, and with step_landing_a stacked
-    # at the turns, flights along a wall climb any number of levels.
-    P.append(piece('step_flight8_along_plinth_a', [('stone', (-1.25, 0.0, -0.10), (1.25, 1.30, LV - 0.17), None),
-        ('ext', 'stone', [(1.20, -0.10), (1.46, -0.10), (1.40, LV - 0.17), (1.20, LV - 0.17)], -1.25, 1.25, 4),
-        ('stone.001', (-1.25, 1.20, -0.10), (1.25, 1.52, 0.20), 'x'),
-        ('stone.001', (-1.25, 0.0, LV - 0.17), (1.25, 1.44, LV - 0.07), 'x')]))
+    # A plinth for a flight along the wall one level up: a rubble block a full cell out under step_flight8_along_*
+    # (its open face where step_landing_a's is), battered on a base course, a dressed course under the flight.
+    # Stacked, and with step_landing_a stacked at the turns, flights along a wall climb any number of levels.
+    P.append(piece('step_flight8_along_plinth_a', [('stone', (-1.25, 0.0, -0.10), (1.25, 2.40, LV - 0.17), None),
+        ('ext', 'stone', [(2.30, -0.10), (2.52, -0.10), (2.46, LV - 0.17), (2.30, LV - 0.17)], -1.25, 1.25, 4),
+        ('stone.001', (-1.25, 2.30, -0.10), (1.25, 2.56, 0.20), 'x'),
+        ('stone.001', (-1.25, 0.0, LV - 0.17), (1.25, 2.50, LV - 0.07), 'x')]))
     # On the coping: a planter trough with greens and flowers, ivy down the face; a parapet for drops.
     pl = [('stone.001', (-1.0, -0.38, LV + 0.04), (1.0, 0.04, LV + 0.32), 'x'), ('dirt.204', (-0.94, -0.32, LV + 0.04), (0.94, -0.02, LV + 0.29), None)]
     for k, x in enumerate((-0.75, -0.35, 0.05, 0.45, 0.80)):
@@ -2189,7 +2187,7 @@ def balustrade_corner():
 # parallel to the nosing line (z = 0.15 + 0.5 (u + 1.25), u climbing), its top 1.0 over it, as the
 # terrace rail is 1.0 over the coping. A pier at the foot and the head; the head pier's cap is at
 # the terrace balustrade's pier height, so the two meet at the same line.
-SY = 1.30
+SY = ALONG_W + 0.10   # the middle of the flight's kerb
 def nosing(u): return 0.15 + 0.5 * (u + 1.25)
 RK_U = (-1.01, 0.95)                                     # inner faces of the foot and head piers
 def balustrade_rake(sign):
@@ -2204,9 +2202,9 @@ def balustrade_rake(sign):
         return ('pxz', mat, poly, y0, y1, 4)
     out += [rake('stone.001', SY - 0.13, SY + 0.13, 0.82, 0.95),         # top rail
             rake('stone.001', SY - 0.16, SY + 0.16, 0.95, 1.00)]         # its cap
-    for k in range(1, 7):                                # on parapet steps 1..6 (step k tops 0.65 + 0.15 k)
+    for k in range(1, 7):                                # on kerb steps 1..6 (step k tops 0.15 + KERB + 0.15 k)
         u = -1.10 + 0.30 * k
-        out += baluster(X(u), 0.65 + 0.15 * k, nosing(u) + 0.82 + 0.06, y=SY)
+        out += baluster(X(u), 0.15 + KERB + 0.15 * k, nosing(u) + 0.82 + 0.06, y=SY)
     for ua, ub, top in ((-1.25, u0, nosing(u0) + 1.10), (u1, 1.25, nosing(u1) + 1.10)):
         xa, xb = sorted((X(ua), X(ub)))
         out += [('stone.001', (xa, SY - 0.19, 0.0), (xb, SY + 0.19, top - 0.08), 'z'),
@@ -4898,21 +4896,21 @@ META = {'pieces': {
         'replaces': 'edge_retain_h12_a', 'variant_of': 'step_flight8_in_a', 'footprint': [2.5, 5.0],
         'origin': 'the lower retaining edge\'s origin; climbs two levels into the two cells behind it (+Z), which get no tiles: the middle terrace cell and the upper one',
         'note': 'for stacked terraces (edges 2.5 apart): replaces the edge_retain_h12 span at the foot and the one at the second edge; the cheeks are level with the middle terrace through the first cell and with the upper one through the second'},
-    **{f'step_flight8_along_{s_}': {'slot': 'ground_step', 'size': [2.5, 1.70], 'risers': 8, 'riser': 0.15, 'going': 0.30, 'width': 1.2, 'walkable': True, 'surface': 'flag',
-        'origin': 'the retaining edge\'s origin; stands on the lower side (-Z), 1.4 out, in front of an edge_retain_h12 span', 'rises_toward': [1 if s_ == 'l' else -1, 0, 0]} for s_ in 'lr'},
+    **{f'step_flight8_along_{s_}': {'slot': 'ground_step', 'size': [2.5, LV + KERB], 'risers': 8, 'riser': 0.15, 'going': 0.30, 'width': ALONG_W, 'walkable': True, 'surface': 'flag',
+        'footprint': [2.5, 2.5], 'origin': 'the retaining edge\'s origin; stands on the lower side (-Z), a full cell out (as step_landing_a), in front of an edge_retain_h12 span', 'rises_toward': [1 if s_ == 'l' else -1, 0, 0]} for s_ in 'lr'},
     'step_landing_a': {'slot': 'ground_step', 'size': [2.5, LV + 0.04], 'footprint': [2.5, 2.5], 'top': LV + 0.02, 'rise': LV, 'walkable': True, 'surface': 'flag',
         'origin': 'centre of the cell, at ground (as ground_rise_top_h12_a); stands on the lower level', 'faces': {'retain': [[1, 0, 0], [0, 0, -1]]}, 'open': ['left', 'front'],
         'note': 'a landing one level up: retaining faces on +X and -Z (as edge_retain_h12_a), open on -X and +Z, where a step_flight8_along arrives and the next leaves. '
                 'Stand it with its open +Z side against the wall; two stacked make a 2.48 switchback',
         'decor': [{'name': 'landing_corner', 'at': g(1.04, 1.04, LV + 0.16), 'facing': UP}]},
-    **{f'path_ramp_along_h12_{s_}': {'slot': 'ground_step', 'size': [7.5, LV + 0.63], 'rise': LV, 'width': 1.9, 'walkable': True, 'surface': 'cobble', 'cart': True,
-        'footprint': [7.5, 2.3], 'rises_toward': [1 if s_ == 'l' else -1, 0, 0],
-        'ramp': {'from': [-3.75 if s_ == 'l' else 3.75, 0.0, -1.0], 'to': [3.75 if s_ == 'l' else -3.75, LV, -1.0], 'width': 1.9},
-        'origin': 'the retaining edge\'s origin at the middle of its three cells; stands on the lower side (-Z), 2.3 out, in front of the wall (edge_retain_h12_* or the rig\'s drawn wall)',
-        'note': 'a cart ramp along a masonry wall, climbing a level over three cells (about 1 in 6) beside the face, a parapet on its open side; at its head the cobbles meet the wall\'s coping. '
+    **{f'path_ramp_along_h12_{s_}': {'slot': 'ground_step', 'size': [7.5, LV + KERB], 'rise': LV, 'width': ALONG_W, 'walkable': True, 'surface': 'cobble', 'cart': True,
+        'footprint': [7.5, 2.5], 'rises_toward': [1 if s_ == 'l' else -1, 0, 0],
+        'ramp': {'from': [-3.75 if s_ == 'l' else 3.75, 0.0, -ALONG_W / 2], 'to': [3.75 if s_ == 'l' else -3.75, LV, -ALONG_W / 2], 'width': ALONG_W},
+        'origin': 'the retaining edge\'s origin at the middle of its three cells; stands on the lower side (-Z), a full cell out, in front of the wall (edge_retain_h12_* or the rig\'s drawn wall)',
+        'note': 'a cart ramp along a masonry wall, climbing a level over three cells (about 1 in 6) beside the face, a full cell deep with a low kerb on its open side; at its head the cobbles meet the wall\'s coping. '
                 'Its origin sits on a cell centre (three cells); two, with step_landing_a-like turns or end to end on stacked walls, climb further'} for s_ in 'lr'},
     'step_flight8_along_plinth_a': {'slot': 'ground_step', 'size': [2.5, LV - 0.07], 'rise': LV, 'walkable': False, 'fits': 'step_flight8_along',
-        'origin': 'the retaining edge\'s origin, as step_flight8_along_*; stands on the lower side (-Z), 1.4 out',
+        'origin': 'the retaining edge\'s origin, as step_flight8_along_*; stands on the lower side (-Z), a full cell out',
         'note': 'a rubble plinth one level high under step_flight8_along_l/_r (placed on it at y 1.20), so a flight along the wall can start a level up; stack plinths, '
                 'and stack step_landing_a at the turns, to climb a 2.40 or 3.60 wall: flight, landing, plinth + flight, two landings, two plinths + flight'},
     'path_ramp_cobble_a': {'slot': 'ground_step', 'size': [2.5, LV + 0.04], 'rise': LV, 'width': 2.0, 'walkable': True, 'surface': 'cobble', 'replaces': 'edge_retain_h12_a', 'cart': True,
@@ -4950,7 +4948,7 @@ META = {'pieces': {
     'edge_retain_balustrade_corner_a': dict({'slot': 'ground_edge_corner', 'fits': 'edge_retain_h12_corner_out_a', 'edge': 'balustrade', 'size': [0.58, 1.24], 'note': 'a square pier dressed on both faces; takes in the half piers of the two runs, and ends a run on its own',
         'decor': [{'name': 'post_top', 'at': g(BY, BY, B_PIER + 0.14), 'facing': UP}]}, **CORNER_BOTH),
     **{f'step_balustrade_flight8_{s_}': {'slot': 'ground_step_addon', 'fits': f'step_flight8_along_{s_}', 'edge': 'balustrade', 'size': [2.5, 2.35],
-        'origin': f'step_flight8_along_{s_}\'s origin and turn; stands over the flight\'s stepped parapet on its open side (-Z, 1.3 out)', 'rises_toward': [1 if s_ == 'l' else -1, 0, 0],
+        'origin': f'step_flight8_along_{s_}\'s origin and turn; stands on the flight\'s kerb on its open side (-Z, 2.4 out)', 'rises_toward': [1 if s_ == 'l' else -1, 0, 0],
         'note': 'the raking balustrade: a plumb turned baluster on each step of the flight\'s parapet, the rail 1.0 over the nosing line, a pier at the foot and the head; the head pier stands at the terrace balustrade\'s height. step_flight8_in_a\'s cheeks are level with the terrace: use edge_retain_balustrade_a turned along them',
         'decor': [{'name': 'post_top', 'at': g((1 if s_ == 'l' else -1) * u_, SY, nosing(RK_U[u_ > 0]) + 1.10), 'facing': UP} for u_ in (-1.13, 1.10)],
         **({'variant_of': 'step_balustrade_flight8_l'} if s_ == 'r' else {})} for s_ in 'lr'},
