@@ -135,8 +135,8 @@ For a raised block, place the upper level's tiles at y = 1.20, eight 0.15 risers
   - `edge_retain_h12_corner_out_a`: a dressed pier, for one upper cell of the four.
   - `edge_retain_h12_corner_in_a`: fills the notch, for one lower cell of the four.
 - **`step_flight8_in_a`:** 8 risers cut into the upper level. It replaces an edge span, and the upper cell behind it gets no tile.
-- **`step_flight8_along_l/_r`:** 8 risers along the wall face, on the lower side. To climb more than a level, stand the next flight on `step_flight8_along_plinth_a` (one level of rubble under it; stack them) and stack `step_landing_a` at the turns: flight, landing, plinth + flight, two landings.
-- **`path_ramp_along_h12_l/_r`:** a cart ramp along the wall face, on the lower side, 2.3 out over three cells (its origin on the middle cell's centre), a parapet on its open side. `_l` climbs toward +X, `_r` toward -X.
+- **`step_flight8_along_l/_r`:** 8 risers along the wall face, on the lower side, a full cell out like `step_landing_a` (2.3 of tread and a 0.2 kerb on the open side), so flights and landings line up. To climb more than a level, stand the next flight on `step_flight8_along_plinth_a` (one level of rubble under it; stack them) and stack `step_landing_a` at the turns: flight, landing, plinth + flight, two landings.
+- **`path_ramp_along_h12_l/_r`:** a cart ramp along the wall face, on the lower side, a full cell out over three cells (its origin on the middle cell's centre), a low kerb on its open side. `_l` climbs toward +X, `_r` toward -X.
 - **`path_ramp_cobble_a`:** a cart ramp. It replaces an edge span and climbs into the upper level over three cells, which get no tiles. Its cheeks retain its sides, so those cells' side edges are left out.
 - **On the coping:** `edge_retain_planter_a` and `edge_retain_parapet_a`, at the edge's origin.
 

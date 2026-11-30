@@ -1514,7 +1514,7 @@ export const RECIPES: Recipe[] = [
     notes: [
       'cliff_*_h12_slope_end_a joins a cliff at its -X end and hill_slope_h12_* at its +X end; mirrored (s x -1) here, for the slope on its -X side',
       'cliff_*_wall_end_a is a cliff\'s last cell: its pier at the +X end, flush with the edge line, and the masonry runs on from it (here the rig\'s drawn wall, faces w)',
-      'path_ramp_along_h12_l stands 2.3 out in front of the wall on three cells, its origin on the middle cell\'s centre; it climbs toward +X (_r toward -X)',
+      'path_ramp_along_h12_l stands a full cell out in front of the wall on three cells, its origin on the middle cell\'s centre; it climbs toward +X (_r toward -X)',
       'Flights along a wall climb more than a level on step_flight8_along_plinth_a: flight, landing, plinth + flight, two landings',
     ],
     size: [30, 20],
