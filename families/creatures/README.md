@@ -132,4 +132,25 @@ Marrowlord (2.1×) are built big and carry `motion_scale`: play the libraries' r
 Items are in their socket's frame like figures' (`slot: figure_item`, `socket`, `family`, `points.release`).
 `tools/creatures/undead_sheet.py` renders them posed through both libraries with their items on.
 
-Still to come: the Ebbkeeper's spirits.
+## The bog folk
+
+Living humanoid foes are figures too: `undead.py` dresses a hero look's body and garments in the bog's colours.
+
+| Piece | Foes | Items | Notes |
+|---|---|---|---|
+| `bogfolk_archer_a` | bog-archer | `figure_item_warden_bow` | the warden's body: moss skin, a grey hood with a wide brim, a grey jerkin; plays `figure_anims_warden` |
+| `bogfolk_shaman_a` | mire-shaman | `undead_item_skullstaff_a` | the invoker's body in a moss robe, an antlered skull mask with flame eyes, bone beads; plays `figure_anims_invoker` |
+
+## The Ebbkeeper's spirits
+
+The fifteen spirits are one calm hooded ancestor over a water body pouring into its binding pool, on the `spirit`
+skeleton (`root`, `pool`, `body`, `chest`, `head`, `arm_l`, `arm_r`). The side shows by shape and value: Currents (they
+help) a mid hood over a light body, the water held up; Depths (they hinder or strike) a deep hood over dark water, a
+wider pool, the water reaching down. Clips: `idle`, `fidget`, `spawn` (rises out of the pool), `unsettled` (loop),
+`attack`, `cast`/`channel`/`release`, `hurt`, `dead` (sinks back; nothing is left). `rooted`, `corpse: false`.
+
+| Piece | Foes | Colourways |
+|---|---|---|
+| `spirit_currents_a` | quickwater, swiftwater, hastewater, turning-tide, mist, wellspring, still-water | `tide`, `mist` |
+| `spirit_depths_a` | lash-spirit, torrent-spirit, dragwater, murk, cold-water, brackwater | `deep`, `murk`, `brackwater` |
+| `spirit_maelstrom_a` | maelstrom | the elite: 1.2×, a vortex round it, a gold accent |

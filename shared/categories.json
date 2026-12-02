@@ -862,7 +862,8 @@
      "id": "spirits",
      "label": "Wisps & spirits",
      "match": [
-      "family:creatures skeleton=wisp"
+      "family:creatures skeleton=wisp",
+      "family:creatures skeleton=spirit"
      ]
     },
     {

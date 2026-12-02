@@ -30,10 +30,15 @@ def undead_fcurves(act):
     return [fc for l in act.layers for st in l.strips for cb in st.channelbags for fc in cb.fcurves]
 REF, _, _ = B.armature('rig_ref', B.ADULT); REF.hide_render = True
 rows = []
-for fid, spec in undead.FOES.items():
-    k = spec[0]; body = undead.body_of(k)
+ONLY = argv[2].split(',') if len(argv) > 2 else None
+for fid in list(undead.FOES) + list(undead.FOLK):
+    if ONLY and fid not in ONLY: continue
+    if fid in undead.FOES:
+        k = undead.FOES[fid][0]; body = undead.body_of(k); M, _ = undead.figure_mesh(fid)
+    else:
+        k = 1.0; M, _, body = undead.folk_mesh(fid)
     arm, F, J = B.armature('rig_' + fid, body)
-    M, _ = undead.figure_mesh(fid); B.mesh_object('mesh_' + fid, M, arm)
+    B.mesh_object('mesh_' + fid, M, arm)
     fam = None
     for it in meta[fid]['items']:
         before = set(bpy.data.objects)
