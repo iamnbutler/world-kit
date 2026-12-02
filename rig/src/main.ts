@@ -36,6 +36,8 @@ const shadowsNow = () => { renderer.shadowMap.needsUpdate = true; shadowClock = 
 renderer.shadowMap.type = THREE.PCFShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 const pipe = new PixelPipeline(renderer);
+// ?style=<name>: an exploration post stack in place of the pixel pass (rig/styles/); off unless asked for
+const styler = qs.get('style') ? (await import('../styles/styles')).makeStyle(qs.get('style')!, renderer, qs) : null;
 const rig = new Rig();
 (window as any).__rig = rig;   // the demo reads its yaw and sets its focus
 
@@ -359,6 +361,7 @@ function applyTime() {
   for (const f of world.flames) f.visible = !!on;
   // kit pieces with a day or dusk state (window_grid_a / window_grid_lit_a) follow the lights
   for (const o of world.scene.children) { const w = o.userData.desc?.when; if (w) o.visible = w === 'dusk' ? !!on : !on; }
+  styler?.applyTime(world, state.time);
 }
 
 // ---------- layout ----------
@@ -513,7 +516,11 @@ function draw() {
   if (!world) return;
   const t0 = performance.now();
   renderer.info.reset();
-  if (params.pixel) {
+  if (styler) {
+    band.enabled.value = styler.band ? 1 : 0;
+    split.value = 0;
+    styler.render(world.scene, rig.cam, layout);
+  } else if (params.pixel) {
     band.enabled.value = params.band ? 1 : 0;
     split.value = 1;
     pipe.render(world.scene, rig.cam, layout);
@@ -659,7 +666,7 @@ const api = {
   script(fn: string | null) { scripted = fn ? new Function('dt', 'rig', 'THREE', fn).bind(null) as any : null; if (fn) { const f = scripted!; scripted = (dt) => (f as any)(dt, rig, THREE); } },
   advance(dt: number, n = 1) { for (let i = 0; i < n; i++) { tick(dt); } draw(); },
   grab(): string { // art-res RGBA, base64
-    const buf = pipe.read();
+    const buf = styler ? styler.read() : pipe.read();
     let s = '';
     for (let i = 0; i < buf.length; i += 0x8000) s += String.fromCharCode(...buf.subarray(i, i + 0x8000));
     return btoa(s);
