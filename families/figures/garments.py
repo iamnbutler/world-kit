@@ -80,6 +80,20 @@ def legs_w(J, top_bone='hips'):
         return out
     return w
 
+def lag(w, bone, a):
+    """weights w with a share a moved onto a lag bone (cloth: rig48's P.sec; hair: P.hair): the vertex then trails by a
+    times the lag, as rig48 offsets that point by lag x P.sec"""
+    a = max(0.0, min(0.95, a))
+    if a <= 0.001: return w
+    out = {k: v * (1 - a) for k, v in w.items()}
+    out[bone] = out.get(bone, 0) + a
+    return out
+def lag_along(base, a0, a1, bone, amt, power=1.0):
+    """base weights, with a lag share growing from 0 at a0 to amt at a1 (by projection onto a0 -> a1)"""
+    d = sub(a1, a0); L2 = dot(d, d) or 1
+    bw = base if callable(base) else (lambda p: base)
+    return lambda p: lag(bw(p), bone, amt * max(0.0, min(1.0, dot(sub(p, a0), d) / L2)) ** power)
+
 # ---------------------------------------------------------------- the body (body-owned in rig48: head, face, hair, hands)
 def head(M, J, f, c):
     hx, hy, hz = f['hx'], f['hy'], f['hz']; skin = c.col(f['skin'])
@@ -112,7 +126,7 @@ def hair(M, J, P, f, h, c):
     if h.get('style') == 'long':
         Lh = h.get('len', 1.3); lk = h.get('lock', 0.85)
         top = hpt(J, 0, f['hy'] * 0.1, -f['hz'] * 0.55); bot = hpt(J, 0, -f['hy'] * (1 + Lh), -f['hz'] * 0.75)
-        tube(M, top, bot, [f['hx'] + 0.25, f['hz'] * 0.55], [f['hx'] + 0.45, f['hz'] * 0.45], m, along(J, top, bot, 'head', 'neck', 0.4, 1.4), ref=J['hf'], sides=8)
+        tube(M, top, bot, [f['hx'] + 0.25, f['hz'] * 0.55], [f['hx'] + 0.45, f['hz'] * 0.45], m, lag_along(along(J, top, bot, 'head', 'neck', 0.4, 1.4), top, bot, 'hair', 0.5), ref=J['hf'], sides=8, bands=2)
         for e in (-1, 1):
             t0 = hpt(J, e * f['hx'] * 0.92, f['hy'] * 0.15, f['hz'] * 0.15); t1 = hpt(J, e * (f['hx'] + 0.35), -f['hy'] * (0.8 + Lh * 0.8), -f['hz'] * 0.05)
             tube(M, t0, t1, lk, lk * 0.7, m, one('head'), ref=J['hf'], sides=5)
@@ -191,7 +205,8 @@ def k_panel(M, J, P, o, c):
         t = (L / 2 - y) / L; ww = w + hemW * t
         if abs(x) > ww or t < 0 or t > 1: return None
         return trim if (trim and t > 0.84) else m
-    plate(M, add(top, mul(hang, L / 2)), sr, mul(hang, -1), fwd, w + hemW + 0.3, L / 2, fn, m, one('hips'), thick=o.get('thick', 0.4), rows=4)
+    plate(M, add(top, mul(hang, L / 2)), sr, mul(hang, -1), fwd, w + hemW + 0.3, L / 2, fn, m,
+          lag_along(one('hips'), top, add(top, mul(hang, L)), 'cloth', o.get('lag', 0.12) * L * 0.8), thick=o.get('thick', 0.4), rows=4)
 
 def k_arms(M, J, P, A, c):
     for s in SIDES:
@@ -239,7 +254,8 @@ def k_robe(M, J, P, o, c):
     bot = {'c': [fm[0], P['root'][1] + o['hemY'], fm[2]],
            'rx': max(o['bot'][0], o['spread'][0][0] + spread * o['spread'][0][1]), 'rf': max(o['bot'][1], o['spread'][1][0] + spread * o['spread'][1][1])}
     mf = (lambda al, t: c.col(trim['m']) if t > trim['from'] * (1 - hv * abs(tri(al * hn + ph))) else None) if trim else None
-    frustum(M, top, bot, J['pr'], J['pf'], m, legs_w(J, 'spine'), sides=14, rings=4 if trim else 2,
+    lw = legs_w(J, 'spine'); lg = o.get('lag', 0.35)
+    frustum(M, top, bot, J['pr'], J['pf'], m, lambda p, al, t: lag(lw(p, al, t), 'cloth', lg * t), sides=14, rings=4 if trim else 2,
             fold=lambda al, t: tri(al * n + ph) * (fa0 + fa1 * t), hem=lambda al: 1 - hv * abs(tri(al * hn + ph)), matFn=mf)
 
 def k_skirt(M, J, P, o, c):
@@ -247,7 +263,8 @@ def k_skirt(M, J, P, o, c):
     top = {'c': add(J['waist'], mul(J['cu'], o['top'][2] if len(o['top']) > 2 else 0.2)), 'rx': o['top'][0], 'rf': o['top'][1]}
     bot = {'c': add(J['pelvis'], [0, -o['bot'][2], 0]), 'rx': o['bot'][0], 'rf': o['bot'][1]}
     mf = (lambda al, t: c.col(seam['m']) if abs(math.sin(al)) < seam['w'] and math.cos(al) > 0 else None) if seam else None
-    frustum(M, top, bot, J['pr'], J['pf'], m, legs_w(J, 'spine'), sides=12, rings=2, matFn=mf)
+    lw = legs_w(J, 'spine'); lg = o.get('lag', 0.25)
+    frustum(M, top, bot, J['pr'], J['pf'], m, lambda p, al, t: lag(lw(p, al, t), 'cloth', lg * t), sides=12, rings=2, matFn=mf)
 
 def k_brim(M, J, P, o, c):
     f = c.face; z = o.get('z', -0.25)
@@ -264,7 +281,8 @@ def k_cowl(M, J, P, o, c):
 
 def k_knot(M, J, P, o, c):
     kp = add(J['waist'], add(mul(J['cr'], o['at'][0]), mul(J['cf'], o['at'][1])))
-    tube(M, kp, add(kp, [0, -o.get('L', 5), 0]), [0.8, 0.4], [0.7, 0.35], c.col(o['m']), one('hips'), ref=J['cf'], sides=5)
+    end = add(kp, [0, -o.get('L', 5), 0])
+    tube(M, kp, end, [0.8, 0.4], [0.7, 0.35], c.col(o['m']), lag_along(one('hips'), kp, end, 'cloth', 0.6), ref=J['cf'], sides=5, bands=2)
 
 def k_boots(M, J, P, o, c):
     for s in SIDES:
@@ -318,14 +336,16 @@ def k_nasal(M, J, P, o, c):
 
 def k_crest(M, J, P, o, c):
     f = c.face; l = o.get('lift', 0.6); r = o.get('r', [0.75, 0.55])
-    tube(M, hpt(J, 0, f['hy'] + l, f['hz'] * o.get('front', 0.45)), hpt(J, 0, f['hy'] + l + 0.3, -f['hz'] * o.get('back', 0.9)), [r[0] * 0.8, r[0] * 1.3], [r[1] * 0.8, r[1] * 1.3], c.col(o['m']), one('head'), ref=J['hu'], sides=6)
+    a, b = hpt(J, 0, f['hy'] + l, f['hz'] * o.get('front', 0.45)), hpt(J, 0, f['hy'] + l + 0.3, -f['hz'] * o.get('back', 0.9))
+    tube(M, a, b, [r[0] * 0.8, r[0] * 1.3], [r[1] * 0.8, r[1] * 1.3], c.col(o['m']), lag_along(one('head'), a, b, 'hair', 0.4), ref=J['hu'], sides=6)
 
 def k_tip(M, J, P, o, c):
     f = c.face; x, y, z = o.get('at', [0, 0.9, -0.55]); base = hpt(J, x * f['hx'], y * f['hy'], z * f['hz']); L = o.get('L', 3.2); r = o.get('r', 1.0)
     mid = add(add(base, mul(J['hu'], L * 0.6)), mul(J['hf'], -L * 0.15))
     end = add(add(mid, mul(J['hf'], L * o.get('flop', 0.55))), mul(J['hu'], -L * 0.25))
-    tube(M, base, mid, r, r * 0.6, c.col(o['m']), one('head'), ref=J['hf'], sides=6)
-    tube(M, mid, end, r * 0.6, 0.2, c.col(o['m']), one('head'), ref=J['hf'], sides=5)
+    tw = lag_along(one('head'), base, end, 'hair', 0.5, power=1.5)
+    tube(M, base, mid, r, r * 0.6, c.col(o['m']), tw, ref=J['hf'], sides=6)
+    tube(M, mid, end, r * 0.6, 0.2, c.col(o['m']), tw, ref=J['hf'], sides=5)
 
 def k_tail(M, J, P, o, c):
     rt, fw = o.get('at', [2.2, 0.6]); L = o.get('L', 6); w = o.get('w', 1.4); N = 3; m = c.col(o['m'])
@@ -334,7 +354,8 @@ def k_tail(M, J, P, o, c):
     for i in range(1, N + 1):
         t = i / N; q = add(root, mul(down, L * t))
         seg = norm(sub(q, prev)); side = norm(cross(seg, J['cf'])); cc = lerp(prev, q, 0.5); half = length(sub(q, prev)) / 2 + 0.12; ww = w * (1 - t * 0.35)
-        plate(M, cc, side, seg, norm(cross(side, seg)), ww / 2 + 0.1, half, lambda x, y, ww=ww: None if abs(x) > ww / 2 else m, m, one('hips'), thick=0.3, rows=1)
+        plate(M, cc, side, seg, norm(cross(side, seg)), ww / 2 + 0.1, half, lambda x, y, ww=ww: None if abs(x) > ww / 2 else m, m,
+              lag_along(one('hips'), root, add(root, mul(down, L)), 'cloth', o.get('lag', 0.9) * 1.2, power=2.0), thick=0.3, rows=1)
         prev = q
 
 def k_bun(M, J, P, o, c):

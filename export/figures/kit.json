@@ -410,7 +410,7 @@
     "figure_item_warden_bow",
     "figure_item_warden_bow_knife"
    ],
-   "tris": 1864,
+   "tris": 1874,
    "layer": "whole"
   },
   "figure_warden_medium": {
@@ -428,7 +428,7 @@
     "figure_item_warden_bow",
     "figure_item_warden_bow_knife"
    ],
-   "tris": 1808,
+   "tris": 1818,
    "layer": "whole"
   },
   "figure_warden_heavy": {
@@ -446,7 +446,7 @@
     "figure_item_warden_bow",
     "figure_item_warden_bow_knife"
    ],
-   "tris": 1892,
+   "tris": 1902,
    "layer": "whole"
   },
   "figure_warden_body": {
@@ -522,7 +522,7 @@
    "region": "torso",
    "tier": "light",
    "armor": "jerkin",
-   "tris": 584,
+   "tris": 594,
    "layer": "whole"
   },
   "figure_warden_torso_medium": {
@@ -537,7 +537,7 @@
    "region": "torso",
    "tier": "medium",
    "armor": "hunter",
-   "tris": 584,
+   "tris": 594,
    "layer": "whole"
   },
   "figure_warden_torso_heavy": {
@@ -552,7 +552,7 @@
    "region": "torso",
    "tier": "heavy",
    "armor": "thornweave",
-   "tris": 644,
+   "tris": 654,
    "layer": "whole"
   },
   "figure_warden_head_light": {
@@ -631,7 +631,7 @@
    "items": [
     "figure_item_invoker_staff"
    ],
-   "tris": 1524,
+   "tris": 1534,
    "layer": "whole"
   },
   "figure_invoker_heavy": {
@@ -648,7 +648,7 @@
    "items": [
     "figure_item_invoker_staff"
    ],
-   "tris": 1646,
+   "tris": 1656,
    "layer": "whole"
   },
   "figure_invoker_body": {
@@ -738,7 +738,7 @@
    "region": "torso",
    "tier": "medium",
    "armor": "silk",
-   "tris": 600,
+   "tris": 610,
    "layer": "whole"
   },
   "figure_invoker_torso_heavy": {
@@ -753,7 +753,7 @@
    "region": "torso",
    "tier": "heavy",
    "armor": "starweave",
-   "tris": 650,
+   "tris": 660,
    "layer": "whole"
   },
   "figure_invoker_head_medium": {
@@ -1006,7 +1006,7 @@
     "figure_item_mystic_blade",
     "figure_item_mystic_blade_off"
    ],
-   "tris": 1376,
+   "tris": 1386,
    "layer": "whole"
   },
   "figure_mystic_medium": {
@@ -1024,7 +1024,7 @@
     "figure_item_mystic_blade",
     "figure_item_mystic_blade_off"
    ],
-   "tris": 1496,
+   "tris": 1506,
    "layer": "whole"
   },
   "figure_mystic_heavy": {
@@ -1042,7 +1042,7 @@
     "figure_item_mystic_blade",
     "figure_item_mystic_blade_off"
    ],
-   "tris": 1496,
+   "tris": 1506,
    "layer": "whole"
   },
   "figure_mystic_body": {
@@ -1118,7 +1118,7 @@
    "region": "torso",
    "tier": "light",
    "armor": "linen",
-   "tris": 492,
+   "tris": 502,
    "layer": "whole"
   },
   "figure_mystic_torso_medium": {
@@ -1133,7 +1133,7 @@
    "region": "torso",
    "tier": "medium",
    "armor": "silk",
-   "tris": 612,
+   "tris": 622,
    "layer": "whole"
   },
   "figure_mystic_torso_heavy": {
@@ -1148,7 +1148,7 @@
    "region": "torso",
    "tier": "heavy",
    "armor": "starweave",
-   "tris": 612,
+   "tris": 622,
    "layer": "whole"
   },
   "figure_mystic_head_light": {
@@ -1210,7 +1210,7 @@
    "items": [
     "figure_item_lumen_staff"
    ],
-   "tris": 1268,
+   "tris": 1284,
    "layer": "whole"
   },
   "figure_lumen_medium": {
@@ -1227,7 +1227,7 @@
    "items": [
     "figure_item_lumen_staff"
    ],
-   "tris": 1444,
+   "tris": 1460,
    "layer": "whole"
   },
   "figure_lumen_heavy": {
@@ -1244,7 +1244,7 @@
    "items": [
     "figure_item_lumen_staff"
    ],
-   "tris": 1448,
+   "tris": 1464,
    "layer": "whole"
   },
   "figure_lumen_body": {
@@ -1259,7 +1259,7 @@
    "items": [
     "figure_item_lumen_staff"
    ],
-   "tris": 524,
+   "tris": 540,
    "layer": "whole"
   },
   "figure_lumen_legs_light": {
@@ -1612,7 +1612,7 @@
    "items": [
     "figure_item_ebbkeeper_rod_coil"
    ],
-   "tris": 1722,
+   "tris": 1732,
    "layer": "whole"
   },
   "figure_ebbkeeper_medium": {
@@ -1629,7 +1629,7 @@
    "items": [
     "figure_item_ebbkeeper_rod_coil"
    ],
-   "tris": 1758,
+   "tris": 1768,
    "layer": "whole"
   },
   "figure_ebbkeeper_heavy": {
@@ -1646,7 +1646,7 @@
    "items": [
     "figure_item_ebbkeeper_rod_coil"
    ],
-   "tris": 1918,
+   "tris": 1928,
    "layer": "whole"
   },
   "figure_ebbkeeper_body": {
@@ -1721,7 +1721,7 @@
    "region": "torso",
    "tier": "light",
    "armor": "linen",
-   "tris": 708,
+   "tris": 718,
    "layer": "whole"
   },
   "figure_ebbkeeper_torso_medium": {
@@ -1736,7 +1736,7 @@
    "region": "torso",
    "tier": "medium",
    "armor": "silk",
-   "tris": 744,
+   "tris": 754,
    "layer": "whole"
   },
   "figure_ebbkeeper_torso_heavy": {
@@ -1751,7 +1751,7 @@
    "region": "torso",
    "tier": "heavy",
    "armor": "starweave",
-   "tris": 812,
+   "tris": 822,
    "layer": "whole"
   },
   "figure_ebbkeeper_head_light": {
@@ -1830,7 +1830,7 @@
    "items": [
     "figure_item_wraith_scythe"
    ],
-   "tris": 1338,
+   "tris": 1348,
    "layer": "whole"
   },
   "figure_wraith_heavy": {
@@ -1847,7 +1847,7 @@
    "items": [
     "figure_item_wraith_scythe"
    ],
-   "tris": 1534,
+   "tris": 1544,
    "layer": "whole"
   },
   "figure_wraith_body": {
@@ -1937,7 +1937,7 @@
    "region": "torso",
    "tier": "medium",
    "armor": "hunter",
-   "tris": 540,
+   "tris": 550,
    "layer": "whole"
   },
   "figure_wraith_torso_heavy": {
@@ -1952,7 +1952,7 @@
    "region": "torso",
    "tier": "heavy",
    "armor": "thornweave",
-   "tris": 660,
+   "tris": 670,
    "layer": "whole"
   },
   "figure_wraith_head_light": {
@@ -2075,6 +2075,7 @@
    "family": "bow",
    "socket": "socket_off",
    "hand": "main",
+   "skinned": true,
    "points": {
     "release": [
      0.0,
@@ -2087,7 +2088,7 @@
      -0.0368
     ]
    },
-   "tris": 136,
+   "tris": 168,
    "layer": "whole"
   },
   "figure_item_warden_bow_arrow": {
@@ -2336,19 +2337,9 @@
      "speed": 0.985
     },
     "run": {
-     "dur": 0.84,
+     "dur": 0.6333,
      "loop": true,
-     "frames": [
-      0.0,
-      0.105,
-      0.21,
-      0.315,
-      0.42,
-      0.525,
-      0.63,
-      0.735
-     ],
-     "speed": 1.4282
+     "speed": 6.0
     },
     "turn_l": {
      "dur": 0.42,
@@ -2589,6 +2580,21 @@
       1.38,
       1.61
      ]
+    },
+    "jog": {
+     "dur": 0.84,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.105,
+      0.21,
+      0.315,
+      0.42,
+      0.525,
+      0.63,
+      0.735
+     ],
+     "speed": 1.4282
     }
    },
    "layer": "whole"
@@ -2618,19 +2624,9 @@
      "speed": 1.0954
     },
     "run": {
-     "dur": 0.84,
+     "dur": 0.6333,
      "loop": true,
-     "frames": [
-      0.0,
-      0.105,
-      0.21,
-      0.315,
-      0.42,
-      0.525,
-      0.63,
-      0.735
-     ],
-     "speed": 1.5884
+     "speed": 6.0
     },
     "turn_l": {
      "dur": 0.42,
@@ -2869,6 +2865,21 @@
       1.14,
       1.33
      ]
+    },
+    "jog": {
+     "dur": 0.84,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.105,
+      0.21,
+      0.315,
+      0.42,
+      0.525,
+      0.63,
+      0.735
+     ],
+     "speed": 1.5884
     }
    },
    "layer": "whole"
@@ -2906,19 +2917,9 @@
      }
     },
     "run": {
-     "dur": 0.84,
+     "dur": 0.6333,
      "loop": true,
-     "frames": [
-      0.0,
-      0.105,
-      0.21,
-      0.315,
-      0.42,
-      0.525,
-      0.63,
-      0.735
-     ],
-     "speed": 1.5884,
+     "speed": 6.0,
      "items": {
       "arrow": false,
       "knife": true
@@ -3292,6 +3293,25 @@
       "arrow": false,
       "knife": false
      }
+    },
+    "jog": {
+     "dur": 0.84,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.105,
+      0.21,
+      0.315,
+      0.42,
+      0.525,
+      0.63,
+      0.735
+     ],
+     "speed": 1.5884,
+     "items": {
+      "arrow": false,
+      "knife": true
+     }
     }
    },
    "layer": "whole"
@@ -3321,19 +3341,9 @@
      "speed": 0.924
     },
     "run": {
-     "dur": 0.84,
+     "dur": 0.6333,
      "loop": true,
-     "frames": [
-      0.0,
-      0.105,
-      0.21,
-      0.315,
-      0.42,
-      0.525,
-      0.63,
-      0.735
-     ],
-     "speed": 1.3397
+     "speed": 6.0
     },
     "turn_l": {
      "dur": 0.42,
@@ -3569,6 +3579,21 @@
       1.38,
       1.61
      ]
+    },
+    "jog": {
+     "dur": 0.84,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.105,
+      0.21,
+      0.315,
+      0.42,
+      0.525,
+      0.63,
+      0.735
+     ],
+     "speed": 1.3397
     }
    },
    "layer": "whole"
@@ -3598,19 +3623,9 @@
      "speed": 1.0001
     },
     "run": {
-     "dur": 0.84,
+     "dur": 0.6333,
      "loop": true,
-     "frames": [
-      0.0,
-      0.105,
-      0.21,
-      0.315,
-      0.42,
-      0.525,
-      0.63,
-      0.735
-     ],
-     "speed": 1.4502
+     "speed": 6.0
     },
     "turn_l": {
      "dur": 0.42,
@@ -3857,6 +3872,21 @@
       1.02,
       1.19
      ]
+    },
+    "jog": {
+     "dur": 0.84,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.105,
+      0.21,
+      0.315,
+      0.42,
+      0.525,
+      0.63,
+      0.735
+     ],
+     "speed": 1.4502
     }
    },
    "layer": "whole"
@@ -3886,19 +3916,9 @@
      "speed": 1.0954
     },
     "run": {
-     "dur": 0.84,
+     "dur": 0.6333,
      "loop": true,
-     "frames": [
-      0.0,
-      0.105,
-      0.21,
-      0.315,
-      0.42,
-      0.525,
-      0.63,
-      0.735
-     ],
-     "speed": 1.5884
+     "speed": 6.0
     },
     "turn_l": {
      "dur": 0.42,
@@ -4134,6 +4154,21 @@
       1.02,
       1.19
      ]
+    },
+    "jog": {
+     "dur": 0.84,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.105,
+      0.21,
+      0.315,
+      0.42,
+      0.525,
+      0.63,
+      0.735
+     ],
+     "speed": 1.5884
     }
    },
    "layer": "whole"
@@ -4163,19 +4198,9 @@
      "speed": 0.6192
     },
     "run": {
-     "dur": 0.84,
+     "dur": 0.6333,
      "loop": true,
-     "frames": [
-      0.0,
-      0.105,
-      0.21,
-      0.315,
-      0.42,
-      0.525,
-      0.63,
-      0.735
-     ],
-     "speed": 0.8978
+     "speed": 6.0
     },
     "turn_l": {
      "dur": 0.42,
@@ -4415,6 +4440,21 @@
       1.02,
       1.19
      ]
+    },
+    "jog": {
+     "dur": 0.84,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.105,
+      0.21,
+      0.315,
+      0.42,
+      0.525,
+      0.63,
+      0.735
+     ],
+     "speed": 0.8978
     }
    },
    "layer": "whole"
@@ -4450,19 +4490,9 @@
      }
     },
     "run": {
-     "dur": 0.84,
+     "dur": 0.6333,
      "loop": true,
-     "frames": [
-      0.0,
-      0.105,
-      0.21,
-      0.315,
-      0.42,
-      0.525,
-      0.63,
-      0.735
-     ],
-     "speed": 1.5884,
+     "speed": 6.0,
      "items": {
       "lute": "back"
      }
@@ -4770,6 +4800,24 @@
      "items": {
       "lute": "back"
      }
+    },
+    "jog": {
+     "dur": 0.84,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.105,
+      0.21,
+      0.315,
+      0.42,
+      0.525,
+      0.63,
+      0.735
+     ],
+     "speed": 1.5884,
+     "items": {
+      "lute": "back"
+     }
     }
    },
    "layer": "whole"
@@ -4805,19 +4853,9 @@
      }
     },
     "run": {
-     "dur": 0.84,
+     "dur": 0.6333,
      "loop": true,
-     "frames": [
-      0.0,
-      0.105,
-      0.21,
-      0.315,
-      0.42,
-      0.525,
-      0.63,
-      0.735
-     ],
-     "speed": 1.4848,
+     "speed": 6.0,
      "items": {
       "ribbon": "coil"
      }
@@ -5144,6 +5182,24 @@
      "items": {
       "ribbon": "whip"
      }
+    },
+    "jog": {
+     "dur": 0.84,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.105,
+      0.21,
+      0.315,
+      0.42,
+      0.525,
+      0.63,
+      0.735
+     ],
+     "speed": 1.4848,
+     "items": {
+      "ribbon": "coil"
+     }
     }
    },
    "layer": "whole"
@@ -5173,19 +5229,9 @@
      "speed": 1.0001
     },
     "run": {
-     "dur": 0.84,
+     "dur": 0.6333,
      "loop": true,
-     "frames": [
-      0.0,
-      0.105,
-      0.21,
-      0.315,
-      0.42,
-      0.525,
-      0.63,
-      0.735
-     ],
-     "speed": 1.4502
+     "speed": 6.0
     },
     "turn_l": {
      "dur": 0.42,
@@ -5424,6 +5470,21 @@
       1.14,
       1.33
      ]
+    },
+    "jog": {
+     "dur": 0.84,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.105,
+      0.21,
+      0.315,
+      0.42,
+      0.525,
+      0.63,
+      0.735
+     ],
+     "speed": 1.4502
     }
    },
    "layer": "whole"
@@ -5453,19 +5514,9 @@
      "speed": 0.985
     },
     "run": {
-     "dur": 0.84,
+     "dur": 0.6333,
      "loop": true,
-     "frames": [
-      0.0,
-      0.105,
-      0.21,
-      0.315,
-      0.42,
-      0.525,
-      0.63,
-      0.735
-     ],
-     "speed": 1.4282
+     "speed": 6.0
     },
     "turn_l": {
      "dur": 0.42,
@@ -5706,6 +5757,21 @@
       1.38,
       1.61
      ]
+    },
+    "jog": {
+     "dur": 0.84,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.105,
+      0.21,
+      0.315,
+      0.42,
+      0.525,
+      0.63,
+      0.735
+     ],
+     "speed": 1.4282
     },
     "attack_axe": {
      "dur": 0.61,
@@ -5972,7 +6038,9 @@
    "foot_l",
    "thigh_r",
    "shin_r",
-   "foot_r"
+   "foot_r",
+   "cloth",
+   "hair"
   ],
   "sockets": [
    "socket_main",
@@ -5981,7 +6049,8 @@
    "socket_head",
    "socket_back",
    "socket_hip_l",
-   "socket_hip_r"
+   "socket_hip_r",
+   "socket_nock"
   ],
   "parents": {
    "root": null,
@@ -6008,7 +6077,10 @@
    "socket_head": "head",
    "socket_back": "chest",
    "socket_hip_l": "hips",
-   "socket_hip_r": "hips"
+   "socket_hip_r": "hips",
+   "cloth": "hips",
+   "hair": "head",
+   "socket_nock": "hand_l"
   },
   "unit": 0.072727,
   "height": 2.4,

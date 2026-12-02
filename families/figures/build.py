@@ -220,6 +220,22 @@ def library(name, B, look, clips, meta):
     gltf.write_figure(os.path.join(kitlib.OUT, name + '.glb'), name, M, BONES, F, UNIT, cell_uv, png_bytes(), clips=acts)
     DONE[name] = dict(meta, clips=cliplib.meta(clips, UNIT), layer='whole')
 
+def skinned_item(nm, M, socket, look_id, it, L, iid):
+    """an item that bends (the bow's string): written like a figure, skinned to the humanoid skeleton at the look's rest"""
+    F, J = frames(L['body'], rig.pose())
+    (r, t) = gltf.frame_g(F[socket][0], F[socket][2], UNIT)
+    def world(q):   # socket-local (model units, glTF axes) -> rig space
+        g = [r[0][k] * q[0] * UNIT + r[1][k] * q[1] * UNIT + r[2][k] * q[2] * UNIT + t[k] for k in range(3)]
+        return [-g[0] / UNIT, g[1] / UNIT, g[2] / UNIT]
+    M.v = [world(p) for p in M.v]
+    names = {'socket': socket, 'nock': 'socket_nock'}
+    M.w = [{names[b]: x for b, x in w.items()} for w in M.w]
+    M.f = [(f[::-1], col) for f, col in M.f]   # local -> rig space is a reflection; write_figure reflects again
+    gltf.write_figure(os.path.join(kitlib.OUT, nm + '.glb'), nm, M, BONES, F, UNIT, cell_uv, png_bytes())
+    info = {k: [round(v[0] * UNIT, 4) + 0.0, round(v[1] * UNIT, 4) + 0.0, round(v[2] * UNIT, 4) + 0.0] for k, v in (M.info or {}).items() if k != 'edge'}
+    DONE[nm] = {'slot': 'figure_item', 'look': look_id, 'item': iid, 'family': it['family'], 'socket': socket, 'hand': it['slot'],
+                'skinned': True, 'points': info, 'tris': tri_count(M), 'layer': 'whole'}
+
 def build():
     import palette
     palette.draw(os.path.join(kitlib.ROOT, 'textures', 'figures', 'palette.png'))
@@ -250,6 +266,8 @@ def build():
         L = LOOKS[look_id]
         for iid, it in L['look']['items'].items():
             for nm, M, socket in itemkit.build(look_id, iid, it, L):
+                if getattr(M, 'skinned', False):   # the bow: skinned to the figure's skeleton, its string to socket_nock
+                    skinned_item(nm, M, socket, look_id, it, L, iid); continue
                 M.v = [[-p[0], p[1], p[2]] for p in M.v]    # socket-local (glTF) -> rig space, so P3 lands it in the socket's frame
                 ob = mesh_object(nm, M, None, reverse=False)
                 info = {k: [round(-v[0] * UNIT, 4) + 0.0, round(v[1] * UNIT, 4) + 0.0, round(v[2] * UNIT, 4) + 0.0] for k, v in (M.info or {}).items() if k != 'edge'}

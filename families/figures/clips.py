@@ -50,6 +50,50 @@ def nudge(P, d):
         else: Q[k] = v
     return Q
 
+SEAT = 0.45   # world units: the top of the seat a sitting figure expects under it, 0.25 behind its origin
+def seated(P):
+    """rig48's sit, made to read from the game camera: the hips down on a seat and back, the thighs level and the knees
+    forward, the hands on the knees, a shield set down beside the left leg, the trunk upright. Keeps rig48's breathing."""
+    D = rig.DEG; Q = dict(P)
+    Q['root'] = [0, 0, -3.4]; Q['squash'] = 7.3 - (P.get('breath') or 0) * 0.2
+    Q['footL'] = [-3.3, 0, 4.6]; Q['footR'] = [3.3, 0, 4.9]; Q['footYawL'] = -14; Q['footYawR'] = 12; Q['toeL'] = 0; Q['toeR'] = 0
+    Q['hipYaw'] = 0; Q['hipRoll'] = 0; Q['chestLean'] = -3 * D + (P.get('chestLean') or 0) * 0.3; Q['chestYaw'] = P.get('chestYaw', 0) * 0.5
+    Q['handL'] = [-3.1, 9.9, 3.6]; Q['handR'] = [3.1, 9.9, 3.9]
+    Q['offYaw'] = -80; Q['offTilt'] = 8; Q['offFace'] = 0
+    return Q
+
+RUN_SPEED = 6.0   # world units a second: Dawnmere's SimConstants.RunSpeed
+def run_cycle(jog, B, speed=RUN_SPEED, T=0.62, duty=0.25):
+    """a run at `speed`: each foot is down for duty x T, sweeping back at the ground's speed, then flies forward knee-high;
+    both feet are off the ground between contacts. The trunk leans in and bobs (lowest at mid-stance); the arms and the held
+    item keep the look's own carry from rig48's run (its hands, weapon and off-hand by phase)."""
+    from build_unit import UNIT_OF
+    D = rig.DEG; U = UNIT_OF(B)
+    S = speed / U * duty * T / 2                     # half the stance sweep, model units
+    n = round(T * FPS); out = []
+    for i in range(n + 1):
+        ph = i / n
+        J = jog['samples'][min(len(jog['samples']) - 1, round(ph * (len(jog['samples']) - 1)))]
+        P = dict(J)
+        for side, off in (('L', 0.0), ('R', 0.5)):
+            q = (ph + off) % 1.0
+            if q < duty:   # stance: the foot planted, the body passing over it
+                f = S - 2 * S * q / duty; u = 0.0; toe = -0.25 if q < 0.15 * duty else (0.5 if q > 0.85 * duty else 0.0)
+            else:          # swing: up behind, the knee drives through, reaching forward to land
+                w = (q - duty) / (1 - duty); e = w * w * (3 - 2 * w)
+                f = -S + 2 * S * e; u = math.sin(math.pi * w) * (5.2 if w < 0.5 else 4.2) + (1.8 * (1 - w) * w * 4 if w < 0.4 else 0)
+                toe = 0.7 if w < 0.35 else (-0.2 if w > 0.85 else 0.2)
+            x = -2.2 if side == 'L' else 2.2
+            P['foot' + side] = [x, u, f]; P['toe' + side] = toe; P['footYaw' + side] = -4 if side == 'L' else 4
+        c = math.cos(4 * math.pi * ph - math.pi * duty)   # twice a cycle: low at each mid-stance
+        P['root'] = [0, 0.9 * (1 - c) / 2, 0]; P['squash'] = 1.2 + 1.0 * c
+        P['chestLean'] = 14 * D; P['headPitch'] = 6
+        sw = math.cos(2 * math.pi * (ph - duty / 2))
+        P['hipYaw'] = -11 * D * sw; P['chestYaw'] = 9 * D * sw
+        P['sec'] = [0, 0.3 * c, -2.4 - 0.6 * c]; P['hair'] = [0, 0.4 * c, -2.0 - 0.5 * c]
+        out.append(P)
+    return {'samples': out, 'loop': True, 'dur': n / FPS, 'beats': {}, 'speed': 2 * S / (duty * T)}   # model units a second, as every clip's speed (meta() scales it)
+
 def stride_speed(samples, dur):
     """the ground speed (model units a second) at which the planted foot doesn't slide: it travels front to back over half
     the cycle, so the body moves twice that range per cycle"""
@@ -70,7 +114,12 @@ def clips_for(look_id, L):
         if n == 'release': beats['release'] = c['starts'][1] / 1000 if len(c['starts']) > 1 else 0.0
         if n in ('throw', 'toss') and 'impact' in beats: beats['release'] = beats['impact']
         out[n] = {'samples': samples, 'loop': n in LOOP, 'dur': dur, 'beats': beats}
-    run = out['run']; run['speed'] = stride_speed(run['samples'], run['dur'])
+    if 'sit' in out: out['sit']['samples'] = [seated(P) for P in out['sit']['samples']]
+    # rig48's run is a quick march (about 1.4 units a second): it stays as `jog`; `run` is a real run with flight phases
+    # for the game's run speed (Dawnmere's sim moves units at 6 a second)
+    out['jog'] = out['run']; out['jog']['speed'] = stride_speed(out['jog']['samples'], out['jog']['dur'])
+    out['run'] = run_cycle(out['jog'], L['body'])
+    run = out['jog']
     if L['kind'] == 'townsfolk':   # townsfolk walk and turn; they don't fight or fall
         derive = ('walk', 'turn')
     else:

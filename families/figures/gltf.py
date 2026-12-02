@@ -166,7 +166,7 @@ def write_figure(path, name, M, bones, F_rest, unit, cell_uv, palette_png, clips
                     prev = q; qs.append([rnd(c) for c in q])
                 samps.append({'input': a_t, 'output': g.acc(qs, 'VEC4'), 'interpolation': 'LINEAR'})
                 chans.append({'sampler': len(samps) - 1, 'target': {'node': idx[b], 'path': 'rotation'}})
-                if b in ('root', 'hips', 'socket_shield'):
+                if b in ('root', 'hips', 'socket_shield', 'cloth', 'hair', 'socket_nock'):
                     ts = [[rnd(c) for c in L[b][1]] for L in per]
                     samps.append({'input': a_t, 'output': g.acc(ts, 'VEC3'), 'interpolation': 'LINEAR'})
                     chans.append({'sampler': len(samps) - 1, 'target': {'node': idx[b], 'path': 'translation'}})

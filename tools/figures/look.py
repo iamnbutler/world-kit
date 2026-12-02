@@ -133,7 +133,7 @@ elif MODE == 'clips':
         for j in range(8):
             fr = round(j * nf / 7) if nf else 0
             bpy.context.scene.frame_set(fr)
-            aim(co, (0, 0.2, 1.0), 30)
+            aim(co, (0, 0.2, 1.0), float(os.environ.get('YAW', 30)))
             p = f'/tmp/_clip_{j}.png'; render(p); a = load(p)
             if c['beats'].get('impact') is not None and abs(fr / 30 - c['beats']['impact']) < 0.5 / 7 * c['dur'] + 1e-6:
                 a[:4, :, :3] = [0.9, 0.3, 0.2]   # a red bar over the frame nearest the impact beat

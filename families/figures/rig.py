@@ -127,9 +127,12 @@ BONES = [
     # sockets (no skin): items and gear hang here
     ('socket_main', 'hand_r'), ('socket_off', 'hand_l'), ('socket_shield', 'forearm_l'), ('socket_head', 'head'),
     ('socket_back', 'chest'), ('socket_hip_l', 'hips'), ('socket_hip_r', 'hips'),
+    # motion helpers (appended, so every joint before them keeps its index): rig48's secondary lag and the bow's draw
+    ('cloth', 'hips'), ('hair', 'head'), ('socket_nock', 'hand_l'),
 ]
 PARENT = dict(BONES)
 SOCKETS = [b for b, _ in BONES if b.startswith('socket_')]
+HELPERS = ['cloth', 'hair']   # no skin of their own: parts lean on them for lag
 
 def frames(B, P):
     """Solve P on body B -> {bone: (head, tail, (x, y, z))} in rig space, the body's rigid turn and shift applied.
@@ -176,6 +179,15 @@ def frames(B, P):
     for s, sg in (('l', -1), ('r', 1)):
         p = add(J['waist'], add(mul(J['cr'], sg * 3.6), mul(J['cu'], -0.6)))
         F['socket_hip_' + s] = (p, add(p, [0, -1.0, 0]), _frame([0, -1, 0], J['cf']))
+    # cloth: the hips' frame moved by rig48's secondary lag P.sec (hems, panels, tails take part of it); hair: the head's
+    # moved by P.hair (crests, feathers, hood tips); socket_nock: where the bow's string is pulled to, from the bow hand
+    # (rest) to the drawing hand by P.draw
+    hx = F['hips']; sec = P.get('sec') or [0, 0, 0]
+    F['cloth'] = (add(hx[0], sec), add(hx[1], sec), hx[2])
+    hd = F['head']; hr_ = P.get('hair') or [0, 0, 0]
+    F['hair'] = (add(hd[0], hr_), add(hd[1], hr_), hd[2])
+    dr = P.get('draw') or 0; nk = lerp(J['arms']['L']['hand'], J['arms']['R']['hand'], max(0.0, min(1.0, dr)))
+    F['socket_nock'] = (nk, add(nk, mul(F['hand_l'][2][1], 1.0)), F['hand_l'][2])
     # the body's rigid turn and shift (falls, knockdowns, lying): rig48 sdf.mjs setBody, about the feet
     yv, pv, rv, T = P.get('bodyYaw', 0), P.get('bodyPitch', 0), P.get('bodyRoll', 0), P.get('bodyShift', [0, 0, 0])
     if yv or pv or rv or any(T):
