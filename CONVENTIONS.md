@@ -15,6 +15,7 @@ The kit is split into families. Each family has its own build script, `.blend`, 
 | `attachments` | Things fixed to a building at a decoration point: lanterns, signs, window boxes, awnings, downpipes, ivy |
 | `landmarks` | One-off structures off the bay grid: windmill, bell-cote, water wheel, barn doors, market hall parts. Walls and roofs come from `houses` |
 | `vegetation` | Bushes, grass tufts, rocks, heaps (sacks, hay, logs), shrubs and trees, built from scripted shapes on our ramps |
+| `creatures` | Foes and beasts that aren't people, skinned with their clips: hounds, boars, slimes, wisps, minions, the undead, bosses (see "Skinned pieces") |
 
 ### What a family's build writes
 
@@ -129,6 +130,7 @@ Piece names are unique across the kit (`make index` fails on a duplicate). Each 
 - **attachments:** `lantern_`, `sign_`, `awning_`, `windowbox_`, `downpipe_`, `ivy_`, `bunting_`, `street_` (banners over a street), `flag_`, `guild_` ... (the earlier `wall_lantern_a` and `window_box_flowers_a` keep their names, and the roof decals keep `roof_patch_` and `roof_moss_`);
 - **landmarks:** the structure's name (`windmill_`, `tower_`, `spire_`, `hall_`, `barn_`, `hull_`, `shed_`, `cottage_`, `standing_stone_` ...);
 - **vegetation:** `tree_`, `bush_` (hedge clumps are `bush_hedge_*`; `hedge_` belongs to lines), `tuft_`, `rock_`, `heap_`, `grass_`, `gorse_`, `heather_`, `lily_`, `reeds_`.
+- **creatures:** the kind of creature: `hound_`, `boar_`, `slime_`, `wisp_` (and as they come `mushroom_`, `minion_`, `undead_`, `wraith_`, ... ); bosses keep their kind (`slime_bogking_a`).
 
 Within that, `family_part_variant`, lower case: `wall_frame_post_a`, `door_slice_l`, `window_grid_a`. An infill cut for a hole is `infill_<infill>__<hole>` (double underscore). Variants that change the look but not the fit are `_a`, `_b`, `_c`. Slices of a spanning piece end in `_l`, `_r`, `_mid_<v>` and `_key_<v>` (see "Spanning pieces: slices"); an end's own variants put the side last (`gate_arch_lane_piers_l`).
 
@@ -140,7 +142,7 @@ Within that, `family_part_variant`, lower case: `wall_frame_post_a`, `door_slice
 - **Terrain ramps (kit 1.7):** `sand` (pale, warm; body 3), `wetsand` (darker, cooler; body 2, step 4 a cool sheen for the swash only), `moss` (yellow-green, quieter than `grass`), `shingle` (cool grey-brown, apart from `stone`), `shallows` (turquoise water over sand), `straw` (dry grass, straw gold with olive shadows) and `heath` (heather's dull brown-purple mat; step 4 the bloom, for flecks). For natural ground (a heightfield and its sea) and for kit drawings of those materials. Each is at least 0.042 mean OKLab ΔE per step from every older ramp. Kit albedo never snaps to them (`TERRAIN` in `rig/src/palette.ts`): a drawing on one names its material after it (`sand.2xx`), and a colourway may send a material onto one. On natural ground `moss` replaces "use `pine` for moss".
 - **Roof drawings** (tiles, tiles_dark, slate, shingle; `roof_quiet` in shared/draw.py): at most 8% of texels off the body step, only one step either side, and no mark that repeats at the 2.5 strip period. The thatches already meet it. Roof patch and moss decals: at most one per four ridge pieces a house.
 - In house pieces the material name is also the surface **role** a style restyles: `wood` timber, `wood.001` door planks, `bone` plaster, `stone` rubble, `stone.001` plinth, `roof` the roof covering, `blue` and `red` the open and closed shutters. Other families don't use styles, so for them the name is just the ramp.
-- Shared drawings live in `textures/d32/`. A family's own drawings live in `textures/<family>/`, drawn with the helpers in `shared/draw.py` (`Canvas`, `save`, `png`, `RAMPS`). Register one in the family's build with `MATS['wood.301'] = '<family>/<file>'`. To avoid clashing in a merged scene, a family numbers its own drawings in a range: lines `.1xx`, ground `.2xx`, props `.3xx`, attachments `.4xx`, vegetation `.5xx`, landmarks `.6xx`.
+- Shared drawings live in `textures/d32/`. A family's own drawings live in `textures/<family>/`, drawn with the helpers in `shared/draw.py` (`Canvas`, `save`, `png`, `RAMPS`). Register one in the family's build with `MATS['wood.301'] = '<family>/<file>'`. To avoid clashing in a merged scene, a family numbers its own drawings in a range: lines `.1xx`, ground `.2xx`, props `.3xx`, attachments `.4xx`, vegetation `.5xx`, landmarks `.6xx`, figures `.7xx`, creatures `.8xx`.
 - Textures are drawn in the ramp's own five colours (step 0 dark to 4 light), one 64 px tile per 2 × 2 units: **32 texels per unit**, sampled nearest with no mipmaps.
 - UVs are world-scale. Walls are planar by face, with wood grain along each member's long axis. Roofs are laid along the slope, at true length.
 - Features that must survive the camera's vertical squash (0.85 at 32°) are 2 texels tall or run horizontally.
@@ -321,6 +323,15 @@ Inland cliffs (`cliff_rock_*`, `cliff_earth_*`), slopes (`hill_slope_*`), hills 
 - **`lawn_cut`:** a list of regions `{ poly: [[x, z], …], y }` in the piece's glTF frame, `y` over its origin. A piece's own turf top sits 0.11 under the level's height, just under the lawn (at -0.08 over a level); where its crest swings back behind the edge line the level's lawn would hang over the drop, so a renderer cuts `lawn_cut` out of whichever lawn lies at that height (the ground's, or a level's), as it cuts water (`rig/src/water.ts`, `pieceLawnCuts`).
 - **Hills** stand on any lawn or level and take its height (place them at the level's `y`). Their heightfield dips under the lawn toward the footprint's edge, so the lawn draws the hill's outline where the two cross: a soft contour, never the footprint. kit.json `size[1]` is the summit's height.
 - **Details:** a cave mouth (dark inside, no interior), a shelf along an h36 face, a seam of ivy and cart ramps are cliff pieces of their own, joining as the rest.
+
+## Skinned pieces (creatures, figures)
+
+Characters and creatures are skinned: one GLB holds an armature, the mesh skinned to it and its clips.
+
+- **Frame:** feet (or the underside) on the ground at the origin, **facing +Z in glTF**, Y up. The armature node is named `rig` in every GLB, so a game's animation tracks bind by the same paths. Its joints carry the rest pose; `make check` lets a skin's joints (and the armature node over them) have transforms, and no other node.
+- **Clips** are glTF animations named as the figures family names them (rig48's): `idle`, `fidget`, `walk`, `run`, `attack`, `cast`, `channel`, `release`, `hurt`, `dead`, `corpse` (dead's last pose, held), plus a piece's own (`spawn`, `split`, `slam` ...). Every clip keys every bone at its start and end, so no clip leaves a bone where the last one put it. kit.json: `clips: {name: {dur, loop, beats?: {impact | release: seconds}, speed?}}`; `speed` is the ground speed (units a second) a locomotion clip is drawn for.
+- **Fields:** `slot` (`creature`, `figure` ...), `skeleton` (pieces of one skeleton share bone names), `bones`, `height`, `radius`, `facing`, and for creatures `foes`, the game's creature ids it draws. `layer: whole`.
+- **Materials:** palette ramps as everywhere; a creature samples a five-texel step strip per ramp (`textures/creatures/steps_<ramp>.png`), so it is one material per ramp with value blocks, plus `glow`.
 
 ## Versioning
 

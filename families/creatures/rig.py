@@ -1,0 +1,230 @@
+"""Skinned creatures for the creatures family: an armature, a mesh built from parts and skinned to it, and clips
+authored as keyframes. Executed by families/creatures/build.py (imported), never on its own.
+
+Frame (Blender, Z up; the glTF exporter turns it Y up): a creature stands on z = 0 at its origin and FACES -Y in
+Blender, which is +Z in glTF. Its left is +X in Blender.
+
+Parts are convex hulls placed by hand, as in props: ('hull', 'ramp:step', [points]). The material is the ramp and
+the step (0 dark .. 4 light) picks one texel of the family's step strip for that ramp (textures/creatures/
+steps_<ramp>.png, five texels in the ramp's own colours), so a creature is one material per ramp and still has
+value blocks: a pale belly, dark claws. 'glow' parts are flat and emissive (eyes, embers).
+
+Bones: [(name, head, tail, parent)], Blender coordinates. A part list per bone is skinned rigidly to that bone;
+soft parts take a weight function of the vertex position (a slime's body bends between its bones).
+
+Clips: clip(name, dur, keys, loop=True, beats=None), keys = [(t, {bone: pose})], pose = {'r': (x, y, z) degrees,
+'t': (x, y, z), 's': k or (x, y, z)}. Rotations and moves are in the ARMATURE's axes (X left, -Y forward, Z up),
+about the bone's head, compounding down the chain: 'r': (20, 0, 0) on a neck turns the head nose-down by 20°
+(+X turns -Y toward -Z), whatever the bone's own roll. A bone not keyed in a clip is keyed at rest at its start
+and end, so no clip leaves a bone where the last one put it."""
+import bpy, bmesh, math, os, json
+from mathutils import Vector, Matrix, Quaternion, Euler
+import kitlib
+from kitlib import MATS, material, orient_out, ROOT
+
+FPS = 24
+STEP_RAMPS = ['ink', 'skin', 'wood', 'red', 'cloth', 'blue', 'purple', 'steel', 'stone', 'dirt', 'grass', 'pine', 'gold',
+              'bone', 'autumn', 'moss', 'heath', 'shallows', 'sand', 'straw', 'shingle']
+# the family's drawings are numbered .8xx: steps_<ramp> is <ramp>.8NN, NN its place in STEP_RAMPS
+def mat_of(ramp):
+    if ramp == 'glow': return 'glow'
+    name = f'{ramp}.{801 + STEP_RAMPS.index(ramp)}'
+    MATS[name] = f'creatures/steps_{ramp}'
+    return name
+
+# ---------------------------------------------------------------- parts (each a convex hull)
+def hull(m, pts): return ('hull', m, [tuple(p) for p in pts])
+
+def ell(m, c, r, n=8, rings=4, rot=0.0):
+    """An ellipsoid of radii r = (rx, ry, rz) at c: n points round, rings rows between the poles (low poly)."""
+    pts = [(c[0], c[1], c[2] - r[2]), (c[0], c[1], c[2] + r[2])]
+    for j in range(1, rings + 1):
+        ph = math.pi * j / (rings + 1) - math.pi / 2
+        for i in range(n):
+            a = 2 * math.pi * (i + 0.5 * (j % 2)) / n + math.radians(rot)
+            pts.append((c[0] + r[0] * math.cos(ph) * math.cos(a), c[1] + r[1] * math.cos(ph) * math.sin(a), c[2] + r[2] * math.sin(ph)))
+    return hull(m, pts)
+
+def _frame(a, b):
+    d = (Vector(b) - Vector(a)).normalized()
+    u = Vector((0, 0, 1)) if abs(d.z) < 0.9 else Vector((1, 0, 0))
+    x = d.cross(u).normalized(); y = d.cross(x).normalized()
+    return d, x, y
+
+def limb(m, a, b, ra, rb, n=6, sq=1.0):
+    """A tapered rod from a (radius ra) to b (radius rb), n sides; sq squashes it across."""
+    d, x, y = _frame(a, b)
+    pts = []
+    for p, r in ((Vector(a), ra), (Vector(b), rb)):
+        for i in range(n):
+            t = 2 * math.pi * (i + 0.5) / n
+            pts.append(p + x * (r * math.cos(t)) + y * (r * sq * math.sin(t)))
+    return hull(m, pts)
+
+def cone(m, base, tip, r, n=6, sq=1.0):
+    """A cone from a base ring of radius r at base to a point: horns, claws, spikes, ears."""
+    d, x, y = _frame(base, tip)
+    pts = [Vector(tip)] + [Vector(base) + x * (r * math.cos(2 * math.pi * i / n)) + y * (r * sq * math.sin(2 * math.pi * i / n)) for i in range(n)]
+    return hull(m, pts)
+
+def lathe(m, prof, n=8, c=(0, 0, 0), sx=1.0, sy=1.0, rot=None):
+    """A turned solid about Z through c: prof = [(z, r), ...], convex."""
+    pts = []
+    for z, r in prof:
+        for i in range(n):
+            a = 2 * math.pi * i / n + (math.pi / n if rot is None else math.radians(rot))
+            pts.append((c[0] + r * math.cos(a) * sx, c[1] + r * math.sin(a) * sy, c[2] + z))
+    return hull(m, pts)
+
+def boxp(m, lo, hi): return hull(m, [(x, y, z) for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for z in (lo[2], hi[2])])
+
+def mirror(parts):
+    """The parts mirrored across x = 0 (left to right)."""
+    return [('hull', p[1], [(-x, y, z) for x, y, z in p[2]]) for p in parts]
+
+def moved(parts, d):
+    return [('hull', p[1], [(x + d[0], y + d[1], z + d[2]) for x, y, z in p[2]]) for p in parts]
+
+def scaled(parts, k, about=(0, 0, 0)):
+    ks = k if isinstance(k, (tuple, list)) else (k, k, k)
+    return [('hull', p[1], [tuple(about[i] + (q[i] - about[i]) * ks[i] for i in range(3)) for q in p[2]]) for p in parts]
+
+# ---------------------------------------------------------------- the creature
+class Creature:
+    def __init__(self, name, bones):
+        self.name, self.bones = name, bones
+        self.parts = []          # (bone or weight fn, part)
+        self.clips = []          # (name, dur, keys, loop, beats)
+        self.meta = {}
+    def add(self, bone, parts):
+        for p in parts if isinstance(parts, list) else [parts]: self.parts.append((bone, p))
+        return self
+    def clip(self, name, dur, keys, loop=True, beats=None, speed=None):
+        """speed: the ground speed (units a second) a locomotion clip's feet are drawn for; play it faster or slower
+        to match the creature's real speed."""
+        self.clips.append((name, dur, keys, loop, dict(beats or {}, **({'speed': speed} if speed else {}))))
+        return self
+
+def _arm_rest(ao):
+    return {b.name: b.matrix_local.to_3x3() for b in ao.data.bones}
+
+def build_creature(cr):
+    """Blender objects for one creature: the armature (named after the piece) with its skinned mesh as a child,
+    its clips as NLA tracks. Returns the armature object."""
+    arm = bpy.data.armatures.new(cr.name + '_rig')
+    ao = bpy.data.objects.new(cr.name, arm)
+    bpy.context.scene.collection.objects.link(ao)
+    bpy.context.view_layer.objects.active = ao
+    bpy.ops.object.mode_set(mode='EDIT')
+    for name, head, tail, parent in cr.bones:
+        eb = arm.edit_bones.new(name); eb.head = head; eb.tail = tail
+        d = Vector(tail) - Vector(head)
+        eb.align_roll((0, 0, 1) if abs(d.normalized().z) < 0.9 else (0, -1, 0))   # a stable roll; poses don't depend on it
+        if parent: eb.parent = arm.edit_bones[parent]
+        eb.use_deform = True
+    bpy.ops.object.mode_set(mode='OBJECT')
+    # the mesh
+    me = bpy.data.meshes.new(cr.name + '_mesh')
+    mo = bpy.data.objects.new(cr.name + '_mesh', me)
+    bpy.context.scene.collection.objects.link(mo)
+    mats = []
+    for _, p in cr.parts:
+        ramp, _ = (p[1].split(':') + ['2'])[:2]
+        mn = mat_of(ramp)
+        if mn not in mats: mats.append(mn)
+    for mn in mats: me.materials.append(material(mn))
+    names = [b[0] for b in cr.bones]
+    for n in names: mo.vertex_groups.new(name=n)
+    bm = bmesh.new()
+    dl = bm.verts.layers.deform.verify()
+    uvl = bm.loops.layers.uv.verify()
+    for bone, (_, m, pts) in cr.parts:
+        ramp, step = (m.split(':') + ['2'])[:2]
+        mi = mats.index(mat_of(ramp))
+        tb = bmesh.new()
+        bmesh.ops.convex_hull(tb, input=[tb.verts.new(p) for p in pts])
+        for v in [v for v in tb.verts if not v.link_faces]: tb.verts.remove(v)
+        bmesh.ops.dissolve_limit(tb, angle_limit=0.001, verts=tb.verts[:], edges=tb.edges[:])
+        if len(tb.faces) < 4: tb.free(); continue
+        vm = {}
+        for v in tb.verts:
+            nv = bm.verts.new(v.co); vm[v] = nv
+            ws = bone(v.co) if callable(bone) else {bone: 1.0}
+            tot = sum(ws.values())
+            for bn, w in ws.items():
+                if w > 0: nv[dl][names.index(bn)] = w / tot
+        made = []
+        u = (int(step) + 0.5) / 5.0
+        for f in tb.faces:
+            nf = bm.faces.new([vm[v] for v in f.verts]); nf.material_index = mi; made.append(nf)
+            for l in nf.loops: l[uvl].uv = (u, 0.5)
+        tb.free()
+        orient_out(made)
+    bm.normal_update(); bm.to_mesh(me); bm.free()
+    mo.parent = ao
+    mod = mo.modifiers.new('armature', 'ARMATURE'); mod.object = ao
+    # the clips
+    rest = _arm_rest(ao)
+    ao.animation_data_create()
+    ao.rotation_mode = 'QUATERNION'
+    for pb in ao.pose.bones: pb.rotation_mode = 'QUATERNION'
+    dead = [c for c in cr.clips if c[0] == 'dead']
+    if dead and not any(c[0] == 'corpse' for c in cr.clips):   # dead's last pose, held: what lies on the ground
+        last = sorted(dead[0][2], key=lambda k: k[0])[-1][1]
+        cr.clips.append(('corpse', 0.5, [(0.0, last), (0.5, last)], True, {}))
+    for cname, dur, keys, loop, beats in cr.clips:
+        act = bpy.data.actions.new(f'{cr.name}|{cname}')
+        ao.animation_data.action = act
+        per = {n: [] for n in names}
+        for t, pose in keys:
+            for bn, p in pose.items(): per[bn].append((t, p))
+        for bn in names:
+            ks = sorted(per[bn], key=lambda k: k[0])
+            if not ks: ks = [(0.0, {}), (dur, {})]
+            if loop and abs(ks[-1][0] - dur) > 1e-6: ks.append((dur, ks[0][1]))
+            pb = ao.pose.bones[bn]; R = rest[bn]; Ri = R.inverted()
+            for t, p in ks:
+                rx, ry, rz = p.get('r', (0, 0, 0))
+                q = Euler((math.radians(rx), math.radians(ry), math.radians(rz)), 'XYZ').to_matrix()
+                pb.rotation_quaternion = (Ri @ q @ R).to_quaternion()
+                pb.location = Ri @ Vector(p.get('t', (0, 0, 0)))
+                s = p.get('s', 1.0); s = (s, s, s) if not isinstance(s, (tuple, list)) else s
+                # scale in armature axes, onto the bone's own axes by how much each lies along each armature axis
+                # (exact for axis-aligned bones, which is what squashing bones are: a blob's point up)
+                pb.scale = tuple(sum(R[j][i] ** 2 * s[j] for j in range(3)) for i in range(3))
+                f = 1 + t * FPS
+                pb.keyframe_insert('rotation_quaternion', frame=f); pb.keyframe_insert('location', frame=f); pb.keyframe_insert('scale', frame=f)
+        tr = ao.animation_data.nla_tracks.new(); tr.name = cname
+        st = tr.strips.new(cname, 1, act); st.name = cname
+        ao.animation_data.action = None
+        for pb in ao.pose.bones: pb.rotation_quaternion = (1, 0, 0, 0); pb.location = (0, 0, 0); pb.scale = (1, 1, 1)
+    def cm(c):
+        b = {k: v for k, v in c[4].items() if k != 'speed'}
+        return dict({'dur': round(c[1], 3), 'loop': c[3]}, **({'beats': b} if b else {}), **({'speed': round(c[4]['speed'], 2)} if 'speed' in c[4] else {}))
+    cr.meta['clips'] = {c[0]: cm(c) for c in cr.clips}
+    cr.meta['bones'] = names
+    return ao
+
+def export_creatures(objs):
+    """kitlib.export for skinned pieces: each armature with its mesh, clips as NLA tracks, no modifiers applied."""
+    os.makedirs(kitlib.OUT, exist_ok=True)
+    bpy.context.scene.render.fps = FPS
+    for ao in objs:
+        bpy.ops.object.select_all(action='DESELECT')
+        ao.select_set(True)
+        for c in ao.children: c.select_set(True)
+        bpy.context.view_layer.objects.active = ao
+        name = ao.name; ao.name = 'rig'   # every skinned GLB's armature is `rig`, so a game's track paths match (figures too)
+        bpy.ops.export_scene.gltf(filepath=os.path.join(kitlib.OUT, name + '.glb'), export_format='GLB',
+                                  use_selection=True, export_yup=True, export_apply=False,
+                                  export_materials='EXPORT', export_image_format='AUTO',
+                                  export_animations=True, export_animation_mode='NLA_TRACKS',
+                                  export_anim_single_armature=True, export_def_bones=False)
+        ao.name = name
+
+# ---------------------------------------------------------------- the step strips
+def draw_steps(ramps):
+    import draw
+    for r in ramps:
+        w, h, rows = draw.save(r, r, [[0, 1, 2, 3, 4]])
+        draw.png(os.path.join(ROOT, 'textures', 'creatures', f'steps_{r}.png'), w, h, rows)

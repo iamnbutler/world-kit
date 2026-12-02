@@ -73,7 +73,12 @@ def bounds(doc):
             acc = doc['accessors'][p['attributes']['POSITION']]
             for k in range(3):
                 lo[k] = min(lo[k], acc['min'][k]); hi[k] = max(hi[k], acc['max'][k])
-    for n in doc.get('nodes', []):
+    # a skinned piece's joints (and the armature node over them) carry its rest pose; every other node, meshes
+    # included, has none (creatures, figures: CONVENTIONS "Skinned pieces")
+    rigged = {j for sk in doc.get('skins', []) for j in sk['joints']}
+    rigged |= {i for i, n in enumerate(doc.get('nodes', [])) if any(c in rigged for c in n.get('children', [])) and 'mesh' not in n}
+    for i, n in enumerate(doc.get('nodes', [])):
+        if i in rigged: continue
         if any(abs(v) > EPS for v in n.get('translation', [0, 0, 0])) or 'rotation' in n or 'scale' in n:
             raise ValueError('node has a transform; pieces must export in their own frame')
     return lo, hi
