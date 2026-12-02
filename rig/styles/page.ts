@@ -6,9 +6,12 @@ import { readdirSync, mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import sharp from 'sharp';
 import { SHOTS } from './shots';
-import { NOTES, RANK } from './notes';
+import * as N from './notes';
 
 const DIR = resolve(process.argv[2] ?? 'renders/styles');
+// --set toon: the toon range page (notes.ts TOON), written as toon.html
+const SET = process.argv.includes('--set') ? process.argv[process.argv.indexOf('--set') + 1] : '';
+const { NOTES, RANK, TITLE, INTRO } = SET === 'toon' ? N.TOON : { NOTES: N.NOTES, RANK: N.RANK, TITLE: N.TITLE, INTRO: N.INTRO };
 const IMG = join(DIR, 'img'); mkdirSync(IMG, { recursive: true });
 const styles = NOTES.map((n) => n.key);
 const files = new Set(readdirSync(DIR));
@@ -42,7 +45,7 @@ const notes = NOTES.map((n) => `<section class="note" id="${n.key}">
   <p><b>Doesn't suit.</b> ${n.not}</p>
 </section>`).join('\n');
 
-const html = `<!doctype html><html><head><meta charset="utf-8"><title>world-kit without the pixel pass: five render styles</title>
+const html = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(TITLE)}</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 :root { --bg: #f4f1ea; --ink: #2a2522; --mute: #6d655c; --rule: #ddd5c8; }
@@ -68,9 +71,8 @@ ol li { margin: 6px 0; }
 code { font-size: 13px; }
 </style></head><body>
 <header>
-<h1>world-kit without the pixel pass: five render styles</h1>
-<p>The same kit pieces, recipes and cameras, drawn five ways besides the current pixel pass. Rows are three recipe scenes (a village green, a castle yard, a river gorge with a mill), each at the game's own camera (orthographic, 32° above the horizon, the game's zoom) and at a closer view. Columns are the styles; the pixel pass is the first column, as the game shows it today. Every image is 1600 × 1000 and frames exactly the same view; click one to open it full size.</p>
-<p>Nothing changes how the kit or the game renders by default: the styles are an opt-in <code>?style=</code> on the rig, in <code>rig/styles/</code>, on the <code>render-styles</code> branch.</p>
+<h1>${esc(TITLE)}</h1>
+${INTRO}
 </header>
 <div class="grid">
 <p class="zoom">Image width: <button onclick="z(480)">small</button><button onclick="z(720)">medium</button><button onclick="z(1600)">full (1:1)</button></p>
@@ -78,10 +80,11 @@ code { font-size: 13px; }
 ${rows.join('\n')}
 </tbody></table></div>
 <div class="rank">${RANK}</div>
-<div class="notes"><h2>The styles</h2>
+<div class="notes"><h2>${SET ? "The variants" : "The styles"}</h2>
 ${notes}
 </div>
 <script>function z(w){ document.querySelectorAll('td img').forEach(i => i.style.width = w + 'px'); document.querySelectorAll('td.missing').forEach(i => i.style.width = w + 'px'); }</script>
 </body></html>`;
-writeFileSync(join(DIR, 'index.html'), html);
-console.log(join(DIR, 'index.html'));
+const outFile = SET ? `${SET}.html` : 'index.html';
+writeFileSync(join(DIR, outFile), html);
+console.log(join(DIR, outFile));

@@ -46,6 +46,9 @@ export const NOTES: Note[] = [
   },
 ];
 
+export const TITLE = 'world-kit without the pixel pass: five render styles';
+export const INTRO = `<p>The same kit pieces, recipes and cameras, drawn five ways besides the current pixel pass. Rows are three recipe scenes (a village green, a castle yard, a river gorge with a mill), each at the game's own camera (orthographic, 32° above the horizon, the game's zoom) and at a closer view. Columns are the styles; the pixel pass is the first column, as the game shows it today. Every image is 1600 × 1000 and frames exactly the same view; click one to open it full size.</p>
+<p>Nothing changes how the kit or the game renders by default: the styles are an opt-in <code>?style=</code> on the rig, in <code>rig/styles/</code>, on the <code>render-styles</code> branch. The toon range is on <a href="toon.html">its own page</a>.</p>`;
 export const RANK = `<h2>Ranking: which directions are worth pursuing</h2><ol>
 <li><b>Toon / cel.</b> The best value. It is almost entirely machinery the rig already has (banded light in every material, depth, normals and outline ids from the one MRT pass), so it costs well under a millisecond more than today. It keeps the kit's hand-drawn, palette-led character and the pixel pass's outline rules, but works at any zoom and any yaw. The castle and the river gorge are the strongest images on the page. To do: thin the lines inside foliage, and give the flat ground drawn detail of its own.</li>
 <li><b>Tilt-shift miniature.</b> The most charming on wide shots: it makes the kit look like a physical model. Cheap (the diorama plus a depth-of-field pass). But blurred screen edges hurt play, and it is weak up close, so it fits best as a zoomed-out view, a photo mode or trailer look, or worn lightly over the diorama.</li>
@@ -54,3 +57,38 @@ export const RANK = `<h2>Ranking: which directions are worth pursuing</h2><ol>
 <li><b>Painterly.</b> Lovely stills, the wrong trade for a game: the heaviest pass by far, it shimmers in motion, and it erases the drawings and small detail the kit is built on. Use it for menus, loading screens and marketing.</li>
 </ol>
 <p>The pixel pass stays a strong, coherent look: it is the only one where the ground and water were designed for the style. Every other column shows the cost of that: the procedural ground and water read as pixel art at full resolution and needed smoothing here.</p>`;
+
+// The toon range: the same toon machinery with the light and grade taken darker and moodier in five directions.
+// Every variant costs the same as the first toon (only light colours, band levels and the grade differ).
+export const TOON = {
+  TITLE: 'world-kit toon: the range, from bright to moody',
+  INTRO: `<p>The toon style, drawn six ways. The first column is the toon from the <a href="index.html">style comparison</a>. The other five keep its machinery (two flat light bands, coloured shade, ink lines) and change only the light and the grade: exposure, how dark the shade band sits, the sun's colour and angle, the sky colour that tints the shade, saturation and a vignette. All six cost the same to run, so any of them, or a blend of two, is a tuning choice rather than new work.</p>
+<p>Same scenes and cameras as before. Click an image to open it at full size.</p>`,
+  NOTES: [
+    { key: 'toon', title: 'Toon (first pass)', verdict: 'bright, for reference',
+      what: 'The first toon: exposure 1.6 through a filmic curve, lit band at full, a pale lavender sky. Bright because the exposure was pushed to make the dark palette greens read; whites clip.',
+      cost: 'Under 1 ms above today\'s rig: banding is already in every material, and the ink is one full-screen pass over the depth, normal and id targets the rig already writes.',
+      suits: 'A cheerful, high-key look.', not: 'Mood; whites and pale stone lose their detail.' },
+    { key: 'toon-calm', title: 'Calm', verdict: 'the same look, toned down',
+      what: 'The first toon with the exposure down (1.6 to 1.18), the shade band deeper (0.62 to 0.5 of full light), saturation back to nearly neutral, a warm cream backdrop and a faint vignette. Nothing clips, and the shade does more of the modelling.',
+      cost: 'Same as the toon.', suits: 'The default for most of the game: bright enough to read everywhere, no longer glaring.', not: 'Strong atmosphere; it is the neutral one.' },
+    { key: 'toon-overcast', title: 'Overcast', verdict: 'quiet and grey',
+      what: 'A weak cool sun and a strong grey-blue sky, so the light bands sit close together and the shadows are faint; colour pulled down to 0.78 of its saturation, the blacks lifted slightly, a little cool.',
+      cost: 'Same as the toon.', suits: 'A melancholy, northern feel; rain or a grey coast; a calm between more dramatic moments.', not: 'Readability of form: with the bands so close, shapes flatten, and the ink lines carry the image.' },
+    { key: 'toon-golden', title: 'Golden hour', verdict: 'the warmest and most dramatic',
+      what: 'A low amber sun from the camera\'s front left (it turns with the camera, so every yaw is lit the same way), long shadows in a dusty violet, the shade band at 0.42 so light and shadow are far apart, and a warm vignette.',
+      cost: 'Same as the toon. The camera-relative sun means the shadow map is redrawn when the camera turns (it already is at each yaw step).', suits: 'Late afternoon, nostalgia, a hub town, key art.', not: 'All day: the long shadows cover much of the ground and colour shifts strongly (paths go orange, grass olive).' },
+    { key: 'toon-dusk', title: 'Dusk', verdict: 'blue hour',
+      what: 'The sun only a rose rim from behind left, a deep blue sky doing most of the light, the ink a deep navy rather than brown, and a heavy vignette. Lantern flames and glowing pieces stay bright against it.',
+      cost: 'Same as the toon. With the recipes\' lamps lit (a real dusk scene with point lights), it costs what the rig\'s dusk already costs.', suits: 'Evening, quiet tension, a time-of-day cycle\'s end; anything with lanterns and lit windows.', not: 'Bright colours: reds and greens go dark, and the stone turns blue.' },
+    { key: 'toon-grim', title: 'Grim', verdict: 'the darkest that still reads',
+      what: 'Earthy and desaturated (0.62), more contrast, a pale hard sun, a grey-green sky, the shade band at 0.45, heavier and darker ink, and a closing vignette on a dark backdrop.',
+      cost: 'Same as the toon.', suits: 'A harsher world: war, plague, a ruined region; it suits the castle and the stone best.', not: 'The village and fields, which lose their warmth; long play, which it makes heavy going.' },
+  ],
+  RANK: `<h2>Reading the range</h2><ul>
+<li><b>Too bright, and the fix.</b> The first toon is bright because its exposure was pushed (1.6) to lift the palette's dark greens, which also clipped the whites. <b>Calm</b> is the direct fix: the same look with less exposure and a deeper shade band. That is the one I would make the default.</li>
+<li><b>Mood is a handful of numbers.</b> Overcast, golden hour, dusk and grim are the same shader with different light colours, sun angle, band depth and grade, so they can be times of day or regions of the world, blended over time, at no extra cost.</li>
+<li><b>Darker needs the shade band, not just exposure.</b> Lowering only the exposure makes everything muddy; dropping the shade band (from 0.62 to between 0.42 and 0.5) while keeping the lit band near full keeps the form readable, and is what makes golden hour and grim work.</li>
+<li><b>Watch the palette's darks.</b> The kit's grass and pine ramps are already dark, so grim and dusk sit near the bottom of them. If a dark look is the direction, a lighter step or two on the grass ramp would give it more room.</li>
+</ul>`,
+};

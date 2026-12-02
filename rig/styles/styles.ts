@@ -65,6 +65,43 @@ export const STYLES: Record<string, Partial<Cfg>> = {
     bgTop: '#f1ead6', bgBottom: '#f1ead6', vignette: 0,
     ink: { width: 1.8, color: '#2b1d24', depth: 0.35, crease: 0.5, inner: 0.45 },
   },
+  // toon, darker and moodier: the same machinery (two light bands, coloured shade, ink) with the light and grade pulled
+  // down in different directions
+  'toon-calm': {   // the first toon, toned down: less exposure, deeper shade, quieter colour
+    ss: 2, band: true, bands: [0.5, 0.5, 0.92, 0.92, 0.92], bandFloor: 0.5, filter: 'nearest', shadowRadius: 1,
+    sunScale: 1.05, hemiScale: 0.95, sunColor: '#fff1dc', sky: '#9a9cc8', ground: '#7a6c80',
+    ao: 0, exposure: 1.18, tonemap: 'aces', sat: 1.02, contrast: 1.04, warm: 0.005, lift: 0,
+    bgTop: '#d9d3c2', bgBottom: '#cfc8b4', vignette: 0.12,
+    ink: { width: 1.8, color: '#271a20', depth: 0.35, crease: 0.5, inner: 0.45 },
+  },
+  'toon-overcast': {   // a grey day: weak cool sun, strong sky, muted and a little faded
+    ss: 2, band: true, bands: [0.56, 0.56, 0.8, 0.8, 0.8], bandFloor: 0.56, filter: 'nearest', shadowRadius: 2,
+    sunScale: 0.55, hemiScale: 1.25, sunColor: '#e6ebf0', sky: '#aab3c2', ground: '#77786e',
+    ao: 0, exposure: 1.22, tonemap: 'aces', sat: 0.78, contrast: 0.97, warm: -0.012, lift: 0.025,
+    bgTop: '#c3c7c8', bgBottom: '#b3b8b8', vignette: 0.15,
+    ink: { width: 1.7, color: '#262a30', depth: 0.35, crease: 0.5, inner: 0.4 },
+  },
+  'toon-golden': {   // late afternoon: a low amber key from the front left, long shadows in deep violet
+    ss: 2, band: true, bands: [0.42, 0.42, 0.95, 0.95, 0.95], bandFloor: 0.42, filter: 'nearest', shadowRadius: 1,
+    sunScale: 1.15, hemiScale: 0.8, sunColor: '#ffc68c', sky: '#7d78a8', ground: '#6a5a58', sunDir: [-0.75, 0.6, 0.42],
+    ao: 0, exposure: 1.2, tonemap: 'aces', sat: 1.08, contrast: 1.06, warm: 0.012, lift: 0,
+    bgTop: '#c9a98a', bgBottom: '#a88a74', vignette: 0.28,
+    ink: { width: 1.8, color: '#24142a', depth: 0.35, crease: 0.5, inner: 0.45 },
+  },
+  'toon-dusk': {   // blue hour: the sun just a rim of rose, a deep blue sky doing most of the light, lamps glowing
+    ss: 2, band: true, bands: [0.45, 0.45, 0.85, 0.85, 0.85], bandFloor: 0.45, filter: 'nearest', shadowRadius: 1,
+    sunScale: 0.55, hemiScale: 1.15, sunColor: '#ffa890', sky: '#5866a0', ground: '#3a3850', sunDir: [-0.6, 0.62, -0.35],
+    ao: 0, exposure: 1.1, tonemap: 'aces', sat: 0.95, contrast: 1.05, warm: -0.01, lift: 0.01,
+    bgTop: '#3e4466', bgBottom: '#2c3050', vignette: 0.35,
+    ink: { width: 1.8, color: '#14121f', depth: 0.35, crease: 0.5, inner: 0.45 },
+  },
+  'toon-grim': {   // a darker world: earthy and desaturated, a hard pale sun, heavy ink, a closing vignette
+    ss: 2, band: true, bands: [0.45, 0.45, 0.9, 0.9, 0.9], bandFloor: 0.45, filter: 'nearest', shadowRadius: 1,
+    sunScale: 1.0, hemiScale: 0.85, sunColor: '#ece6d2', sky: '#707a84', ground: '#4e4a40',
+    ao: 0, exposure: 1.32, tonemap: 'aces', sat: 0.62, contrast: 1.14, warm: 0.004, lift: 0,
+    bgTop: '#5a5a54', bgBottom: '#44443f', vignette: 0.4,
+    ink: { width: 2.3, color: '#151315', depth: 0.3, crease: 0.55, inner: 0.55 },
+  },
   // painterly: the diorama's light, then a Kuwahara filter, pigment pooling at the edges and paper grain
   painterly: {
     ss: 1, filter: 'linear', shadowRadius: 6, sunScale: 1.0, hemiScale: 1.05, sunColor: '#fff0d6', sky: '#c8d8ee', ground: '#8f8466',
