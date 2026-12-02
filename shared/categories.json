@@ -825,6 +825,40 @@
    ]
   },
   {
+   "id": "creatures",
+   "label": "Creatures",
+   "categories": [
+    {
+     "id": "beasts",
+     "label": "Beasts",
+     "match": [
+      "family:creatures skeleton=quad"
+     ]
+    },
+    {
+     "id": "slimes",
+     "label": "Slimes",
+     "match": [
+      "family:creatures skeleton=blob"
+     ]
+    },
+    {
+     "id": "spirits",
+     "label": "Wisps & spirits",
+     "match": [
+      "family:creatures skeleton=wisp"
+     ]
+    },
+    {
+     "id": "bosses",
+     "label": "Bosses",
+     "match": [
+      "family:creatures rank=boss"
+     ]
+    }
+   ]
+  },
+  {
    "id": "people",
    "label": "People",
    "categories": [

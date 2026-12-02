@@ -12,6 +12,7 @@ Each family's own drawings are numbered in its range, so drawings from different
 | attachments | `.4xx` | `MATS['wood.401'] = 'attachments/<file>'` |
 | vegetation | `.5xx` | `MATS['grass.501'] = 'vegetation/<file>'` |
 | landmarks | `.6xx` | `MATS['stone.601'] = 'landmarks/<file>'` |
+| creatures | `.8xx` | `dirt.810` = `creatures/steps_dirt` (a ramp's step strip, rig.py `mat_of`) |
 
 Houses use the shared drawings in `textures/d32/`, restyled at run time by house styles.
 
