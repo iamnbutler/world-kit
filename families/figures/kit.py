@@ -30,6 +30,8 @@ def entry(name):
     if ramp in NG:
         r, off = NG[ramp]
         return (r, max(0, min(4, step + off)))
+    from palette import ATLAS
+    if ramp in ATLAS: return (ramp, max(0, min(4, step)))   # a kit ramp by its own name (the town's dyes, straw)
     raise ValueError(f'no kit ramp for new-game colour {name!r}')
 
 # ---------------------------------------------------------------- mesh

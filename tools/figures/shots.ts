@@ -28,7 +28,10 @@ const shots: { file: string; scene: string; art: string; set: Record<string, unk
   ...looks.map((lk) => ({ file: `moves_${lk}.png`, scene: lk === 'vanguard' ? 'figures_moves' : `figures_moves_${lk}`, art: '640x360', set: { yaw: 0, elevation: 32, ppu: 30, focus: [0, 0], time: 'day' }, t: 2.75 })),
 ];
 // SCENE=<name>: one shot of any scene (a family sheet with its stand-in hero, the town) instead
-if (process.env.SCENE) shots.splice(0, shots.length, { file: `${process.env.SCENE.replace(/[^a-z0-9_-]/gi, '_')}.png`, scene: process.env.SCENE, art: '640x360', set: { time: 'day' }, t: 0.5 });
+// (a scene named *_far is shot as far.png is: the game zoomed all the way out, enlarged 4x)
+const far = /_far$/.test(process.env.SCENE ?? '');
+if (process.env.SCENE) shots.splice(0, shots.length, { file: `${process.env.SCENE.replace(/[^a-z0-9_-]/gi, '_')}.png`, scene: process.env.SCENE,
+  art: far ? '320x180' : '640x360', set: far ? { yaw: 0, elevation: 32, ppu: 7, focus: [0, 0], time: 'day' } : { time: 'day' }, t: Number(process.env.T ?? 0.5), ...(far ? { scale: 4 } : {}) });
 // EXTRA='{"outline":false}': more rig settings for every shot (comparing pixel-pass options)
 const EXTRA = process.env.EXTRA ? JSON.parse(process.env.EXTRA) : {};
 if (process.env.ONLY) shots.splice(0, shots.length, ...shots.filter((s) => process.env.ONLY!.split(',').includes(s.file)));

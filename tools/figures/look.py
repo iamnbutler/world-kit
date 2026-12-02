@@ -1,5 +1,5 @@
 """Review sheets for the figures family, rendered in Blender from the same build code (no GLB round trip):
-  blender -b --factory-startup -P tools/figures/look.py -- lineup OUT.png [tier] [yaw]
+  blender -b --factory-startup -P tools/figures/look.py -- lineup OUT.png [tier] [yaw]     (LOOKS=a,b,... picks the looks)
   blender -b --factory-startup -P tools/figures/look.py -- clips OUT.png <look> [tier] [clip,clip,...]
   blender -b --factory-startup -P tools/figures/look.py -- turn OUT.png <look> [tier]
 The camera is the kit's: orthographic, 32 degrees above the horizon, 34 px per world unit (scale=1), sharp. A lineup
@@ -43,21 +43,31 @@ def ground():
     ob = bpy.data.objects.new('ground', me); bpy.context.scene.collection.objects.link(ob)
     m = bpy.data.materials.new('groundm'); m.diffuse_color = (0.34, 0.4, 0.3, 1); me.materials.append(m)
 
-def place_figure(look_id, tier, at=(0, 0, 0), armor=None, name=None):
-    L = B.LOOKS[look_id]; armor = armor or L['look']['loadout']['armor']
+def hang(arm, nm, IM, socket):
+    IM.v = [[-p[0], p[1], p[2]] for p in IM.v]
+    io = B.mesh_object(f'{nm}_{arm.name}', IM, None, reverse=False)
+    io.parent = arm; io.parent_type = 'BONE'; io.parent_bone = socket
+    bl = arm.data.bones[socket].length
+    io.matrix_parent_inverse = Matrix.Translation((0, -bl, 0))
+    io.rotation_euler = Euler((-math.pi / 2, 0, 0))
+    return io
+
+def place_figure(look_id, tier, at=(0, 0, 0), armor=None, name=None, holds=None):
+    """holds: a clip's tools {socket: piece}; the look's own items on those sockets are left off"""
+    L = B.LOOKS[look_id]; armor = armor or L['look']['loadout']['armor']; holds = holds or {}
+    item_look = L.get('_template', look_id)   # a folk figure holds its template's items
     arm, F, J = B.armature(name or f'rig_{look_id}_{tier}_{at[0]:.1f}', L['body'])
     M = garments.figure(J, rig.pose(), L['look'], {'head': tier, 'torso': tier, 'legs': tier}, armor)
     ob = B.mesh_object(f'mesh_{arm.name}', M, arm)
-    for iid, it in L['look']['items'].items():
-        held = B.held_items(look_id, L)
-        for nm, IM, socket in itemkit.build(look_id, iid, it, L):
-            if nm not in held: continue
-            IM.v = [[-p[0], p[1], p[2]] for p in IM.v]
-            io = B.mesh_object(f'{nm}_{arm.name}', IM, None, reverse=False)
-            io.parent = arm; io.parent_type = 'BONE'; io.parent_bone = socket
-            bl = arm.data.bones[socket].length
-            io.matrix_parent_inverse = Matrix.Translation((0, -bl, 0))
-            io.rotation_euler = Euler((-math.pi / 2, 0, 0))
+    TL = B.LOOKS[item_look]
+    for iid, it in TL['look']['items'].items():
+        held = B.held_items(item_look, TL)
+        for nm, IM, socket in itemkit.build(item_look, iid, it, TL):
+            if nm not in held or socket in holds: continue
+            hang(arm, nm, IM, socket)
+    import town
+    for nm, iid, socket, hand, IM in town.items():
+        if holds.get(socket) == nm: hang(arm, nm, IM, socket)
     arm.location = at
     for m in bpy.data.materials:
         m.use_backface_culling = False
@@ -80,7 +90,13 @@ def save(arr, path):
     im.pixels = arr.ravel().tolist(); im.filepath_raw = path; im.file_format = 'PNG'; im.save()
 
 for k, v in B.LOOKS.items(): v['_id'] = k
-looks = cliplib.HEROES + cliplib.FOES
+import folk
+FOLK = []
+for nm, FL, t, desc in folk.generate(B.LOOKS):   # the folk (folk.py), placed by piece name: figure_folk_01 ...
+    B.LOOKS[nm] = dict(FL, _id=t, _template=t); FOLK.append(nm)
+looks = os.environ['LOOKS'].split(',') if os.environ.get('LOOKS') else cliplib.HEROES + cliplib.FOES
+if looks == ['folk']: looks = FOLK
+if looks == ['town']: looks = [k for k, v in B.LOOKS.items() if v.get('kind') == 'townsfolk' and not k.startswith('figure_folk_')]
 B.clear()
 bpy.context.scene.render.fps = 30
 
@@ -98,6 +114,21 @@ if MODE == 'lineup':
     co = scene_setup(W, H, W / PX); bpy.context.scene.camera.data.ortho_scale = W / PX
     aim(co, (float(os.environ.get('CX', 0)), 1.1 * len(tiers), float(os.environ.get('CZ', 1.2))), yaw)
     if os.environ.get('ZOOM'): co.data.ortho_scale /= float(os.environ['ZOOM'])
+    render(OUT)
+
+elif MODE == 'grid':
+    # townsfolk and crowds: the looks wrapped into rows of PER (default 9), seen at the kit camera from yaw
+    yaw = float(argv[2]) if len(argv) > 2 else 0; per = int(os.environ.get('PER', 9)); gap = 1.5; dz = 2.4
+    nr = (len(looks) + per - 1) // per
+    for i, lk in enumerate(looks):
+        r, c = divmod(i, per)
+        arm, L = place_figure(lk, 'medium', ((c - (per - 1) / 2) * gap, r * dz, 0))
+        act_for(arm, L, os.environ.get('CLIP', 'idle'))
+    bpy.context.scene.frame_set(int(os.environ.get('FRAME', 0)))
+    ground()
+    W = int((per * gap + 0.6) * PX); H = int((dz * nr * math.sin(math.radians(32)) + 3.4) * PX)
+    co = scene_setup(W, H, W / PX)
+    aim(co, (0, dz * (nr - 1) / 2, 1.2), yaw)
     render(OUT)
 
 elif MODE == 'turn':
@@ -120,13 +151,16 @@ elif MODE == 'clips':
     if lk == 'humanoid': lk = 'vanguard'
     L = B.LOOKS[lk]
     names = argv[4].split(',') if len(argv) > 4 else list(all_clips)
-    arm, _ = place_figure(lk, tier); ground()
+    ground()
     S = 1.25   # zoom over the kit camera
     cw, ch = int(3.2 * PX * S), int(3.0 * PX * S)
     co = scene_setup(cw, ch, 3.2); co.data.ortho_scale = cw / (PX * S)
     rows = []
     for name in names:
         c = all_clips[name]
+        for o in list(bpy.data.objects):
+            if o.name not in ('ground', 'cam'): bpy.data.objects.remove(o)
+        arm, _ = place_figure(lk, tier, holds=c.get('holds'))
         act = B.bake_action(arm, f'{lk}_{name}', L['body'], c['samples'], 30)
         nf = len(c['samples']) - 1
         row = []

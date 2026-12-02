@@ -246,6 +246,14 @@ def build():
                 a = armor_for(L['look'], t)
                 figure(f'figure_{look_id}_{r}_{t}', look_id, {r: t}, a, dict(common, slot='figure_gear', region=r, tier=t, armor=a),
                        regions=(r,), with_body=False)
+    # the folk: many townsfolk drawn from the named ones by build, dyes, skin, hair and headwear (folk.py)
+    import folk
+    for name, FL, t, desc in folk.generate(LOOKS):
+        LOOKS[name] = FL; armor = FL['look']['loadout']['armor']
+        figure(name, name, {'head': 'medium', 'torso': 'medium', 'legs': 'medium'}, armor,
+               {'look': name, 'kind': 'townsfolk', 'skeleton': 'humanoid', 'clips': ['figure_anims_humanoid', f'figure_anims_{t}'],
+                'slot': 'figure', 'tier': 'medium', 'armor': armor, 'items': held_items(t, LOOKS[t]), 'folk': desc})
+        del LOOKS[name]
     for look_id in looks:
         L = LOOKS[look_id]
         for iid, it in L['look']['items'].items():
@@ -255,6 +263,13 @@ def build():
                 info = {k: [round(-v[0] * UNIT, 4) + 0.0, round(v[1] * UNIT, 4) + 0.0, round(v[2] * UNIT, 4) + 0.0] for k, v in (M.info or {}).items() if k != 'edge'}
                 export(nm, [ob], {'slot': 'figure_item', 'look': look_id, 'item': iid, 'family': it['family'], 'socket': socket,
                                   'hand': it['slot'], 'points': {k: [-v[0], v[1], v[2]] for k, v in info.items()}, 'tris': tri_count(M)})
+    import town
+    for nm, iid, socket, hand, M in town.items():   # the town clips' tools (clip meta `holds`)
+        M.v = [[-p[0], p[1], p[2]] for p in M.v]
+        ob = mesh_object(nm, M, None, reverse=False)
+        export(nm, [ob], {'slot': 'figure_item', 'look': 'town', 'item': iid, 'family': 'tool', 'socket': socket, 'hand': hand,
+                          'points': {k: [round(v[0] * UNIT, 4) + 0.0, round(v[1] * UNIT, 4) + 0.0, round(v[2] * UNIT, 4) + 0.0] for k, v in M.info.items()},
+                          'tris': tri_count(M)})
     for look_id in looks:
         L = LOOKS[look_id]
         library(f'figure_anims_{look_id}', L['body'], L['look'], cliplib.clips_for(look_id, L),

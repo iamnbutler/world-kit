@@ -886,6 +886,13 @@
      ]
     },
     {
+     "id": "townsfolk",
+     "label": "Townsfolk",
+     "match": [
+      "slot:figure kind=townsfolk"
+     ]
+    },
+    {
      "id": "foes",
      "label": "Humanoid foes",
      "match": [

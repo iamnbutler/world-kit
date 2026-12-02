@@ -108,7 +108,7 @@ def hair(M, J, P, f, h, c):
     g = h.get('grow', [0.3, 0.25, 0.3]); at = h.get('at', [0, 0.3, -0.1])
     m = c.col(h['m'])
     ellip(M, hpt(J, *at), [f['hx'] + g[0], f['hy'] + g[1], f['hz'] + g[2]], head_axes(J), m, one('head'),
-          lon=max(8, h.get('k', 7) + 1), lat=6, cut=shell_mask(h.get('mask')), shell=0.35)
+          lon=max(8, h.get('k', 7) + 1), lat=12, cut=shell_mask(h.get('mask')), shell=0.35)   # rig48 cuts per pixel; fine bands keep the hairline above the eyes
     if h.get('style') == 'long':
         Lh = h.get('len', 1.3); lk = h.get('lock', 0.85)
         top = hpt(J, 0, f['hy'] * 0.1, -f['hz'] * 0.55); bot = hpt(J, 0, -f['hy'] * (1 + Lh), -f['hz'] * 0.75)
@@ -204,8 +204,12 @@ def k_arms(M, J, P, A, c):
         er = A.get('elbowR', A['upper'][1])
         ellip(M, a['elbow'], [er, er, er], chest_axes(J), F(A.get('mElbow', A['mUpper'])), one('forearm_' + sl), lon=sides_of(k), lat=4)
         ca = A.get('cuffAt', 1); cuffP = lerp(a['elbow'], a['hand'], ca)
-        tube(M, a['elbow'], cuffP, A['fore'][0], A['fore'][1], F(A['mFore']), one('forearm_' + sl), ref=J['cf'], sides=sides_of(k))
-        if ca < 1: tube(M, cuffP, a['hand'], A.get('wristR', 0.75), A.get('wristR', 0.75), F(A.get('mWrist')), one('forearm_' + sl), ref=J['cf'], sides=6)
+        if ca <= 0 and not A.get('mWrist'):
+            # rolled to the elbow (the baker, the potboy): a bare forearm, the sleeve's own size, in mFore
+            tube(M, a['elbow'], a['hand'], A['fore'][0], A['fore'][1] * 0.85, F(A['mFore']), one('forearm_' + sl), ref=J['cf'], sides=sides_of(k))
+        else:
+            tube(M, a['elbow'], cuffP, A['fore'][0], A['fore'][1], F(A['mFore']), one('forearm_' + sl), ref=J['cf'], sides=sides_of(k))
+            if ca < 1: tube(M, cuffP, a['hand'], A.get('wristR', 0.75), A.get('wristR', 0.75), F(A.get('mWrist') or A['mFore']), one('forearm_' + sl), ref=J['cf'], sides=6)
         if A.get('bell'):
             Bl = A['bell']; tube(M, a['elbow'], lerp(a['elbow'], a['hand'], Bl['at']), A['fore'][0], Bl['r'], F(Bl.get('m', A['mFore'])), one('forearm_' + sl), ref=J['cf'], sides=8)
         if A.get('cuff'):
