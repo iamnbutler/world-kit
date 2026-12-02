@@ -967,12 +967,12 @@
   "slime_blight_a": {
    "slot": "creature",
    "size": [
-    2.11,
+    2.12,
     1.58
    ],
    "footprint": [
     2.1,
-    2.11
+    2.12
    ],
    "facing": [
     0,

@@ -105,6 +105,12 @@ class Creature:
         self.clips.append((name, dur, keys, loop, dict(beats or {}, **({'speed': speed} if speed else {}))))
         return self
 
+def _fcurves(act):
+    try:
+        return [fc for l in act.layers for st in l.strips for cb in st.channelbags for fc in cb.fcurves]
+    except AttributeError:
+        return list(act.fcurves)
+
 def _arm_rest(ao):
     return {b.name: b.matrix_local.to_3x3() for b in ao.data.bones}
 
@@ -142,7 +148,8 @@ def build_creature(cr):
         ramp, step = (m.split(':') + ['2'])[:2]
         mi = mats.index(mat_of(ramp))
         tb = bmesh.new()
-        bmesh.ops.convex_hull(tb, input=[tb.verts.new(p) for p in pts])
+        # rounded, so the platform's libm (sin, cos) can't move a point by an ulp and flip a near-flat hull's faces
+        bmesh.ops.convex_hull(tb, input=[tb.verts.new(tuple(round(c, 4) for c in p)) for p in pts])
         for v in [v for v in tb.verts if not v.link_faces]: tb.verts.remove(v)
         bmesh.ops.dissolve_limit(tb, angle_limit=0.001, verts=tb.verts[:], edges=tb.edges[:])
         if len(tb.faces) < 4: tb.free(); continue
@@ -173,7 +180,7 @@ def build_creature(cr):
         last = sorted(dead[0][2], key=lambda k: k[0])[-1][1]
         cr.clips.append(('corpse', 0.5, [(0.0, last), (0.5, last)], True, {}))
     for cname, dur, keys, loop, beats in cr.clips:
-        act = bpy.data.actions.new(f'{cr.name}|{cname}')
+        act = bpy.data.actions.new(cname)   # the glTF animation's name; export_now drops it before the next creature
         ao.animation_data.action = act
         per = {n: [] for n in names}
         for t, pose in keys:
@@ -186,16 +193,21 @@ def build_creature(cr):
             for t, p in ks:
                 rx, ry, rz = p.get('r', (0, 0, 0))
                 q = Euler((math.radians(rx), math.radians(ry), math.radians(rz)), 'XYZ').to_matrix()
-                pb.rotation_quaternion = (Ri @ q @ R).to_quaternion()
-                pb.location = Ri @ Vector(p.get('t', (0, 0, 0)))
+                qq = (Ri @ q @ R).to_quaternion()
+                if qq.w < 0: qq.negate()
+                pb.rotation_quaternion = tuple(round(c, 5) for c in qq)
+                pb.location = tuple(round(c, 5) for c in (Ri @ Vector(p.get('t', (0, 0, 0)))))
                 s = p.get('s', 1.0); s = (s, s, s) if not isinstance(s, (tuple, list)) else s
                 # scale in armature axes, onto the bone's own axes by how much each lies along each armature axis
                 # (exact for axis-aligned bones, which is what squashing bones are: a blob's point up)
-                pb.scale = tuple(sum(R[j][i] ** 2 * s[j] for j in range(3)) for i in range(3))
+                pb.scale = tuple(round(sum(R[j][i] ** 2 * s[j] for j in range(3)), 5) for i in range(3))
                 f = 1 + t * FPS
                 pb.keyframe_insert('rotation_quaternion', frame=f); pb.keyframe_insert('location', frame=f); pb.keyframe_insert('scale', frame=f)
-        tr = ao.animation_data.nla_tracks.new(); tr.name = cname
-        st = tr.strips.new(cname, 1, act); st.name = cname
+        # linear keys, exported as they are (no sampling): the GLB holds exactly the values set here, the same on
+        # every platform; the game samples clips on a 12 fps clock anyway
+        for fc in _fcurves(act):
+            for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
+        act.use_fake_user = True
         ao.animation_data.action = None
         for pb in ao.pose.bones: pb.rotation_quaternion = (1, 0, 0, 0); pb.location = (0, 0, 0); pb.scale = (1, 1, 1)
     def cm(c):
@@ -203,24 +215,37 @@ def build_creature(cr):
         return dict({'dur': round(c[1], 3), 'loop': c[3]}, **({'beats': b} if b else {}), **({'speed': round(c[4]['speed'], 2)} if 'speed' in c[4] else {}))
     cr.meta['clips'] = {c[0]: cm(c) for c in cr.clips}
     cr.meta['bones'] = names
+    export_now(ao)
     return ao
 
-def export_creatures(objs):
-    """kitlib.export for skinned pieces: each armature with its mesh, clips as NLA tracks, no modifiers applied."""
-    os.makedirs(kitlib.OUT, exist_ok=True)
+import tempfile, shutil
+STAGE = tempfile.mkdtemp(prefix='creatures-')
+
+def export_now(ao):
+    """Export one creature as soon as it is built, its actions as they are (no sampling, so the GLB holds exactly
+    the rounded keys set here, on every platform), then drop its actions: in ACTIONS mode the exporter takes every
+    action whose channels fit the armature, and the next creature of a skeleton has the same bone names."""
     bpy.context.scene.render.fps = FPS
-    for ao in objs:
-        bpy.ops.object.select_all(action='DESELECT')
-        ao.select_set(True)
-        for c in ao.children: c.select_set(True)
-        bpy.context.view_layer.objects.active = ao
-        name = ao.name; ao.name = 'rig'   # every skinned GLB's armature is `rig`, so a game's track paths match (figures too)
-        bpy.ops.export_scene.gltf(filepath=os.path.join(kitlib.OUT, name + '.glb'), export_format='GLB',
-                                  use_selection=True, export_yup=True, export_apply=False,
-                                  export_materials='EXPORT', export_image_format='AUTO',
-                                  export_animations=True, export_animation_mode='NLA_TRACKS',
-                                  export_anim_single_armature=True, export_def_bones=False)
-        ao.name = name
+    bpy.ops.object.select_all(action='DESELECT')
+    ao.select_set(True)
+    for c in ao.children: c.select_set(True)
+    bpy.context.view_layer.objects.active = ao
+    acts = list(bpy.data.actions)   # only this creature's: each one's are dropped once it is exported
+    name = ao.name; ao.name = 'rig'   # every skinned GLB's armature is `rig`, so a game's track paths match (figures too)
+    bpy.ops.export_scene.gltf(filepath=os.path.join(STAGE, name + '.glb'), export_format='GLB',
+                              use_selection=True, export_yup=True, export_apply=False,
+                              export_materials='EXPORT', export_image_format='AUTO',
+                              export_animations=True, export_animation_mode='ACTIONS', export_force_sampling=False,
+                              export_anim_single_armature=True, export_def_bones=False, export_optimize_animation_size=False)
+    ao.name = name
+    ao.animation_data.action = None
+    for t in list(ao.animation_data.nla_tracks): ao.animation_data.nla_tracks.remove(t)
+    for a in acts: bpy.data.actions.remove(a)
+
+def export_creatures(objs):
+    """kitlib.export for skinned pieces: each was exported when it was built (export_now); move them into place."""
+    os.makedirs(kitlib.OUT, exist_ok=True)
+    for ao in objs: shutil.move(os.path.join(STAGE, ao.name + '.glb'), os.path.join(kitlib.OUT, ao.name + '.glb'))
 
 # ---------------------------------------------------------------- the step strips
 def draw_steps(ramps):
