@@ -9327,6 +9327,171 @@
    "note": "An open threshing floor: a round of flagstones 4.6 across in a kerb of stones 0.11-0.15 high, threshed straw lying in drifts, the grain swept into a heap with its chaff at one side. Near the barn or the field's gate, with flail_a and stooks (heap_stooks_a) waiting at its edge.",
    "layer": "ground"
   },
+  "slipway_l": {
+   "slot": "slipway",
+   "walkable": true,
+   "place": [
+    "boatyard",
+    "harbour",
+    "quay_foot",
+    "strand"
+   ],
+   "rise": 0.0,
+   "reach": 7.5,
+   "origin": "bottom centre of its run, on the quay's face line at its foot (edge_quay_h18's origin line, at ground); the slip runs out 7.5 along +Z (glTF), away from the quay",
+   "size": [
+    1.25,
+    1.1
+   ],
+   "open": [
+    "right"
+   ],
+   "slice": "l",
+   "slice_set": "slipway",
+   "module": 2.5,
+   "run": 1.25,
+   "note": "A timber slipway from the foot of a quay out into the harbour mud, 7.5 long: greased ways 0.9 apart on sleepers, carried on groundways from 0.52 at a headstock against the quay down at 1 in 13 until they sink into wet mud over the last 1.6. Lay it along the quay's foot like an edge run: slipway_l + n x slipway_mid_* + slipway_r makes n + 1 slips side by side (l + r alone is one slip, 2.5 wide). Each slip's centre line is a seam; put slipway_cradle_a there for a boat on the ways, and a capstan_a on the quay above. The left end: the outer half of a slip, one way, a wale along the sleepers' ends and three piles on its outer side.",
+   "layer": "ground"
+  },
+  "slipway_r": {
+   "slot": "slipway",
+   "walkable": true,
+   "place": [
+    "boatyard",
+    "harbour",
+    "quay_foot",
+    "strand"
+   ],
+   "rise": 0.0,
+   "reach": 7.5,
+   "origin": "bottom centre of its run, on the quay's face line at its foot (edge_quay_h18's origin line, at ground); the slip runs out 7.5 along +Z (glTF), away from the quay",
+   "size": [
+    1.25,
+    1.1
+   ],
+   "open": [
+    "left"
+   ],
+   "slice": "r",
+   "slice_set": "slipway",
+   "module": 2.5,
+   "run": 1.25,
+   "note": "A timber slipway from the foot of a quay out into the harbour mud, 7.5 long: greased ways 0.9 apart on sleepers, carried on groundways from 0.52 at a headstock against the quay down at 1 in 13 until they sink into wet mud over the last 1.6. Lay it along the quay's foot like an edge run: slipway_l + n x slipway_mid_* + slipway_r makes n + 1 slips side by side (l + r alone is one slip, 2.5 wide). Each slip's centre line is a seam; put slipway_cradle_a there for a boat on the ways, and a capstan_a on the quay above. The right end (slipway_l mirrored).",
+   "layer": "ground"
+  },
+  "slipway_mid_a": {
+   "slot": "slipway",
+   "walkable": true,
+   "place": [
+    "boatyard",
+    "harbour",
+    "quay_foot",
+    "strand"
+   ],
+   "rise": 0.0,
+   "reach": 7.5,
+   "origin": "bottom centre of its run, on the quay's face line at its foot (edge_quay_h18's origin line, at ground); the slip runs out 7.5 along +Z (glTF), away from the quay",
+   "size": [
+    2.5,
+    0.6
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "slice": "mid",
+   "slice_set": "slipway",
+   "module": 2.5,
+   "run": 2.5,
+   "note": "A timber slipway from the foot of a quay out into the harbour mud, 7.5 long: greased ways 0.9 apart on sleepers, carried on groundways from 0.52 at a headstock against the quay down at 1 in 13 until they sink into wet mud over the last 1.6. Lay it along the quay's foot like an edge run: slipway_l + n x slipway_mid_* + slipway_r makes n + 1 slips side by side (l + r alone is one slip, 2.5 wide). Each slip's centre line is a seam; put slipway_cradle_a there for a boat on the ways, and a capstan_a on the quay above. The inner halves of two slips (ways at x +-0.80) with a plank walk between them on the sleepers.",
+   "layer": "ground"
+  },
+  "slipway_mid_b": {
+   "slot": "slipway",
+   "walkable": true,
+   "place": [
+    "boatyard",
+    "harbour",
+    "quay_foot",
+    "strand"
+   ],
+   "rise": 0.0,
+   "reach": 7.5,
+   "origin": "bottom centre of its run, on the quay's face line at its foot (edge_quay_h18's origin line, at ground); the slip runs out 7.5 along +Z (glTF), away from the quay",
+   "size": [
+    2.5,
+    2.1
+   ],
+   "open": [
+    "left",
+    "right"
+   ],
+   "variant_of": "slipway_mid_a",
+   "slice": "mid",
+   "slice_set": "slipway",
+   "module": 2.5,
+   "run": 2.5,
+   "note": "A timber slipway from the foot of a quay out into the harbour mud, 7.5 long: greased ways 0.9 apart on sleepers, carried on groundways from 0.52 at a headstock against the quay down at 1 in 13 until they sink into wet mud over the last 1.6. Lay it along the quay's foot like an edge run: slipway_l + n x slipway_mid_* + slipway_r makes n + 1 slips side by side (l + r alone is one slip, 2.5 wide). Each slip's centre line is a seam; put slipway_cradle_a there for a boat on the ways, and a capstan_a on the quay above. As mid_a with shipwrights' staging between the slips instead of the walk (two uprights to 2.1, a ledger and a plank at 1.8), and a pot of grease with its swab.",
+   "layer": "ground"
+  },
+  "slipway_a": {
+   "slot": "slipway",
+   "walkable": true,
+   "place": [
+    "boatyard",
+    "harbour",
+    "quay_foot",
+    "strand"
+   ],
+   "rise": 0.0,
+   "reach": 7.5,
+   "origin": "bottom centre of its run, on the quay's face line at its foot (edge_quay_h18's origin line, at ground); the slip runs out 7.5 along +Z (glTF), away from the quay",
+   "size": [
+    2.5,
+    1.1
+   ],
+   "open": [],
+   "slice_set": "slipway",
+   "assembly": [
+    {
+     "piece": "slipway_l",
+     "at": -0.625
+    },
+    {
+     "piece": "slipway_r",
+     "at": 0.625
+    }
+   ],
+   "note": "A timber slipway from the foot of a quay out into the harbour mud, 7.5 long: greased ways 0.9 apart on sleepers, carried on groundways from 0.52 at a headstock against the quay down at 1 in 13 until they sink into wet mud over the last 1.6. Lay it along the quay's foot like an edge run: slipway_l + n x slipway_mid_* + slipway_r makes n + 1 slips side by side (l + r alone is one slip, 2.5 wide). Each slip's centre line is a seam; put slipway_cradle_a there for a boat on the ways, and a capstan_a on the quay above. One slip as one piece: slipway_l + slipway_r.",
+   "layer": "ground"
+  },
+  "slipway_cradle_a": {
+   "slot": "slipway_cradle",
+   "fits": "slipway",
+   "walkable": false,
+   "place": [
+    "boatyard",
+    "slipway"
+   ],
+   "origin": "a slip's centre line on the quay's face line, at ground: a seam of the slipway run (between slipway_l and the next slice, or between two mids); it sits on the ways 1.3-4.5 out",
+   "decor": [
+    {
+     "name": "keel",
+     "at": [
+      0.0,
+      0.92,
+      2.9
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "note": "A boat cradle on a slip's ways: two runners on the greased ways shackled to a hauling chain from the headstock, three beams across with keel blocks stacked to a level keel line (0.92 over the ground) though the ways slope, and raking poppets with ribbands for the bilges. A small boat (5 long, 1.6 across) sits on the `keel` point, its keel along Z (glTF): turn a boat built along X a quarter turn.",
+   "layer": "ground"
+  },
   "stream_reach_a": {
    "slot": "water_stream",
    "size": [

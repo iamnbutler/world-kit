@@ -25,6 +25,7 @@ Common compositions of kit pieces: a house, a shop front, a terrace, a market co
 | `tithe-barn` | A tithe barn |
 | `granary` | A granary on staddle stones |
 | `harbour-quay` | A quay with a jetty |
+| `boatyard` | Slips at the foot of a tall quay, a boat cradle, a capstan and a ropewalk |
 | `field-plot` | A field with a scarecrow |
 | `smallholding` | A cottage, its kitchen garden, field and threshing floor |
 | `cob-cottage` | A dairywoman's cob cottage: an L with a low dairy wing, a sagging thatch, an eyebrow loft, a bake oven, a bench porch and a flower garden |

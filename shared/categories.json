@@ -485,7 +485,9 @@
       "rope_mooring_*",
       "rope_coil_*",
       "fence_bollard_*",
-      "crane_derrick_*"
+      "crane_derrick_*",
+      "capstan_*",
+      "slipway_*"
      ],
      "except": [
       "dock_boat_*",

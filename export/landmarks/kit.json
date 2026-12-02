@@ -3854,6 +3854,119 @@
    "layer": "whole",
    "occludes": true
   },
+  "ropewalk_l": {
+   "slice": "l",
+   "slice_set": "ropewalk",
+   "module": 2.5,
+   "run": 2.5,
+   "slot": "landmark",
+   "landmark": "shed",
+   "front": false,
+   "place": [
+    "ropewalk",
+    "harbour",
+    "town_wall",
+    "fishery"
+   ],
+   "trade": "ropemaker",
+   "origin": "bottom centre of the bay, between its two post lines (x +-1.25), on the walk's centre line",
+   "note": "A covered ropewalk, one 2.5 bay per slice: the open-sided shed (as shed_open_*: posts on pads, plates at 2.05, a low tiled gable to 2.9, 2.5 deep) with four yarns of hemp stretched down its length at waist height (1.0-1.07). A walk is ropewalk_l + n x ropewalk_mid_a/_b + ropewalk_r, 6 to 12 slices along a town wall or the back of a quay; alternate mid_a and mid_b, or two mid_b between stakes. The head of the walk: a boarded gable at -X, the spinner's wheel (1.2 across, its crank toward the walk) turning the jack, whose four whirl hooks the yarns are spun from; a bale of hemp by the wheel.",
+   "size": [
+    2.71,
+    2.92
+   ],
+   "footprint": [
+    2.71,
+    2.97
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "ropewalk_mid_a": {
+   "slice": "mid",
+   "slice_set": "ropewalk",
+   "module": 2.5,
+   "run": 2.5,
+   "slot": "landmark",
+   "landmark": "shed",
+   "front": false,
+   "place": [
+    "ropewalk",
+    "harbour",
+    "town_wall",
+    "fishery"
+   ],
+   "trade": "ropemaker",
+   "origin": "bottom centre of the bay, between its two post lines (x +-1.25), on the walk's centre line",
+   "note": "A covered ropewalk, one 2.5 bay per slice: the open-sided shed (as shed_open_*: posts on pads, plates at 2.05, a low tiled gable to 2.9, 2.5 deep) with four yarns of hemp stretched down its length at waist height (1.0-1.07). A walk is ropewalk_l + n x ropewalk_mid_a/_b + ropewalk_r, 6 to 12 slices along a town wall or the back of a quay; alternate mid_a and mid_b, or two mid_b between stakes. A bay with a stake head at its centre: a T post with pegs, the yarns riding over its bar.",
+   "size": [
+    2.5,
+    2.9
+   ],
+   "footprint": [
+    2.5,
+    2.84
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "ropewalk_mid_b": {
+   "slice": "mid",
+   "slice_set": "ropewalk",
+   "module": 2.5,
+   "run": 2.5,
+   "slot": "landmark",
+   "landmark": "shed",
+   "front": false,
+   "place": [
+    "ropewalk",
+    "harbour",
+    "town_wall",
+    "fishery"
+   ],
+   "trade": "ropemaker",
+   "origin": "bottom centre of the bay, between its two post lines (x +-1.25), on the walk's centre line",
+   "variant_of": "ropewalk_mid_a",
+   "note": "A covered ropewalk, one 2.5 bay per slice: the open-sided shed (as shed_open_*: posts on pads, plates at 2.05, a low tiled gable to 2.9, 2.5 deep) with four yarns of hemp stretched down its length at waist height (1.0-1.07). A walk is ropewalk_l + n x ropewalk_mid_a/_b + ropewalk_r, 6 to 12 slices along a town wall or the back of a quay; alternate mid_a and mid_b, or two mid_b between stakes. A bay with no stake: the yarns dip 0.07 between the seams over two bales of hemp, a hank of yarn on the floor.",
+   "size": [
+    2.5,
+    2.9
+   ],
+   "footprint": [
+    2.5,
+    2.84
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
+  "ropewalk_r": {
+   "slice": "r",
+   "slice_set": "ropewalk",
+   "module": 2.5,
+   "run": 2.5,
+   "slot": "landmark",
+   "landmark": "shed",
+   "front": false,
+   "place": [
+    "ropewalk",
+    "harbour",
+    "town_wall",
+    "fishery"
+   ],
+   "trade": "ropemaker",
+   "origin": "bottom centre of the bay, between its two post lines (x +-1.25), on the walk's centre line",
+   "note": "A covered ropewalk, one 2.5 bay per slice: the open-sided shed (as shed_open_*: posts on pads, plates at 2.05, a low tiled gable to 2.9, 2.5 deep) with four yarns of hemp stretched down its length at waist height (1.0-1.07). A walk is ropewalk_l + n x ropewalk_mid_a/_b + ropewalk_r, 6 to 12 slices along a town wall or the back of a quay; alternate mid_a and mid_b, or two mid_b between stakes. The foot of the walk: the gable at +X, the yarns made fast to the traveller (a sledge weighted with stones, its hook bar on two posts), the finished rope in two coils by the gable.",
+   "size": [
+    2.71,
+    2.9
+   ],
+   "footprint": [
+    2.71,
+    2.97
+   ],
+   "layer": "whole",
+   "occludes": true
+  },
   "privy_a": {
    "slot": "landmark",
    "landmark": "privy",
