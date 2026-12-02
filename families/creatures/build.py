@@ -15,9 +15,9 @@ sys.path.insert(0, HERE)
 import kitlib
 from kitlib import *
 import rig
-import beasts, slimes, wisps
+import beasts, slimes, wisps, mushrooms, minions, giants, birds
 
-MODULES = [beasts, slimes, wisps]
+MODULES = [beasts, slimes, wisps, mushrooms, minions, giants, birds]
 META = {'pieces': {}}
 
 def size_of(ao):
