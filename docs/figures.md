@@ -54,17 +54,23 @@ Items carry `points` in kit.json (in the item's frame): `release`, where effects
 
 | Piece | What |
 |---|---|
-| `figure_<look>_<tier>` | A whole hero or foe: the body and every region at one tier (`light`, `medium`, `heavy`), in the look's default armour, one skinned mesh |
+| `figure_<look>_<tier>` | A whole hero or foe: the body and every region at one tier (`light`, `medium`, `heavy`) in the armour family worn at that tier, one skinned mesh |
+| `figure_<look>_body` | The bare body (head, face, hair, hands), to dress region by region |
+| `figure_<look>_<region>_<tier>` | One region (`head`, `torso`, `legs`) at one tier, in that tier's armour family, skinned and without the body. A region with nothing at a tier (the Vanguard's bare head in light gear) has no piece |
 | `figure_<townsperson>` | A townsperson as rig48 dresses them (when the townsfolk join) |
 | `figure_item_<look>_<item>` | A held item, in its socket's frame. `socket`, `family` (rig48's weapon family), `hand` (`main` or `off`), `points` |
 | `figure_anims_<look>` | A look's motion library: every clip the game asks for, as that look moves (its stance, its grip, its weight), on its own body |
 | `figure_anims_humanoid` | The shared library: the Vanguard's clips as the neutral set, plus `attack_<family>` for every weapon family |
+
+**Armour.** new-game's armour families each come at one tier (`shared/src/data/items.ts` `ARMOR_LOOKS`): ringmail, jerkin and linen are light; scale, hunter's and silk medium; plate, thornweave and starweave heavy. So a tier names its armour (`armor` in kit.json), and a hero is dressed by putting together `figure_<look>_body` and, per region, the piece of the tier its equipped armour has. The game's slots map onto rig48's regions: head → `head`, chest and hands → `torso`, legs and feet → `legs`. Merge the skinned meshes (they share the skeleton and the one material) to keep a figure one draw.
 
 Each figure's kit.json entry lists `clips` (its libraries, the shared one first, its own last: a look's own clip of a name wins), `items` (the pieces it holds by default) and `tris`. Heroes run 1,100–2,000 triangles; an item 40–300.
 
 **Materials.** A figure is **one material**, `palette`, so it is one draw (plus `glow` on the few items that shine, the Lumen's lantern). `palette` is an atlas, `textures/figures/palette.png`: one row per palette ramp (the kit's ramps, then the ten class ramps), one 4 × 4 px cell per step, 32 × 256 px. Every face's UVs sit in the middle of its colour's cell, so sample it **nearest**. Recolouring a figure (an armour family, a team, a dye) is a palette swap: move a ramp's row. The class ramps (`vanguard`, `lancer`, `wraith`, `mystic`, `warden`, `bard`, `arcanist`, `lumen`, `invoker`, `ebbkeeper`) are new in the shared palette (`rig/src/palette.ts`, `shared/draw.py`), and the rig's pixel pass reads each vertex's ramp from the atlas.
 
 ## The motion library
+
+Figures are written by `families/figures/gltf.py`, not Blender's exporter: every joint transform, inverse bind matrix and key is computed in double precision and rounded, so a build is the same bytes on any machine (Blender's single-precision bone maths rounds differently on arm64 and x86). Items, which have no skeleton, go through the exporter as other pieces do.
 
 Clips are actions on the skeleton at 30 samples a second, linear between samples. They key rotations on every bone, and location on `root`, `hips` and `socket_shield` only, so a clip plays on any humanoid whatever its proportions. On a body much shorter than the adult (a kid), scale the `hips` translation by its hip height over the adult's (15.4 units; Godot: `Skeleton3D.motion_scale`), or use the look's own library, which is solved on its own body.
 
@@ -74,6 +80,7 @@ Each library's kit.json entry has `clips`: `{name: {dur, loop, beats: {impact, r
 - `frames`: rig48's authored frame starts (its beats: guard, coil, strike, impact, follow-through ...), for a game that wants to step a clip like the sprites.
 - `speed`: the ground speed (units a second) at which the feet don't slide (`walk`, `run`). Scale playback by actual speed / `speed`.
 - `root_motion`: `{yaw: degrees}` the clip turns the body by (about +Y, counter-clockwise from above); apply it to the node when the clip ends.
+- `items`: the state the held items should be in through the clip (items are rigid, so a state is another piece): `ribbon` `coil` (`figure_item_ebbkeeper_rod_coil`) or `whip` (`figure_item_ebbkeeper_rod`); `arrow` true while one is nocked (`figure_item_warden_bow_arrow` on `socket_main`); `knife` false while the Warden's right hand draws or throws (`figure_item_warden_bow_knife`); `lute` `back` (`figure_item_bard_rod` on `socket_back`) or `played` (`figure_item_bard_rod_played` in the hand). A figure's `items` list is the idle's state.
 
 All clips are in place: the root moves only within a clip (an attack's step in, a fall), and comes back except in `dead` and `knockdown`, whose last pose lies where the body fell (rig48 lays a corpse about where the unit stood).
 
@@ -84,7 +91,8 @@ All clips are in place: the root moves only within a clip (an attack's step in, 
 | `run` | rig48 | ✓ | rig48's quick march (contact, down, passing, up), carrying the item |
 | `turn_l`, `turn_r` | new | | a quarter turn on the spot, stepping; `root_motion.yaw` ±90 |
 | `attack` | rig48 | | the look's own attack: guard, coil, hold, strike, impact, follow-through, recover (5 beats light, 8 heavy) |
-| `attack_<family>` | rig48 (humanoid lib) | | `axe` (Vanguard), `spear` (Lancer), `bow` (Warden), `rod` (Invoker), `deck` (Arcanist), `twin` (Mystic), `staff` (Lumen), `lute` (Bard), `ribbon` (Ebbkeeper), `scythe` (Wraith); `sword`, `knife`, `wand`, `hammer` ride the axe's chop until they're authored |
+| `attack_<family>` | rig48 (humanoid lib) | | `axe` and `sword` (the Vanguard's chop, keyed for the sword), `spear` (Lancer), `bow` (Warden), `rod` (Invoker), `deck` (Arcanist), `twin` (Mystic), `staff` (Lumen), `lute` (Bard), `ribbon` (Ebbkeeper), `scythe` (Wraith) |
+| `attack_knife`, `attack_wand`, `attack_hammer` | new (humanoid lib) | | a knife's coil and thrust and a wand's raise and flick (5 beats), a two-handed hammer over the shoulder and down (8 beats, the left hand on the haft) |
 | `cast` | rig48 | | a skill's wind-up (the Vanguard's is the Brace, the shield wall) |
 | `channel` | rig48 | ✓ | the held pose while a skill activates |
 | `release` | rig48 | | the let-go when it ends; `beats.release` |

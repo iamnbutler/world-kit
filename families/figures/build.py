@@ -152,6 +152,12 @@ def bake_action(arm_ob, name, B, samples, fps, loc_bones=('root', 'hips', 'socke
 # ---------------------------------------------------------------- the build
 LOOKS = DATA['looks']
 TIERS = ('light', 'medium', 'heavy')
+# new-game's armour looks (shared/src/data/items.ts ARMOR_LOOKS): each family is worn at one tier
+ARMOR_TIER = {'ringmail': 'light', 'scale': 'medium', 'plate': 'heavy', 'jerkin': 'light', 'hunter': 'medium', 'thornweave': 'heavy',
+              'linen': 'light', 'silk': 'medium', 'starweave': 'heavy'}
+def armor_for(look, tier):
+    """the look's armour family worn at this tier (its default if none is)"""
+    return next((a for a in look['armors'] if ARMOR_TIER.get(a) == tier), look['loadout']['armor'])
 DONE = {}    # piece name -> meta
 
 def clear():
@@ -192,10 +198,12 @@ def held_items(look_id, L):
 def png_bytes():
     return open(os.path.join(kitlib.ROOT, 'textures', 'figures', 'palette.png'), 'rb').read()
 
-def figure(name, look_id, tiers, armor, meta):
-    """a whole figure: the skeleton at rest and the skinned mesh, written by gltf.py (exact on every machine)"""
+def figure(name, look_id, tiers, armor, meta, regions=garments.REGIONS, with_body=True):
+    """a figure (or one region of one, or its bare body): the skeleton at rest and the skinned mesh, written by gltf.py
+    (exact on every machine)"""
     L = LOOKS[look_id]; F, J = frames(L['body'], rig.pose())
-    M = garments.figure(J, rig.pose(), L['look'], tiers, armor)
+    M = garments.figure(J, rig.pose(), L['look'], tiers, armor, regions=regions, with_body=with_body)
+    if not M.f: return   # a region with nothing at this tier (the Vanguard's bare head in light gear) has no piece
     gltf.write_figure(os.path.join(kitlib.OUT, name + '.glb'), name, M, BONES, F, UNIT, cell_uv, png_bytes())
     DONE[name] = dict(meta, tris=tri_count(M), layer='whole')
 
@@ -219,10 +227,23 @@ def build():
         L = LOOKS[look_id]; armor = L['look']['loadout']['armor']
         kind = 'foe' if look_id in cliplib.FOES else L['kind']
         held = held_items(look_id, L)
-        for t in (TIERS if kind != 'townsfolk' else ('medium',)):
-            figure(f'figure_{look_id}_{t}' if kind != 'townsfolk' else f'figure_{look_id}', look_id, {'head': t, 'torso': t, 'legs': t}, armor,
-                   {'slot': 'figure', 'look': look_id, 'kind': kind, 'tier': t, 'armor': armor,
-                    'skeleton': 'humanoid', 'clips': ['figure_anims_humanoid', f'figure_anims_{look_id}'], 'items': held})
+        common = {'look': look_id, 'kind': kind, 'skeleton': 'humanoid', 'clips': ['figure_anims_humanoid', f'figure_anims_{look_id}']}
+        if kind == 'townsfolk':
+            figure(f'figure_{look_id}', look_id, {'head': 'medium', 'torso': 'medium', 'legs': 'medium'}, armor,
+                   dict(common, slot='figure', tier='medium', armor=armor, items=held))
+            continue
+        for t in TIERS:
+            a = armor_for(L['look'], t)
+            figure(f'figure_{look_id}_{t}', look_id, {'head': t, 'torso': t, 'legs': t}, a,
+                   dict(common, slot='figure', tier=t, armor=a, items=held))
+        # dressed region by region: the bare body, and each region in each tier's armour (the game's head and chest slots
+        # are rig48's head and torso; its legs and feet, its legs; its hands go with the torso)
+        figure(f'figure_{look_id}_body', look_id, {}, armor, dict(common, slot='figure_body', items=held), regions=())
+        for r in garments.REGIONS:
+            for t in TIERS:
+                a = armor_for(L['look'], t)
+                figure(f'figure_{look_id}_{r}_{t}', look_id, {r: t}, a, dict(common, slot='figure_gear', region=r, tier=t, armor=a),
+                       regions=(r,), with_body=False)
     for look_id in looks:
         L = LOOKS[look_id]
         for iid, it in L['look']['items'].items():

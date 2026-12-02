@@ -27,6 +27,8 @@ const shots: { file: string; scene: string; art: string; set: Record<string, unk
   { file: 'far.png', scene: 'figures_far', art: '320x180', set: { yaw: 0, elevation: 32, ppu: 7, focus: [0, 0], time: 'day' }, t: 0.5, scale: 4 },
   ...looks.map((lk) => ({ file: `moves_${lk}.png`, scene: lk === 'vanguard' ? 'figures_moves' : `figures_moves_${lk}`, art: '640x360', set: { yaw: 0, elevation: 32, ppu: 30, focus: [0, 0], time: 'day' }, t: 2.75 })),
 ];
+// SCENE=<name>: one shot of any scene (a family sheet with its stand-in hero, the town) instead
+if (process.env.SCENE) shots.splice(0, shots.length, { file: `${process.env.SCENE.replace(/[^a-z0-9_-]/gi, '_')}.png`, scene: process.env.SCENE, art: '640x360', set: { time: 'day' }, t: 0.5 });
 for (const s of shots) {
   const { browser, page, W, H } = await open({ scene: s.scene, art: s.art, chars: true, scale: 1 });
   await set(page, s.set);

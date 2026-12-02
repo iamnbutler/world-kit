@@ -1,16 +1,16 @@
 {
  "pieces": {
   "figure_vanguard_light": {
-   "slot": "figure",
    "look": "vanguard",
    "kind": "hero",
-   "tier": "light",
-   "armor": "ringmail",
    "skeleton": "humanoid",
    "clips": [
     "figure_anims_humanoid",
     "figure_anims_vanguard"
    ],
+   "slot": "figure",
+   "tier": "light",
+   "armor": "ringmail",
    "items": [
     "figure_item_vanguard_blade",
     "figure_item_vanguard_shield"
@@ -19,16 +19,16 @@
    "layer": "whole"
   },
   "figure_vanguard_medium": {
-   "slot": "figure",
    "look": "vanguard",
    "kind": "hero",
-   "tier": "medium",
-   "armor": "ringmail",
    "skeleton": "humanoid",
    "clips": [
     "figure_anims_humanoid",
     "figure_anims_vanguard"
    ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "scale",
    "items": [
     "figure_item_vanguard_blade",
     "figure_item_vanguard_shield"
@@ -37,34 +37,170 @@
    "layer": "whole"
   },
   "figure_vanguard_heavy": {
-   "slot": "figure",
    "look": "vanguard",
    "kind": "hero",
-   "tier": "heavy",
-   "armor": "ringmail",
    "skeleton": "humanoid",
    "clips": [
     "figure_anims_humanoid",
     "figure_anims_vanguard"
    ],
+   "slot": "figure",
+   "tier": "heavy",
+   "armor": "plate",
    "items": [
     "figure_item_vanguard_blade",
     "figure_item_vanguard_shield"
    ],
-   "tris": 1928,
+   "tris": 1896,
+   "layer": "whole"
+  },
+  "figure_vanguard_body": {
+   "look": "vanguard",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_vanguard"
+   ],
+   "slot": "figure_body",
+   "items": [
+    "figure_item_vanguard_blade",
+    "figure_item_vanguard_shield"
+   ],
+   "tris": 452,
+   "layer": "whole"
+  },
+  "figure_vanguard_legs_light": {
+   "look": "vanguard",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_vanguard"
+   ],
+   "slot": "figure_gear",
+   "region": "legs",
+   "tier": "light",
+   "armor": "ringmail",
+   "tris": 276,
+   "layer": "whole"
+  },
+  "figure_vanguard_legs_medium": {
+   "look": "vanguard",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_vanguard"
+   ],
+   "slot": "figure_gear",
+   "region": "legs",
+   "tier": "medium",
+   "armor": "scale",
+   "tris": 300,
+   "layer": "whole"
+  },
+  "figure_vanguard_legs_heavy": {
+   "look": "vanguard",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_vanguard"
+   ],
+   "slot": "figure_gear",
+   "region": "legs",
+   "tier": "heavy",
+   "armor": "plate",
+   "tris": 572,
+   "layer": "whole"
+  },
+  "figure_vanguard_torso_light": {
+   "look": "vanguard",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_vanguard"
+   ],
+   "slot": "figure_gear",
+   "region": "torso",
+   "tier": "light",
+   "armor": "ringmail",
+   "tris": 432,
+   "layer": "whole"
+  },
+  "figure_vanguard_torso_medium": {
+   "look": "vanguard",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_vanguard"
+   ],
+   "slot": "figure_gear",
+   "region": "torso",
+   "tier": "medium",
+   "armor": "scale",
+   "tris": 524,
+   "layer": "whole"
+  },
+  "figure_vanguard_torso_heavy": {
+   "look": "vanguard",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_vanguard"
+   ],
+   "slot": "figure_gear",
+   "region": "torso",
+   "tier": "heavy",
+   "armor": "plate",
+   "tris": 708,
+   "layer": "whole"
+  },
+  "figure_vanguard_head_medium": {
+   "look": "vanguard",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_vanguard"
+   ],
+   "slot": "figure_gear",
+   "region": "head",
+   "tier": "medium",
+   "armor": "scale",
+   "tris": 152,
+   "layer": "whole"
+  },
+  "figure_vanguard_head_heavy": {
+   "look": "vanguard",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_vanguard"
+   ],
+   "slot": "figure_gear",
+   "region": "head",
+   "tier": "heavy",
+   "armor": "plate",
+   "tris": 164,
    "layer": "whole"
   },
   "figure_lancer_light": {
-   "slot": "figure",
    "look": "lancer",
    "kind": "hero",
-   "tier": "light",
-   "armor": "ringmail",
    "skeleton": "humanoid",
    "clips": [
     "figure_anims_humanoid",
     "figure_anims_lancer"
    ],
+   "slot": "figure",
+   "tier": "light",
+   "armor": "ringmail",
    "items": [
     "figure_item_lancer_spear",
     "figure_item_lancer_shield"
@@ -73,16 +209,16 @@
    "layer": "whole"
   },
   "figure_lancer_medium": {
-   "slot": "figure",
    "look": "lancer",
    "kind": "hero",
-   "tier": "medium",
-   "armor": "ringmail",
    "skeleton": "humanoid",
    "clips": [
     "figure_anims_humanoid",
     "figure_anims_lancer"
    ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "scale",
    "items": [
     "figure_item_lancer_spear",
     "figure_item_lancer_shield"
@@ -91,16 +227,16 @@
    "layer": "whole"
   },
   "figure_lancer_heavy": {
-   "slot": "figure",
    "look": "lancer",
    "kind": "hero",
-   "tier": "heavy",
-   "armor": "ringmail",
    "skeleton": "humanoid",
    "clips": [
     "figure_anims_humanoid",
     "figure_anims_lancer"
    ],
+   "slot": "figure",
+   "tier": "heavy",
+   "armor": "plate",
    "items": [
     "figure_item_lancer_spear",
     "figure_item_lancer_shield"
@@ -108,17 +244,168 @@
    "tris": 1452,
    "layer": "whole"
   },
+  "figure_lancer_body": {
+   "look": "lancer",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_lancer"
+   ],
+   "slot": "figure_body",
+   "items": [
+    "figure_item_lancer_spear",
+    "figure_item_lancer_shield"
+   ],
+   "tris": 452,
+   "layer": "whole"
+  },
+  "figure_lancer_legs_light": {
+   "look": "lancer",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_lancer"
+   ],
+   "slot": "figure_gear",
+   "region": "legs",
+   "tier": "light",
+   "armor": "ringmail",
+   "tris": 288,
+   "layer": "whole"
+  },
+  "figure_lancer_legs_medium": {
+   "look": "lancer",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_lancer"
+   ],
+   "slot": "figure_gear",
+   "region": "legs",
+   "tier": "medium",
+   "armor": "scale",
+   "tris": 288,
+   "layer": "whole"
+  },
+  "figure_lancer_legs_heavy": {
+   "look": "lancer",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_lancer"
+   ],
+   "slot": "figure_gear",
+   "region": "legs",
+   "tier": "heavy",
+   "armor": "plate",
+   "tris": 256,
+   "layer": "whole"
+  },
+  "figure_lancer_torso_light": {
+   "look": "lancer",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_lancer"
+   ],
+   "slot": "figure_gear",
+   "region": "torso",
+   "tier": "light",
+   "armor": "ringmail",
+   "tris": 500,
+   "layer": "whole"
+  },
+  "figure_lancer_torso_medium": {
+   "look": "lancer",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_lancer"
+   ],
+   "slot": "figure_gear",
+   "region": "torso",
+   "tier": "medium",
+   "armor": "scale",
+   "tris": 500,
+   "layer": "whole"
+  },
+  "figure_lancer_torso_heavy": {
+   "look": "lancer",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_lancer"
+   ],
+   "slot": "figure_gear",
+   "region": "torso",
+   "tier": "heavy",
+   "armor": "plate",
+   "tris": 620,
+   "layer": "whole"
+  },
+  "figure_lancer_head_light": {
+   "look": "lancer",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_lancer"
+   ],
+   "slot": "figure_gear",
+   "region": "head",
+   "tier": "light",
+   "armor": "ringmail",
+   "tris": 140,
+   "layer": "whole"
+  },
+  "figure_lancer_head_medium": {
+   "look": "lancer",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_lancer"
+   ],
+   "slot": "figure_gear",
+   "region": "head",
+   "tier": "medium",
+   "armor": "scale",
+   "tris": 112,
+   "layer": "whole"
+  },
+  "figure_lancer_head_heavy": {
+   "look": "lancer",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_lancer"
+   ],
+   "slot": "figure_gear",
+   "region": "head",
+   "tier": "heavy",
+   "armor": "plate",
+   "tris": 124,
+   "layer": "whole"
+  },
   "figure_warden_light": {
-   "slot": "figure",
    "look": "warden",
    "kind": "hero",
-   "tier": "light",
-   "armor": "jerkin",
    "skeleton": "humanoid",
    "clips": [
     "figure_anims_humanoid",
     "figure_anims_warden"
    ],
+   "slot": "figure",
+   "tier": "light",
+   "armor": "jerkin",
    "items": [
     "figure_item_warden_bow",
     "figure_item_warden_bow_knife"
@@ -127,16 +414,16 @@
    "layer": "whole"
   },
   "figure_warden_medium": {
-   "slot": "figure",
    "look": "warden",
    "kind": "hero",
-   "tier": "medium",
-   "armor": "jerkin",
    "skeleton": "humanoid",
    "clips": [
     "figure_anims_humanoid",
     "figure_anims_warden"
    ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "hunter",
    "items": [
     "figure_item_warden_bow",
     "figure_item_warden_bow_knife"
@@ -145,16 +432,16 @@
    "layer": "whole"
   },
   "figure_warden_heavy": {
-   "slot": "figure",
    "look": "warden",
    "kind": "hero",
-   "tier": "heavy",
-   "armor": "jerkin",
    "skeleton": "humanoid",
    "clips": [
     "figure_anims_humanoid",
     "figure_anims_warden"
    ],
+   "slot": "figure",
+   "tier": "heavy",
+   "armor": "thornweave",
    "items": [
     "figure_item_warden_bow",
     "figure_item_warden_bow_knife"
@@ -162,17 +449,168 @@
    "tris": 1892,
    "layer": "whole"
   },
+  "figure_warden_body": {
+   "look": "warden",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_warden"
+   ],
+   "slot": "figure_body",
+   "items": [
+    "figure_item_warden_bow",
+    "figure_item_warden_bow_knife"
+   ],
+   "tris": 384,
+   "layer": "whole"
+  },
+  "figure_warden_legs_light": {
+   "look": "warden",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_warden"
+   ],
+   "slot": "figure_gear",
+   "region": "legs",
+   "tier": "light",
+   "armor": "jerkin",
+   "tris": 356,
+   "layer": "whole"
+  },
+  "figure_warden_legs_medium": {
+   "look": "warden",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_warden"
+   ],
+   "slot": "figure_gear",
+   "region": "legs",
+   "tier": "medium",
+   "armor": "hunter",
+   "tris": 300,
+   "layer": "whole"
+  },
+  "figure_warden_legs_heavy": {
+   "look": "warden",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_warden"
+   ],
+   "slot": "figure_gear",
+   "region": "legs",
+   "tier": "heavy",
+   "armor": "thornweave",
+   "tris": 324,
+   "layer": "whole"
+  },
+  "figure_warden_torso_light": {
+   "look": "warden",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_warden"
+   ],
+   "slot": "figure_gear",
+   "region": "torso",
+   "tier": "light",
+   "armor": "jerkin",
+   "tris": 584,
+   "layer": "whole"
+  },
+  "figure_warden_torso_medium": {
+   "look": "warden",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_warden"
+   ],
+   "slot": "figure_gear",
+   "region": "torso",
+   "tier": "medium",
+   "armor": "hunter",
+   "tris": 584,
+   "layer": "whole"
+  },
+  "figure_warden_torso_heavy": {
+   "look": "warden",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_warden"
+   ],
+   "slot": "figure_gear",
+   "region": "torso",
+   "tier": "heavy",
+   "armor": "thornweave",
+   "tris": 644,
+   "layer": "whole"
+  },
+  "figure_warden_head_light": {
+   "look": "warden",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_warden"
+   ],
+   "slot": "figure_gear",
+   "region": "head",
+   "tier": "light",
+   "armor": "jerkin",
+   "tris": 540,
+   "layer": "whole"
+  },
+  "figure_warden_head_medium": {
+   "look": "warden",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_warden"
+   ],
+   "slot": "figure_gear",
+   "region": "head",
+   "tier": "medium",
+   "armor": "hunter",
+   "tris": 540,
+   "layer": "whole"
+  },
+  "figure_warden_head_heavy": {
+   "look": "warden",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_warden"
+   ],
+   "slot": "figure_gear",
+   "region": "head",
+   "tier": "heavy",
+   "armor": "thornweave",
+   "tris": 540,
+   "layer": "whole"
+  },
   "figure_invoker_light": {
-   "slot": "figure",
    "look": "invoker",
    "kind": "hero",
-   "tier": "light",
-   "armor": "linen",
    "skeleton": "humanoid",
    "clips": [
     "figure_anims_humanoid",
     "figure_anims_invoker"
    ],
+   "slot": "figure",
+   "tier": "light",
+   "armor": "linen",
    "items": [
     "figure_item_invoker_staff"
    ],
@@ -180,16 +618,16 @@
    "layer": "whole"
   },
   "figure_invoker_medium": {
-   "slot": "figure",
    "look": "invoker",
    "kind": "hero",
-   "tier": "medium",
-   "armor": "linen",
    "skeleton": "humanoid",
    "clips": [
     "figure_anims_humanoid",
     "figure_anims_invoker"
    ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "silk",
    "items": [
     "figure_item_invoker_staff"
    ],
@@ -197,33 +635,168 @@
    "layer": "whole"
   },
   "figure_invoker_heavy": {
-   "slot": "figure",
    "look": "invoker",
    "kind": "hero",
-   "tier": "heavy",
-   "armor": "linen",
    "skeleton": "humanoid",
    "clips": [
     "figure_anims_humanoid",
     "figure_anims_invoker"
    ],
+   "slot": "figure",
+   "tier": "heavy",
+   "armor": "starweave",
    "items": [
     "figure_item_invoker_staff"
    ],
    "tris": 1646,
    "layer": "whole"
   },
-  "figure_arcanist_light": {
-   "slot": "figure",
-   "look": "arcanist",
+  "figure_invoker_body": {
+   "look": "invoker",
    "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_invoker"
+   ],
+   "slot": "figure_body",
+   "items": [
+    "figure_item_invoker_staff"
+   ],
+   "tris": 570,
+   "layer": "whole"
+  },
+  "figure_invoker_legs_light": {
+   "look": "invoker",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_invoker"
+   ],
+   "slot": "figure_gear",
+   "region": "legs",
    "tier": "light",
    "armor": "linen",
+   "tris": 368,
+   "layer": "whole"
+  },
+  "figure_invoker_legs_medium": {
+   "look": "invoker",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_invoker"
+   ],
+   "slot": "figure_gear",
+   "region": "legs",
+   "tier": "medium",
+   "armor": "silk",
+   "tris": 160,
+   "layer": "whole"
+  },
+  "figure_invoker_legs_heavy": {
+   "look": "invoker",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_invoker"
+   ],
+   "slot": "figure_gear",
+   "region": "legs",
+   "tier": "heavy",
+   "armor": "starweave",
+   "tris": 216,
+   "layer": "whole"
+  },
+  "figure_invoker_torso_light": {
+   "look": "invoker",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_invoker"
+   ],
+   "slot": "figure_gear",
+   "region": "torso",
+   "tier": "light",
+   "armor": "linen",
+   "tris": 528,
+   "layer": "whole"
+  },
+  "figure_invoker_torso_medium": {
+   "look": "invoker",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_invoker"
+   ],
+   "slot": "figure_gear",
+   "region": "torso",
+   "tier": "medium",
+   "armor": "silk",
+   "tris": 600,
+   "layer": "whole"
+  },
+  "figure_invoker_torso_heavy": {
+   "look": "invoker",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_invoker"
+   ],
+   "slot": "figure_gear",
+   "region": "torso",
+   "tier": "heavy",
+   "armor": "starweave",
+   "tris": 650,
+   "layer": "whole"
+  },
+  "figure_invoker_head_medium": {
+   "look": "invoker",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_invoker"
+   ],
+   "slot": "figure_gear",
+   "region": "head",
+   "tier": "medium",
+   "armor": "silk",
+   "tris": 194,
+   "layer": "whole"
+  },
+  "figure_invoker_head_heavy": {
+   "look": "invoker",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_invoker"
+   ],
+   "slot": "figure_gear",
+   "region": "head",
+   "tier": "heavy",
+   "armor": "starweave",
+   "tris": 210,
+   "layer": "whole"
+  },
+  "figure_arcanist_light": {
+   "look": "arcanist",
+   "kind": "hero",
    "skeleton": "humanoid",
    "clips": [
     "figure_anims_humanoid",
     "figure_anims_arcanist"
    ],
+   "slot": "figure",
+   "tier": "light",
+   "armor": "linen",
    "items": [
     "figure_item_arcanist_deck",
     "figure_item_arcanist_focus"
@@ -232,16 +805,16 @@
    "layer": "whole"
   },
   "figure_arcanist_medium": {
-   "slot": "figure",
    "look": "arcanist",
    "kind": "hero",
-   "tier": "medium",
-   "armor": "linen",
    "skeleton": "humanoid",
    "clips": [
     "figure_anims_humanoid",
     "figure_anims_arcanist"
    ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "silk",
    "items": [
     "figure_item_arcanist_deck",
     "figure_item_arcanist_focus"
@@ -250,16 +823,16 @@
    "layer": "whole"
   },
   "figure_arcanist_heavy": {
-   "slot": "figure",
    "look": "arcanist",
    "kind": "hero",
-   "tier": "heavy",
-   "armor": "linen",
    "skeleton": "humanoid",
    "clips": [
     "figure_anims_humanoid",
     "figure_anims_arcanist"
    ],
+   "slot": "figure",
+   "tier": "heavy",
+   "armor": "starweave",
    "items": [
     "figure_item_arcanist_deck",
     "figure_item_arcanist_focus"
@@ -267,17 +840,168 @@
    "tris": 1660,
    "layer": "whole"
   },
-  "figure_mystic_light": {
-   "slot": "figure",
-   "look": "mystic",
+  "figure_arcanist_body": {
+   "look": "arcanist",
    "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_arcanist"
+   ],
+   "slot": "figure_body",
+   "items": [
+    "figure_item_arcanist_deck",
+    "figure_item_arcanist_focus"
+   ],
+   "tris": 432,
+   "layer": "whole"
+  },
+  "figure_arcanist_legs_light": {
+   "look": "arcanist",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_arcanist"
+   ],
+   "slot": "figure_gear",
+   "region": "legs",
    "tier": "light",
    "armor": "linen",
+   "tris": 404,
+   "layer": "whole"
+  },
+  "figure_arcanist_legs_medium": {
+   "look": "arcanist",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_arcanist"
+   ],
+   "slot": "figure_gear",
+   "region": "legs",
+   "tier": "medium",
+   "armor": "silk",
+   "tris": 404,
+   "layer": "whole"
+  },
+  "figure_arcanist_legs_heavy": {
+   "look": "arcanist",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_arcanist"
+   ],
+   "slot": "figure_gear",
+   "region": "legs",
+   "tier": "heavy",
+   "armor": "starweave",
+   "tris": 468,
+   "layer": "whole"
+  },
+  "figure_arcanist_torso_light": {
+   "look": "arcanist",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_arcanist"
+   ],
+   "slot": "figure_gear",
+   "region": "torso",
+   "tier": "light",
+   "armor": "linen",
+   "tris": 368,
+   "layer": "whole"
+  },
+  "figure_arcanist_torso_medium": {
+   "look": "arcanist",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_arcanist"
+   ],
+   "slot": "figure_gear",
+   "region": "torso",
+   "tier": "medium",
+   "armor": "silk",
+   "tris": 532,
+   "layer": "whole"
+  },
+  "figure_arcanist_torso_heavy": {
+   "look": "arcanist",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_arcanist"
+   ],
+   "slot": "figure_gear",
+   "region": "torso",
+   "tier": "heavy",
+   "armor": "starweave",
+   "tris": 692,
+   "layer": "whole"
+  },
+  "figure_arcanist_head_light": {
+   "look": "arcanist",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_arcanist"
+   ],
+   "slot": "figure_gear",
+   "region": "head",
+   "tier": "light",
+   "armor": "linen",
+   "tris": 68,
+   "layer": "whole"
+  },
+  "figure_arcanist_head_medium": {
+   "look": "arcanist",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_arcanist"
+   ],
+   "slot": "figure_gear",
+   "region": "head",
+   "tier": "medium",
+   "armor": "silk",
+   "tris": 68,
+   "layer": "whole"
+  },
+  "figure_arcanist_head_heavy": {
+   "look": "arcanist",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_arcanist"
+   ],
+   "slot": "figure_gear",
+   "region": "head",
+   "tier": "heavy",
+   "armor": "starweave",
+   "tris": 68,
+   "layer": "whole"
+  },
+  "figure_mystic_light": {
+   "look": "mystic",
+   "kind": "hero",
    "skeleton": "humanoid",
    "clips": [
     "figure_anims_humanoid",
     "figure_anims_mystic"
    ],
+   "slot": "figure",
+   "tier": "light",
+   "armor": "linen",
    "items": [
     "figure_item_mystic_blade",
     "figure_item_mystic_blade_off"
@@ -286,16 +1010,16 @@
    "layer": "whole"
   },
   "figure_mystic_medium": {
-   "slot": "figure",
    "look": "mystic",
    "kind": "hero",
-   "tier": "medium",
-   "armor": "linen",
    "skeleton": "humanoid",
    "clips": [
     "figure_anims_humanoid",
     "figure_anims_mystic"
    ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "silk",
    "items": [
     "figure_item_mystic_blade",
     "figure_item_mystic_blade_off"
@@ -304,16 +1028,16 @@
    "layer": "whole"
   },
   "figure_mystic_heavy": {
-   "slot": "figure",
    "look": "mystic",
    "kind": "hero",
-   "tier": "heavy",
-   "armor": "linen",
    "skeleton": "humanoid",
    "clips": [
     "figure_anims_humanoid",
     "figure_anims_mystic"
    ],
+   "slot": "figure",
+   "tier": "heavy",
+   "armor": "starweave",
    "items": [
     "figure_item_mystic_blade",
     "figure_item_mystic_blade_off"
@@ -321,17 +1045,168 @@
    "tris": 1496,
    "layer": "whole"
   },
-  "figure_lumen_light": {
-   "slot": "figure",
-   "look": "lumen",
+  "figure_mystic_body": {
+   "look": "mystic",
    "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_mystic"
+   ],
+   "slot": "figure_body",
+   "items": [
+    "figure_item_mystic_blade",
+    "figure_item_mystic_blade_off"
+   ],
+   "tris": 452,
+   "layer": "whole"
+  },
+  "figure_mystic_legs_light": {
+   "look": "mystic",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_mystic"
+   ],
+   "slot": "figure_gear",
+   "region": "legs",
    "tier": "light",
    "armor": "linen",
+   "tris": 356,
+   "layer": "whole"
+  },
+  "figure_mystic_legs_medium": {
+   "look": "mystic",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_mystic"
+   ],
+   "slot": "figure_gear",
+   "region": "legs",
+   "tier": "medium",
+   "armor": "silk",
+   "tris": 356,
+   "layer": "whole"
+  },
+  "figure_mystic_legs_heavy": {
+   "look": "mystic",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_mystic"
+   ],
+   "slot": "figure_gear",
+   "region": "legs",
+   "tier": "heavy",
+   "armor": "starweave",
+   "tris": 356,
+   "layer": "whole"
+  },
+  "figure_mystic_torso_light": {
+   "look": "mystic",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_mystic"
+   ],
+   "slot": "figure_gear",
+   "region": "torso",
+   "tier": "light",
+   "armor": "linen",
+   "tris": 492,
+   "layer": "whole"
+  },
+  "figure_mystic_torso_medium": {
+   "look": "mystic",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_mystic"
+   ],
+   "slot": "figure_gear",
+   "region": "torso",
+   "tier": "medium",
+   "armor": "silk",
+   "tris": 612,
+   "layer": "whole"
+  },
+  "figure_mystic_torso_heavy": {
+   "look": "mystic",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_mystic"
+   ],
+   "slot": "figure_gear",
+   "region": "torso",
+   "tier": "heavy",
+   "armor": "starweave",
+   "tris": 612,
+   "layer": "whole"
+  },
+  "figure_mystic_head_light": {
+   "look": "mystic",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_mystic"
+   ],
+   "slot": "figure_gear",
+   "region": "head",
+   "tier": "light",
+   "armor": "linen",
+   "tris": 76,
+   "layer": "whole"
+  },
+  "figure_mystic_head_medium": {
+   "look": "mystic",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_mystic"
+   ],
+   "slot": "figure_gear",
+   "region": "head",
+   "tier": "medium",
+   "armor": "silk",
+   "tris": 76,
+   "layer": "whole"
+  },
+  "figure_mystic_head_heavy": {
+   "look": "mystic",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_mystic"
+   ],
+   "slot": "figure_gear",
+   "region": "head",
+   "tier": "heavy",
+   "armor": "starweave",
+   "tris": 76,
+   "layer": "whole"
+  },
+  "figure_lumen_light": {
+   "look": "lumen",
+   "kind": "hero",
    "skeleton": "humanoid",
    "clips": [
     "figure_anims_humanoid",
     "figure_anims_lumen"
    ],
+   "slot": "figure",
+   "tier": "light",
+   "armor": "linen",
    "items": [
     "figure_item_lumen_staff"
    ],
@@ -339,16 +1214,16 @@
    "layer": "whole"
   },
   "figure_lumen_medium": {
-   "slot": "figure",
    "look": "lumen",
    "kind": "hero",
-   "tier": "medium",
-   "armor": "linen",
    "skeleton": "humanoid",
    "clips": [
     "figure_anims_humanoid",
     "figure_anims_lumen"
    ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "silk",
    "items": [
     "figure_item_lumen_staff"
    ],
@@ -356,33 +1231,183 @@
    "layer": "whole"
   },
   "figure_lumen_heavy": {
-   "slot": "figure",
    "look": "lumen",
    "kind": "hero",
-   "tier": "heavy",
-   "armor": "linen",
    "skeleton": "humanoid",
    "clips": [
     "figure_anims_humanoid",
     "figure_anims_lumen"
    ],
+   "slot": "figure",
+   "tier": "heavy",
+   "armor": "starweave",
    "items": [
     "figure_item_lumen_staff"
    ],
    "tris": 1448,
    "layer": "whole"
   },
-  "figure_bard_light": {
-   "slot": "figure",
-   "look": "bard",
+  "figure_lumen_body": {
+   "look": "lumen",
    "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_lumen"
+   ],
+   "slot": "figure_body",
+   "items": [
+    "figure_item_lumen_staff"
+   ],
+   "tris": 524,
+   "layer": "whole"
+  },
+  "figure_lumen_legs_light": {
+   "look": "lumen",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_lumen"
+   ],
+   "slot": "figure_gear",
+   "region": "legs",
    "tier": "light",
    "armor": "linen",
+   "tris": 216,
+   "layer": "whole"
+  },
+  "figure_lumen_legs_medium": {
+   "look": "lumen",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_lumen"
+   ],
+   "slot": "figure_gear",
+   "region": "legs",
+   "tier": "medium",
+   "armor": "silk",
+   "tris": 216,
+   "layer": "whole"
+  },
+  "figure_lumen_legs_heavy": {
+   "look": "lumen",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_lumen"
+   ],
+   "slot": "figure_gear",
+   "region": "legs",
+   "tier": "heavy",
+   "armor": "starweave",
+   "tris": 216,
+   "layer": "whole"
+  },
+  "figure_lumen_torso_light": {
+   "look": "lumen",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_lumen"
+   ],
+   "slot": "figure_gear",
+   "region": "torso",
+   "tier": "light",
+   "armor": "linen",
+   "tris": 484,
+   "layer": "whole"
+  },
+  "figure_lumen_torso_medium": {
+   "look": "lumen",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_lumen"
+   ],
+   "slot": "figure_gear",
+   "region": "torso",
+   "tier": "medium",
+   "armor": "silk",
+   "tris": 588,
+   "layer": "whole"
+  },
+  "figure_lumen_torso_heavy": {
+   "look": "lumen",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_lumen"
+   ],
+   "slot": "figure_gear",
+   "region": "torso",
+   "tier": "heavy",
+   "armor": "starweave",
+   "tris": 552,
+   "layer": "whole"
+  },
+  "figure_lumen_head_light": {
+   "look": "lumen",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_lumen"
+   ],
+   "slot": "figure_gear",
+   "region": "head",
+   "tier": "light",
+   "armor": "linen",
+   "tris": 44,
+   "layer": "whole"
+  },
+  "figure_lumen_head_medium": {
+   "look": "lumen",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_lumen"
+   ],
+   "slot": "figure_gear",
+   "region": "head",
+   "tier": "medium",
+   "armor": "silk",
+   "tris": 116,
+   "layer": "whole"
+  },
+  "figure_lumen_head_heavy": {
+   "look": "lumen",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_lumen"
+   ],
+   "slot": "figure_gear",
+   "region": "head",
+   "tier": "heavy",
+   "armor": "starweave",
+   "tris": 156,
+   "layer": "whole"
+  },
+  "figure_bard_light": {
+   "look": "bard",
+   "kind": "hero",
    "skeleton": "humanoid",
    "clips": [
     "figure_anims_humanoid",
     "figure_anims_bard"
    ],
+   "slot": "figure",
+   "tier": "light",
+   "armor": "linen",
    "items": [
     "figure_item_bard_rod"
    ],
@@ -390,16 +1415,16 @@
    "layer": "whole"
   },
   "figure_bard_medium": {
-   "slot": "figure",
    "look": "bard",
    "kind": "hero",
-   "tier": "medium",
-   "armor": "linen",
    "skeleton": "humanoid",
    "clips": [
     "figure_anims_humanoid",
     "figure_anims_bard"
    ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "silk",
    "items": [
     "figure_item_bard_rod"
    ],
@@ -407,33 +1432,183 @@
    "layer": "whole"
   },
   "figure_bard_heavy": {
-   "slot": "figure",
    "look": "bard",
    "kind": "hero",
-   "tier": "heavy",
-   "armor": "linen",
    "skeleton": "humanoid",
    "clips": [
     "figure_anims_humanoid",
     "figure_anims_bard"
    ],
+   "slot": "figure",
+   "tier": "heavy",
+   "armor": "starweave",
    "items": [
     "figure_item_bard_rod"
    ],
    "tris": 1576,
    "layer": "whole"
   },
-  "figure_ebbkeeper_light": {
-   "slot": "figure",
-   "look": "ebbkeeper",
+  "figure_bard_body": {
+   "look": "bard",
    "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_bard"
+   ],
+   "slot": "figure_body",
+   "items": [
+    "figure_item_bard_rod"
+   ],
+   "tris": 452,
+   "layer": "whole"
+  },
+  "figure_bard_legs_light": {
+   "look": "bard",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_bard"
+   ],
+   "slot": "figure_gear",
+   "region": "legs",
    "tier": "light",
    "armor": "linen",
+   "tris": 344,
+   "layer": "whole"
+  },
+  "figure_bard_legs_medium": {
+   "look": "bard",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_bard"
+   ],
+   "slot": "figure_gear",
+   "region": "legs",
+   "tier": "medium",
+   "armor": "silk",
+   "tris": 344,
+   "layer": "whole"
+  },
+  "figure_bard_legs_heavy": {
+   "look": "bard",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_bard"
+   ],
+   "slot": "figure_gear",
+   "region": "legs",
+   "tier": "heavy",
+   "armor": "starweave",
+   "tris": 256,
+   "layer": "whole"
+  },
+  "figure_bard_torso_light": {
+   "look": "bard",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_bard"
+   ],
+   "slot": "figure_gear",
+   "region": "torso",
+   "tier": "light",
+   "armor": "linen",
+   "tris": 472,
+   "layer": "whole"
+  },
+  "figure_bard_torso_medium": {
+   "look": "bard",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_bard"
+   ],
+   "slot": "figure_gear",
+   "region": "torso",
+   "tier": "medium",
+   "armor": "silk",
+   "tris": 688,
+   "layer": "whole"
+  },
+  "figure_bard_torso_heavy": {
+   "look": "bard",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_bard"
+   ],
+   "slot": "figure_gear",
+   "region": "torso",
+   "tier": "heavy",
+   "armor": "starweave",
+   "tris": 708,
+   "layer": "whole"
+  },
+  "figure_bard_head_light": {
+   "look": "bard",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_bard"
+   ],
+   "slot": "figure_gear",
+   "region": "head",
+   "tier": "light",
+   "armor": "linen",
+   "tris": 196,
+   "layer": "whole"
+  },
+  "figure_bard_head_medium": {
+   "look": "bard",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_bard"
+   ],
+   "slot": "figure_gear",
+   "region": "head",
+   "tier": "medium",
+   "armor": "silk",
+   "tris": 308,
+   "layer": "whole"
+  },
+  "figure_bard_head_heavy": {
+   "look": "bard",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_bard"
+   ],
+   "slot": "figure_gear",
+   "region": "head",
+   "tier": "heavy",
+   "armor": "starweave",
+   "tris": 160,
+   "layer": "whole"
+  },
+  "figure_ebbkeeper_light": {
+   "look": "ebbkeeper",
+   "kind": "hero",
    "skeleton": "humanoid",
    "clips": [
     "figure_anims_humanoid",
     "figure_anims_ebbkeeper"
    ],
+   "slot": "figure",
+   "tier": "light",
+   "armor": "linen",
    "items": [
     "figure_item_ebbkeeper_rod_coil"
    ],
@@ -441,16 +1616,16 @@
    "layer": "whole"
   },
   "figure_ebbkeeper_medium": {
-   "slot": "figure",
    "look": "ebbkeeper",
    "kind": "hero",
-   "tier": "medium",
-   "armor": "linen",
    "skeleton": "humanoid",
    "clips": [
     "figure_anims_humanoid",
     "figure_anims_ebbkeeper"
    ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "silk",
    "items": [
     "figure_item_ebbkeeper_rod_coil"
    ],
@@ -458,33 +1633,183 @@
    "layer": "whole"
   },
   "figure_ebbkeeper_heavy": {
-   "slot": "figure",
    "look": "ebbkeeper",
    "kind": "hero",
-   "tier": "heavy",
-   "armor": "linen",
    "skeleton": "humanoid",
    "clips": [
     "figure_anims_humanoid",
     "figure_anims_ebbkeeper"
    ],
+   "slot": "figure",
+   "tier": "heavy",
+   "armor": "starweave",
    "items": [
     "figure_item_ebbkeeper_rod_coil"
    ],
    "tris": 1918,
    "layer": "whole"
   },
+  "figure_ebbkeeper_body": {
+   "look": "ebbkeeper",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_ebbkeeper"
+   ],
+   "slot": "figure_body",
+   "items": [
+    "figure_item_ebbkeeper_rod_coil"
+   ],
+   "tris": 360,
+   "layer": "whole"
+  },
+  "figure_ebbkeeper_legs_light": {
+   "look": "ebbkeeper",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_ebbkeeper"
+   ],
+   "slot": "figure_gear",
+   "region": "legs",
+   "tier": "light",
+   "armor": "linen",
+   "tris": 368,
+   "layer": "whole"
+  },
+  "figure_ebbkeeper_legs_medium": {
+   "look": "ebbkeeper",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_ebbkeeper"
+   ],
+   "slot": "figure_gear",
+   "region": "legs",
+   "tier": "medium",
+   "armor": "silk",
+   "tris": 368,
+   "layer": "whole"
+  },
+  "figure_ebbkeeper_legs_heavy": {
+   "look": "ebbkeeper",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_ebbkeeper"
+   ],
+   "slot": "figure_gear",
+   "region": "legs",
+   "tier": "heavy",
+   "armor": "starweave",
+   "tris": 424,
+   "layer": "whole"
+  },
+  "figure_ebbkeeper_torso_light": {
+   "look": "ebbkeeper",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_ebbkeeper"
+   ],
+   "slot": "figure_gear",
+   "region": "torso",
+   "tier": "light",
+   "armor": "linen",
+   "tris": 708,
+   "layer": "whole"
+  },
+  "figure_ebbkeeper_torso_medium": {
+   "look": "ebbkeeper",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_ebbkeeper"
+   ],
+   "slot": "figure_gear",
+   "region": "torso",
+   "tier": "medium",
+   "armor": "silk",
+   "tris": 744,
+   "layer": "whole"
+  },
+  "figure_ebbkeeper_torso_heavy": {
+   "look": "ebbkeeper",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_ebbkeeper"
+   ],
+   "slot": "figure_gear",
+   "region": "torso",
+   "tier": "heavy",
+   "armor": "starweave",
+   "tris": 812,
+   "layer": "whole"
+  },
+  "figure_ebbkeeper_head_light": {
+   "look": "ebbkeeper",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_ebbkeeper"
+   ],
+   "slot": "figure_gear",
+   "region": "head",
+   "tier": "light",
+   "armor": "linen",
+   "tris": 286,
+   "layer": "whole"
+  },
+  "figure_ebbkeeper_head_medium": {
+   "look": "ebbkeeper",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_ebbkeeper"
+   ],
+   "slot": "figure_gear",
+   "region": "head",
+   "tier": "medium",
+   "armor": "silk",
+   "tris": 286,
+   "layer": "whole"
+  },
+  "figure_ebbkeeper_head_heavy": {
+   "look": "ebbkeeper",
+   "kind": "hero",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_ebbkeeper"
+   ],
+   "slot": "figure_gear",
+   "region": "head",
+   "tier": "heavy",
+   "armor": "starweave",
+   "tris": 322,
+   "layer": "whole"
+  },
   "figure_wraith_light": {
-   "slot": "figure",
    "look": "wraith",
    "kind": "foe",
-   "tier": "light",
-   "armor": "jerkin",
    "skeleton": "humanoid",
    "clips": [
     "figure_anims_humanoid",
     "figure_anims_wraith"
    ],
+   "slot": "figure",
+   "tier": "light",
+   "armor": "jerkin",
    "items": [
     "figure_item_wraith_scythe"
    ],
@@ -492,16 +1817,16 @@
    "layer": "whole"
   },
   "figure_wraith_medium": {
-   "slot": "figure",
    "look": "wraith",
    "kind": "foe",
-   "tier": "medium",
-   "armor": "jerkin",
    "skeleton": "humanoid",
    "clips": [
     "figure_anims_humanoid",
     "figure_anims_wraith"
    ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "hunter",
    "items": [
     "figure_item_wraith_scythe"
    ],
@@ -509,20 +1834,170 @@
    "layer": "whole"
   },
   "figure_wraith_heavy": {
-   "slot": "figure",
    "look": "wraith",
    "kind": "foe",
-   "tier": "heavy",
-   "armor": "jerkin",
    "skeleton": "humanoid",
    "clips": [
     "figure_anims_humanoid",
     "figure_anims_wraith"
    ],
+   "slot": "figure",
+   "tier": "heavy",
+   "armor": "thornweave",
    "items": [
     "figure_item_wraith_scythe"
    ],
    "tris": 1534,
+   "layer": "whole"
+  },
+  "figure_wraith_body": {
+   "look": "wraith",
+   "kind": "foe",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_wraith"
+   ],
+   "slot": "figure_body",
+   "items": [
+    "figure_item_wraith_scythe"
+   ],
+   "tris": 476,
+   "layer": "whole"
+  },
+  "figure_wraith_legs_light": {
+   "look": "wraith",
+   "kind": "foe",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_wraith"
+   ],
+   "slot": "figure_gear",
+   "region": "legs",
+   "tier": "light",
+   "armor": "jerkin",
+   "tris": 368,
+   "layer": "whole"
+  },
+  "figure_wraith_legs_medium": {
+   "look": "wraith",
+   "kind": "foe",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_wraith"
+   ],
+   "slot": "figure_gear",
+   "region": "legs",
+   "tier": "medium",
+   "armor": "hunter",
+   "tris": 160,
+   "layer": "whole"
+  },
+  "figure_wraith_legs_heavy": {
+   "look": "wraith",
+   "kind": "foe",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_wraith"
+   ],
+   "slot": "figure_gear",
+   "region": "legs",
+   "tier": "heavy",
+   "armor": "thornweave",
+   "tris": 216,
+   "layer": "whole"
+  },
+  "figure_wraith_torso_light": {
+   "look": "wraith",
+   "kind": "foe",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_wraith"
+   ],
+   "slot": "figure_gear",
+   "region": "torso",
+   "tier": "light",
+   "armor": "jerkin",
+   "tris": 468,
+   "layer": "whole"
+  },
+  "figure_wraith_torso_medium": {
+   "look": "wraith",
+   "kind": "foe",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_wraith"
+   ],
+   "slot": "figure_gear",
+   "region": "torso",
+   "tier": "medium",
+   "armor": "hunter",
+   "tris": 540,
+   "layer": "whole"
+  },
+  "figure_wraith_torso_heavy": {
+   "look": "wraith",
+   "kind": "foe",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_wraith"
+   ],
+   "slot": "figure_gear",
+   "region": "torso",
+   "tier": "heavy",
+   "armor": "thornweave",
+   "tris": 660,
+   "layer": "whole"
+  },
+  "figure_wraith_head_light": {
+   "look": "wraith",
+   "kind": "foe",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_wraith"
+   ],
+   "slot": "figure_gear",
+   "region": "head",
+   "tier": "light",
+   "armor": "jerkin",
+   "tris": 126,
+   "layer": "whole"
+  },
+  "figure_wraith_head_medium": {
+   "look": "wraith",
+   "kind": "foe",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_wraith"
+   ],
+   "slot": "figure_gear",
+   "region": "head",
+   "tier": "medium",
+   "armor": "hunter",
+   "tris": 162,
+   "layer": "whole"
+  },
+  "figure_wraith_head_heavy": {
+   "look": "wraith",
+   "kind": "foe",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_wraith"
+   ],
+   "slot": "figure_gear",
+   "region": "head",
+   "tier": "heavy",
+   "armor": "thornweave",
+   "tris": 182,
    "layer": "whole"
   },
   "figure_item_vanguard_blade": {
@@ -4426,57 +5901,51 @@
      ]
     },
     "attack_knife": {
-     "dur": 0.61,
+     "dur": 0.35,
      "loop": false,
      "beats": {
-      "impact": 0.29,
-      "release": 0.29
+      "impact": 0.13,
+      "release": 0.13
      },
      "frames": [
       0.0,
       0.06,
-      0.14,
-      0.25,
-      0.29,
-      0.39,
-      0.48,
-      0.55
+      0.13,
+      0.18,
+      0.27
      ]
     },
     "attack_wand": {
-     "dur": 0.61,
+     "dur": 0.4,
      "loop": false,
      "beats": {
-      "impact": 0.29,
-      "release": 0.29
+      "impact": 0.16,
+      "release": 0.16
      },
      "frames": [
       0.0,
-      0.06,
-      0.14,
-      0.25,
-      0.29,
-      0.39,
-      0.48,
-      0.55
+      0.07,
+      0.16,
+      0.21,
+      0.31
      ]
     },
     "attack_hammer": {
-     "dur": 0.61,
+     "dur": 0.7,
      "loop": false,
      "beats": {
-      "impact": 0.29,
-      "release": 0.29
+      "impact": 0.33,
+      "release": 0.33
      },
      "frames": [
       0.0,
-      0.06,
-      0.14,
-      0.25,
+      0.07,
+      0.16,
       0.29,
-      0.39,
-      0.48,
-      0.55
+      0.33,
+      0.45,
+      0.55,
+      0.63
      ]
     }
    },

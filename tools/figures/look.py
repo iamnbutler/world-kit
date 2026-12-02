@@ -115,7 +115,10 @@ elif MODE == 'turn':
 
 elif MODE == 'clips':
     lk = argv[2]; tier = argv[3] if len(argv) > 3 else 'medium'
-    L = B.LOOKS[lk]; all_clips = cliplib.clips_for(lk, L)
+    # `humanoid`: the shared library, played by the Vanguard
+    all_clips = cliplib.humanoid(B.LOOKS) if lk == 'humanoid' else cliplib.clips_for(lk, B.LOOKS[lk])
+    if lk == 'humanoid': lk = 'vanguard'
+    L = B.LOOKS[lk]
     names = argv[4].split(',') if len(argv) > 4 else list(all_clips)
     arm, _ = place_figure(lk, tier); ground()
     S = 1.25   # zoom over the kit camera

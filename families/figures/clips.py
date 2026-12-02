@@ -124,9 +124,55 @@ def humanoid(LOOKS):
         L = LOOKS[look_id]; fam = L['look']['items'][L['look']['loadout']['main']]['family']
         cl = clips_for(look_id, L) if look_id != 'vanguard' else base
         out['attack_' + fam] = cl['attack']
-    # one-hand blades the roster doesn't author yet ride the axe's chop (same grip, same beats)
-    for fam in ('sword', 'knife', 'wand', 'hammer'):
-        out.setdefault('attack_' + fam, out['attack_axe'])
+    # rig48's Vanguard attack is keyed as its sword's (the axe swings the same chop)
+    out['attack_sword'] = out['attack_axe']
+    out.update(authored_attacks(base['idle']['samples'][0]))
+    return out
+
+def authored_attacks(idle0):
+    """the weapon families no rig48 look wields yet, keyed in rig48's pose language on the beat standard (guard, coil,
+    strike, impact, follow-through, recover): knife and wand 5 beats, the two-handed hammer 8"""
+    D = rig.DEG
+    G = dict(idle0, footL=[-2.4, 0, 3.4], footR=[2.6, 0, -2.6], footYawL=-8, footYawR=24, hipYaw=-12 * D, chestYaw=-16 * D,
+             chestLean=4 * D, headYaw=10, offYaw=40, sec=[0, 0, 0])
+    def clip(ms, impact, poses):
+        t, keys = 0, []
+        for m, P in zip(ms + [0], poses):
+            keys.append((t / 1000, P)); t += m
+        T = sum(ms) / 1000
+        starts = [sum(ms[:i]) / 1000 for i in range(len(ms))]
+        return {'samples': keyed(keys), 'loop': False, 'dur': T, 'beats': {'frames': starts, 'impact': starts[impact], 'release': starts[impact]}}
+    out = {}
+    # knife: a short coil and a straight thrust, the weight going in with it
+    kg = dict(G, handR=[5.0, 17.0, 5.0], wDir=[0.1, 0.2, 1.0], wRoll=1.5, handL=[-4.5, 16.0, 3.0])
+    out['attack_knife'] = clip([60, 70, 50, 90, 80], 2, [
+        kg,
+        dict(kg, handR=[6.2, 17.5, 0.2], chestYaw=8 * D, squash=0.6, root=[0, 0, -0.6]),
+        dict(kg, handR=[2.0, 17.0, 11.5], wDir=[-0.1, 0.1, 1.0], chestYaw=-24 * D, chestLean=12 * D, root=[0, 0, 1.6], footL=[-2.4, 0, 5.6], squash=1.0),
+        dict(kg, handR=[2.4, 16.6, 11.0], wDir=[-0.1, 0.05, 1.0], chestYaw=-24 * D, chestLean=13 * D, root=[0, 0, 1.7], footL=[-2.4, 0, 5.6], squash=1.1),
+        dict(kg, handR=[4.0, 16.8, 7.0], chestLean=7 * D, root=[0, 0, 0.6], footL=[-2.4, 0, 4.4], squash=0.5),
+        kg])
+    # wand: raise, flick forward (release at the tip), follow through, back
+    wg = dict(G, handR=[5.5, 17.0, 4.0], wDir=[0.1, 0.5, 0.85], wRoll=0.2, handL=[-4.6, 15.6, 2.4])
+    out['attack_wand'] = clip([70, 90, 50, 100, 90], 2, [
+        wg,
+        dict(wg, handR=[6.0, 24.0, 1.0], wDir=[0.1, 1.0, -0.2], chestLean=-4 * D, headPitch=6),
+        dict(wg, handR=[3.5, 19.0, 9.0], wDir=[-0.1, -0.1, 1.0], chestLean=8 * D, chestYaw=-22 * D, root=[0, 0, 0.8]),
+        dict(wg, handR=[2.6, 16.0, 8.0], wDir=[-0.2, -0.5, 0.8], chestLean=9 * D, chestYaw=-24 * D, root=[0, 0, 0.9]),
+        dict(wg, handR=[4.5, 16.5, 5.5], chestLean=5 * D),
+        wg])
+    # hammer, two-handed (the left hand five units down the haft): over the shoulder, a heavy hold, the smash into the ground
+    hg = dict(G, handR=[4.5, 16.0, 5.0], wDir=[0.1, 0.7, 0.6], wRoll=0.0, twoHand=-5.0, offYaw=0)
+    out['attack_hammer'] = clip([70, 90, 130, 40, 120, 100, 80, 70], 4, [
+        hg,
+        dict(hg, handR=[3.5, 24.0, 0.5], wDir=[0.1, 0.8, -0.5], chestLean=-5 * D, chestYaw=10 * D, squash=0.5, root=[0, 0, -0.6]),
+        dict(hg, handR=[2.0, 27.0, -1.0], wDir=[0.1, 0.55, -0.85], chestLean=-9 * D, chestYaw=16 * D, squash=0.8, root=[0, 0, -1.0], headPitch=4),
+        dict(hg, handR=[1.0, 19.0, 9.0], wDir=[0.0, 0.25, 1.0], chestLean=12 * D, chestYaw=-6 * D, squash=1.2, root=[0, 0, 1.4], footL=[-2.4, 0, 6.0]),
+        dict(hg, handR=[0.5, 12.5, 10.0], wDir=[0.0, -0.6, 0.8], chestLean=22 * D, chestYaw=-8 * D, squash=2.2, root=[0, 0, 2.0], footL=[-2.4, 0, 6.4]),
+        dict(hg, handR=[0.6, 12.0, 10.2], wDir=[0.0, -0.65, 0.76], chestLean=21 * D, chestYaw=-8 * D, squash=2.1, root=[0, 0, 2.0], footL=[-2.4, 0, 6.4]),
+        dict(hg, handR=[3.0, 15.0, 7.0], wDir=[0.05, 0.3, 0.95], chestLean=9 * D, squash=1.0, root=[0, 0, 0.9], footL=[-2.4, 0, 4.6]),
+        dict(hg, chestLean=5 * D, squash=0.3),
+        hg])
     return out
 
 def item_state(samples):

@@ -3,6 +3,9 @@ import { instance, clip, ownClip, kitIndex, type Remap } from './assets';
 
 // a figure (own:figure_*) plays its own libraries' clips; the KayKit names the behaviours default to map onto them
 const FIGURE_CLIP: Record<string, string> = { Idle_A: 'idle', Walking_A: 'walk', Running_A: 'run', Hit_A: 'hurt', Melee_1H_Attack_Chop: 'attack' };
+/** a KayKit clip name a scene still asks for, as the figure clip that does the same */
+const figureClip = (n: string) => /attack|slash|chop|stab|shoot/i.test(n) ? 'attack' : /spell|cast/i.test(n) ? 'cast' : /block/i.test(n) ? 'block'
+  : /death/i.test(n) ? 'dead' : /hit/i.test(n) ? 'hurt' : /sit/i.test(n) ? 'sit' : /cheer|wave|interact|use/i.test(n) ? 'nod' : /run/i.test(n) ? 'run' : /walk/i.test(n) ? 'walk' : /idle/i.test(n) ? 'idle' : n;
 import { litMaterial, actorMaterial } from './materials';
 
 export const actorParams = {
@@ -47,7 +50,7 @@ export class Actor {
     if (fig) {
       const libs: string[] = fig.clips ?? []; const idx = await kitIndex();
       for (const n of names) {
-        const fn = FIGURE_CLIP[n] ?? n, c = await ownClip(libs, fn);
+        const fn = FIGURE_CLIP[n] ?? figureClip(n), c = await ownClip(libs, fn);
         if (!c) { console.warn(`${this.d.model}: no clip ${fn}`); continue; }
         const loop = libs.map((l) => idx.pieces?.[l]?.clips?.[fn]?.loop).find((x) => x !== undefined) ?? true;
         const a = this.mixer.clipAction(c);

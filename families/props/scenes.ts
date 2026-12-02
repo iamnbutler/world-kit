@@ -13,7 +13,7 @@ const loose = sheet('props', [
   ['pot_a', 'pot_small_a', 'pot_broken_a', 'bucket_a', 'bucket_water_a', 'stool_a', 'stool_square_a'],
   [['trough_a', 1.8], ['trough_hay_a', 1.6], 'chest_a', 'chest_open_a', ['table_a', 1.8]],
 ], { dx: 1.35, dz: 2.0 });
-loose.actors = [{ id: 'hero', model: 'Adventurers:Knight', at: [-6.9, -2.0], face: 15, do: { type: 'idle' as const } }];
+loose.actors = [{ id: 'hero', model: 'own:figure_vanguard_medium', at: [-6.9, -2.0], face: 15, do: { type: 'idle' as const } }];
 
 // Multi-piece props, each set at one origin: carts with their loads, stalls with a top and goods,
 // the open and the covered well. Plus stacks, to check the stack heights.
@@ -31,7 +31,7 @@ const sets: SceneDesc = {
     ground('sack_lying_a', 7.0, 1.2), ground('sack_lying_a', 7.05, 1.25, 170, 0.24),
   ],
 };
-sets.actors = [{ id: 'hero', model: 'Adventurers:Knight', at: [9.6, -1.0], face: 15, do: { type: 'idle' as const } }];
+sets.actors = [{ id: 'hero', model: 'own:figure_vanguard_medium', at: [9.6, -1.0], face: 15, do: { type: 'idle' as const } }];
 
 // Street furniture: every piece on a sheet, and a small market square that uses them together.
 const furniture = sheet('street_furniture', [
@@ -52,7 +52,7 @@ const square: SceneDesc = {
     ground('crate_a', -5.0, 5.4, 12), ground('barrel_a', -1.2, 5.6), ground('basket_apples_a', 4.9, -3.6, 30), ground('tuft_flowers_a', 1.6, 1.8),
   ],
 };
-square.actors = [{ id: 'hero', model: 'Adventurers:Knight', at: [1.6, 2.6], face: 15, do: { type: 'idle' as const } }];
+square.actors = [{ id: 'hero', model: 'own:figure_vanguard_medium', at: [1.6, 2.6], face: 15, do: { type: 'idle' as const } }];
 
 // Farmyard, smithy, workshop and the stall themes.
 const trades = sheet('trades', [
@@ -63,7 +63,7 @@ const trades = sheet('trades', [
 const STALLS = ['stall_goods_produce_a', 'stall_goods_pots_a', 'stall_goods_fish_a', 'stall_goods_cloth_a', 'stall_goods_bread_a'];
 const stalls: SceneDesc = { ...sheet('stall_themes', [[]], {}), props: STALLS.flatMap((m, i) => [
   ground('stall_frame_a', (i - 2) * 3.0, 0, 180), ground(i % 2 ? 'stall_cloth_blue_a' : 'stall_cloth_red_a', (i - 2) * 3.0, 0, 180), ground(m, (i - 2) * 3.0, 0, 180)]) };
-stalls.actors = [{ id: 'hero', model: 'Adventurers:Knight', at: [8.4, 1.0], face: 15, do: { type: 'idle' as const } }];
+stalls.actors = [{ id: 'hero', model: 'own:figure_vanguard_medium', at: [8.4, 1.0], face: 15, do: { type: 'idle' as const } }];
 
 // Square assets: market, civic and tavern pieces, the large fountain and the water pieces.
 const squareAssets = sheet('square_assets', [
@@ -80,7 +80,7 @@ const recipes: SceneDesc = {
   regions: [{ mat: 'cobble', rect: [-24, -5, -9, 5], jitter: 0.2 }, { mat: 'cobble', rect: [-6.25, -6.25, 6.25, 6.25], jitter: 0.2 }, { mat: 'cobble', rect: [9.5, -5, 22, 5], jitter: 0.2 }],
   props: [...squareRecipe('market', [-16.5, 0], 15, 10, rng(3)), ...squareRecipe('fountain', [0, 0], 12.5, 12.5, rng(4)), ...squareRecipe('close', [15.75, 0], 12.5, 10, rng(5))],
 };
-recipes.actors = [{ id: 'hero', model: 'Adventurers:Knight', at: [0.5, 5.2], face: 15, do: { type: 'idle' as const } }];
+recipes.actors = [{ id: 'hero', model: 'own:figure_vanguard_medium', at: [0.5, 5.2], face: 15, do: { type: 'idle' as const } }];
 
 const animals = sheet('animals', [[['cat_sitting_a', 1.2], ['cat_lying_a', 1.2], ['dog_lying_a', 1.6], ['pigeons_a', 1.6], ['chickens_a', 1.4], ['geese_a', 1.8], ['pig_pen_a', 3.0], ['horse_a', 2.6], ['hitching_rail_a', 2.6]]], { dx: 1.5 });
 animals.props.push({ m: 'own:horse_a', p: [6.3, 0.9], r: 90 });

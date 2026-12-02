@@ -125,11 +125,13 @@ def write_figure(path, name, M, bones, F_rest, unit, cell_uv, palette_png, clips
                 pos.append(pts[k]); nrm.append(nn); uv.append([u, v])
                 w = sorted(((x, b2) for b2, x in M.w[i].items() if x > 0), key=lambda t: (-t[0], idx[t[1]]))[:4]
                 s = sum(x for x, _ in w) or 1.0
-                js = [idx[b2] for _, b2 in w] + [0] * (4 - len(w)); ws = [rnd(x / s) for x, _ in w] + [0.0] * (4 - len(w))
+                # weights as bytes (normalised), the rounding left over on the heaviest so they sum to 255
+                js = [idx[b2] for _, b2 in w] + [0] * (4 - len(w)); ws = [int(round(x / s * 255)) for x, _ in w] + [0] * (4 - len(w))
+                ws[0] += 255 - sum(ws)
                 jnt.append(js); wgt.append(ws)
             for k in range(1, len(face) - 1): idx_tri[mat] += [base, base + k, base + k + 1]
         a_pos = g.acc(pos, 'VEC3', target=34962, minmax=True); a_n = g.acc(nrm, 'VEC3', target=34962); a_uv = g.acc(uv, 'VEC2', target=34962)
-        a_j = g.acc(jnt, 'VEC4', comp=5121, target=34962); a_w = g.acc(wgt, 'VEC4', target=34962)
+        a_j = g.acc(jnt, 'VEC4', comp=5121, target=34962); a_w = g.acc(wgt, 'VEC4', comp=5121, target=34962, normalized=True)
         prims = []
         for mat in (0, 1):
             if not idx_tri[mat]: continue

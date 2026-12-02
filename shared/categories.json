@@ -843,6 +843,14 @@
      ]
     },
     {
+     "id": "gear",
+     "label": "Bodies & gear by region",
+     "match": [
+      "slot:figure_body",
+      "slot:figure_gear"
+     ]
+    },
+    {
      "id": "held-items",
      "label": "Weapons & held items",
      "match": [
