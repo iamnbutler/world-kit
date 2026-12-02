@@ -30,6 +30,8 @@ export class Actor {
   facing = 0;                   // logical yaw
   t = 0; accum = 0;
   current = '';
+  holds: Record<string, Record<string, string>> = {};   // clip -> {socket: tool piece} (a figure clip's `holds`)
+  tools: Record<string, THREE.Object3D> = {};
   private leg = 0; private nextAct = 0; private waitUntil = 0;
   constructor(public d: ActorDesc) {}
 
@@ -50,7 +52,10 @@ export class Actor {
     if (fig) {
       const libs: string[] = fig.clips ?? []; const idx = await kitIndex();
       for (const n of names) {
-        const fn = FIGURE_CLIP[n] ?? figureClip(n), c = await ownClip(libs, fn);
+        // the figure's own clip of that name first (wave, sweep ...); a KayKit name maps onto the nearest
+        const own = await ownClip(libs, n), fn = own ? n : FIGURE_CLIP[n] ?? figureClip(n), c = own ?? await ownClip(libs, fn);
+        const holds = libs.map((l) => idx.pieces?.[l]?.clips?.[fn]?.holds).find(Boolean);
+        if (holds) this.holds[n] = holds;
         if (!c) { console.warn(`${this.d.model}: no clip ${fn}`); continue; }
         const loop = libs.map((l) => idx.pieces?.[l]?.clips?.[fn]?.loop).find((x) => x !== undefined) ?? true;
         const a = this.mixer.clipAction(c);
@@ -69,6 +74,11 @@ export class Actor {
     const bones: Record<string, THREE.Object3D> = {};
     this.body.traverse((o) => { if ((o as any).isBone) bones[o.name.toLowerCase()] = o; });
     this.body.userData.bones = Object.keys(bones);
+    // a clip's tools hang on their sockets, shown while it plays (dressFor)
+    for (const h of Object.values(this.holds)) for (const [sock, piece] of Object.entries(h)) {
+      if (this.tools[piece] || !bones[sock]) continue;
+      const w = await instance('own:' + piece); w.visible = false; w.userData.tool = piece; bones[sock].add(w); this.tools[piece] = w;
+    }
     for (const side of ['r', 'l'] as const) {
       const key = this.d.gear?.[side];
       const slot = bones[`handslot${side}`] ?? bones[`handslot.${side}`] ?? bones[`handslot_${side}`];
@@ -91,6 +101,15 @@ export class Actor {
     const prev = this.actions[this.current];
     if (prev && prev !== next) next.crossFadeFrom(prev, fade, false);
     this.current = name;
+    this.dressFor(name);
+  }
+
+  /** a clip with `holds` shows its tools and hides the figure's own items on those sockets */
+  dressFor(name: string) {
+    if (!Object.keys(this.tools).length) return;
+    const h = this.holds[name] ?? {}, want = new Set(Object.values(h));
+    for (const [piece, w] of Object.entries(this.tools)) w.visible = want.has(piece);
+    this.body.traverse((o) => { if (o.userData.figureItem && o.parent) o.visible = !(o.parent.name in h); });
   }
 
   frozen = false;
@@ -106,7 +125,7 @@ export class Actor {
     a.time = frac * a.getClip().duration;
     a.setEffectiveWeight(1);
     this.mixer.update(0);
-    this.current = name; this.frozen = true;
+    this.current = name; this.frozen = true; this.dressFor(name);
   }
   attackClip() { const b = this.d.do; return b.type === 'duel' ? b.attack : b.type === 'idle' && b.action ? b.action : 'Melee_1H_Attack_Chop'; }
 

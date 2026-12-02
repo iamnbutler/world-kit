@@ -3,16 +3,20 @@ didn't (walk, turning on the spot, block, stun, the held corpse), as pose sample
 Each clip -> {samples: [pose], loop, dur, beats, speed?, root_motion?}. build.py bakes them into actions."""
 import math
 import rig
+import town
 
 HEROES = ['vanguard', 'lancer', 'warden', 'invoker', 'arcanist', 'mystic', 'lumen', 'bard', 'ebbkeeper']
 FOES = ['wraith']
 FPS = 30
 RENAME = {'x-throw': 'throw', 'x-toss': 'toss'}
-LOOP = {'idle', 'run', 'walk', 'channel', 'sit', 'work', 'hire', 'corpse', 'stun', 'talk'}
+LOOP = {'idle', 'run', 'walk', 'channel', 'sit', 'work', 'hire', 'corpse', 'stun', 'talk'} | town.LOOP
 # the order a library lists them in (the rest follow)
 ORDER = ['idle', 'walk', 'run', 'turn_l', 'turn_r', 'attack', 'cast', 'channel', 'release', 'block', 'hurt', 'stagger', 'stun',
          'knockdown', 'getup', 'dead', 'corpse', 'revive', 'fidget', 'gesture', 'sit', 'work', 'talk', 'startle', 'ponder', 'nod',
-         'hire', 'pull', 'throw', 'toss']
+         'sweep', 'hammer', 'carry', 'carry_idle', 'sell', 'wave', 'hire', 'pull', 'throw', 'toss']
+
+def _broken(P):
+    return any(v is None or (isinstance(v, list) and any(x is None for x in v)) for k, v in P.items() if k != 'lute')
 
 def lerp_pose(a, b, t):
     out = {}
@@ -107,6 +111,8 @@ def clips_for(look_id, L):
         if '@' in name: continue   # grip variants: the same frames for another grip; one per look here
         n = RENAME.get(name, name)
         samples = [rig.pose(f) for f in c['frames']]
+        # a poseAt that reads past its last frame (the kid's wave) gives nulls at the end: those samples are the clip's home
+        samples = [samples[0] if _broken(s) else s for s in samples]
         dur = c['total'] / 1000
         beats = {'frames': [s / 1000 for s in c['starts']]}
         if c.get('impact') is not None: beats['impact'] = c['starts'][c['impact']] / 1000
@@ -141,6 +147,7 @@ def clips_for(look_id, L):
                 (0.3, nudge(dict(idle0, bodyYaw=sgn * 70 * D), {trail: [0, 1.4, 0], 'squash': 0.3})),
                 (0.42, dict(idle0, bodyYaw=sgn * 90 * D))]
         out[name] = {'samples': keyed(keys), 'loop': False, 'dur': 0.42, 'beats': {}, 'root_motion': {'yaw': sgn * -90}}
+    if L['kind'] == 'townsfolk': out.update(town.clips(L['body'], idle0, out['walk']))
     if 'block' not in derive: return {k2: out[k2] for k2 in sorted(out, key=lambda n: (ORDER.index(n) if n in ORDER else 99, n))}
     # block: the guard up (a shield turned square in front, or the weapon held across), set in 0.12 s and held
     has_shield = any(it['family'] == 'shield' for it in L['look']['items'].values())
@@ -176,7 +183,8 @@ def humanoid(LOOKS):
     # rig48's Vanguard attack is keyed as its sword's (the axe swings the same chop)
     out['attack_sword'] = out['attack_axe']
     out.update(authored_attacks(base['idle']['samples'][0]))
-    return out
+    out.update(town.clips(LOOKS['vanguard']['body'], base['idle']['samples'][0], base['walk']))
+    return {k: out[k] for k in sorted(out, key=lambda n: (ORDER.index(n) if n in ORDER else 99, n))}
 
 def authored_attacks(idle0):
     """the weapon families no rig48 look wields yet, keyed in rig48's pose language on the beat standard (guard, coil,
@@ -246,6 +254,7 @@ def meta(clips, unit):
         if c['beats'].get('frames'): e['frames'] = [round(x, 4) for x in c['beats']['frames']]   # rig48's authored frame starts
         if 'speed' in c: e['speed'] = round(c['speed'] * unit, 4)
         if 'root_motion' in c: e['root_motion'] = c['root_motion']
+        if c.get('holds'): e['holds'] = c['holds']
         st = item_state(c['samples'])
         if st: e['items'] = st
         m[n] = e

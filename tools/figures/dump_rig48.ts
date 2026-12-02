@@ -7,7 +7,7 @@
 const NG = process.argv[2] ?? `${process.env.HOME}/code/new-game`;
 const R = `${NG}/tools/art/rig48`;
 const { BASE, scalePose, sample } = await import(`${R}/skel.mjs`);
-const { bodyOf } = await import(`${R}/props.mjs`);
+const { bodyOf, POSE_SCALE } = await import(`${R}/props.mjs`);
 // the looks to snapshot: rig48/looks/<file>.mjs; LOOKS=a,b overrides (the townsfolk join the same way)
 const LOOKS = process.env.LOOKS ? process.env.LOOKS.split(',') : ['vanguard', 'lancer', 'warden', 'invoker', 'arcanist', 'mystic', 'lumen', 'bard', 'ebbkeeper', 'wraith'];
 const FPS = 30;
@@ -19,11 +19,12 @@ for (const id of LOOKS) {
   const mod = await import(`${R}/looks/${id}.mjs`);
   const look = (Object.values(mod).find((v: any) => v && v.id === id && v.regions) ?? Object.values(mod).find((v: any) => v && v.regions && v.face)) as any;   // a townsperson's id is tf-<file>
   const clips: any = {};
+  const k = POSE_SCALE[look.props] ?? 1;   // rig48 expand(): poses are authored for the adult; a kid's shrink with its body
   for (const c of mod.CLIPS as any[]) {
     const name = c.grip ? `${c.name}@${c.grip}` : c.name;
     const total = c.ms.reduce((a: number, b: number) => a + b, 0);
     const n = Math.max(1, Math.round((total / 1000) * FPS));
-    const at = (t: number) => { const raw = c.poseAt ? c.poseAt(t) : sample(c.keys, t); const P = scalePose({ ...BASE, ...raw }, 1); const o: any = {}; for (const k of Object.keys(P)) if (k !== 'sweep' && typeof P[k] !== 'function') o[k] = P[k]; return o; };
+    const at = (t: number) => { const raw = c.poseAt ? c.poseAt(t) : sample(c.keys, t); const P = scalePose({ ...BASE, ...raw }, k); const o: any = {}; for (const k of Object.keys(P)) if (k !== 'sweep' && typeof P[k] !== 'function') o[k] = P[k]; return o; };
     const frames = [];
     for (let i = 0; i <= n; i++) frames.push(lean(at(Math.min(total, (i * 1000) / FPS))));
     let t = 0; const starts = c.ms.map((m: number) => { const s = t; t += m; return s; });

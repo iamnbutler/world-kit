@@ -63,7 +63,9 @@ Items carry `points` in kit.json (in the item's frame): `release`, where effects
 | `figure_<look>_<tier>` | A whole hero or foe: the body and every region at one tier (`light`, `medium`, `heavy`) in the armour family worn at that tier, one skinned mesh |
 | `figure_<look>_body` | The bare body (head, face, hair, hands), to dress region by region |
 | `figure_<look>_<region>_<tier>` | One region (`head`, `torso`, `legs`) at one tier, in that tier's armour family, skinned and without the body. A region with nothing at a tier (the Vanguard's bare head in light gear) has no piece |
-| `figure_<townsperson>` | A townsperson as rig48 dresses them (when the townsfolk join) |
+| `figure_<townsperson>` | A named townsperson as rig48 dresses them (`kind: townsfolk`): `baker`, `carter`, `courier`, `crier`, `dockworker`, `elder`, `farmgirl`, `farmwife`, `granny`, `guard`, `hermit`, `kid`, `merchant`, `mother`, `mudlark`, `nurse`, `pedlar`, `pilgrim`, `potboy`, `priest`, `ropemaker`, `sailor`, `traveler`, `veteran`, `villager` |
+| `figure_folk_<NN>` | A generated townsperson (`kind: townsfolk`, 01–64): a named one's clothes on another build, dyed, with another skin, hair and headwear (`folk.py`; its kit.json `folk` says how it was drawn) |
+| `figure_item_town_<tool>` | A tool the town clips hold (`broom`, `hammer`, `crate` on `socket_main`; `basket` on `socket_off`) |
 | `figure_item_<look>_<item>` | A held item, in its socket's frame. `socket`, `family` (rig48's weapon family), `hand` (`main` or `off`), `points` |
 | `figure_anims_<look>` | A look's motion library: every clip the game asks for, as that look moves (its stance, its grip, its weight), on its own body |
 | `figure_anims_humanoid` | The shared library: the Vanguard's clips as the neutral set, plus `attack_<family>` for every weapon family |
@@ -120,8 +122,16 @@ All clips are in place: the root moves only within a clip (an attack's step in, 
 | `pull` | rig48 | | the Ebbkeeper's tether haul |
 | `throw`, `toss` | rig48 | | the Warden's knife throw and toss |
 | `gesture` | rig48 | | townsfolk's (and the Arcanist's) talking hands |
+| `sweep` | new (town) | ✓ | a broom two-handed, the bristles swept across the ground in front; `holds` the broom |
+| `hammer` | new (town) | ✓ | one-handed at a bench, the left hand steadying the piece; `beats.impact` is the blow; `holds` the hammer |
+| `carry` | new (town) | ✓ | the walk with a crate held at the chest; `speed` as the walk's, a little slower; `holds` the crate |
+| `carry_idle` | new (town) | ✓ | standing with the crate |
+| `sell` | new (town) | ✓ | a basket on the left arm, the right hand offering and calling out to one side, then the other; `holds` the basket |
+| `wave` | new (town) | | the right hand up, three waves, down (loop it for a long goodbye) |
 
-Townsfolk get `idle`, `walk`, `run`, `turn_l`, `turn_r`, `gesture`, `sit`, `work`, `talk`, `startle`, `ponder`, `nod`.
+Townsfolk get `idle`, `walk`, `run`, `turn_l`, `turn_r`, `gesture`, `sit`, `work`, `talk`, `startle`, `ponder`, `nod`, and the town clips `sweep`, `hammer`, `carry`, `carry_idle`, `sell`, `wave` (`town.py`, solved on each look's own body from its stance; the humanoid library has them too, on the Vanguard).
+
+**Tools.** A clip that needs a tool carries `holds: {socket: piece}` in its meta (`sweep` → `figure_item_town_broom` on `socket_main`, `sell` → `figure_item_town_basket` on `socket_off` ...). While it plays, hide the figure's own items on those sockets (the elder's stick, the guard's spear) and hang the tool there with no offset; show them again when it ends. The rig does this (`rig/src/actors.ts` `dressFor`).
 
 **Feet.** The feet are where rig48 solved them; nothing is foot-locked after the fact. `walk` and `run` are cycles whose planted foot travels back at `speed`, so played at that speed the feet stay put; at any other speed, scale playback. Idle stances and emotes keep the feet planted by construction (they are IK targets in rig48).
 
@@ -160,6 +170,16 @@ The game zooms out until a hero is about 17 px tall, five to seven pixels wide. 
 - **The pixel pass keeps characters' fills.** Up close a character's silhouette is a solid ink line; below 14 px per unit (`params.charInkPpu` in `rig/src/pixel.ts`) it is the figure's own colour darkened, as scenery's is, because an ink line each side would be most of a figure that narrow and every hero turned into the same black stick. A game drawing its own pixel pass should do the same.
 - **Each look differs by value and silhouette, not only hue** (`families/figures/tuning.py`, the kit's changes over rig48's looks): the Ebbkeeper's coral shawl over a dark robe against the Mystic's light teal and long bright blades; the Arcanist's peaked violet hood and light mantle against the Bard's pale wide beret and pink doublet.
 
+## Townsfolk, builds and the folk
+
+The 25 named townsfolk are rig48's looks, built once (`figure_<name>`), each with its own motion library. For a town that doesn't repeat, `families/figures/folk.py` draws more from them:
+
+- **Frames and builds.** `folk.FRAMES` are base bodies (`man` = rig48's adult, `woman`, `elder` with a hunch, `kid` = rig48's kid) and `folk.BUILDS` scale one: `height` scales the bone lengths (the head keeps its size), `girth` the shoulders, the hips and every garment's radii (`folk.fit`), so clothes stay on the body: `average`, `tall`, `short`, `stout`, `thin`, `broad`. `folk.body(B, build)` gives a body; any look can take one.
+- **The draw.** Each `figure_folk_NN` takes a named townsperson as its template (its cut, its stance, its motion library: `clips` is `figure_anims_humanoid` then `figure_anims_<template>`), and varies it with a seeded draw: a build that suits the template's frame; each dyeable colour group recoloured from a muted town set (`folk.DYES`), leathers and greys only sometimes; skin one to three steps down the skin ramp; hair colour (greys and whites for elders), sometimes another template's cut, a beard on some men; and sometimes another template's headwear, or none. The guard, the priest and the crier are left out (their dress is who they are).
+- **Why in the mesh.** Every colour is a palette atlas cell, so a folk figure reads the same through the pixel pass and at full resolution, with no runtime recolouring. `folk.COUNT` (64) and `folk.SEED` set the draw; it is the same on every machine.
+
+A town of a hundred: the 25 named, the 64 folk, and the folk again where they stand far apart (the rig's `townsfolk_crowd` scene). A game picks a folk figure by name and plays it like any townsperson.
+
 ## Looking at them
 
 ```sh
@@ -169,4 +189,4 @@ make figures                           # shots through the pixel pass into rende
 make look PIECES="figure_vanguard_medium figure_lancer_heavy"   # 4 yaws by day, 1 at dusk, posed in idle
 ```
 
-`tools/figures/look.py` renders Blender sheets from the same build code: `lineup` (every look, any tier), `clips` (a look's clips, a row each, 8 moments across, a red bar over the impact) and `turn` (8 yaws).
+`tools/figures/look.py` renders Blender sheets from the same build code: `lineup` (every look, any tier), `grid` (looks in rows: `LOOKS=town` the named townsfolk, `LOOKS=folk` the folk), `clips` (a look's clips, a row each, 8 moments across, a red bar over the impact, each clip's tools in hand) and `turn` (8 yaws). The rig's townsfolk scenes: `townsfolk`, `townsfolk_far`, `townsfolk_folk`, `townsfolk_crowd`, `townsfolk_crowd_far`, `townsfolk_moves` (`SCENE=<name> bun tools/figures/shots.ts <dir>`).

@@ -15,7 +15,7 @@
     "figure_item_vanguard_blade",
     "figure_item_vanguard_shield"
    ],
-   "tris": 1160,
+   "tris": 1248,
    "layer": "whole"
   },
   "figure_vanguard_medium": {
@@ -33,7 +33,7 @@
     "figure_item_vanguard_blade",
     "figure_item_vanguard_shield"
    ],
-   "tris": 1428,
+   "tris": 1516,
    "layer": "whole"
   },
   "figure_vanguard_heavy": {
@@ -51,7 +51,7 @@
     "figure_item_vanguard_blade",
     "figure_item_vanguard_shield"
    ],
-   "tris": 1896,
+   "tris": 1984,
    "layer": "whole"
   },
   "figure_vanguard_body": {
@@ -67,7 +67,7 @@
     "figure_item_vanguard_blade",
     "figure_item_vanguard_shield"
    ],
-   "tris": 452,
+   "tris": 540,
    "layer": "whole"
   },
   "figure_vanguard_legs_light": {
@@ -205,7 +205,7 @@
     "figure_item_lancer_spear",
     "figure_item_lancer_shield"
    ],
-   "tris": 1380,
+   "tris": 1468,
    "layer": "whole"
   },
   "figure_lancer_medium": {
@@ -223,7 +223,7 @@
     "figure_item_lancer_spear",
     "figure_item_lancer_shield"
    ],
-   "tris": 1352,
+   "tris": 1440,
    "layer": "whole"
   },
   "figure_lancer_heavy": {
@@ -241,7 +241,7 @@
     "figure_item_lancer_spear",
     "figure_item_lancer_shield"
    ],
-   "tris": 1452,
+   "tris": 1540,
    "layer": "whole"
   },
   "figure_lancer_body": {
@@ -257,7 +257,7 @@
     "figure_item_lancer_spear",
     "figure_item_lancer_shield"
    ],
-   "tris": 452,
+   "tris": 540,
    "layer": "whole"
   },
   "figure_lancer_legs_light": {
@@ -614,7 +614,7 @@
    "items": [
     "figure_item_invoker_staff"
    ],
-   "tris": 1466,
+   "tris": 1554,
    "layer": "whole"
   },
   "figure_invoker_medium": {
@@ -631,7 +631,7 @@
    "items": [
     "figure_item_invoker_staff"
    ],
-   "tris": 1534,
+   "tris": 1622,
    "layer": "whole"
   },
   "figure_invoker_heavy": {
@@ -648,7 +648,7 @@
    "items": [
     "figure_item_invoker_staff"
    ],
-   "tris": 1656,
+   "tris": 1744,
    "layer": "whole"
   },
   "figure_invoker_body": {
@@ -663,7 +663,7 @@
    "items": [
     "figure_item_invoker_staff"
    ],
-   "tris": 570,
+   "tris": 658,
    "layer": "whole"
   },
   "figure_invoker_legs_light": {
@@ -801,7 +801,7 @@
     "figure_item_arcanist_deck",
     "figure_item_arcanist_focus"
    ],
-   "tris": 1420,
+   "tris": 1508,
    "layer": "whole"
   },
   "figure_arcanist_medium": {
@@ -819,7 +819,7 @@
     "figure_item_arcanist_deck",
     "figure_item_arcanist_focus"
    ],
-   "tris": 1584,
+   "tris": 1672,
    "layer": "whole"
   },
   "figure_arcanist_heavy": {
@@ -837,7 +837,7 @@
     "figure_item_arcanist_deck",
     "figure_item_arcanist_focus"
    ],
-   "tris": 1808,
+   "tris": 1896,
    "layer": "whole"
   },
   "figure_arcanist_body": {
@@ -853,7 +853,7 @@
     "figure_item_arcanist_deck",
     "figure_item_arcanist_focus"
    ],
-   "tris": 432,
+   "tris": 520,
    "layer": "whole"
   },
   "figure_arcanist_legs_light": {
@@ -1006,7 +1006,7 @@
     "figure_item_mystic_blade",
     "figure_item_mystic_blade_off"
    ],
-   "tris": 1386,
+   "tris": 1474,
    "layer": "whole"
   },
   "figure_mystic_medium": {
@@ -1024,7 +1024,7 @@
     "figure_item_mystic_blade",
     "figure_item_mystic_blade_off"
    ],
-   "tris": 1506,
+   "tris": 1594,
    "layer": "whole"
   },
   "figure_mystic_heavy": {
@@ -1042,7 +1042,7 @@
     "figure_item_mystic_blade",
     "figure_item_mystic_blade_off"
    ],
-   "tris": 1506,
+   "tris": 1594,
    "layer": "whole"
   },
   "figure_mystic_body": {
@@ -1058,7 +1058,7 @@
     "figure_item_mystic_blade",
     "figure_item_mystic_blade_off"
    ],
-   "tris": 452,
+   "tris": 540,
    "layer": "whole"
   },
   "figure_mystic_legs_light": {
@@ -1210,7 +1210,7 @@
    "items": [
     "figure_item_lumen_staff"
    ],
-   "tris": 1284,
+   "tris": 1372,
    "layer": "whole"
   },
   "figure_lumen_medium": {
@@ -1227,7 +1227,7 @@
    "items": [
     "figure_item_lumen_staff"
    ],
-   "tris": 1460,
+   "tris": 1548,
    "layer": "whole"
   },
   "figure_lumen_heavy": {
@@ -1244,7 +1244,7 @@
    "items": [
     "figure_item_lumen_staff"
    ],
-   "tris": 1464,
+   "tris": 1552,
    "layer": "whole"
   },
   "figure_lumen_body": {
@@ -1259,7 +1259,7 @@
    "items": [
     "figure_item_lumen_staff"
    ],
-   "tris": 540,
+   "tris": 628,
    "layer": "whole"
   },
   "figure_lumen_legs_light": {
@@ -1411,7 +1411,7 @@
    "items": [
     "figure_item_bard_rod"
    ],
-   "tris": 1464,
+   "tris": 1572,
    "layer": "whole"
   },
   "figure_bard_medium": {
@@ -1428,7 +1428,7 @@
    "items": [
     "figure_item_bard_rod"
    ],
-   "tris": 1792,
+   "tris": 1900,
    "layer": "whole"
   },
   "figure_bard_heavy": {
@@ -1445,7 +1445,7 @@
    "items": [
     "figure_item_bard_rod"
    ],
-   "tris": 1576,
+   "tris": 1684,
    "layer": "whole"
   },
   "figure_bard_body": {
@@ -1460,7 +1460,7 @@
    "items": [
     "figure_item_bard_rod"
    ],
-   "tris": 452,
+   "tris": 560,
    "layer": "whole"
   },
   "figure_bard_legs_light": {
@@ -1813,7 +1813,7 @@
    "items": [
     "figure_item_wraith_scythe"
    ],
-   "tris": 1438,
+   "tris": 1526,
    "layer": "whole"
   },
   "figure_wraith_medium": {
@@ -1830,7 +1830,7 @@
    "items": [
     "figure_item_wraith_scythe"
    ],
-   "tris": 1348,
+   "tris": 1436,
    "layer": "whole"
   },
   "figure_wraith_heavy": {
@@ -1847,7 +1847,7 @@
    "items": [
     "figure_item_wraith_scythe"
    ],
-   "tris": 1544,
+   "tris": 1632,
    "layer": "whole"
   },
   "figure_wraith_body": {
@@ -1862,7 +1862,7 @@
    "items": [
     "figure_item_wraith_scythe"
    ],
-   "tris": 476,
+   "tris": 564,
    "layer": "whole"
   },
   "figure_wraith_legs_light": {
@@ -1998,6 +1998,2271 @@
    "tier": "heavy",
    "armor": "thornweave",
    "tris": 182,
+   "layer": "whole"
+  },
+  "figure_baker": {
+   "look": "baker",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_baker"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "dress",
+   "items": [
+    "figure_item_baker_focus"
+   ],
+   "tris": 1536,
+   "layer": "whole"
+  },
+  "figure_carter": {
+   "look": "carter",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_carter"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "smock",
+   "items": [
+    "figure_item_carter_focus"
+   ],
+   "tris": 1444,
+   "layer": "whole"
+  },
+  "figure_courier": {
+   "look": "courier",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_courier"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "travel",
+   "items": [
+    "figure_item_courier_focus"
+   ],
+   "tris": 1792,
+   "layer": "whole"
+  },
+  "figure_crier": {
+   "look": "crier",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_crier"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "tabard",
+   "items": [
+    "figure_item_crier_focus"
+   ],
+   "tris": 1516,
+   "layer": "whole"
+  },
+  "figure_dockworker": {
+   "look": "dockworker",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_dockworker"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "work",
+   "items": [
+    "figure_item_dockworker_focus"
+   ],
+   "tris": 1224,
+   "layer": "whole"
+  },
+  "figure_elder": {
+   "look": "elder",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_elder"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "robe",
+   "items": [
+    "figure_item_elder_staff"
+   ],
+   "tris": 1360,
+   "layer": "whole"
+  },
+  "figure_farmgirl": {
+   "look": "farmgirl",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_farmgirl"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "smock",
+   "items": [
+    "figure_item_farmgirl_wand"
+   ],
+   "tris": 1280,
+   "layer": "whole"
+  },
+  "figure_farmwife": {
+   "look": "farmwife",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_farmwife"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "work",
+   "items": [
+    "figure_item_farmwife_staff"
+   ],
+   "tris": 1384,
+   "layer": "whole"
+  },
+  "figure_granny": {
+   "look": "granny",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_granny"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "shawl",
+   "items": [
+    "figure_item_granny_focus"
+   ],
+   "tris": 1604,
+   "layer": "whole"
+  },
+  "figure_guard": {
+   "look": "guard",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_guard"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "watch",
+   "items": [
+    "figure_item_guard_spear"
+   ],
+   "tris": 1560,
+   "layer": "whole"
+  },
+  "figure_hermit": {
+   "look": "hermit",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_hermit"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "coat",
+   "items": [
+    "figure_item_hermit_staff"
+   ],
+   "tris": 1326,
+   "layer": "whole"
+  },
+  "figure_kid": {
+   "look": "kid",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_kid"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "tunic",
+   "items": [
+    "figure_item_kid_wand"
+   ],
+   "tris": 1224,
+   "layer": "whole"
+  },
+  "figure_merchant": {
+   "look": "merchant",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_merchant"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "coat",
+   "items": [
+    "figure_item_merchant_focus"
+   ],
+   "tris": 1468,
+   "layer": "whole"
+  },
+  "figure_mother": {
+   "look": "mother",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_mother"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "dress",
+   "items": [
+    "figure_item_mother_focus"
+   ],
+   "tris": 1404,
+   "layer": "whole"
+  },
+  "figure_mudlark": {
+   "look": "mudlark",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_mudlark"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "smock",
+   "items": [
+    "figure_item_mudlark_wand"
+   ],
+   "tris": 1380,
+   "layer": "whole"
+  },
+  "figure_nurse": {
+   "look": "nurse",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_nurse"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "dress",
+   "items": [
+    "figure_item_nurse_focus"
+   ],
+   "tris": 1554,
+   "layer": "whole"
+  },
+  "figure_pedlar": {
+   "look": "pedlar",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_pedlar"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "road",
+   "items": [
+    "figure_item_pedlar_staff"
+   ],
+   "tris": 1476,
+   "layer": "whole"
+  },
+  "figure_pilgrim": {
+   "look": "pilgrim",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_pilgrim"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "cloak",
+   "items": [
+    "figure_item_pilgrim_staff"
+   ],
+   "tris": 1432,
+   "layer": "whole"
+  },
+  "figure_potboy": {
+   "look": "potboy",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_potboy"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "apron",
+   "items": [
+    "figure_item_potboy_focus"
+   ],
+   "tris": 1340,
+   "layer": "whole"
+  },
+  "figure_priest": {
+   "look": "priest",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_priest"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "robe",
+   "items": [
+    "figure_item_priest_focus"
+   ],
+   "tris": 1412,
+   "layer": "whole"
+  },
+  "figure_ropemaker": {
+   "look": "ropemaker",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_ropemaker"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "apron",
+   "items": [
+    "figure_item_ropemaker_focus"
+   ],
+   "tris": 1438,
+   "layer": "whole"
+  },
+  "figure_sailor": {
+   "look": "sailor",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_sailor"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "coat",
+   "items": [
+    "figure_item_sailor_focus"
+   ],
+   "tris": 1426,
+   "layer": "whole"
+  },
+  "figure_traveler": {
+   "look": "traveler",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_traveler"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "cloak",
+   "items": [
+    "figure_item_traveler_staff"
+   ],
+   "tris": 1494,
+   "layer": "whole"
+  },
+  "figure_veteran": {
+   "look": "veteran",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_veteran"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "coat",
+   "items": [
+    "figure_item_veteran_staff"
+   ],
+   "tris": 1548,
+   "layer": "whole"
+  },
+  "figure_villager": {
+   "look": "villager",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_villager"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "jacket",
+   "items": [
+    "figure_item_villager_focus"
+   ],
+   "tris": 1360,
+   "layer": "whole"
+  },
+  "figure_folk_01": {
+   "look": "figure_folk_01",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_pedlar"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "road",
+   "items": [
+    "figure_item_pedlar_staff"
+   ],
+   "folk": {
+    "template": "pedlar",
+    "frame": "elder",
+    "build": "average",
+    "dyes": {
+     "earth": "terra",
+     "ember": "red",
+     "hex": "clay"
+    },
+    "skin": 0,
+    "hair": "grey"
+   },
+   "tris": 1476,
+   "layer": "whole"
+  },
+  "figure_folk_02": {
+   "look": "figure_folk_02",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_dockworker"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "work",
+   "items": [
+    "figure_item_dockworker_focus"
+   ],
+   "folk": {
+    "template": "dockworker",
+    "frame": "man",
+    "build": "broad",
+    "dyes": {},
+    "skin": 0,
+    "hair": "brown",
+    "headwear": "merchant"
+   },
+   "tris": 1224,
+   "layer": "whole"
+  },
+  "figure_folk_03": {
+   "look": "figure_folk_03",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_merchant"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "coat",
+   "items": [
+    "figure_item_merchant_focus"
+   ],
+   "folk": {
+    "template": "merchant",
+    "frame": "man",
+    "build": "broad",
+    "dyes": {
+     "earth": "stone",
+     "moss": "clay",
+     "stone": "clay"
+    },
+    "skin": 0,
+    "hair": "brown",
+    "headwear": "traveler"
+   },
+   "tris": 1594,
+   "layer": "whole"
+  },
+  "figure_folk_04": {
+   "look": "figure_folk_04",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_pilgrim"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "cloak",
+   "items": [
+    "figure_item_pilgrim_staff"
+   ],
+   "folk": {
+    "template": "pilgrim",
+    "frame": "elder",
+    "build": "thin",
+    "dyes": {
+     "stone": "earth",
+     "tide": "heath"
+    },
+    "skin": 2,
+    "hair": "grey"
+   },
+   "tris": 1432,
+   "layer": "whole"
+  },
+  "figure_folk_05": {
+   "look": "figure_folk_05",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_villager"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "jacket",
+   "items": [
+    "figure_item_villager_focus"
+   ],
+   "folk": {
+    "template": "villager",
+    "frame": "man",
+    "build": "broad",
+    "dyes": {
+     "earth": "ink",
+     "stone": "terra"
+    },
+    "skin": 0,
+    "hair": "black",
+    "headwear": "merchant",
+    "cut": "courier"
+   },
+   "tris": 1474,
+   "layer": "whole"
+  },
+  "figure_folk_06": {
+   "look": "figure_folk_06",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_ropemaker"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "apron",
+   "items": [
+    "figure_item_ropemaker_focus"
+   ],
+   "folk": {
+    "template": "ropemaker",
+    "frame": "elder",
+    "build": "stout",
+    "dyes": {
+     "earth": "clay"
+    },
+    "skin": 1,
+    "hair": "grey",
+    "cut": "ropemaker"
+   },
+   "tris": 1438,
+   "layer": "whole"
+  },
+  "figure_folk_07": {
+   "look": "figure_folk_07",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_carter"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "smock",
+   "items": [
+    "figure_item_carter_focus"
+   ],
+   "folk": {
+    "template": "carter",
+    "frame": "man",
+    "build": "short",
+    "dyes": {
+     "moss": "blue",
+     "stone": "terra"
+    },
+    "skin": 2,
+    "hair": "grey"
+   },
+   "tris": 1444,
+   "layer": "whole"
+  },
+  "figure_folk_08": {
+   "look": "figure_folk_08",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_nurse"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "dress",
+   "items": [
+    "figure_item_nurse_focus"
+   ],
+   "folk": {
+    "template": "nurse",
+    "frame": "woman",
+    "build": "short",
+    "dyes": {
+     "stone": "earth",
+     "tide": "clay"
+    },
+    "skin": 0,
+    "hair": "fair",
+    "headwear": "nurse",
+    "cut": "mother"
+   },
+   "tris": 1554,
+   "layer": "whole"
+  },
+  "figure_folk_09": {
+   "look": "figure_folk_09",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_kid"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "tunic",
+   "items": [
+    "figure_item_kid_wand"
+   ],
+   "folk": {
+    "template": "kid",
+    "frame": "kid",
+    "build": "tall",
+    "dyes": {
+     "earth": "ink",
+     "moss": "grass"
+    },
+    "skin": 0,
+    "hair": "black",
+    "headwear": "mudlark"
+   },
+   "tris": 1224,
+   "layer": "whole"
+  },
+  "figure_folk_10": {
+   "look": "figure_folk_10",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_nurse"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "dress",
+   "items": [
+    "figure_item_nurse_focus"
+   ],
+   "folk": {
+    "template": "nurse",
+    "frame": "woman",
+    "build": "tall",
+    "dyes": {
+     "earth": "ink",
+     "stone": "clay",
+     "tide": "cloth"
+    },
+    "skin": 0,
+    "hair": "brown",
+    "cut": "nurse"
+   },
+   "tris": 1554,
+   "layer": "whole"
+  },
+  "figure_folk_11": {
+   "look": "figure_folk_11",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_carter"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "smock",
+   "items": [
+    "figure_item_carter_focus"
+   ],
+   "folk": {
+    "template": "carter",
+    "frame": "man",
+    "build": "average",
+    "dyes": {
+     "moss": "grass"
+    },
+    "skin": 3,
+    "hair": "red"
+   },
+   "tris": 1444,
+   "layer": "whole"
+  },
+  "figure_folk_12": {
+   "look": "figure_folk_12",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_baker"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "dress",
+   "items": [
+    "figure_item_baker_focus"
+   ],
+   "folk": {
+    "template": "baker",
+    "frame": "woman",
+    "build": "stout",
+    "dyes": {
+     "earth": "sand",
+     "ember": "woad",
+     "moss": "purple"
+    },
+    "skin": 3,
+    "hair": "brown"
+   },
+   "tris": 1536,
+   "layer": "whole"
+  },
+  "figure_folk_13": {
+   "look": "figure_folk_13",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_elder"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "robe",
+   "items": [
+    "figure_item_elder_staff"
+   ],
+   "folk": {
+    "template": "elder",
+    "frame": "elder",
+    "build": "thin",
+    "dyes": {
+     "stone": "earth"
+    },
+    "skin": 3,
+    "hair": "white"
+   },
+   "tris": 1360,
+   "layer": "whole"
+  },
+  "figure_folk_14": {
+   "look": "figure_folk_14",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_elder"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "robe",
+   "items": [
+    "figure_item_elder_staff"
+   ],
+   "folk": {
+    "template": "elder",
+    "frame": "elder",
+    "build": "short",
+    "dyes": {
+     "stone": "sand"
+    },
+    "skin": 0,
+    "hair": "grey",
+    "headwear": "elder"
+   },
+   "tris": 1360,
+   "layer": "whole"
+  },
+  "figure_folk_15": {
+   "look": "figure_folk_15",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_traveler"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "cloak",
+   "items": [
+    "figure_item_traveler_staff"
+   ],
+   "folk": {
+    "template": "traveler",
+    "frame": "man",
+    "build": "thin",
+    "dyes": {
+     "earth": "sand",
+     "moss": "terra"
+    },
+    "skin": 1,
+    "hair": "brown"
+   },
+   "tris": 1588,
+   "layer": "whole"
+  },
+  "figure_folk_16": {
+   "look": "figure_folk_16",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_hermit"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "coat",
+   "items": [
+    "figure_item_hermit_staff"
+   ],
+   "folk": {
+    "template": "hermit",
+    "frame": "elder",
+    "build": "thin",
+    "dyes": {
+     "moss": "rose"
+    },
+    "skin": 2,
+    "hair": "grey",
+    "cut": "ropemaker"
+   },
+   "tris": 1476,
+   "layer": "whole"
+  },
+  "figure_folk_17": {
+   "look": "figure_folk_17",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_pilgrim"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "cloak",
+   "items": [
+    "figure_item_pilgrim_staff"
+   ],
+   "folk": {
+    "template": "pilgrim",
+    "frame": "elder",
+    "build": "short",
+    "dyes": {
+     "earth": "clay",
+     "stone": "clay",
+     "tide": "purple"
+    },
+    "skin": 0,
+    "hair": "grey",
+    "headwear": "granny",
+    "cut": "pilgrim"
+   },
+   "tris": 1448,
+   "layer": "whole"
+  },
+  "figure_folk_18": {
+   "look": "figure_folk_18",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_veteran"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "coat",
+   "items": [
+    "figure_item_veteran_staff"
+   ],
+   "folk": {
+    "template": "veteran",
+    "frame": "elder",
+    "build": "stout",
+    "dyes": {
+     "earth": "stone",
+     "moss": "rose",
+     "sun": "shallows"
+    },
+    "skin": 2,
+    "hair": "grey",
+    "cut": "ropemaker"
+   },
+   "tris": 1698,
+   "layer": "whole"
+  },
+  "figure_folk_19": {
+   "look": "figure_folk_19",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_ropemaker"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "apron",
+   "items": [
+    "figure_item_ropemaker_focus"
+   ],
+   "folk": {
+    "template": "ropemaker",
+    "frame": "elder",
+    "build": "average",
+    "dyes": {
+     "stone": "ink"
+    },
+    "skin": 2,
+    "hair": "white",
+    "cut": "elder"
+   },
+   "tris": 1422,
+   "layer": "whole"
+  },
+  "figure_folk_20": {
+   "look": "figure_folk_20",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_sailor"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "coat",
+   "items": [
+    "figure_item_sailor_focus"
+   ],
+   "folk": {
+    "template": "sailor",
+    "frame": "man",
+    "build": "broad",
+    "dyes": {
+     "earth": "stone",
+     "ember": "woad"
+    },
+    "skin": 3,
+    "hair": "dark"
+   },
+   "tris": 1426,
+   "layer": "whole"
+  },
+  "figure_folk_21": {
+   "look": "figure_folk_21",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_veteran"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "coat",
+   "items": [
+    "figure_item_veteran_staff"
+   ],
+   "folk": {
+    "template": "veteran",
+    "frame": "elder",
+    "build": "thin",
+    "dyes": {
+     "earth": "terra",
+     "moss": "purple",
+     "stone": "earth",
+     "sun": "red"
+    },
+    "skin": 1,
+    "hair": "dark",
+    "headwear": "elder"
+   },
+   "tris": 1432,
+   "layer": "whole"
+  },
+  "figure_folk_22": {
+   "look": "figure_folk_22",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_farmgirl"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "smock",
+   "items": [
+    "figure_item_farmgirl_wand"
+   ],
+   "folk": {
+    "template": "farmgirl",
+    "frame": "kid",
+    "build": "average",
+    "dyes": {
+     "ember": "straw"
+    },
+    "skin": 2,
+    "hair": "brown"
+   },
+   "tris": 1280,
+   "layer": "whole"
+  },
+  "figure_folk_23": {
+   "look": "figure_folk_23",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_villager"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "jacket",
+   "items": [
+    "figure_item_villager_focus"
+   ],
+   "folk": {
+    "template": "villager",
+    "frame": "man",
+    "build": "thin",
+    "dyes": {},
+    "skin": 0,
+    "hair": "brown",
+    "headwear": "carter"
+   },
+   "tris": 1476,
+   "layer": "whole"
+  },
+  "figure_folk_24": {
+   "look": "figure_folk_24",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_granny"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "shawl",
+   "items": [
+    "figure_item_granny_focus"
+   ],
+   "folk": {
+    "template": "granny",
+    "frame": "elder",
+    "build": "thin",
+    "dyes": {
+     "moss": "heath"
+    },
+    "skin": 3,
+    "hair": "white",
+    "cut": "pedlar"
+   },
+   "tris": 1604,
+   "layer": "whole"
+  },
+  "figure_folk_25": {
+   "look": "figure_folk_25",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_potboy"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "apron",
+   "items": [
+    "figure_item_potboy_focus"
+   ],
+   "folk": {
+    "template": "potboy",
+    "frame": "man",
+    "build": "short",
+    "dyes": {
+     "earth": "clay",
+     "moss": "heath",
+     "stone": "terra"
+    },
+    "skin": 3,
+    "hair": "red",
+    "headwear": "carter",
+    "cut": "potboy"
+   },
+   "tris": 1456,
+   "layer": "whole"
+  },
+  "figure_folk_26": {
+   "look": "figure_folk_26",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_villager"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "jacket",
+   "items": [
+    "figure_item_villager_focus"
+   ],
+   "folk": {
+    "template": "villager",
+    "frame": "man",
+    "build": "average",
+    "dyes": {
+     "earth": "clay"
+    },
+    "skin": 2,
+    "hair": "dark",
+    "headwear": "villager",
+    "cut": "traveler"
+   },
+   "tris": 1360,
+   "layer": "whole"
+  },
+  "figure_folk_27": {
+   "look": "figure_folk_27",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_dockworker"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "work",
+   "items": [
+    "figure_item_dockworker_focus"
+   ],
+   "folk": {
+    "template": "dockworker",
+    "frame": "man",
+    "build": "average",
+    "dyes": {
+     "stone": "terra"
+    },
+    "skin": 2,
+    "hair": "brown",
+    "headwear": "merchant"
+   },
+   "tris": 1224,
+   "layer": "whole"
+  },
+  "figure_folk_28": {
+   "look": "figure_folk_28",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_granny"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "shawl",
+   "items": [
+    "figure_item_granny_focus"
+   ],
+   "folk": {
+    "template": "granny",
+    "frame": "elder",
+    "build": "stout",
+    "dyes": {
+     "moss": "blue"
+    },
+    "skin": 1,
+    "hair": "dark",
+    "cut": "pedlar"
+   },
+   "tris": 1604,
+   "layer": "whole"
+  },
+  "figure_folk_29": {
+   "look": "figure_folk_29",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_farmgirl"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "smock",
+   "items": [
+    "figure_item_farmgirl_wand"
+   ],
+   "folk": {
+    "template": "farmgirl",
+    "frame": "kid",
+    "build": "average",
+    "dyes": {
+     "ember": "grass"
+    },
+    "skin": 2,
+    "hair": "brown"
+   },
+   "tris": 1280,
+   "layer": "whole"
+  },
+  "figure_folk_30": {
+   "look": "figure_folk_30",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_baker"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "dress",
+   "items": [
+    "figure_item_baker_focus"
+   ],
+   "folk": {
+    "template": "baker",
+    "frame": "woman",
+    "build": "thin",
+    "dyes": {
+     "ember": "rose",
+     "moss": "woad",
+     "stone": "earth"
+    },
+    "skin": 1,
+    "hair": "black",
+    "headwear": "baker"
+   },
+   "tris": 1536,
+   "layer": "whole"
+  },
+  "figure_folk_31": {
+   "look": "figure_folk_31",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_mudlark"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "smock",
+   "items": [
+    "figure_item_mudlark_wand"
+   ],
+   "folk": {
+    "template": "mudlark",
+    "frame": "kid",
+    "build": "short",
+    "dyes": {
+     "tide": "blue"
+    },
+    "skin": 3,
+    "hair": "brown"
+   },
+   "tris": 1380,
+   "layer": "whole"
+  },
+  "figure_folk_32": {
+   "look": "figure_folk_32",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_sailor"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "coat",
+   "items": [
+    "figure_item_sailor_focus"
+   ],
+   "folk": {
+    "template": "sailor",
+    "frame": "man",
+    "build": "short",
+    "dyes": {
+     "ember": "cloth",
+     "moss": "straw"
+    },
+    "skin": 2,
+    "hair": "dark",
+    "headwear": "traveler",
+    "cut": "courier"
+   },
+   "tris": 1480,
+   "layer": "whole"
+  },
+  "figure_folk_33": {
+   "look": "figure_folk_33",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_kid"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "tunic",
+   "items": [
+    "figure_item_kid_wand"
+   ],
+   "folk": {
+    "template": "kid",
+    "frame": "kid",
+    "build": "average",
+    "dyes": {
+     "earth": "terra",
+     "moss": "terra"
+    },
+    "skin": 1,
+    "hair": "brown",
+    "headwear": "mudlark"
+   },
+   "tris": 1224,
+   "layer": "whole"
+  },
+  "figure_folk_34": {
+   "look": "figure_folk_34",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_nurse"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "dress",
+   "items": [
+    "figure_item_nurse_focus"
+   ],
+   "folk": {
+    "template": "nurse",
+    "frame": "woman",
+    "build": "tall",
+    "dyes": {
+     "stone": "clay",
+     "tide": "sage"
+    },
+    "skin": 0,
+    "hair": "fair",
+    "cut": "nurse"
+   },
+   "tris": 1554,
+   "layer": "whole"
+  },
+  "figure_folk_35": {
+   "look": "figure_folk_35",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_potboy"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "apron",
+   "items": [
+    "figure_item_potboy_focus"
+   ],
+   "folk": {
+    "template": "potboy",
+    "frame": "man",
+    "build": "stout",
+    "dyes": {
+     "moss": "purple",
+     "stone": "ink"
+    },
+    "skin": 1,
+    "hair": "dark"
+   },
+   "tris": 1340,
+   "layer": "whole"
+  },
+  "figure_folk_36": {
+   "look": "figure_folk_36",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_farmwife"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "work",
+   "items": [
+    "figure_item_farmwife_staff"
+   ],
+   "folk": {
+    "template": "farmwife",
+    "frame": "woman",
+    "build": "average",
+    "dyes": {
+     "moss": "clay",
+     "sun": "heath"
+    },
+    "skin": 1,
+    "hair": "red"
+   },
+   "tris": 1384,
+   "layer": "whole"
+  },
+  "figure_folk_37": {
+   "look": "figure_folk_37",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_farmgirl"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "smock",
+   "items": [
+    "figure_item_farmgirl_wand"
+   ],
+   "folk": {
+    "template": "farmgirl",
+    "frame": "kid",
+    "build": "average",
+    "dyes": {
+     "earth": "sand",
+     "ember": "grass"
+    },
+    "skin": 2,
+    "hair": "dark",
+    "headwear": "farmgirl",
+    "cut": "farmgirl"
+   },
+   "tris": 1280,
+   "layer": "whole"
+  },
+  "figure_folk_38": {
+   "look": "figure_folk_38",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_courier"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "travel",
+   "items": [
+    "figure_item_courier_focus"
+   ],
+   "folk": {
+    "template": "courier",
+    "frame": "man",
+    "build": "average",
+    "dyes": {
+     "stone": "ink",
+     "tide": "heath"
+    },
+    "skin": 1,
+    "hair": "red",
+    "headwear": "dockworker",
+    "cut": "carter"
+   },
+   "tris": 1612,
+   "layer": "whole"
+  },
+  "figure_folk_39": {
+   "look": "figure_folk_39",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_mother"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "dress",
+   "items": [
+    "figure_item_mother_focus"
+   ],
+   "folk": {
+    "template": "mother",
+    "frame": "woman",
+    "build": "average",
+    "dyes": {
+     "earth": "ink",
+     "moss": "sage"
+    },
+    "skin": 1,
+    "hair": "dark",
+    "headwear": "mother",
+    "cut": "farmwife"
+   },
+   "tris": 1404,
+   "layer": "whole"
+  },
+  "figure_folk_40": {
+   "look": "figure_folk_40",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_pedlar"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "road",
+   "items": [
+    "figure_item_pedlar_staff"
+   ],
+   "folk": {
+    "template": "pedlar",
+    "frame": "elder",
+    "build": "average",
+    "dyes": {
+     "ember": "terra",
+     "hex": "rose"
+    },
+    "skin": 1,
+    "hair": "white",
+    "headwear": "granny"
+   },
+   "tris": 1548,
+   "layer": "whole"
+  },
+  "figure_folk_41": {
+   "look": "figure_folk_41",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_hermit"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "coat",
+   "items": [
+    "figure_item_hermit_staff"
+   ],
+   "folk": {
+    "template": "hermit",
+    "frame": "elder",
+    "build": "average",
+    "dyes": {
+     "earth": "sand",
+     "moss": "woad"
+    },
+    "skin": 2,
+    "hair": "white",
+    "headwear": "hermit",
+    "cut": "elder"
+   },
+   "tris": 1460,
+   "layer": "whole"
+  },
+  "figure_folk_42": {
+   "look": "figure_folk_42",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_mother"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "dress",
+   "items": [
+    "figure_item_mother_focus"
+   ],
+   "folk": {
+    "template": "mother",
+    "frame": "woman",
+    "build": "tall",
+    "dyes": {
+     "earth": "stone",
+     "moss": "heath"
+    },
+    "skin": 1,
+    "hair": "red"
+   },
+   "tris": 1404,
+   "layer": "whole"
+  },
+  "figure_folk_43": {
+   "look": "figure_folk_43",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_merchant"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "coat",
+   "items": [
+    "figure_item_merchant_focus"
+   ],
+   "folk": {
+    "template": "merchant",
+    "frame": "man",
+    "build": "average",
+    "dyes": {},
+    "skin": 0,
+    "hair": "black"
+   },
+   "tris": 1468,
+   "layer": "whole"
+  },
+  "figure_folk_44": {
+   "look": "figure_folk_44",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_kid"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "tunic",
+   "items": [
+    "figure_item_kid_wand"
+   ],
+   "folk": {
+    "template": "kid",
+    "frame": "kid",
+    "build": "tall",
+    "dyes": {
+     "moss": "roof"
+    },
+    "skin": 0,
+    "hair": "brown",
+    "headwear": "kid"
+   },
+   "tris": 1224,
+   "layer": "whole"
+  },
+  "figure_folk_45": {
+   "look": "figure_folk_45",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_baker"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "dress",
+   "items": [
+    "figure_item_baker_focus"
+   ],
+   "folk": {
+    "template": "baker",
+    "frame": "woman",
+    "build": "tall",
+    "dyes": {
+     "ember": "blue",
+     "moss": "shallows"
+    },
+    "skin": 1,
+    "hair": "brown",
+    "cut": "farmwife"
+   },
+   "tris": 1516,
+   "layer": "whole"
+  },
+  "figure_folk_46": {
+   "look": "figure_folk_46",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_farmwife"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "work",
+   "items": [
+    "figure_item_farmwife_staff"
+   ],
+   "folk": {
+    "template": "farmwife",
+    "frame": "woman",
+    "build": "thin",
+    "dyes": {
+     "moss": "sage",
+     "stone": "terra",
+     "sun": "shallows"
+    },
+    "skin": 3,
+    "hair": "dark"
+   },
+   "tris": 1384,
+   "layer": "whole"
+  },
+  "figure_folk_47": {
+   "look": "figure_folk_47",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_traveler"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "cloak",
+   "items": [
+    "figure_item_traveler_staff"
+   ],
+   "folk": {
+    "template": "traveler",
+    "frame": "man",
+    "build": "average",
+    "dyes": {
+     "moss": "rose",
+     "stone": "earth"
+    },
+    "skin": 0,
+    "hair": "brown",
+    "headwear": "villager"
+   },
+   "tris": 1368,
+   "layer": "whole"
+  },
+  "figure_folk_48": {
+   "look": "figure_folk_48",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_mudlark"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "smock",
+   "items": [
+    "figure_item_mudlark_wand"
+   ],
+   "folk": {
+    "template": "mudlark",
+    "frame": "kid",
+    "build": "average",
+    "dyes": {
+     "tide": "grass"
+    },
+    "skin": 2,
+    "hair": "fair",
+    "cut": "mudlark"
+   },
+   "tris": 1380,
+   "layer": "whole"
+  },
+  "figure_folk_49": {
+   "look": "figure_folk_49",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_courier"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "travel",
+   "items": [
+    "figure_item_courier_focus"
+   ],
+   "folk": {
+    "template": "courier",
+    "frame": "man",
+    "build": "tall",
+    "dyes": {
+     "earth": "sand",
+     "tide": "straw"
+    },
+    "skin": 0,
+    "hair": "brown",
+    "cut": "courier"
+   },
+   "tris": 1792,
+   "layer": "whole"
+  },
+  "figure_folk_50": {
+   "look": "figure_folk_50",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_farmwife"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "work",
+   "items": [
+    "figure_item_farmwife_staff"
+   ],
+   "folk": {
+    "template": "farmwife",
+    "frame": "woman",
+    "build": "average",
+    "dyes": {
+     "earth": "terra",
+     "moss": "grass",
+     "sun": "blue"
+    },
+    "skin": 2,
+    "hair": "black"
+   },
+   "tris": 1384,
+   "layer": "whole"
+  },
+  "figure_folk_51": {
+   "look": "figure_folk_51",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_mudlark"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "smock",
+   "items": [
+    "figure_item_mudlark_wand"
+   ],
+   "folk": {
+    "template": "mudlark",
+    "frame": "kid",
+    "build": "average",
+    "dyes": {
+     "tide": "grass"
+    },
+    "skin": 2,
+    "hair": "dark"
+   },
+   "tris": 1380,
+   "layer": "whole"
+  },
+  "figure_folk_52": {
+   "look": "figure_folk_52",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_traveler"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "cloak",
+   "items": [
+    "figure_item_traveler_staff"
+   ],
+   "folk": {
+    "template": "traveler",
+    "frame": "man",
+    "build": "broad",
+    "dyes": {
+     "moss": "rose",
+     "stone": "terra"
+    },
+    "skin": 0,
+    "hair": "dark",
+    "headwear": "potboy"
+   },
+   "tris": 1462,
+   "layer": "whole"
+  },
+  "figure_folk_53": {
+   "look": "figure_folk_53",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_sailor"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "coat",
+   "items": [
+    "figure_item_sailor_focus"
+   ],
+   "folk": {
+    "template": "sailor",
+    "frame": "man",
+    "build": "tall",
+    "dyes": {
+     "earth": "clay",
+     "ember": "blue"
+    },
+    "skin": 1,
+    "hair": "fair",
+    "headwear": "carter",
+    "cut": "potboy"
+   },
+   "tris": 1470,
+   "layer": "whole"
+  },
+  "figure_folk_54": {
+   "look": "figure_folk_54",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_villager"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "jacket",
+   "items": [
+    "figure_item_villager_focus"
+   ],
+   "folk": {
+    "template": "villager",
+    "frame": "man",
+    "build": "average",
+    "dyes": {
+     "earth": "ink",
+     "stone": "earth"
+    },
+    "skin": 3,
+    "hair": "grey",
+    "headwear": "dockworker",
+    "cut": "traveler"
+   },
+   "tris": 1360,
+   "layer": "whole"
+  },
+  "figure_folk_55": {
+   "look": "figure_folk_55",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_mother"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "dress",
+   "items": [
+    "figure_item_mother_focus"
+   ],
+   "folk": {
+    "template": "mother",
+    "frame": "woman",
+    "build": "average",
+    "dyes": {
+     "earth": "sand",
+     "ember": "heath",
+     "moss": "shallows"
+    },
+    "skin": 0,
+    "hair": "fair",
+    "headwear": "baker"
+   },
+   "tris": 1496,
+   "layer": "whole"
+  },
+  "figure_folk_56": {
+   "look": "figure_folk_56",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_courier"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "travel",
+   "items": [
+    "figure_item_courier_focus"
+   ],
+   "folk": {
+    "template": "courier",
+    "frame": "man",
+    "build": "short",
+    "dyes": {
+     "earth": "stone",
+     "tide": "rose"
+    },
+    "skin": 1,
+    "hair": "brown",
+    "cut": "potboy"
+   },
+   "tris": 1792,
+   "layer": "whole"
+  },
+  "figure_folk_57": {
+   "look": "figure_folk_57",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_baker"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "dress",
+   "items": [
+    "figure_item_baker_focus"
+   ],
+   "folk": {
+    "template": "baker",
+    "frame": "woman",
+    "build": "average",
+    "dyes": {
+     "earth": "stone",
+     "ember": "cloth",
+     "moss": "shallows"
+    },
+    "skin": 0,
+    "hair": "black",
+    "headwear": "baker"
+   },
+   "tris": 1536,
+   "layer": "whole"
+  },
+  "figure_folk_58": {
+   "look": "figure_folk_58",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_sailor"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "coat",
+   "items": [
+    "figure_item_sailor_focus"
+   ],
+   "folk": {
+    "template": "sailor",
+    "frame": "man",
+    "build": "average",
+    "dyes": {
+     "ember": "purple",
+     "tide": "ochre"
+    },
+    "skin": 2,
+    "hair": "red",
+    "headwear": "courier"
+   },
+   "tris": 1474,
+   "layer": "whole"
+  },
+  "figure_folk_59": {
+   "look": "figure_folk_59",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_pilgrim"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "cloak",
+   "items": [
+    "figure_item_pilgrim_staff"
+   ],
+   "folk": {
+    "template": "pilgrim",
+    "frame": "elder",
+    "build": "stout",
+    "dyes": {
+     "tide": "straw"
+    },
+    "skin": 0,
+    "hair": "white",
+    "headwear": "granny"
+   },
+   "tris": 1448,
+   "layer": "whole"
+  },
+  "figure_folk_60": {
+   "look": "figure_folk_60",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_farmwife"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "work",
+   "items": [
+    "figure_item_farmwife_staff"
+   ],
+   "folk": {
+    "template": "farmwife",
+    "frame": "woman",
+    "build": "average",
+    "dyes": {
+     "earth": "stone",
+     "ember": "purple",
+     "moss": "straw",
+     "stone": "terra",
+     "sun": "grass"
+    },
+    "skin": 0,
+    "hair": "dark",
+    "headwear": "baker",
+    "cut": "baker"
+   },
+   "tris": 1404,
+   "layer": "whole"
+  },
+  "figure_folk_61": {
+   "look": "figure_folk_61",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_carter"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "smock",
+   "items": [
+    "figure_item_carter_focus"
+   ],
+   "folk": {
+    "template": "carter",
+    "frame": "man",
+    "build": "average",
+    "dyes": {
+     "earth": "clay",
+     "moss": "red"
+    },
+    "skin": 3,
+    "hair": "dark"
+   },
+   "tris": 1444,
+   "layer": "whole"
+  },
+  "figure_folk_62": {
+   "look": "figure_folk_62",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_villager"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "jacket",
+   "items": [
+    "figure_item_villager_focus"
+   ],
+   "folk": {
+    "template": "villager",
+    "frame": "man",
+    "build": "tall",
+    "dyes": {
+     "stone": "terra"
+    },
+    "skin": 0,
+    "hair": "brown",
+    "headwear": "potboy"
+   },
+   "tris": 1360,
+   "layer": "whole"
+  },
+  "figure_folk_63": {
+   "look": "figure_folk_63",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_baker"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "dress",
+   "items": [
+    "figure_item_baker_focus"
+   ],
+   "folk": {
+    "template": "baker",
+    "frame": "woman",
+    "build": "stout",
+    "dyes": {
+     "ember": "grass",
+     "moss": "straw"
+    },
+    "skin": 0,
+    "hair": "red",
+    "cut": "farmwife"
+   },
+   "tris": 1516,
+   "layer": "whole"
+  },
+  "figure_folk_64": {
+   "look": "figure_folk_64",
+   "kind": "townsfolk",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_nurse"
+   ],
+   "slot": "figure",
+   "tier": "medium",
+   "armor": "dress",
+   "items": [
+    "figure_item_nurse_focus"
+   ],
+   "folk": {
+    "template": "nurse",
+    "frame": "woman",
+    "build": "tall",
+    "dyes": {
+     "earth": "stone",
+     "tide": "shallows"
+    },
+    "skin": 1,
+    "hair": "black",
+    "headwear": "mother"
+   },
+   "tris": 1492,
    "layer": "whole"
   },
   "figure_item_vanguard_blade": {
@@ -2310,6 +4575,499 @@
     ]
    },
    "tris": 124,
+   "layer": "whole"
+  },
+  "figure_item_baker_focus": {
+   "slot": "figure_item",
+   "look": "baker",
+   "item": "focus",
+   "family": "focus",
+   "socket": "socket_hip_l",
+   "hand": "main",
+   "points": {
+    "release": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "tris": 12,
+   "layer": "whole"
+  },
+  "figure_item_carter_focus": {
+   "slot": "figure_item",
+   "look": "carter",
+   "item": "focus",
+   "family": "focus",
+   "socket": "socket_hip_l",
+   "hand": "main",
+   "points": {
+    "release": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "tris": 12,
+   "layer": "whole"
+  },
+  "figure_item_courier_focus": {
+   "slot": "figure_item",
+   "look": "courier",
+   "item": "focus",
+   "family": "focus",
+   "socket": "socket_hip_l",
+   "hand": "main",
+   "points": {
+    "release": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "tris": 12,
+   "layer": "whole"
+  },
+  "figure_item_crier_focus": {
+   "slot": "figure_item",
+   "look": "crier",
+   "item": "focus",
+   "family": "focus",
+   "socket": "socket_hip_l",
+   "hand": "main",
+   "points": {
+    "release": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "tris": 12,
+   "layer": "whole"
+  },
+  "figure_item_dockworker_focus": {
+   "slot": "figure_item",
+   "look": "dockworker",
+   "item": "focus",
+   "family": "focus",
+   "socket": "socket_hip_l",
+   "hand": "main",
+   "points": {
+    "release": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "tris": 12,
+   "layer": "whole"
+  },
+  "figure_item_elder_staff": {
+   "slot": "figure_item",
+   "look": "elder",
+   "item": "staff",
+   "family": "staff",
+   "socket": "socket_main",
+   "hand": "main",
+   "points": {
+    "release": [
+     0.0,
+     0.4569,
+     0.0
+    ]
+   },
+   "tris": 56,
+   "layer": "whole"
+  },
+  "figure_item_farmgirl_wand": {
+   "slot": "figure_item",
+   "look": "farmgirl",
+   "item": "wand",
+   "family": "wand",
+   "socket": "socket_main",
+   "hand": "main",
+   "points": {
+    "release": [
+     0.0,
+     0.6909,
+     0.0
+    ]
+   },
+   "tris": 50,
+   "layer": "whole"
+  },
+  "figure_item_farmwife_staff": {
+   "slot": "figure_item",
+   "look": "farmwife",
+   "item": "staff",
+   "family": "staff",
+   "socket": "socket_main",
+   "hand": "main",
+   "points": {
+    "release": [
+     0.0,
+     1.2061,
+     0.0
+    ]
+   },
+   "tris": 56,
+   "layer": "whole"
+  },
+  "figure_item_granny_focus": {
+   "slot": "figure_item",
+   "look": "granny",
+   "item": "focus",
+   "family": "focus",
+   "socket": "socket_hip_l",
+   "hand": "main",
+   "points": {
+    "release": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "tris": 12,
+   "layer": "whole"
+  },
+  "figure_item_guard_spear": {
+   "slot": "figure_item",
+   "look": "guard",
+   "item": "spear",
+   "family": "spear",
+   "socket": "socket_main",
+   "hand": "main",
+   "points": {
+    "release": [
+     0.0,
+     2.24,
+     0.0
+    ]
+   },
+   "tris": 90,
+   "layer": "whole"
+  },
+  "figure_item_hermit_staff": {
+   "slot": "figure_item",
+   "look": "hermit",
+   "item": "staff",
+   "family": "staff",
+   "socket": "socket_main",
+   "hand": "main",
+   "points": {
+    "release": [
+     0.0,
+     1.5632,
+     0.0
+    ]
+   },
+   "tris": 56,
+   "layer": "whole"
+  },
+  "figure_item_kid_wand": {
+   "slot": "figure_item",
+   "look": "kid",
+   "item": "wand",
+   "family": "wand",
+   "socket": "socket_main",
+   "hand": "main",
+   "points": {
+    "release": [
+     0.0,
+     0.6909,
+     0.0
+    ]
+   },
+   "tris": 50,
+   "layer": "whole"
+  },
+  "figure_item_merchant_focus": {
+   "slot": "figure_item",
+   "look": "merchant",
+   "item": "focus",
+   "family": "focus",
+   "socket": "socket_hip_l",
+   "hand": "main",
+   "points": {
+    "release": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "tris": 12,
+   "layer": "whole"
+  },
+  "figure_item_mother_focus": {
+   "slot": "figure_item",
+   "look": "mother",
+   "item": "focus",
+   "family": "focus",
+   "socket": "socket_hip_l",
+   "hand": "main",
+   "points": {
+    "release": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "tris": 12,
+   "layer": "whole"
+  },
+  "figure_item_mudlark_wand": {
+   "slot": "figure_item",
+   "look": "mudlark",
+   "item": "wand",
+   "family": "wand",
+   "socket": "socket_main",
+   "hand": "main",
+   "points": {
+    "release": [
+     0.0,
+     0.5455,
+     0.0
+    ]
+   },
+   "tris": 50,
+   "layer": "whole"
+  },
+  "figure_item_nurse_focus": {
+   "slot": "figure_item",
+   "look": "nurse",
+   "item": "focus",
+   "family": "focus",
+   "socket": "socket_hip_l",
+   "hand": "main",
+   "points": {
+    "release": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "tris": 12,
+   "layer": "whole"
+  },
+  "figure_item_pedlar_staff": {
+   "slot": "figure_item",
+   "look": "pedlar",
+   "item": "staff",
+   "family": "staff",
+   "socket": "socket_main",
+   "hand": "main",
+   "points": {
+    "release": [
+     0.0,
+     1.2685,
+     0.0
+    ]
+   },
+   "tris": 56,
+   "layer": "whole"
+  },
+  "figure_item_pilgrim_staff": {
+   "slot": "figure_item",
+   "look": "pilgrim",
+   "item": "staff",
+   "family": "staff",
+   "socket": "socket_main",
+   "hand": "main",
+   "points": {
+    "release": [
+     0.0,
+     0.6613,
+     0.0
+    ]
+   },
+   "tris": 56,
+   "layer": "whole"
+  },
+  "figure_item_potboy_focus": {
+   "slot": "figure_item",
+   "look": "potboy",
+   "item": "focus",
+   "family": "focus",
+   "socket": "socket_hip_l",
+   "hand": "main",
+   "points": {
+    "release": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "tris": 12,
+   "layer": "whole"
+  },
+  "figure_item_priest_focus": {
+   "slot": "figure_item",
+   "look": "priest",
+   "item": "focus",
+   "family": "focus",
+   "socket": "socket_hip_l",
+   "hand": "main",
+   "points": {
+    "release": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "tris": 12,
+   "layer": "whole"
+  },
+  "figure_item_ropemaker_focus": {
+   "slot": "figure_item",
+   "look": "ropemaker",
+   "item": "focus",
+   "family": "focus",
+   "socket": "socket_hip_l",
+   "hand": "main",
+   "points": {
+    "release": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "tris": 12,
+   "layer": "whole"
+  },
+  "figure_item_sailor_focus": {
+   "slot": "figure_item",
+   "look": "sailor",
+   "item": "focus",
+   "family": "focus",
+   "socket": "socket_hip_l",
+   "hand": "main",
+   "points": {
+    "release": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "tris": 12,
+   "layer": "whole"
+  },
+  "figure_item_traveler_staff": {
+   "slot": "figure_item",
+   "look": "traveler",
+   "item": "staff",
+   "family": "staff",
+   "socket": "socket_main",
+   "hand": "main",
+   "points": {
+    "release": [
+     0.0,
+     1.7308,
+     0.0
+    ]
+   },
+   "tris": 56,
+   "layer": "whole"
+  },
+  "figure_item_veteran_staff": {
+   "slot": "figure_item",
+   "look": "veteran",
+   "item": "staff",
+   "family": "staff",
+   "socket": "socket_main",
+   "hand": "main",
+   "points": {
+    "release": [
+     0.0,
+     0.6393,
+     0.0
+    ]
+   },
+   "tris": 56,
+   "layer": "whole"
+  },
+  "figure_item_villager_focus": {
+   "slot": "figure_item",
+   "look": "villager",
+   "item": "focus",
+   "family": "focus",
+   "socket": "socket_hip_l",
+   "hand": "main",
+   "points": {
+    "release": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "tris": 12,
+   "layer": "whole"
+  },
+  "figure_item_town_broom": {
+   "slot": "figure_item",
+   "look": "town",
+   "item": "broom",
+   "family": "tool",
+   "socket": "socket_main",
+   "hand": "main",
+   "points": {
+    "release": [
+     0.0,
+     1.5127,
+     0.0
+    ]
+   },
+   "tris": 60,
+   "layer": "whole"
+  },
+  "figure_item_town_hammer": {
+   "slot": "figure_item",
+   "look": "town",
+   "item": "hammer",
+   "family": "tool",
+   "socket": "socket_main",
+   "hand": "main",
+   "points": {
+    "release": [
+     -0.1745,
+     0.4945,
+     0.0
+    ]
+   },
+   "tris": 32,
+   "layer": "whole"
+  },
+  "figure_item_town_crate": {
+   "slot": "figure_item",
+   "look": "town",
+   "item": "crate",
+   "family": "tool",
+   "socket": "socket_main",
+   "hand": "main",
+   "points": {
+    "release": [
+     0.0,
+     0.2545,
+     0.0
+    ]
+   },
+   "tris": 44,
+   "layer": "whole"
+  },
+  "figure_item_town_basket": {
+   "slot": "figure_item",
+   "look": "town",
+   "item": "basket",
+   "family": "tool",
+   "socket": "socket_off",
+   "hand": "off",
+   "points": {
+    "release": [
+     0.0,
+     0.1455,
+     0.0
+    ]
+   },
+   "tris": 140,
    "layer": "whole"
   },
   "figure_anims_vanguard": {
@@ -5489,6 +8247,4711 @@
    },
    "layer": "whole"
   },
+  "figure_anims_baker": {
+   "slot": "figure_anims",
+   "look": "baker",
+   "skeleton": "humanoid",
+   "clips": {
+    "idle": {
+     "dur": 1.28,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.16,
+      0.32,
+      0.48,
+      0.64,
+      0.8,
+      0.96,
+      1.12
+     ]
+    },
+    "walk": {
+     "dur": 1.276,
+     "loop": true,
+     "speed": 0.7471
+    },
+    "run": {
+     "dur": 0.6333,
+     "loop": true,
+     "speed": 6.0
+    },
+    "turn_l": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": 90
+     }
+    },
+    "turn_r": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": -90
+     }
+    },
+    "gesture": {
+     "dur": 0.98,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.15,
+      0.28,
+      0.4,
+      0.52,
+      0.66,
+      0.82
+     ]
+    },
+    "sit": {
+     "dur": 0.92,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.23,
+      0.46,
+      0.69
+     ]
+    },
+    "work": {
+     "dur": 0.96,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.16,
+      0.32,
+      0.48,
+      0.64,
+      0.8
+     ]
+    },
+    "talk": {
+     "dur": 1.06,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.18,
+      0.35,
+      0.54,
+      0.71,
+      0.89
+     ]
+    },
+    "startle": {
+     "dur": 0.7,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.08,
+      0.2,
+      0.5
+     ]
+    },
+    "ponder": {
+     "dur": 1.2,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.12,
+      0.32,
+      0.68,
+      0.92,
+      1.08
+     ]
+    },
+    "nod": {
+     "dur": 0.65,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.12,
+      0.31,
+      0.49
+     ]
+    },
+    "sweep": {
+     "dur": 1.6,
+     "loop": true,
+     "holds": {
+      "socket_main": "figure_item_town_broom"
+     }
+    },
+    "hammer": {
+     "dur": 0.9,
+     "loop": true,
+     "beats": {
+      "impact": 0.4
+     },
+     "frames": [
+      0.0,
+      0.26,
+      0.4,
+      0.5
+     ],
+     "holds": {
+      "socket_main": "figure_item_town_hammer"
+     }
+    },
+    "carry": {
+     "dur": 1.276,
+     "loop": true,
+     "speed": 0.6724,
+     "holds": {
+      "socket_main": "figure_item_town_crate"
+     }
+    },
+    "carry_idle": {
+     "dur": 1.8,
+     "loop": true,
+     "holds": {
+      "socket_main": "figure_item_town_crate"
+     }
+    },
+    "sell": {
+     "dur": 2.4,
+     "loop": true,
+     "holds": {
+      "socket_off": "figure_item_town_basket"
+     }
+    },
+    "wave": {
+     "dur": 1.35,
+     "loop": false
+    },
+    "jog": {
+     "dur": 0.88,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.11,
+      0.22,
+      0.33,
+      0.44,
+      0.55,
+      0.66,
+      0.77
+     ],
+     "speed": 1.0833
+    }
+   },
+   "layer": "whole"
+  },
+  "figure_anims_carter": {
+   "slot": "figure_anims",
+   "look": "carter",
+   "skeleton": "humanoid",
+   "clips": {
+    "idle": {
+     "dur": 1.36,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.17,
+      0.34,
+      0.51,
+      0.68,
+      0.85,
+      1.02,
+      1.19
+     ]
+    },
+    "walk": {
+     "dur": 1.45,
+     "loop": true,
+     "speed": 0.7223
+    },
+    "run": {
+     "dur": 0.6333,
+     "loop": true,
+     "speed": 6.0
+    },
+    "turn_l": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": 90
+     }
+    },
+    "turn_r": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": -90
+     }
+    },
+    "gesture": {
+     "dur": 1.04,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.16,
+      0.3,
+      0.48,
+      0.66,
+      0.86
+     ]
+    },
+    "sit": {
+     "dur": 0.92,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.23,
+      0.46,
+      0.69
+     ]
+    },
+    "work": {
+     "dur": 0.96,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.16,
+      0.32,
+      0.48,
+      0.64,
+      0.8
+     ]
+    },
+    "talk": {
+     "dur": 1.06,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.18,
+      0.35,
+      0.54,
+      0.71,
+      0.89
+     ]
+    },
+    "startle": {
+     "dur": 0.7,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.08,
+      0.2,
+      0.5
+     ]
+    },
+    "ponder": {
+     "dur": 1.2,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.12,
+      0.32,
+      0.68,
+      0.92,
+      1.08
+     ]
+    },
+    "nod": {
+     "dur": 0.65,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.12,
+      0.31,
+      0.49
+     ]
+    },
+    "sweep": {
+     "dur": 1.6,
+     "loop": true,
+     "holds": {
+      "socket_main": "figure_item_town_broom"
+     }
+    },
+    "hammer": {
+     "dur": 0.9,
+     "loop": true,
+     "beats": {
+      "impact": 0.4
+     },
+     "frames": [
+      0.0,
+      0.26,
+      0.4,
+      0.5
+     ],
+     "holds": {
+      "socket_main": "figure_item_town_hammer"
+     }
+    },
+    "carry": {
+     "dur": 1.45,
+     "loop": true,
+     "speed": 0.65,
+     "holds": {
+      "socket_main": "figure_item_town_crate"
+     }
+    },
+    "carry_idle": {
+     "dur": 1.8,
+     "loop": true,
+     "holds": {
+      "socket_main": "figure_item_town_crate"
+     }
+    },
+    "sell": {
+     "dur": 2.4,
+     "loop": true,
+     "holds": {
+      "socket_off": "figure_item_town_basket"
+     }
+    },
+    "wave": {
+     "dur": 1.35,
+     "loop": false
+    },
+    "jog": {
+     "dur": 1.0,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.125,
+      0.25,
+      0.375,
+      0.5,
+      0.625,
+      0.75,
+      0.875
+     ],
+     "speed": 1.0473
+    }
+   },
+   "layer": "whole"
+  },
+  "figure_anims_courier": {
+   "slot": "figure_anims",
+   "look": "courier",
+   "skeleton": "humanoid",
+   "clips": {
+    "idle": {
+     "dur": 1.2,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.15,
+      0.3,
+      0.45,
+      0.6,
+      0.75,
+      0.9,
+      1.05
+     ]
+    },
+    "walk": {
+     "dur": 1.16,
+     "loop": true,
+     "speed": 1.1436
+    },
+    "run": {
+     "dur": 0.6333,
+     "loop": true,
+     "speed": 6.0
+    },
+    "turn_l": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": 90
+     }
+    },
+    "turn_r": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": -90
+     }
+    },
+    "gesture": {
+     "dur": 1.06,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.16,
+      0.32,
+      0.56,
+      0.72,
+      0.9
+     ]
+    },
+    "sit": {
+     "dur": 0.92,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.23,
+      0.46,
+      0.69
+     ]
+    },
+    "work": {
+     "dur": 0.96,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.16,
+      0.32,
+      0.48,
+      0.64,
+      0.8
+     ]
+    },
+    "talk": {
+     "dur": 1.06,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.18,
+      0.35,
+      0.54,
+      0.71,
+      0.89
+     ]
+    },
+    "startle": {
+     "dur": 0.7,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.08,
+      0.2,
+      0.5
+     ]
+    },
+    "ponder": {
+     "dur": 1.2,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.12,
+      0.32,
+      0.68,
+      0.92,
+      1.08
+     ]
+    },
+    "nod": {
+     "dur": 0.65,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.12,
+      0.31,
+      0.49
+     ]
+    },
+    "sweep": {
+     "dur": 1.6,
+     "loop": true,
+     "holds": {
+      "socket_main": "figure_item_town_broom"
+     }
+    },
+    "hammer": {
+     "dur": 0.9,
+     "loop": true,
+     "beats": {
+      "impact": 0.4
+     },
+     "frames": [
+      0.0,
+      0.26,
+      0.4,
+      0.5
+     ],
+     "holds": {
+      "socket_main": "figure_item_town_hammer"
+     }
+    },
+    "carry": {
+     "dur": 1.16,
+     "loop": true,
+     "speed": 1.0292,
+     "holds": {
+      "socket_main": "figure_item_town_crate"
+     }
+    },
+    "carry_idle": {
+     "dur": 1.8,
+     "loop": true,
+     "holds": {
+      "socket_main": "figure_item_town_crate"
+     }
+    },
+    "sell": {
+     "dur": 2.4,
+     "loop": true,
+     "holds": {
+      "socket_off": "figure_item_town_basket"
+     }
+    },
+    "wave": {
+     "dur": 1.35,
+     "loop": false
+    },
+    "jog": {
+     "dur": 0.8,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7
+     ],
+     "speed": 1.6582
+    }
+   },
+   "layer": "whole"
+  },
+  "figure_anims_crier": {
+   "slot": "figure_anims",
+   "look": "crier",
+   "skeleton": "humanoid",
+   "clips": {
+    "idle": {
+     "dur": 1.24,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.155,
+      0.31,
+      0.465,
+      0.62,
+      0.775,
+      0.93,
+      1.085
+     ]
+    },
+    "walk": {
+     "dur": 1.276,
+     "loop": true,
+     "speed": 0.8842
+    },
+    "run": {
+     "dur": 0.6333,
+     "loop": true,
+     "speed": 6.0
+    },
+    "turn_l": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": 90
+     }
+    },
+    "turn_r": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": -90
+     }
+    },
+    "gesture": {
+     "dur": 0.98,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.16,
+      0.28,
+      0.38,
+      0.48,
+      0.6,
+      0.8
+     ]
+    },
+    "sit": {
+     "dur": 0.92,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.23,
+      0.46,
+      0.69
+     ]
+    },
+    "work": {
+     "dur": 0.96,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.16,
+      0.32,
+      0.48,
+      0.64,
+      0.8
+     ]
+    },
+    "talk": {
+     "dur": 1.06,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.18,
+      0.35,
+      0.54,
+      0.71,
+      0.89
+     ]
+    },
+    "startle": {
+     "dur": 0.7,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.08,
+      0.2,
+      0.5
+     ]
+    },
+    "ponder": {
+     "dur": 1.2,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.12,
+      0.32,
+      0.68,
+      0.92,
+      1.08
+     ]
+    },
+    "nod": {
+     "dur": 0.65,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.12,
+      0.31,
+      0.49
+     ]
+    },
+    "sweep": {
+     "dur": 1.6,
+     "loop": true,
+     "holds": {
+      "socket_main": "figure_item_town_broom"
+     }
+    },
+    "hammer": {
+     "dur": 0.9,
+     "loop": true,
+     "beats": {
+      "impact": 0.4
+     },
+     "frames": [
+      0.0,
+      0.26,
+      0.4,
+      0.5
+     ],
+     "holds": {
+      "socket_main": "figure_item_town_hammer"
+     }
+    },
+    "carry": {
+     "dur": 1.276,
+     "loop": true,
+     "speed": 0.7958,
+     "holds": {
+      "socket_main": "figure_item_town_crate"
+     }
+    },
+    "carry_idle": {
+     "dur": 1.8,
+     "loop": true,
+     "holds": {
+      "socket_main": "figure_item_town_crate"
+     }
+    },
+    "sell": {
+     "dur": 2.4,
+     "loop": true,
+     "holds": {
+      "socket_off": "figure_item_town_basket"
+     }
+    },
+    "wave": {
+     "dur": 1.35,
+     "loop": false
+    },
+    "jog": {
+     "dur": 0.88,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.11,
+      0.22,
+      0.33,
+      0.44,
+      0.55,
+      0.66,
+      0.77
+     ],
+     "speed": 1.2821
+    }
+   },
+   "layer": "whole"
+  },
+  "figure_anims_dockworker": {
+   "slot": "figure_anims",
+   "look": "dockworker",
+   "skeleton": "humanoid",
+   "clips": {
+    "idle": {
+     "dur": 1.2,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.15,
+      0.3,
+      0.45,
+      0.6,
+      0.75,
+      0.9,
+      1.05
+     ]
+    },
+    "walk": {
+     "dur": 1.334,
+     "loop": true,
+     "speed": 0.9302
+    },
+    "run": {
+     "dur": 0.6333,
+     "loop": true,
+     "speed": 6.0
+    },
+    "turn_l": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": 90
+     }
+    },
+    "turn_r": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": -90
+     }
+    },
+    "gesture": {
+     "dur": 1.14,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.16,
+      0.32,
+      0.64,
+      0.8,
+      0.96
+     ]
+    },
+    "sit": {
+     "dur": 0.92,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.23,
+      0.46,
+      0.69
+     ]
+    },
+    "work": {
+     "dur": 0.96,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.16,
+      0.32,
+      0.48,
+      0.64,
+      0.8
+     ]
+    },
+    "talk": {
+     "dur": 1.06,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.18,
+      0.35,
+      0.54,
+      0.71,
+      0.89
+     ]
+    },
+    "startle": {
+     "dur": 0.7,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.08,
+      0.2,
+      0.5
+     ]
+    },
+    "ponder": {
+     "dur": 1.2,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.12,
+      0.32,
+      0.68,
+      0.92,
+      1.08
+     ]
+    },
+    "nod": {
+     "dur": 0.65,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.12,
+      0.31,
+      0.49
+     ]
+    },
+    "sweep": {
+     "dur": 1.6,
+     "loop": true,
+     "holds": {
+      "socket_main": "figure_item_town_broom"
+     }
+    },
+    "hammer": {
+     "dur": 0.9,
+     "loop": true,
+     "beats": {
+      "impact": 0.4
+     },
+     "frames": [
+      0.0,
+      0.26,
+      0.4,
+      0.5
+     ],
+     "holds": {
+      "socket_main": "figure_item_town_hammer"
+     }
+    },
+    "carry": {
+     "dur": 1.334,
+     "loop": true,
+     "speed": 0.8372,
+     "holds": {
+      "socket_main": "figure_item_town_crate"
+     }
+    },
+    "carry_idle": {
+     "dur": 1.8,
+     "loop": true,
+     "holds": {
+      "socket_main": "figure_item_town_crate"
+     }
+    },
+    "sell": {
+     "dur": 2.4,
+     "loop": true,
+     "holds": {
+      "socket_off": "figure_item_town_basket"
+     }
+    },
+    "wave": {
+     "dur": 1.35,
+     "loop": false
+    },
+    "jog": {
+     "dur": 0.92,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.115,
+      0.23,
+      0.345,
+      0.46,
+      0.575,
+      0.69,
+      0.805
+     ],
+     "speed": 1.3488
+    }
+   },
+   "layer": "whole"
+  },
+  "figure_anims_elder": {
+   "slot": "figure_anims",
+   "look": "elder",
+   "skeleton": "humanoid",
+   "clips": {
+    "idle": {
+     "dur": 1.36,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.17,
+      0.34,
+      0.51,
+      0.68,
+      0.85,
+      1.02,
+      1.19
+     ]
+    },
+    "walk": {
+     "dur": 1.624,
+     "loop": true,
+     "speed": 0.4512
+    },
+    "run": {
+     "dur": 0.6333,
+     "loop": true,
+     "speed": 6.0
+    },
+    "turn_l": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": 90
+     }
+    },
+    "turn_r": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": -90
+     }
+    },
+    "gesture": {
+     "dur": 1.3,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.2,
+      0.4,
+      0.7,
+      0.9,
+      1.08
+     ]
+    },
+    "sit": {
+     "dur": 1.12,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.28,
+      0.56,
+      0.84
+     ]
+    },
+    "work": {
+     "dur": 0.96,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.16,
+      0.32,
+      0.48,
+      0.64,
+      0.8
+     ]
+    },
+    "talk": {
+     "dur": 1.37,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.23,
+      0.45,
+      0.7,
+      0.92,
+      1.15
+     ]
+    },
+    "startle": {
+     "dur": 0.91,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.1,
+      0.26,
+      0.65
+     ]
+    },
+    "ponder": {
+     "dur": 1.57,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.16,
+      0.42,
+      0.89,
+      1.2,
+      1.41
+     ]
+    },
+    "nod": {
+     "dur": 0.85,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.16,
+      0.41,
+      0.64
+     ]
+    },
+    "sweep": {
+     "dur": 1.6,
+     "loop": true,
+     "holds": {
+      "socket_main": "figure_item_town_broom"
+     }
+    },
+    "hammer": {
+     "dur": 0.9,
+     "loop": true,
+     "beats": {
+      "impact": 0.4
+     },
+     "frames": [
+      0.0,
+      0.26,
+      0.4,
+      0.5
+     ],
+     "holds": {
+      "socket_main": "figure_item_town_hammer"
+     }
+    },
+    "carry": {
+     "dur": 1.624,
+     "loop": true,
+     "speed": 0.4061,
+     "holds": {
+      "socket_main": "figure_item_town_crate"
+     }
+    },
+    "carry_idle": {
+     "dur": 1.8,
+     "loop": true,
+     "holds": {
+      "socket_main": "figure_item_town_crate"
+     }
+    },
+    "sell": {
+     "dur": 2.4,
+     "loop": true,
+     "holds": {
+      "socket_off": "figure_item_town_basket"
+     }
+    },
+    "wave": {
+     "dur": 1.35,
+     "loop": false
+    },
+    "jog": {
+     "dur": 1.12,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.14,
+      0.28,
+      0.42,
+      0.56,
+      0.7,
+      0.84,
+      0.98
+     ],
+     "speed": 0.6543
+    }
+   },
+   "layer": "whole"
+  },
+  "figure_anims_farmgirl": {
+   "slot": "figure_anims",
+   "look": "farmgirl",
+   "skeleton": "humanoid",
+   "clips": {
+    "idle": {
+     "dur": 1.2,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.15,
+      0.3,
+      0.45,
+      0.6,
+      0.75,
+      0.9,
+      1.05
+     ]
+    },
+    "walk": {
+     "dur": 1.0208,
+     "loop": true,
+     "speed": 0.9493
+    },
+    "run": {
+     "dur": 0.6333,
+     "loop": true,
+     "speed": 6.0
+    },
+    "turn_l": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": 90
+     }
+    },
+    "turn_r": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": -90
+     }
+    },
+    "gesture": {
+     "dur": 1.1,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.14,
+      0.3,
+      0.6,
+      0.78,
+      0.94
+     ]
+    },
+    "sit": {
+     "dur": 0.8,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.2,
+      0.4,
+      0.6
+     ]
+    },
+    "work": {
+     "dur": 0.84,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.14,
+      0.28,
+      0.42,
+      0.56,
+      0.7
+     ]
+    },
+    "talk": {
+     "dur": 0.85,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.14,
+      0.28,
+      0.43,
+      0.57,
+      0.71
+     ]
+    },
+    "startle": {
+     "dur": 0.56,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.06,
+      0.16,
+      0.4
+     ]
+    },
+    "ponder": {
+     "dur": 0.97,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.1,
+      0.26,
+      0.55,
+      0.74,
+      0.87
+     ]
+    },
+    "nod": {
+     "dur": 0.52,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.1,
+      0.25,
+      0.39
+     ]
+    },
+    "sweep": {
+     "dur": 1.6,
+     "loop": true,
+     "holds": {
+      "socket_main": "figure_item_town_broom"
+     }
+    },
+    "hammer": {
+     "dur": 0.9,
+     "loop": true,
+     "beats": {
+      "impact": 0.4
+     },
+     "frames": [
+      0.0,
+      0.26,
+      0.4,
+      0.5
+     ],
+     "holds": {
+      "socket_main": "figure_item_town_hammer"
+     }
+    },
+    "carry": {
+     "dur": 1.0208,
+     "loop": true,
+     "speed": 0.8543,
+     "holds": {
+      "socket_main": "figure_item_town_crate"
+     }
+    },
+    "carry_idle": {
+     "dur": 1.8,
+     "loop": true,
+     "holds": {
+      "socket_main": "figure_item_town_crate"
+     }
+    },
+    "sell": {
+     "dur": 2.4,
+     "loop": true,
+     "holds": {
+      "socket_off": "figure_item_town_basket"
+     }
+    },
+    "wave": {
+     "dur": 1.35,
+     "loop": false
+    },
+    "jog": {
+     "dur": 0.704,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.088,
+      0.176,
+      0.264,
+      0.352,
+      0.44,
+      0.528,
+      0.616
+     ],
+     "speed": 1.3764
+    }
+   },
+   "layer": "whole"
+  },
+  "figure_anims_farmwife": {
+   "slot": "figure_anims",
+   "look": "farmwife",
+   "skeleton": "humanoid",
+   "clips": {
+    "idle": {
+     "dur": 1.32,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.165,
+      0.33,
+      0.495,
+      0.66,
+      0.825,
+      0.99,
+      1.155
+     ]
+    },
+    "walk": {
+     "dur": 1.218,
+     "loop": true,
+     "speed": 1.0954
+    },
+    "run": {
+     "dur": 0.6333,
+     "loop": true,
+     "speed": 6.0
+    },
+    "turn_l": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": 90
+     }
+    },
+    "turn_r": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": -90
+     }
+    },
+    "gesture": {
+     "dur": 1.26,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.18,
+      0.36,
+      0.56,
+      0.86,
+      1.06
+     ]
+    },
+    "sit": {
+     "dur": 0.92,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.23,
+      0.46,
+      0.69
+     ]
+    },
+    "work": {
+     "dur": 0.96,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.16,
+      0.32,
+      0.48,
+      0.64,
+      0.8
+     ]
+    },
+    "talk": {
+     "dur": 1.06,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.18,
+      0.35,
+      0.54,
+      0.71,
+      0.89
+     ]
+    },
+    "startle": {
+     "dur": 0.7,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.08,
+      0.2,
+      0.5
+     ]
+    },
+    "ponder": {
+     "dur": 1.2,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.12,
+      0.32,
+      0.68,
+      0.92,
+      1.08
+     ]
+    },
+    "nod": {
+     "dur": 0.65,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.12,
+      0.31,
+      0.49
+     ]
+    },
+    "sweep": {
+     "dur": 1.6,
+     "loop": true,
+     "holds": {
+      "socket_main": "figure_item_town_broom"
+     }
+    },
+    "hammer": {
+     "dur": 0.9,
+     "loop": true,
+     "beats": {
+      "impact": 0.4
+     },
+     "frames": [
+      0.0,
+      0.26,
+      0.4,
+      0.5
+     ],
+     "holds": {
+      "socket_main": "figure_item_town_hammer"
+     }
+    },
+    "carry": {
+     "dur": 1.218,
+     "loop": true,
+     "speed": 0.9859,
+     "holds": {
+      "socket_main": "figure_item_town_crate"
+     }
+    },
+    "carry_idle": {
+     "dur": 1.8,
+     "loop": true,
+     "holds": {
+      "socket_main": "figure_item_town_crate"
+     }
+    },
+    "sell": {
+     "dur": 2.4,
+     "loop": true,
+     "holds": {
+      "socket_off": "figure_item_town_basket"
+     }
+    },
+    "wave": {
+     "dur": 1.35,
+     "loop": false
+    },
+    "jog": {
+     "dur": 0.84,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.105,
+      0.21,
+      0.315,
+      0.42,
+      0.525,
+      0.63,
+      0.735
+     ],
+     "speed": 1.5884
+    }
+   },
+   "layer": "whole"
+  },
+  "figure_anims_granny": {
+   "slot": "figure_anims",
+   "look": "granny",
+   "skeleton": "humanoid",
+   "clips": {
+    "idle": {
+     "dur": 1.28,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.16,
+      0.32,
+      0.48,
+      0.64,
+      0.8,
+      0.96,
+      1.12
+     ]
+    },
+    "walk": {
+     "dur": 1.74,
+     "loop": true,
+     "speed": 0.329
+    },
+    "run": {
+     "dur": 0.6333,
+     "loop": true,
+     "speed": 6.0
+    },
+    "turn_l": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": 90
+     }
+    },
+    "turn_r": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": -90
+     }
+    },
+    "gesture": {
+     "dur": 1.22,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.22,
+      0.44,
+      0.62,
+      0.8,
+      1.02
+     ]
+    },
+    "sit": {
+     "dur": 0.92,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.23,
+      0.46,
+      0.69
+     ]
+    },
+    "work": {
+     "dur": 0.96,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.16,
+      0.32,
+      0.48,
+      0.64,
+      0.8
+     ]
+    },
+    "talk": {
+     "dur": 1.06,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.18,
+      0.35,
+      0.54,
+      0.71,
+      0.89
+     ]
+    },
+    "startle": {
+     "dur": 0.7,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.08,
+      0.2,
+      0.5
+     ]
+    },
+    "ponder": {
+     "dur": 1.2,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.12,
+      0.32,
+      0.68,
+      0.92,
+      1.08
+     ]
+    },
+    "nod": {
+     "dur": 0.65,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.12,
+      0.31,
+      0.49
+     ]
+    },
+    "sweep": {
+     "dur": 1.6,
+     "loop": true,
+     "holds": {
+      "socket_main": "figure_item_town_broom"
+     }
+    },
+    "hammer": {
+     "dur": 0.9,
+     "loop": true,
+     "beats": {
+      "impact": 0.4
+     },
+     "frames": [
+      0.0,
+      0.26,
+      0.4,
+      0.5
+     ],
+     "holds": {
+      "socket_main": "figure_item_town_hammer"
+     }
+    },
+    "carry": {
+     "dur": 1.74,
+     "loop": true,
+     "speed": 0.2961,
+     "holds": {
+      "socket_main": "figure_item_town_crate"
+     }
+    },
+    "carry_idle": {
+     "dur": 1.8,
+     "loop": true,
+     "holds": {
+      "socket_main": "figure_item_town_crate"
+     }
+    },
+    "sell": {
+     "dur": 2.4,
+     "loop": true,
+     "holds": {
+      "socket_off": "figure_item_town_basket"
+     }
+    },
+    "wave": {
+     "dur": 1.35,
+     "loop": false
+    },
+    "jog": {
+     "dur": 1.2,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.15,
+      0.3,
+      0.45,
+      0.6,
+      0.75,
+      0.9,
+      1.05
+     ],
+     "speed": 0.4771
+    }
+   },
+   "layer": "whole"
+  },
+  "figure_anims_guard": {
+   "slot": "figure_anims",
+   "look": "guard",
+   "skeleton": "humanoid",
+   "clips": {
+    "idle": {
+     "dur": 1.2,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.15,
+      0.3,
+      0.45,
+      0.6,
+      0.75,
+      0.9,
+      1.05
+     ]
+    },
+    "walk": {
+     "dur": 1.218,
+     "loop": true,
+     "speed": 1.0059
+    },
+    "run": {
+     "dur": 0.6333,
+     "loop": true,
+     "speed": 6.0
+    },
+    "turn_l": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": 90
+     }
+    },
+    "turn_r": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": -90
+     }
+    },
+    "gesture": {
+     "dur": 0.84,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.12,
+      0.22,
+      0.48,
+      0.62,
+      0.72
+     ]
+    },
+    "sit": {
+     "dur": 0.96,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.24,
+      0.48,
+      0.72
+     ]
+    },
+    "work": {
+     "dur": 1.02,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.17,
+      0.34,
+      0.51,
+      0.68,
+      0.85
+     ]
+    },
+    "talk": {
+     "dur": 1.13,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.19,
+      0.37,
+      0.58,
+      0.76,
+      0.95
+     ]
+    },
+    "startle": {
+     "dur": 0.76,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.09,
+      0.22,
+      0.54
+     ]
+    },
+    "ponder": {
+     "dur": 1.3,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.13,
+      0.35,
+      0.74,
+      1.0,
+      1.17
+     ]
+    },
+    "nod": {
+     "dur": 0.7,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.13,
+      0.34,
+      0.53
+     ]
+    },
+    "sweep": {
+     "dur": 1.6,
+     "loop": true,
+     "holds": {
+      "socket_main": "figure_item_town_broom"
+     }
+    },
+    "hammer": {
+     "dur": 0.9,
+     "loop": true,
+     "beats": {
+      "impact": 0.4
+     },
+     "frames": [
+      0.0,
+      0.26,
+      0.4,
+      0.5
+     ],
+     "holds": {
+      "socket_main": "figure_item_town_hammer"
+     }
+    },
+    "carry": {
+     "dur": 1.218,
+     "loop": true,
+     "speed": 0.9053,
+     "holds": {
+      "socket_main": "figure_item_town_crate"
+     }
+    },
+    "carry_idle": {
+     "dur": 1.8,
+     "loop": true,
+     "holds": {
+      "socket_main": "figure_item_town_crate"
+     }
+    },
+    "sell": {
+     "dur": 2.4,
+     "loop": true,
+     "holds": {
+      "socket_off": "figure_item_town_basket"
+     }
+    },
+    "wave": {
+     "dur": 1.35,
+     "loop": false
+    },
+    "jog": {
+     "dur": 0.84,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.105,
+      0.21,
+      0.315,
+      0.42,
+      0.525,
+      0.63,
+      0.735
+     ],
+     "speed": 1.4585
+    }
+   },
+   "layer": "whole"
+  },
+  "figure_anims_hermit": {
+   "slot": "figure_anims",
+   "look": "hermit",
+   "skeleton": "humanoid",
+   "clips": {
+    "idle": {
+     "dur": 1.4,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.175,
+      0.35,
+      0.525,
+      0.7,
+      0.875,
+      1.05,
+      1.225
+     ]
+    },
+    "walk": {
+     "dur": 1.392,
+     "loop": true,
+     "speed": 1.0379
+    },
+    "run": {
+     "dur": 0.6333,
+     "loop": true,
+     "speed": 6.0
+    },
+    "turn_l": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": 90
+     }
+    },
+    "turn_r": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": -90
+     }
+    },
+    "gesture": {
+     "dur": 1.16,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.2,
+      0.36,
+      0.5,
+      0.62,
+      0.74,
+      0.96
+     ]
+    },
+    "sit": {
+     "dur": 0.92,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.23,
+      0.46,
+      0.69
+     ]
+    },
+    "work": {
+     "dur": 0.96,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.16,
+      0.32,
+      0.48,
+      0.64,
+      0.8
+     ]
+    },
+    "talk": {
+     "dur": 1.06,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.18,
+      0.35,
+      0.54,
+      0.71,
+      0.89
+     ]
+    },
+    "startle": {
+     "dur": 0.7,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.08,
+      0.2,
+      0.5
+     ]
+    },
+    "ponder": {
+     "dur": 1.2,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.12,
+      0.32,
+      0.68,
+      0.92,
+      1.08
+     ]
+    },
+    "nod": {
+     "dur": 0.65,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.12,
+      0.31,
+      0.49
+     ]
+    },
+    "sweep": {
+     "dur": 1.6,
+     "loop": true,
+     "holds": {
+      "socket_main": "figure_item_town_broom"
+     }
+    },
+    "hammer": {
+     "dur": 0.9,
+     "loop": true,
+     "beats": {
+      "impact": 0.4
+     },
+     "frames": [
+      0.0,
+      0.26,
+      0.4,
+      0.5
+     ],
+     "holds": {
+      "socket_main": "figure_item_town_hammer"
+     }
+    },
+    "carry": {
+     "dur": 1.392,
+     "loop": true,
+     "speed": 0.9341,
+     "holds": {
+      "socket_main": "figure_item_town_crate"
+     }
+    },
+    "carry_idle": {
+     "dur": 1.8,
+     "loop": true,
+     "holds": {
+      "socket_main": "figure_item_town_crate"
+     }
+    },
+    "sell": {
+     "dur": 2.4,
+     "loop": true,
+     "holds": {
+      "socket_off": "figure_item_town_basket"
+     }
+    },
+    "wave": {
+     "dur": 1.35,
+     "loop": false
+    },
+    "jog": {
+     "dur": 0.96,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.12,
+      0.24,
+      0.36,
+      0.48,
+      0.6,
+      0.72,
+      0.84
+     ],
+     "speed": 1.505
+    }
+   },
+   "layer": "whole"
+  },
+  "figure_anims_kid": {
+   "slot": "figure_anims",
+   "look": "kid",
+   "skeleton": "humanoid",
+   "clips": {
+    "idle": {
+     "dur": 1.2,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.15,
+      0.3,
+      0.45,
+      0.6,
+      0.75,
+      0.9,
+      1.05
+     ]
+    },
+    "walk": {
+     "dur": 1.044,
+     "loop": true,
+     "speed": 0.8974
+    },
+    "run": {
+     "dur": 0.6333,
+     "loop": true,
+     "speed": 6.0
+    },
+    "turn_l": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": 90
+     }
+    },
+    "turn_r": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": -90
+     }
+    },
+    "gesture": {
+     "dur": 0.8,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7
+     ]
+    },
+    "sit": {
+     "dur": 0.8,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.2,
+      0.4,
+      0.6
+     ]
+    },
+    "work": {
+     "dur": 0.84,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.14,
+      0.28,
+      0.42,
+      0.56,
+      0.7
+     ]
+    },
+    "talk": {
+     "dur": 0.85,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.14,
+      0.28,
+      0.43,
+      0.57,
+      0.71
+     ]
+    },
+    "startle": {
+     "dur": 0.56,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.06,
+      0.16,
+      0.4
+     ]
+    },
+    "ponder": {
+     "dur": 0.97,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.1,
+      0.26,
+      0.55,
+      0.74,
+      0.87
+     ]
+    },
+    "nod": {
+     "dur": 0.52,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.1,
+      0.25,
+      0.39
+     ]
+    },
+    "sweep": {
+     "dur": 1.6,
+     "loop": true,
+     "holds": {
+      "socket_main": "figure_item_town_broom"
+     }
+    },
+    "hammer": {
+     "dur": 0.9,
+     "loop": true,
+     "beats": {
+      "impact": 0.4
+     },
+     "frames": [
+      0.0,
+      0.26,
+      0.4,
+      0.5
+     ],
+     "holds": {
+      "socket_main": "figure_item_town_hammer"
+     }
+    },
+    "carry": {
+     "dur": 1.044,
+     "loop": true,
+     "speed": 0.8076,
+     "holds": {
+      "socket_main": "figure_item_town_crate"
+     }
+    },
+    "carry_idle": {
+     "dur": 1.8,
+     "loop": true,
+     "holds": {
+      "socket_main": "figure_item_town_crate"
+     }
+    },
+    "sell": {
+     "dur": 2.4,
+     "loop": true,
+     "holds": {
+      "socket_off": "figure_item_town_basket"
+     }
+    },
+    "wave": {
+     "dur": 1.35,
+     "loop": false
+    },
+    "jog": {
+     "dur": 0.72,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.09,
+      0.18,
+      0.27,
+      0.36,
+      0.45,
+      0.54,
+      0.63
+     ],
+     "speed": 1.3012
+    }
+   },
+   "layer": "whole"
+  },
+  "figure_anims_merchant": {
+   "slot": "figure_anims",
+   "look": "merchant",
+   "skeleton": "humanoid",
+   "clips": {
+    "idle": {
+     "dur": 1.2,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.15,
+      0.3,
+      0.45,
+      0.6,
+      0.75,
+      0.9,
+      1.05
+     ]
+    },
+    "walk": {
+     "dur": 1.218,
+     "loop": true,
+     "speed": 0.8506
+    },
+    "run": {
+     "dur": 0.6333,
+     "loop": true,
+     "speed": 6.0
+    },
+    "turn_l": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": 90
+     }
+    },
+    "turn_r": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": -90
+     }
+    },
+    "gesture": {
+     "dur": 0.94,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.14,
+      0.28,
+      0.52,
+      0.66,
+      0.8
+     ]
+    },
+    "sit": {
+     "dur": 0.96,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.24,
+      0.48,
+      0.72
+     ]
+    },
+    "work": {
+     "dur": 1.02,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.17,
+      0.34,
+      0.51,
+      0.68,
+      0.85
+     ]
+    },
+    "talk": {
+     "dur": 1.13,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.19,
+      0.37,
+      0.58,
+      0.76,
+      0.95
+     ]
+    },
+    "startle": {
+     "dur": 0.76,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.09,
+      0.22,
+      0.54
+     ]
+    },
+    "ponder": {
+     "dur": 1.3,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.13,
+      0.35,
+      0.74,
+      1.0,
+      1.17
+     ]
+    },
+    "nod": {
+     "dur": 0.7,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.13,
+      0.34,
+      0.53
+     ]
+    },
+    "sweep": {
+     "dur": 1.6,
+     "loop": true,
+     "holds": {
+      "socket_main": "figure_item_town_broom"
+     }
+    },
+    "hammer": {
+     "dur": 0.9,
+     "loop": true,
+     "beats": {
+      "impact": 0.4
+     },
+     "frames": [
+      0.0,
+      0.26,
+      0.4,
+      0.5
+     ],
+     "holds": {
+      "socket_main": "figure_item_town_hammer"
+     }
+    },
+    "carry": {
+     "dur": 1.218,
+     "loop": true,
+     "speed": 0.7656,
+     "holds": {
+      "socket_main": "figure_item_town_crate"
+     }
+    },
+    "carry_idle": {
+     "dur": 1.8,
+     "loop": true,
+     "holds": {
+      "socket_main": "figure_item_town_crate"
+     }
+    },
+    "sell": {
+     "dur": 2.4,
+     "loop": true,
+     "holds": {
+      "socket_off": "figure_item_town_basket"
+     }
+    },
+    "wave": {
+     "dur": 1.35,
+     "loop": false
+    },
+    "jog": {
+     "dur": 0.84,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.105,
+      0.21,
+      0.315,
+      0.42,
+      0.525,
+      0.63,
+      0.735
+     ],
+     "speed": 1.2334
+    }
+   },
+   "layer": "whole"
+  },
+  "figure_anims_mother": {
+   "slot": "figure_anims",
+   "look": "mother",
+   "skeleton": "humanoid",
+   "clips": {
+    "idle": {
+     "dur": 1.28,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.16,
+      0.32,
+      0.48,
+      0.64,
+      0.8,
+      0.96,
+      1.12
+     ]
+    },
+    "walk": {
+     "dur": 1.218,
+     "loop": true,
+     "speed": 0.8597
+    },
+    "run": {
+     "dur": 0.6333,
+     "loop": true,
+     "speed": 6.0
+    },
+    "turn_l": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": 90
+     }
+    },
+    "turn_r": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": -90
+     }
+    },
+    "gesture": {
+     "dur": 0.92,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.14,
+      0.28,
+      0.42,
+      0.56,
+      0.76
+     ]
+    },
+    "sit": {
+     "dur": 0.92,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.23,
+      0.46,
+      0.69
+     ]
+    },
+    "work": {
+     "dur": 0.96,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.16,
+      0.32,
+      0.48,
+      0.64,
+      0.8
+     ]
+    },
+    "talk": {
+     "dur": 1.06,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.18,
+      0.35,
+      0.54,
+      0.71,
+      0.89
+     ]
+    },
+    "startle": {
+     "dur": 0.7,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.08,
+      0.2,
+      0.5
+     ]
+    },
+    "ponder": {
+     "dur": 1.2,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.12,
+      0.32,
+      0.68,
+      0.92,
+      1.08
+     ]
+    },
+    "nod": {
+     "dur": 0.65,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.12,
+      0.31,
+      0.49
+     ]
+    },
+    "sweep": {
+     "dur": 1.6,
+     "loop": true,
+     "holds": {
+      "socket_main": "figure_item_town_broom"
+     }
+    },
+    "hammer": {
+     "dur": 0.9,
+     "loop": true,
+     "beats": {
+      "impact": 0.4
+     },
+     "frames": [
+      0.0,
+      0.26,
+      0.4,
+      0.5
+     ],
+     "holds": {
+      "socket_main": "figure_item_town_hammer"
+     }
+    },
+    "carry": {
+     "dur": 1.218,
+     "loop": true,
+     "speed": 0.7737,
+     "holds": {
+      "socket_main": "figure_item_town_crate"
+     }
+    },
+    "carry_idle": {
+     "dur": 1.8,
+     "loop": true,
+     "holds": {
+      "socket_main": "figure_item_town_crate"
+     }
+    },
+    "sell": {
+     "dur": 2.4,
+     "loop": true,
+     "holds": {
+      "socket_off": "figure_item_town_basket"
+     }
+    },
+    "wave": {
+     "dur": 1.35,
+     "loop": false
+    },
+    "jog": {
+     "dur": 0.84,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.105,
+      0.21,
+      0.315,
+      0.42,
+      0.525,
+      0.63,
+      0.735
+     ],
+     "speed": 1.2466
+    }
+   },
+   "layer": "whole"
+  },
+  "figure_anims_mudlark": {
+   "slot": "figure_anims",
+   "look": "mudlark",
+   "skeleton": "humanoid",
+   "clips": {
+    "idle": {
+     "dur": 1.2,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.15,
+      0.3,
+      0.45,
+      0.6,
+      0.75,
+      0.9,
+      1.05
+     ]
+    },
+    "walk": {
+     "dur": 1.044,
+     "loop": true,
+     "speed": 0.8974
+    },
+    "run": {
+     "dur": 0.6333,
+     "loop": true,
+     "speed": 6.0
+    },
+    "turn_l": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": 90
+     }
+    },
+    "turn_r": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": -90
+     }
+    },
+    "gesture": {
+     "dur": 1.32,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.16,
+      0.32,
+      0.48,
+      0.66,
+      0.98,
+      1.16
+     ]
+    },
+    "sit": {
+     "dur": 0.8,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.2,
+      0.4,
+      0.6
+     ]
+    },
+    "work": {
+     "dur": 0.84,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.14,
+      0.28,
+      0.42,
+      0.56,
+      0.7
+     ]
+    },
+    "talk": {
+     "dur": 0.85,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.14,
+      0.28,
+      0.43,
+      0.57,
+      0.71
+     ]
+    },
+    "startle": {
+     "dur": 0.56,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.06,
+      0.16,
+      0.4
+     ]
+    },
+    "ponder": {
+     "dur": 0.97,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.1,
+      0.26,
+      0.55,
+      0.74,
+      0.87
+     ]
+    },
+    "nod": {
+     "dur": 0.52,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.1,
+      0.25,
+      0.39
+     ]
+    },
+    "sweep": {
+     "dur": 1.6,
+     "loop": true,
+     "holds": {
+      "socket_main": "figure_item_town_broom"
+     }
+    },
+    "hammer": {
+     "dur": 0.9,
+     "loop": true,
+     "beats": {
+      "impact": 0.4
+     },
+     "frames": [
+      0.0,
+      0.26,
+      0.4,
+      0.5
+     ],
+     "holds": {
+      "socket_main": "figure_item_town_hammer"
+     }
+    },
+    "carry": {
+     "dur": 1.044,
+     "loop": true,
+     "speed": 0.8076,
+     "holds": {
+      "socket_main": "figure_item_town_crate"
+     }
+    },
+    "carry_idle": {
+     "dur": 1.8,
+     "loop": true,
+     "holds": {
+      "socket_main": "figure_item_town_crate"
+     }
+    },
+    "sell": {
+     "dur": 2.4,
+     "loop": true,
+     "holds": {
+      "socket_off": "figure_item_town_basket"
+     }
+    },
+    "wave": {
+     "dur": 1.35,
+     "loop": false
+    },
+    "jog": {
+     "dur": 0.72,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.09,
+      0.18,
+      0.27,
+      0.36,
+      0.45,
+      0.54,
+      0.63
+     ],
+     "speed": 1.3012
+    }
+   },
+   "layer": "whole"
+  },
+  "figure_anims_nurse": {
+   "slot": "figure_anims",
+   "look": "nurse",
+   "skeleton": "humanoid",
+   "clips": {
+    "idle": {
+     "dur": 1.28,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.16,
+      0.32,
+      0.48,
+      0.64,
+      0.8,
+      0.96,
+      1.12
+     ]
+    },
+    "walk": {
+     "dur": 1.16,
+     "loop": true,
+     "speed": 0.963
+    },
+    "run": {
+     "dur": 0.6333,
+     "loop": true,
+     "speed": 6.0
+    },
+    "turn_l": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": 90
+     }
+    },
+    "turn_r": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": -90
+     }
+    },
+    "gesture": {
+     "dur": 0.96,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.18,
+      0.32,
+      0.46,
+      0.6,
+      0.78
+     ]
+    },
+    "sit": {
+     "dur": 0.92,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.23,
+      0.46,
+      0.69
+     ]
+    },
+    "work": {
+     "dur": 0.96,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.16,
+      0.32,
+      0.48,
+      0.64,
+      0.8
+     ]
+    },
+    "talk": {
+     "dur": 1.06,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.18,
+      0.35,
+      0.54,
+      0.71,
+      0.89
+     ]
+    },
+    "startle": {
+     "dur": 0.7,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.08,
+      0.2,
+      0.5
+     ]
+    },
+    "ponder": {
+     "dur": 1.2,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.12,
+      0.32,
+      0.68,
+      0.92,
+      1.08
+     ]
+    },
+    "nod": {
+     "dur": 0.65,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.12,
+      0.31,
+      0.49
+     ]
+    },
+    "sweep": {
+     "dur": 1.6,
+     "loop": true,
+     "holds": {
+      "socket_main": "figure_item_town_broom"
+     }
+    },
+    "hammer": {
+     "dur": 0.9,
+     "loop": true,
+     "beats": {
+      "impact": 0.4
+     },
+     "frames": [
+      0.0,
+      0.26,
+      0.4,
+      0.5
+     ],
+     "holds": {
+      "socket_main": "figure_item_town_hammer"
+     }
+    },
+    "carry": {
+     "dur": 1.16,
+     "loop": true,
+     "speed": 0.8667,
+     "holds": {
+      "socket_main": "figure_item_town_crate"
+     }
+    },
+    "carry_idle": {
+     "dur": 1.8,
+     "loop": true,
+     "holds": {
+      "socket_main": "figure_item_town_crate"
+     }
+    },
+    "sell": {
+     "dur": 2.4,
+     "loop": true,
+     "holds": {
+      "socket_off": "figure_item_town_basket"
+     }
+    },
+    "wave": {
+     "dur": 1.35,
+     "loop": false
+    },
+    "jog": {
+     "dur": 0.8,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7
+     ],
+     "speed": 1.3964
+    }
+   },
+   "layer": "whole"
+  },
+  "figure_anims_pedlar": {
+   "slot": "figure_anims",
+   "look": "pedlar",
+   "skeleton": "humanoid",
+   "clips": {
+    "idle": {
+     "dur": 1.28,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.16,
+      0.32,
+      0.48,
+      0.64,
+      0.8,
+      0.96,
+      1.12
+     ]
+    },
+    "walk": {
+     "dur": 1.334,
+     "loop": true,
+     "speed": 0.7288
+    },
+    "run": {
+     "dur": 0.6333,
+     "loop": true,
+     "speed": 6.0
+    },
+    "turn_l": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": 90
+     }
+    },
+    "turn_r": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": -90
+     }
+    },
+    "gesture": {
+     "dur": 0.84,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.14,
+      0.28,
+      0.44,
+      0.64
+     ]
+    },
+    "sit": {
+     "dur": 0.92,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.23,
+      0.46,
+      0.69
+     ]
+    },
+    "work": {
+     "dur": 0.96,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.16,
+      0.32,
+      0.48,
+      0.64,
+      0.8
+     ]
+    },
+    "talk": {
+     "dur": 1.06,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.18,
+      0.35,
+      0.54,
+      0.71,
+      0.89
+     ]
+    },
+    "startle": {
+     "dur": 0.7,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.08,
+      0.2,
+      0.5
+     ]
+    },
+    "ponder": {
+     "dur": 1.2,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.12,
+      0.32,
+      0.68,
+      0.92,
+      1.08
+     ]
+    },
+    "nod": {
+     "dur": 0.65,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.12,
+      0.31,
+      0.49
+     ]
+    },
+    "sweep": {
+     "dur": 1.6,
+     "loop": true,
+     "holds": {
+      "socket_main": "figure_item_town_broom"
+     }
+    },
+    "hammer": {
+     "dur": 0.9,
+     "loop": true,
+     "beats": {
+      "impact": 0.4
+     },
+     "frames": [
+      0.0,
+      0.26,
+      0.4,
+      0.5
+     ],
+     "holds": {
+      "socket_main": "figure_item_town_hammer"
+     }
+    },
+    "carry": {
+     "dur": 1.334,
+     "loop": true,
+     "speed": 0.6559,
+     "holds": {
+      "socket_main": "figure_item_town_crate"
+     }
+    },
+    "carry_idle": {
+     "dur": 1.8,
+     "loop": true,
+     "holds": {
+      "socket_main": "figure_item_town_crate"
+     }
+    },
+    "sell": {
+     "dur": 2.4,
+     "loop": true,
+     "holds": {
+      "socket_off": "figure_item_town_basket"
+     }
+    },
+    "wave": {
+     "dur": 1.35,
+     "loop": false
+    },
+    "jog": {
+     "dur": 0.92,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.115,
+      0.23,
+      0.345,
+      0.46,
+      0.575,
+      0.69,
+      0.805
+     ],
+     "speed": 1.0568
+    }
+   },
+   "layer": "whole"
+  },
+  "figure_anims_pilgrim": {
+   "slot": "figure_anims",
+   "look": "pilgrim",
+   "skeleton": "humanoid",
+   "clips": {
+    "idle": {
+     "dur": 1.52,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.19,
+      0.38,
+      0.57,
+      0.76,
+      0.95,
+      1.14,
+      1.33
+     ]
+    },
+    "walk": {
+     "dur": 1.856,
+     "loop": true,
+     "speed": 0.3144
+    },
+    "run": {
+     "dur": 0.6333,
+     "loop": true,
+     "speed": 6.0
+    },
+    "turn_l": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": 90
+     }
+    },
+    "turn_r": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": -90
+     }
+    },
+    "gesture": {
+     "dur": 1.58,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.3,
+      0.7,
+      0.9,
+      1.1,
+      1.36
+     ]
+    },
+    "sit": {
+     "dur": 0.92,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.23,
+      0.46,
+      0.69
+     ]
+    },
+    "work": {
+     "dur": 0.96,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.16,
+      0.32,
+      0.48,
+      0.64,
+      0.8
+     ]
+    },
+    "talk": {
+     "dur": 1.06,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.18,
+      0.35,
+      0.54,
+      0.71,
+      0.89
+     ]
+    },
+    "startle": {
+     "dur": 0.7,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.08,
+      0.2,
+      0.5
+     ]
+    },
+    "ponder": {
+     "dur": 1.2,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.12,
+      0.32,
+      0.68,
+      0.92,
+      1.08
+     ]
+    },
+    "nod": {
+     "dur": 0.65,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.12,
+      0.31,
+      0.49
+     ]
+    },
+    "sweep": {
+     "dur": 1.6,
+     "loop": true,
+     "holds": {
+      "socket_main": "figure_item_town_broom"
+     }
+    },
+    "hammer": {
+     "dur": 0.9,
+     "loop": true,
+     "beats": {
+      "impact": 0.4
+     },
+     "frames": [
+      0.0,
+      0.26,
+      0.4,
+      0.5
+     ],
+     "holds": {
+      "socket_main": "figure_item_town_hammer"
+     }
+    },
+    "carry": {
+     "dur": 1.856,
+     "loop": true,
+     "speed": 0.283,
+     "holds": {
+      "socket_main": "figure_item_town_crate"
+     }
+    },
+    "carry_idle": {
+     "dur": 1.8,
+     "loop": true,
+     "holds": {
+      "socket_main": "figure_item_town_crate"
+     }
+    },
+    "sell": {
+     "dur": 2.4,
+     "loop": true,
+     "holds": {
+      "socket_off": "figure_item_town_basket"
+     }
+    },
+    "wave": {
+     "dur": 1.35,
+     "loop": false
+    },
+    "jog": {
+     "dur": 1.28,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.16,
+      0.32,
+      0.48,
+      0.64,
+      0.8,
+      0.96,
+      1.12
+     ],
+     "speed": 0.4559
+    }
+   },
+   "layer": "whole"
+  },
+  "figure_anims_potboy": {
+   "slot": "figure_anims",
+   "look": "potboy",
+   "skeleton": "humanoid",
+   "clips": {
+    "idle": {
+     "dur": 1.12,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.14,
+      0.28,
+      0.42,
+      0.56,
+      0.7,
+      0.84,
+      0.98
+     ]
+    },
+    "walk": {
+     "dur": 1.102,
+     "loop": true,
+     "speed": 1.1313
+    },
+    "run": {
+     "dur": 0.6333,
+     "loop": true,
+     "speed": 6.0
+    },
+    "turn_l": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": 90
+     }
+    },
+    "turn_r": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": -90
+     }
+    },
+    "gesture": {
+     "dur": 0.92,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.12,
+      0.24,
+      0.38,
+      0.56,
+      0.76
+     ]
+    },
+    "sit": {
+     "dur": 0.92,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.23,
+      0.46,
+      0.69
+     ]
+    },
+    "work": {
+     "dur": 0.96,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.16,
+      0.32,
+      0.48,
+      0.64,
+      0.8
+     ]
+    },
+    "talk": {
+     "dur": 1.06,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.18,
+      0.35,
+      0.54,
+      0.71,
+      0.89
+     ]
+    },
+    "startle": {
+     "dur": 0.7,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.08,
+      0.2,
+      0.5
+     ]
+    },
+    "ponder": {
+     "dur": 1.2,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.12,
+      0.32,
+      0.68,
+      0.92,
+      1.08
+     ]
+    },
+    "nod": {
+     "dur": 0.65,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.12,
+      0.31,
+      0.49
+     ]
+    },
+    "sweep": {
+     "dur": 1.6,
+     "loop": true,
+     "holds": {
+      "socket_main": "figure_item_town_broom"
+     }
+    },
+    "hammer": {
+     "dur": 0.9,
+     "loop": true,
+     "beats": {
+      "impact": 0.4
+     },
+     "frames": [
+      0.0,
+      0.26,
+      0.4,
+      0.5
+     ],
+     "holds": {
+      "socket_main": "figure_item_town_hammer"
+     }
+    },
+    "carry": {
+     "dur": 1.102,
+     "loop": true,
+     "speed": 1.0182,
+     "holds": {
+      "socket_main": "figure_item_town_crate"
+     }
+    },
+    "carry_idle": {
+     "dur": 1.8,
+     "loop": true,
+     "holds": {
+      "socket_main": "figure_item_town_crate"
+     }
+    },
+    "sell": {
+     "dur": 2.4,
+     "loop": true,
+     "holds": {
+      "socket_off": "figure_item_town_basket"
+     }
+    },
+    "wave": {
+     "dur": 1.35,
+     "loop": false
+    },
+    "jog": {
+     "dur": 0.76,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.095,
+      0.19,
+      0.285,
+      0.38,
+      0.475,
+      0.57,
+      0.665
+     ],
+     "speed": 1.6404
+    }
+   },
+   "layer": "whole"
+  },
+  "figure_anims_priest": {
+   "slot": "figure_anims",
+   "look": "priest",
+   "skeleton": "humanoid",
+   "clips": {
+    "idle": {
+     "dur": 1.36,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.17,
+      0.34,
+      0.51,
+      0.68,
+      0.85,
+      1.02,
+      1.19
+     ]
+    },
+    "walk": {
+     "dur": 1.218,
+     "loop": true,
+     "speed": 0.8687
+    },
+    "run": {
+     "dur": 0.6333,
+     "loop": true,
+     "speed": 6.0
+    },
+    "turn_l": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": 90
+     }
+    },
+    "turn_r": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": -90
+     }
+    },
+    "gesture": {
+     "dur": 1.24,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.18,
+      0.36,
+      0.66,
+      0.86,
+      1.04
+     ]
+    },
+    "sit": {
+     "dur": 0.92,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.23,
+      0.46,
+      0.69
+     ]
+    },
+    "work": {
+     "dur": 0.96,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.16,
+      0.32,
+      0.48,
+      0.64,
+      0.8
+     ]
+    },
+    "talk": {
+     "dur": 1.06,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.18,
+      0.35,
+      0.54,
+      0.71,
+      0.89
+     ]
+    },
+    "startle": {
+     "dur": 0.7,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.08,
+      0.2,
+      0.5
+     ]
+    },
+    "ponder": {
+     "dur": 1.2,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.12,
+      0.32,
+      0.68,
+      0.92,
+      1.08
+     ]
+    },
+    "nod": {
+     "dur": 0.65,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.12,
+      0.31,
+      0.49
+     ]
+    },
+    "sweep": {
+     "dur": 1.6,
+     "loop": true,
+     "holds": {
+      "socket_main": "figure_item_town_broom"
+     }
+    },
+    "hammer": {
+     "dur": 0.9,
+     "loop": true,
+     "beats": {
+      "impact": 0.4
+     },
+     "frames": [
+      0.0,
+      0.26,
+      0.4,
+      0.5
+     ],
+     "holds": {
+      "socket_main": "figure_item_town_hammer"
+     }
+    },
+    "carry": {
+     "dur": 1.218,
+     "loop": true,
+     "speed": 0.7818,
+     "holds": {
+      "socket_main": "figure_item_town_crate"
+     }
+    },
+    "carry_idle": {
+     "dur": 1.8,
+     "loop": true,
+     "holds": {
+      "socket_main": "figure_item_town_crate"
+     }
+    },
+    "sell": {
+     "dur": 2.4,
+     "loop": true,
+     "holds": {
+      "socket_off": "figure_item_town_basket"
+     }
+    },
+    "wave": {
+     "dur": 1.35,
+     "loop": false
+    },
+    "jog": {
+     "dur": 0.84,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.105,
+      0.21,
+      0.315,
+      0.42,
+      0.525,
+      0.63,
+      0.735
+     ],
+     "speed": 1.2596
+    }
+   },
+   "layer": "whole"
+  },
+  "figure_anims_ropemaker": {
+   "slot": "figure_anims",
+   "look": "ropemaker",
+   "skeleton": "humanoid",
+   "clips": {
+    "idle": {
+     "dur": 1.32,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.165,
+      0.33,
+      0.495,
+      0.66,
+      0.825,
+      0.99,
+      1.155
+     ]
+    },
+    "walk": {
+     "dur": 1.392,
+     "loop": true,
+     "speed": 1.0812
+    },
+    "run": {
+     "dur": 0.6333,
+     "loop": true,
+     "speed": 6.0
+    },
+    "turn_l": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": 90
+     }
+    },
+    "turn_r": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": -90
+     }
+    },
+    "gesture": {
+     "dur": 1.32,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.2,
+      0.42,
+      0.72,
+      0.94,
+      1.12
+     ]
+    },
+    "sit": {
+     "dur": 0.92,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.23,
+      0.46,
+      0.69
+     ]
+    },
+    "work": {
+     "dur": 0.96,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.16,
+      0.32,
+      0.48,
+      0.64,
+      0.8
+     ]
+    },
+    "talk": {
+     "dur": 1.06,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.18,
+      0.35,
+      0.54,
+      0.71,
+      0.89
+     ]
+    },
+    "startle": {
+     "dur": 0.7,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.08,
+      0.2,
+      0.5
+     ]
+    },
+    "ponder": {
+     "dur": 1.2,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.12,
+      0.32,
+      0.68,
+      0.92,
+      1.08
+     ]
+    },
+    "nod": {
+     "dur": 0.65,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.12,
+      0.31,
+      0.49
+     ]
+    },
+    "sweep": {
+     "dur": 1.6,
+     "loop": true,
+     "holds": {
+      "socket_main": "figure_item_town_broom"
+     }
+    },
+    "hammer": {
+     "dur": 0.9,
+     "loop": true,
+     "beats": {
+      "impact": 0.4
+     },
+     "frames": [
+      0.0,
+      0.26,
+      0.4,
+      0.5
+     ],
+     "holds": {
+      "socket_main": "figure_item_town_hammer"
+     }
+    },
+    "carry": {
+     "dur": 1.392,
+     "loop": true,
+     "speed": 0.9731,
+     "holds": {
+      "socket_main": "figure_item_town_crate"
+     }
+    },
+    "carry_idle": {
+     "dur": 1.8,
+     "loop": true,
+     "holds": {
+      "socket_main": "figure_item_town_crate"
+     }
+    },
+    "sell": {
+     "dur": 2.4,
+     "loop": true,
+     "holds": {
+      "socket_off": "figure_item_town_basket"
+     }
+    },
+    "wave": {
+     "dur": 1.35,
+     "loop": false
+    },
+    "jog": {
+     "dur": 0.96,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.12,
+      0.24,
+      0.36,
+      0.48,
+      0.6,
+      0.72,
+      0.84
+     ],
+     "speed": 1.5677
+    }
+   },
+   "layer": "whole"
+  },
+  "figure_anims_sailor": {
+   "slot": "figure_anims",
+   "look": "sailor",
+   "skeleton": "humanoid",
+   "clips": {
+    "idle": {
+     "dur": 1.36,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.17,
+      0.34,
+      0.51,
+      0.68,
+      0.85,
+      1.02,
+      1.19
+     ]
+    },
+    "walk": {
+     "dur": 1.45,
+     "loop": true,
+     "speed": 0.7471
+    },
+    "run": {
+     "dur": 0.6333,
+     "loop": true,
+     "speed": 6.0
+    },
+    "turn_l": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": 90
+     }
+    },
+    "turn_r": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": -90
+     }
+    },
+    "gesture": {
+     "dur": 1.32,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.22,
+      0.42,
+      0.62,
+      0.86,
+      1.1
+     ]
+    },
+    "sit": {
+     "dur": 0.92,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.23,
+      0.46,
+      0.69
+     ]
+    },
+    "work": {
+     "dur": 0.96,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.16,
+      0.32,
+      0.48,
+      0.64,
+      0.8
+     ]
+    },
+    "talk": {
+     "dur": 1.06,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.18,
+      0.35,
+      0.54,
+      0.71,
+      0.89
+     ]
+    },
+    "startle": {
+     "dur": 0.7,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.08,
+      0.2,
+      0.5
+     ]
+    },
+    "ponder": {
+     "dur": 1.2,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.12,
+      0.32,
+      0.68,
+      0.92,
+      1.08
+     ]
+    },
+    "nod": {
+     "dur": 0.65,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.12,
+      0.31,
+      0.49
+     ]
+    },
+    "sweep": {
+     "dur": 1.6,
+     "loop": true,
+     "holds": {
+      "socket_main": "figure_item_town_broom"
+     }
+    },
+    "hammer": {
+     "dur": 0.9,
+     "loop": true,
+     "beats": {
+      "impact": 0.4
+     },
+     "frames": [
+      0.0,
+      0.26,
+      0.4,
+      0.5
+     ],
+     "holds": {
+      "socket_main": "figure_item_town_hammer"
+     }
+    },
+    "carry": {
+     "dur": 1.45,
+     "loop": true,
+     "speed": 0.6724,
+     "holds": {
+      "socket_main": "figure_item_town_crate"
+     }
+    },
+    "carry_idle": {
+     "dur": 1.8,
+     "loop": true,
+     "holds": {
+      "socket_main": "figure_item_town_crate"
+     }
+    },
+    "sell": {
+     "dur": 2.4,
+     "loop": true,
+     "holds": {
+      "socket_off": "figure_item_town_basket"
+     }
+    },
+    "wave": {
+     "dur": 1.35,
+     "loop": false
+    },
+    "jog": {
+     "dur": 1.0,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.125,
+      0.25,
+      0.375,
+      0.5,
+      0.625,
+      0.75,
+      0.875
+     ],
+     "speed": 1.0833
+    }
+   },
+   "layer": "whole"
+  },
+  "figure_anims_traveler": {
+   "slot": "figure_anims",
+   "look": "traveler",
+   "skeleton": "humanoid",
+   "clips": {
+    "idle": {
+     "dur": 1.2,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.15,
+      0.3,
+      0.45,
+      0.6,
+      0.75,
+      0.9,
+      1.05
+     ]
+    },
+    "walk": {
+     "dur": 1.218,
+     "loop": true,
+     "speed": 1.0516
+    },
+    "run": {
+     "dur": 0.6333,
+     "loop": true,
+     "speed": 6.0
+    },
+    "turn_l": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": 90
+     }
+    },
+    "turn_r": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": -90
+     }
+    },
+    "gesture": {
+     "dur": 1.18,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.16,
+      0.32,
+      0.62,
+      0.82,
+      0.98
+     ]
+    },
+    "sit": {
+     "dur": 0.92,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.23,
+      0.46,
+      0.69
+     ]
+    },
+    "work": {
+     "dur": 0.96,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.16,
+      0.32,
+      0.48,
+      0.64,
+      0.8
+     ]
+    },
+    "talk": {
+     "dur": 1.06,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.18,
+      0.35,
+      0.54,
+      0.71,
+      0.89
+     ]
+    },
+    "startle": {
+     "dur": 0.7,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.08,
+      0.2,
+      0.5
+     ]
+    },
+    "ponder": {
+     "dur": 1.2,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.12,
+      0.32,
+      0.68,
+      0.92,
+      1.08
+     ]
+    },
+    "nod": {
+     "dur": 0.65,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.12,
+      0.31,
+      0.49
+     ]
+    },
+    "sweep": {
+     "dur": 1.6,
+     "loop": true,
+     "holds": {
+      "socket_main": "figure_item_town_broom"
+     }
+    },
+    "hammer": {
+     "dur": 0.9,
+     "loop": true,
+     "beats": {
+      "impact": 0.4
+     },
+     "frames": [
+      0.0,
+      0.26,
+      0.4,
+      0.5
+     ],
+     "holds": {
+      "socket_main": "figure_item_town_hammer"
+     }
+    },
+    "carry": {
+     "dur": 1.218,
+     "loop": true,
+     "speed": 0.9465,
+     "holds": {
+      "socket_main": "figure_item_town_crate"
+     }
+    },
+    "carry_idle": {
+     "dur": 1.8,
+     "loop": true,
+     "holds": {
+      "socket_main": "figure_item_town_crate"
+     }
+    },
+    "sell": {
+     "dur": 2.4,
+     "loop": true,
+     "holds": {
+      "socket_off": "figure_item_town_basket"
+     }
+    },
+    "wave": {
+     "dur": 1.35,
+     "loop": false
+    },
+    "jog": {
+     "dur": 0.84,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.105,
+      0.21,
+      0.315,
+      0.42,
+      0.525,
+      0.63,
+      0.735
+     ],
+     "speed": 1.5248
+    }
+   },
+   "layer": "whole"
+  },
+  "figure_anims_veteran": {
+   "slot": "figure_anims",
+   "look": "veteran",
+   "skeleton": "humanoid",
+   "clips": {
+    "idle": {
+     "dur": 1.4,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.175,
+      0.35,
+      0.525,
+      0.7,
+      0.875,
+      1.05,
+      1.225
+     ]
+    },
+    "walk": {
+     "dur": 1.508,
+     "loop": true,
+     "speed": 0.6931
+    },
+    "run": {
+     "dur": 0.6333,
+     "loop": true,
+     "speed": 6.0
+    },
+    "turn_l": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": 90
+     }
+    },
+    "turn_r": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": -90
+     }
+    },
+    "gesture": {
+     "dur": 1.46,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.24,
+      0.46,
+      0.86,
+      1.08,
+      1.26
+     ]
+    },
+    "sit": {
+     "dur": 0.92,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.23,
+      0.46,
+      0.69
+     ]
+    },
+    "work": {
+     "dur": 0.96,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.16,
+      0.32,
+      0.48,
+      0.64,
+      0.8
+     ]
+    },
+    "talk": {
+     "dur": 1.06,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.18,
+      0.35,
+      0.54,
+      0.71,
+      0.89
+     ]
+    },
+    "startle": {
+     "dur": 0.7,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.08,
+      0.2,
+      0.5
+     ]
+    },
+    "ponder": {
+     "dur": 1.2,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.12,
+      0.32,
+      0.68,
+      0.92,
+      1.08
+     ]
+    },
+    "nod": {
+     "dur": 0.65,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.12,
+      0.31,
+      0.49
+     ]
+    },
+    "sweep": {
+     "dur": 1.6,
+     "loop": true,
+     "holds": {
+      "socket_main": "figure_item_town_broom"
+     }
+    },
+    "hammer": {
+     "dur": 0.9,
+     "loop": true,
+     "beats": {
+      "impact": 0.4
+     },
+     "frames": [
+      0.0,
+      0.26,
+      0.4,
+      0.5
+     ],
+     "holds": {
+      "socket_main": "figure_item_town_hammer"
+     }
+    },
+    "carry": {
+     "dur": 1.508,
+     "loop": true,
+     "speed": 0.6238,
+     "holds": {
+      "socket_main": "figure_item_town_crate"
+     }
+    },
+    "carry_idle": {
+     "dur": 1.8,
+     "loop": true,
+     "holds": {
+      "socket_main": "figure_item_town_crate"
+     }
+    },
+    "sell": {
+     "dur": 2.4,
+     "loop": true,
+     "holds": {
+      "socket_off": "figure_item_town_basket"
+     }
+    },
+    "wave": {
+     "dur": 1.35,
+     "loop": false
+    },
+    "jog": {
+     "dur": 1.04,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.13,
+      0.26,
+      0.39,
+      0.52,
+      0.65,
+      0.78,
+      0.91
+     ],
+     "speed": 1.005
+    }
+   },
+   "layer": "whole"
+  },
+  "figure_anims_villager": {
+   "slot": "figure_anims",
+   "look": "villager",
+   "skeleton": "humanoid",
+   "clips": {
+    "idle": {
+     "dur": 1.2,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.15,
+      0.3,
+      0.45,
+      0.6,
+      0.75,
+      0.9,
+      1.05
+     ]
+    },
+    "walk": {
+     "dur": 1.218,
+     "loop": true,
+     "speed": 1.0059
+    },
+    "run": {
+     "dur": 0.6333,
+     "loop": true,
+     "speed": 6.0
+    },
+    "turn_l": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": 90
+     }
+    },
+    "turn_r": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": -90
+     }
+    },
+    "gesture": {
+     "dur": 0.76,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.12,
+      0.24,
+      0.36,
+      0.48,
+      0.6
+     ]
+    },
+    "sit": {
+     "dur": 0.92,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.23,
+      0.46,
+      0.69
+     ]
+    },
+    "work": {
+     "dur": 0.96,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.16,
+      0.32,
+      0.48,
+      0.64,
+      0.8
+     ]
+    },
+    "talk": {
+     "dur": 1.06,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.18,
+      0.35,
+      0.54,
+      0.71,
+      0.89
+     ]
+    },
+    "startle": {
+     "dur": 0.7,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.08,
+      0.2,
+      0.5
+     ]
+    },
+    "ponder": {
+     "dur": 1.2,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.12,
+      0.32,
+      0.68,
+      0.92,
+      1.08
+     ]
+    },
+    "nod": {
+     "dur": 0.65,
+     "loop": false,
+     "frames": [
+      0.0,
+      0.12,
+      0.31,
+      0.49
+     ]
+    },
+    "sweep": {
+     "dur": 1.6,
+     "loop": true,
+     "holds": {
+      "socket_main": "figure_item_town_broom"
+     }
+    },
+    "hammer": {
+     "dur": 0.9,
+     "loop": true,
+     "beats": {
+      "impact": 0.4
+     },
+     "frames": [
+      0.0,
+      0.26,
+      0.4,
+      0.5
+     ],
+     "holds": {
+      "socket_main": "figure_item_town_hammer"
+     }
+    },
+    "carry": {
+     "dur": 1.218,
+     "loop": true,
+     "speed": 0.9053,
+     "holds": {
+      "socket_main": "figure_item_town_crate"
+     }
+    },
+    "carry_idle": {
+     "dur": 1.8,
+     "loop": true,
+     "holds": {
+      "socket_main": "figure_item_town_crate"
+     }
+    },
+    "sell": {
+     "dur": 2.4,
+     "loop": true,
+     "holds": {
+      "socket_off": "figure_item_town_basket"
+     }
+    },
+    "wave": {
+     "dur": 1.35,
+     "loop": false
+    },
+    "jog": {
+     "dur": 0.84,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.105,
+      0.21,
+      0.315,
+      0.42,
+      0.525,
+      0.63,
+      0.735
+     ],
+     "speed": 1.4585
+    }
+   },
+   "layer": "whole"
+  },
   "figure_anims_humanoid": {
    "slot": "figure_anims",
    "look": "humanoid",
@@ -5744,6 +13207,55 @@
       0.57
      ]
     },
+    "sweep": {
+     "dur": 1.6,
+     "loop": true,
+     "holds": {
+      "socket_main": "figure_item_town_broom"
+     }
+    },
+    "hammer": {
+     "dur": 0.9,
+     "loop": true,
+     "beats": {
+      "impact": 0.4
+     },
+     "frames": [
+      0.0,
+      0.26,
+      0.4,
+      0.5
+     ],
+     "holds": {
+      "socket_main": "figure_item_town_hammer"
+     }
+    },
+    "carry": {
+     "dur": 1.218,
+     "loop": true,
+     "speed": 0.8865,
+     "holds": {
+      "socket_main": "figure_item_town_crate"
+     }
+    },
+    "carry_idle": {
+     "dur": 1.8,
+     "loop": true,
+     "holds": {
+      "socket_main": "figure_item_town_crate"
+     }
+    },
+    "sell": {
+     "dur": 2.4,
+     "loop": true,
+     "holds": {
+      "socket_off": "figure_item_town_basket"
+     }
+    },
+    "wave": {
+     "dur": 1.35,
+     "loop": false
+    },
     "hire": {
      "dur": 1.84,
      "loop": true,
@@ -5758,40 +13270,7 @@
       1.61
      ]
     },
-    "jog": {
-     "dur": 0.84,
-     "loop": true,
-     "frames": [
-      0.0,
-      0.105,
-      0.21,
-      0.315,
-      0.42,
-      0.525,
-      0.63,
-      0.735
-     ],
-     "speed": 1.4282
-    },
     "attack_axe": {
-     "dur": 0.61,
-     "loop": false,
-     "beats": {
-      "impact": 0.29,
-      "release": 0.29
-     },
-     "frames": [
-      0.0,
-      0.06,
-      0.14,
-      0.25,
-      0.29,
-      0.39,
-      0.48,
-      0.55
-     ]
-    },
-    "attack_spear": {
      "dur": 0.61,
      "loop": false,
      "beats": {
@@ -5831,21 +13310,6 @@
       "knife": false
      }
     },
-    "attack_rod": {
-     "dur": 0.4,
-     "loop": false,
-     "beats": {
-      "impact": 0.19,
-      "release": 0.19
-     },
-     "frames": [
-      0.0,
-      0.06,
-      0.15,
-      0.19,
-      0.3
-     ]
-    },
     "attack_deck": {
      "dur": 0.4,
      "loop": false,
@@ -5861,37 +13325,37 @@
       0.3
      ]
     },
-    "attack_twin": {
-     "dur": 0.4,
+    "attack_hammer": {
+     "dur": 0.7,
      "loop": false,
      "beats": {
-      "impact": 0.19,
-      "release": 0.19
-     },
-     "frames": [
-      0.0,
-      0.06,
-      0.15,
-      0.19,
-      0.3
-     ]
-    },
-    "attack_staff": {
-     "dur": 0.64,
-     "loop": false,
-     "beats": {
-      "impact": 0.3,
-      "release": 0.3
+      "impact": 0.33,
+      "release": 0.33
      },
      "frames": [
       0.0,
       0.07,
       0.16,
-      0.26,
-      0.3,
-      0.42,
-      0.51,
-      0.58
+      0.29,
+      0.33,
+      0.45,
+      0.55,
+      0.63
+     ]
+    },
+    "attack_knife": {
+     "dur": 0.35,
+     "loop": false,
+     "beats": {
+      "impact": 0.13,
+      "release": 0.13
+     },
+     "frames": [
+      0.0,
+      0.06,
+      0.13,
+      0.18,
+      0.27
      ]
     },
     "attack_lute": {
@@ -5930,6 +13394,21 @@
       "ribbon": "whip"
      }
     },
+    "attack_rod": {
+     "dur": 0.4,
+     "loop": false,
+     "beats": {
+      "impact": 0.19,
+      "release": 0.19
+     },
+     "frames": [
+      0.0,
+      0.06,
+      0.15,
+      0.19,
+      0.3
+     ]
+    },
     "attack_scythe": {
      "dur": 0.61,
      "loop": false,
@@ -5946,6 +13425,42 @@
       0.39,
       0.48,
       0.55
+     ]
+    },
+    "attack_spear": {
+     "dur": 0.61,
+     "loop": false,
+     "beats": {
+      "impact": 0.29,
+      "release": 0.29
+     },
+     "frames": [
+      0.0,
+      0.06,
+      0.14,
+      0.25,
+      0.29,
+      0.39,
+      0.48,
+      0.55
+     ]
+    },
+    "attack_staff": {
+     "dur": 0.64,
+     "loop": false,
+     "beats": {
+      "impact": 0.3,
+      "release": 0.3
+     },
+     "frames": [
+      0.0,
+      0.07,
+      0.16,
+      0.26,
+      0.3,
+      0.42,
+      0.51,
+      0.58
      ]
     },
     "attack_sword": {
@@ -5966,19 +13481,19 @@
       0.55
      ]
     },
-    "attack_knife": {
-     "dur": 0.35,
+    "attack_twin": {
+     "dur": 0.4,
      "loop": false,
      "beats": {
-      "impact": 0.13,
-      "release": 0.13
+      "impact": 0.19,
+      "release": 0.19
      },
      "frames": [
       0.0,
       0.06,
-      0.13,
-      0.18,
-      0.27
+      0.15,
+      0.19,
+      0.3
      ]
     },
     "attack_wand": {
@@ -5996,23 +13511,20 @@
       0.31
      ]
     },
-    "attack_hammer": {
-     "dur": 0.7,
-     "loop": false,
-     "beats": {
-      "impact": 0.33,
-      "release": 0.33
-     },
+    "jog": {
+     "dur": 0.84,
+     "loop": true,
      "frames": [
       0.0,
-      0.07,
-      0.16,
-      0.29,
-      0.33,
-      0.45,
-      0.55,
-      0.63
-     ]
+      0.105,
+      0.21,
+      0.315,
+      0.42,
+      0.525,
+      0.63,
+      0.735
+     ],
+     "speed": 1.4282
     }
    },
    "layer": "whole"
