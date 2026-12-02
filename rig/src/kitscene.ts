@@ -16,6 +16,9 @@ export const ground = (m: string, x: number, z: number, r = 0, y = 0): Prop => (
 export const onWall = (m: string, x: number, wz: number, y: number, face: 1 | -1, light?: [number, number]): Prop =>
   ({ m: `own:${m}`, p: [x, wz], y, r: face > 0 ? 180 : 0, ...(light ? { pl: [x, y + light[1], wz + face * light[0]] as [number, number, number] } : {}) });
 
+/** The stand-in for scale on every sheet: Dawnmere's Vanguard (families/figures), 2.4 tall. */
+export const HERO = 'own:figure_vanguard_medium';
+
 /** A kit sheet: pieces in rows on plain ground, outer faces toward the default camera.
  *  rows: lists of piece names (or [name, spacing]); every row starts at x0, rows step dz. */
 export function sheet(name: string, rows: (string | [string, number])[][], o: { dx?: number; dz?: number; hero?: boolean } = {}): SceneDesc {
@@ -26,6 +29,6 @@ export function sheet(name: string, rows: (string | [string, number])[][], o: { 
   });
   return {
     name, size: [40, 32], base: 'grass', focus: [0, 0], time: 'day', times: { day: DAY, dusk: DUSK }, regions: [], props, lights: [],
-    actors: o.hero === false ? [] : [{ id: 'hero', model: 'Adventurers:Knight', at: [-((rows[0]?.length ?? 1) * dx) / 2 - 1.5, 0], face: 15, do: { type: 'idle' as const } }],
+    actors: o.hero === false ? [] : [{ id: 'hero', model: HERO, at: [-((rows[0]?.length ?? 1) * dx) / 2 - 1.5, 0], face: 15, do: { type: 'idle' as const } }],
   };
 }

@@ -51,6 +51,7 @@ const fixedArt = qs.get('art')?.split('x').map(Number) as [number, number] | und
 if (qs.get('mrt') === '0') MRT.on = false;   // the old separate normal/id pass, for comparison
 // Characters also stay out when there are none to load (no KAYKIT_DIR: the manifest is empty).
 let NOCHARS = qs.has('nochars') || qs.get('chars') === '0';
+let NOKAYKIT = false;
 
 let world: {
   desc: SceneDesc; scene: THREE.Scene; actors: Map<string, Actor>;
@@ -167,7 +168,7 @@ function ridgeUV(o: THREE.Object3D, p: { m: string; p: [number, number]; r?: num
     scene.add(o);
   }));
   const actors = new Map<string, Actor>();
-  await Promise.all((NOCHARS ? [] : desc.actors).map(async (d) => { const a = await new Actor(d).init(); tag(a.body, true); actors.set(d.id, a); scene.add(a.root); }));
+  await Promise.all((NOCHARS ? [] : desc.actors.filter((d) => !NOKAYKIT || d.model.startsWith('own:'))).map(async (d) => { const a = await new Actor(d).init(); tag(a.body, true); actors.set(d.id, a); scene.add(a.root); }));
 
   const sun = new THREE.DirectionalLight();
   sun.castShadow = true;
@@ -691,7 +692,7 @@ function isolate(key: string | null) {
 (window as any).__api = api;
 
 (async () => {
-  if (!Object.keys((await loadManifest()).models ?? {}).length) NOCHARS = true;
+  if (!Object.keys((await loadManifest()).models ?? {}).length) NOKAYKIT = true;   // world-kit's own figures still load
   resize();
   await build(state.scene);
   renderUI();

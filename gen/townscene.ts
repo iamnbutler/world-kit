@@ -34,8 +34,8 @@ export function townScene(T: Town, name: string, o: { scale?: number } = {}): Sc
       return ds.map(scaleProp);
     },
     actors: [
-      { id: 'hero', model: 'Adventurers:Knight', at: [T.focus[0] - 0.5, T.focus[1] + 0.3], face: 15, do: { type: 'idle' as const } },
-      { id: 'ranger', model: 'Adventurers:Ranger', at: [T.focus[0] + 0.6, T.focus[1] - 0.4], face: 200, do: { type: 'idle' as const } },
+      { id: 'hero', model: 'own:figure_vanguard_medium', at: [T.focus[0] - 0.5, T.focus[1] + 0.3], face: 15, do: { type: 'idle' as const } },
+      { id: 'ranger', model: 'own:figure_warden_medium', at: [T.focus[0] + 0.6, T.focus[1] - 0.4], face: 200, do: { type: 'idle' as const } },
     ],
   };
   return scene;

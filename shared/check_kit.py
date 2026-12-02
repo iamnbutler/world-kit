@@ -107,7 +107,8 @@ for name in sorted(glbs & set(pieces)):
     if vol <= 0: fail(name, f'inside-out geometry (signed volume {vol:.3f}); faces must point outward')
     for mat in doc.get('materials', []):
         base = mat.get('name', '').split('.')[0]
-        if base not in RAMPS: fail(name, f'material "{mat.get("name")}" is not a palette ramp name')
+        # a figure is one atlas material, `palette` (textures/figures/palette.png: a cell per ramp step; CONVENTIONS "Figures")
+        if base not in RAMPS and not (base == 'palette' and m.get('slot', '').startswith('figure')): fail(name, f'material "{mat.get("name")}" is not a palette ramp name')
     slot = m.get('slot', '')
     if not slot: fail(name, 'no slot')
     # origin at ground: wall pieces never go below y=0 or above the storey (HG, caps to HG + 0.08)

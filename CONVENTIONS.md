@@ -15,6 +15,7 @@ The kit is split into families. Each family has its own build script, `.blend`, 
 | `attachments` | Things fixed to a building at a decoration point: lanterns, signs, window boxes, awnings, downpipes, ivy |
 | `landmarks` | One-off structures off the bay grid: windmill, bell-cote, water wheel, barn doors, market hall parts. Walls and roofs come from `houses` |
 | `vegetation` | Bushes, grass tufts, rocks, heaps (sacks, hay, logs), shrubs and trees, built from scripted shapes on our ramps |
+| `figures` | People: the humanoid skeleton, heroes, foes and townsfolk in gear tiers, their held items, and the motion library ([docs/figures.md](docs/figures.md)) |
 | `creatures` | Foes and beasts that aren't people, skinned with their clips: hounds, boars, slimes, wisps, minions, the undead, bosses (see "Skinned pieces") |
 
 ### What a family's build writes
@@ -129,6 +130,7 @@ Piece names are unique across the kit (`make index` fails on a duplicate). Each 
 - **props:** the object's name (`barrel_`, `crate_`, `sack_`, `cart_`, `stall_`, `well_` ...);
 - **attachments:** `lantern_`, `sign_`, `awning_`, `windowbox_`, `downpipe_`, `ivy_`, `bunting_`, `street_` (banners over a street), `flag_`, `guild_` ... (the earlier `wall_lantern_a` and `window_box_flowers_a` keep their names, and the roof decals keep `roof_patch_` and `roof_moss_`);
 - **landmarks:** the structure's name (`windmill_`, `tower_`, `spire_`, `hall_`, `barn_`, `hull_`, `shed_`, `cottage_`, `standing_stone_` ...);
+- **figures:** `figure_` (`figure_<look>_<tier>`, `figure_item_<look>_<item>`, `figure_anims_<look>`);
 - **vegetation:** `tree_`, `bush_` (hedge clumps are `bush_hedge_*`; `hedge_` belongs to lines), `tuft_`, `rock_`, `heap_`, `grass_`, `gorse_`, `heather_`, `lily_`, `reeds_`.
 - **creatures:** the kind of creature: `hound_`, `boar_`, `slime_`, `wisp_` (and as they come `mushroom_`, `minion_`, `undead_`, `wraith_`, ... ); bosses keep their kind (`slime_bogking_a`).
 
@@ -332,6 +334,15 @@ Characters and creatures are skinned: one GLB holds an armature, the mesh skinne
 - **Clips** are glTF animations named as the figures family names them (rig48's): `idle`, `fidget`, `walk`, `run`, `attack`, `cast`, `channel`, `release`, `hurt`, `dead`, `corpse` (dead's last pose, held), plus a piece's own (`spawn`, `split`, `slam` ...). Every clip keys every bone at its start and end, so no clip leaves a bone where the last one put it. kit.json: `clips: {name: {dur, loop, beats?: {impact | release: seconds}, speed?}}`; `speed` is the ground speed (units a second) a locomotion clip is drawn for.
 - **Fields:** `slot` (`creature`, `figure` ...), `skeleton` (pieces of one skeleton share bone names), `bones`, `height`, `radius`, `facing`, and for creatures `foes`, the game's creature ids it draws. `layer: whole`.
 - **Materials:** palette ramps as everywhere; a creature samples a five-texel step strip per ramp (`textures/creatures/steps_<ramp>.png`), so it is one material per ramp with value blocks, plus `glow`.
+
+### Figures
+
+The figures family ([docs/figures.md](docs/figures.md)) is the humanoid side. What it adds:
+- **Frame:** feet at the origin, facing **+Z** in glTF, Y up; a hero 2.4 tall. Every armature object is named `rig`, and its joints are the humanoid skeleton's bones by name (`kit.json` top level `skeleton`). The joint nodes, and the armature node over them, carry the rest pose; every other node still exports in its own frame.
+- **One material:** `palette`, an atlas with a 4 × 4 px cell per ramp step (`textures/figures/palette.png`), so a figure is one draw; `glow` for what shines. `make check` allows `palette` on `figure*` slots only. The class ramps (`vanguard` … `ebbkeeper`) are figure ramps: carried by name, never snapped to.
+- **Items** are separate pieces built in the frame of the socket they hang from, parented to its joint with no offset.
+- **Motion** is actions on the skeleton in `figure_anims_*` pieces (not `sway`/`loop`): rotations on every bone, locations on `root`, `hips` and `socket_shield`, so any humanoid plays any clip. A library's kit.json `clips` gives each clip's `dur`, `loop`, `beats` (`impact`, `release`), `frames`, `speed` and `root_motion`.
+- **Designs** come from new-game's rig48 through a committed snapshot (`families/figures/rig48_clips.json`, `tools/figures/dump_rig48.ts`); the build reads only the snapshot.
 
 ## Versioning
 

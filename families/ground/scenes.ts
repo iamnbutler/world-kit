@@ -294,32 +294,32 @@ export const scenes: Record<string, SceneDesc> = {
   terrain: {
     name: 'terrain', size: [48, 40], base: 'grass', focus: [-2, -2], time: 'day', times: { day: DAY, dusk: DUSK }, regions: [], lights: [], groundY: GY, props: terrainScene(),
     water: [inland({ rect: [5, -2.5, 7.5, 10] }, 0.3, [0, 0.4])],
-    actors: [{ id: 'hero', model: 'Adventurers:Knight', at: [0, 2.5], face: 160, do: { type: 'idle' as const } }],
+    actors: [{ id: 'hero', model: 'own:figure_vanguard_medium', at: [0, 2.5], face: 160, do: { type: 'idle' as const } }],
   },
   squares: {
     name: 'squares', size: [52, 40], base: 'grass', focus: [0, 0], time: 'day', times: { day: DAY, dusk: DUSK }, regions: [], lights: [], groundY: GY, props: squaresScene(),
-    actors: [{ id: 'hero', model: 'Adventurers:Knight', at: [-12.5, -2.5], face: 160, do: { type: 'idle' as const } }],
+    actors: [{ id: 'hero', model: 'own:figure_vanguard_medium', at: [-12.5, -2.5], face: 160, do: { type: 'idle' as const } }],
   },
   terrace: {
     name: 'terrace', size: [48, 40], base: 'grass', focus: [2, -5], time: 'day', times: { day: DAY, dusk: DUSK }, regions: [], lights: [], groundY: GY,
     props: [...terrace(['UUUUUUUU', 'UUUUUUUU', 'UUUUUUU.'], -7.5, -10),
       ...[-6.25, -3.75, -1.25, 1.25, 3.75, 6.25, 8.75, 11.25].map((x, i) => at(`cobble_tile_${'aabac'[i % 5]}`, x, -1.25))],
-    actors: [{ id: 'hero', model: 'Adventurers:Knight', at: [-3.75, -1.0], face: 180, do: { type: 'idle' as const } }],
+    actors: [{ id: 'hero', model: 'own:figure_vanguard_medium', at: [-3.75, -1.0], face: 180, do: { type: 'idle' as const } }],
   },
   shore: {
     name: 'shore', size: [40, 32], base: 'grass', focus: [1.5, 1], time: 'day', times: { day: DAY, dusk: DUSK }, regions: [], lights: [], groundY: GY, props: shoreScene(),
     water: [{ rect: [-12.5, 0, 2.5, 15] }, { rect: [2.5, 2.5, 7.5, 15] }, { rect: [7.5, 0, 15, 15] }],
-    actors: [{ id: 'hero', model: 'Adventurers:Knight', at: [-3.75, -1.5], face: 160, do: { type: 'idle' as const } }],
+    actors: [{ id: 'hero', model: 'own:figure_vanguard_medium', at: [-3.75, -1.5], face: 160, do: { type: 'idle' as const } }],
   },
   water: {
     name: 'water', size: [48, 40], base: 'grass', focus: [4, -2], time: 'day', times: { day: DAY, dusk: DUSK }, regions: [], lights: [], groundY: GY, props: waterScene(),
     water: [inland({ rect: [-1.25, -12.5, 1.25, 12.5] }, 0.35, [0, 0.4]), inland({ rect: [5, -7.5, 12.5, 0] }, 0.7), inland({ rect: [15, -20, 20, 20] }, 0.7, [0, 0.3])],   // the mill race carries its own
-    actors: [{ id: 'hero', model: 'Adventurers:Knight', at: [-3, -3.75], face: 90, do: { type: 'idle' as const } }],
+    actors: [{ id: 'hero', model: 'own:figure_vanguard_medium', at: [-3, -3.75], face: 90, do: { type: 'idle' as const } }],
   },
   'lane-districts': {
     name: 'lane-districts', size: [80, 36], base: 'grass', focus: [0, 0], time: 'day', times: { day: DAY, dusk: DUSK }, regions: [], lights: [], groundY: GY,
     props: [...lanes(LANES, -34, -7.5, 'poor'), ...lanes(LANES, -10, -7.5, 'market'), ...lanes(LANES, 14, -7.5, 'rich')],
-    actors: [{ id: 'hero', model: 'Adventurers:Knight', at: [-3.5, -3], face: 160, do: { type: 'idle' as const } }],
+    actors: [{ id: 'hero', model: 'own:figure_vanguard_medium', at: [-3.5, -3], face: 160, do: { type: 'idle' as const } }],
   },
   lanes: {
     name: 'lanes', size: [44, 40], base: 'grass', focus: [0, 0], time: 'day', times: { day: DAY, dusk: DUSK }, regions: [], lights: [], groundY: GY,
@@ -332,11 +332,11 @@ export const scenes: Record<string, SceneDesc> = {
       ...lineRun('townwall', [[-11.25, -11.25], [8.75, -11.25]], { gates: { 2: 'gate_townwall_a' } }),
       at('ground_passage_path_a', -3.75, -11.25, 0),
     ],
-    actors: [{ id: 'hero', model: 'Adventurers:Knight', at: [-3.5, -2.5], face: 160, do: { type: 'idle' as const } }],
+    actors: [{ id: 'hero', model: 'own:figure_vanguard_medium', at: [-3.5, -2.5], face: 160, do: { type: 'idle' as const } }],
   },
   farm: {
     name: 'farm', size: [52, 40], base: 'grass', focus: [0, -2], time: 'day', times: { day: DAY, dusk: DUSK }, regions: [], props: farm(), lights: [], groundY: GY,
-    actors: [{ id: 'hero', model: 'Adventurers:Knight', at: [-1, 1.5], face: 160, do: { type: 'idle' as const } }],
+    actors: [{ id: 'hero', model: 'own:figure_vanguard_medium', at: [-1, 1.5], face: 160, do: { type: 'idle' as const } }],
   },
   'water-sheet': { ...sheet('water-sheet', [
     ['edge_bank_a', 'edge_bank_b', 'edge_bank_c', ['edge_bank_short_a', 2], ['edge_bank_corner_out_a', 1.5], ['edge_bank_corner_in_a', 1.5], 'edge_bank_stone_a', ['edge_bank_stone_short_a', 2], 'edge_bank_stone_corner_a'],
@@ -350,7 +350,7 @@ export const scenes: Record<string, SceneDesc> = {
   ground: { ...sh, groundY: GY },
   'ground-street': {
     name: 'ground-street', size: [64, 52], base: 'grass', focus: [4, 0], time: 'day', times: { day: DAY, dusk: DUSK }, regions: [], props: street(), lights: [], groundY: GY,
-    actors: [{ id: 'hero', model: 'Adventurers:Knight', at: [6.2, 7.5], face: 160, do: { type: 'idle' as const } },
-             { id: 'ranger', model: 'Adventurers:Ranger', at: [-9, -4], face: 10, do: { type: 'idle' as const } }],
+    actors: [{ id: 'hero', model: 'own:figure_vanguard_medium', at: [6.2, 7.5], face: 160, do: { type: 'idle' as const } },
+             { id: 'ranger', model: 'own:figure_warden_medium', at: [-9, -4], face: 10, do: { type: 'idle' as const } }],
   },
 };

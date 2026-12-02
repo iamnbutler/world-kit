@@ -719,6 +719,15 @@ RAMPS['shallows'] = ['#1a3040', '#1e5561', '#317f81', '#5da7a2', '#96cec4']
 RAMPS['straw'] = ['#2a311a', '#575129', '#86723b', '#ae965a', '#cfbd85']
 # heath: heather's mat, dull brown-purple (steps 0-3, chroma <= 0.046); step 4 the bloom, mauve, for sparse flecks
 RAMPS['heath'] = ['#211c2b', '#473345', '#6b4e5e', '#8e6c79', '#b984ad']
+# figure ramps (rig/src/palette.ts): Dawnmere's class colours (new-game tools/art/palette.mjs), one per hero
+# profession, for the figures family's people; kit albedo never snaps to them
+RAMPS.update({
+    'vanguard': ['#420106', '#913a32', '#bc7163', '#e7a999', '#ffe9e2'], 'lancer': ['#361304', '#764831', '#bb8464', '#e2b597', '#ffeadc'],
+    'wraith': ['#102321', '#3c5550', '#6e8c85', '#a5c8bd', '#daf6eb'], 'mystic': ['#0a222d', '#2d4e5b', '#547f8e', '#7db3c3', '#a9ebfa'],
+    'warden': ['#132501', '#355003', '#627d1f', '#a4b86e', '#eaf6bb'], 'bard': ['#2f1132', '#70366c', '#ae5f9d', '#eb9ecf', '#fee7f2'],
+    'arcanist': ['#201544', '#5d4e8a', '#8d7eb2', '#c0b2dc', '#f3eaff'], 'lumen': ['#291d02', '#584b26', '#8b7e4f', '#c0b67b', '#f8f1ab'],
+    'invoker': ['#011a4e', '#204e8f', '#4588d4', '#81befd', '#e1f1ff'], 'ebbkeeper': ['#370f18', '#6c373d', '#a66264', '#e3918e', '#fee9e6'],
+})
 
 def stripes(n=64):
     c = Canvas(n, 4)

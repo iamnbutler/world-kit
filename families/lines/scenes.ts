@@ -80,7 +80,7 @@ export function lineRun(kind: Kind, path: V2[], o: RunOpts = {}): Prop[] {
 const all = (k: string, extra: string[] = []) => [`${k}_span_a`, `${k}_span_b`, `${k}_span_c`, `${k}_span_short_a`, `${k}_post_a`, `${k}_end_a`, ...(k === 'townwall' ? [`${k}_corner_out_a`, `${k}_corner_in_a`] : [`${k}_corner_a`]), ...extra];
 const scene = (name: string, props: Prop[], size: V2 = [44, 40], focus: V2 = [0, 0]): SceneDesc => ({
   name, size, base: 'grass', focus, time: 'day', times: { day: DAY, dusk: DUSK }, regions: [], props, lights: [],
-  actors: [{ id: 'hero', model: 'Adventurers:Knight', at: [focus[0] - 2, focus[1] + 3], face: 15, do: { type: 'idle' as const } }],
+  actors: [{ id: 'hero', model: 'own:figure_vanguard_medium', at: [focus[0] - 2, focus[1] + 3], face: 15, do: { type: 'idle' as const } }],
 });
 
 // Water gate, moat and drawbridge: a wall along X (outside to the north) crossing a
@@ -103,7 +103,7 @@ export const scenes: Record<string, SceneDesc> = {
   'water-gate': {
     name: 'water-gate', size: [48, 48], base: 'grass', focus: [0, 0], time: 'day', times: { day: DAY, dusk: DUSK }, regions: [], lights: [], groundY: -0.08,
     props: WG.flatMap((w) => w.props), water: WG.flatMap((w) => w.water),
-    actors: [{ id: 'hero', model: 'Adventurers:Knight', at: [-2, 4], face: 160, do: { type: 'idle' as const } }],
+    actors: [{ id: 'hero', model: 'own:figure_vanguard_medium', at: [-2, 4], face: 160, do: { type: 'idle' as const } }],
   },
   // every piece on its own, outer faces toward the default camera
   lines: sheet('lines', [all('fence', ['gate_fence_a', 'gate_fence_wicket_a']), all('fence_rail', ['gate_fence_rail_a']), all('lowwall', ['gate_lowwall_a']), all('hedge', ['gate_hedge_a'])], { dx: 3, dz: 4 }),
