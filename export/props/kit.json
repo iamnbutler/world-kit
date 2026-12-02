@@ -12220,6 +12220,102 @@
     1.33
    ],
    "layer": "ground"
+  },
+  "salting_trough_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre; the trough runs along X, its front -Z (glTF)",
+   "prop": "salting_trough",
+   "state": "salting",
+   "attach": [
+    "yard",
+    "quay",
+    "wall_base"
+   ],
+   "cluster": [
+    "quay"
+   ],
+   "states": [
+    "salting_trough_a"
+   ],
+   "place": [
+    "fishery",
+    "quay",
+    "strand",
+    "harbour",
+    "salting_yard"
+   ],
+   "trade": "fisher",
+   "front": true,
+   "note": "The salting yard's trough: a plank trough 1.70 long on two splayed trestles, its rim at 0.86, packed with split fish flesh-up under drifts of coarse salt; a salt tub with a wooden scoop at its -X end's front corner, and at its +X end two barrels of salted herring with their lids off (one lid leant on the bigger). About 2.4 x 1.2 in all. At a fishery's quay end, its back to a wall or to the smokehouse (smokehouse_a), near drying_rack_a and table_fish_a.",
+   "size": [
+    2.54,
+    0.87
+   ],
+   "footprint": [
+    2.54,
+    1.43
+   ],
+   "layer": "ground"
+  },
+  "fish_basket_eels_a": {
+   "slot": "prop_ground",
+   "origin": "the centre of the basket's foot, at the ground",
+   "prop": "fish_basket",
+   "state": "eels",
+   "attach": [
+    "yard",
+    "quay",
+    "wall_base"
+   ],
+   "cluster": [
+    "quay"
+   ],
+   "states": [
+    "fish_basket_eels_a"
+   ],
+   "place": [
+    "fishery",
+    "quay",
+    "strand",
+    "harbour",
+    "race_cut",
+    "mud_flat",
+    "shore"
+   ],
+   "trade": "fisher",
+   "note": "A deep wicker basket of live eels, 0.54 across and 0.42 to the rim, heaped over it with dark coils; one eel hangs down its front (-Z in glTF) and flicks, another has slid over the -X rim to the ground. A leister (a five-tined eel spear) stands on the +X side leant against the rim, its head up over the basket to about 2.1. At the Race-cut's edge or by a quay's steps, with creels_a and a bucket.",
+   "loop": {
+    "kind": "flick",
+    "pivot": [
+     0.06,
+     0.38,
+     -0.36
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "amp": 18,
+    "freq": 0.35,
+    "box": [
+     -0.08,
+     -0.05,
+     -0.52,
+     0.2,
+     0.38,
+     -0.325
+    ]
+   },
+   "size": [
+    0.92,
+    2.24
+   ],
+   "footprint": [
+    0.92,
+    0.72
+   ],
+   "layer": "ground"
   }
  },
  "family": "props"

@@ -1314,6 +1314,7 @@ def build():
     B('flag_bracket_pennant_a', flag_pole() + pennant_cloth())
     castle_attachments(B)
     market_attachments(B)
+    fishery_attachments_build(B)
     return ps
 
 # ---------------------------------------------------------------- metadata
@@ -1559,9 +1560,11 @@ def meta():
     if 'weathervane_a' in M: M['weathervane_a']['loop'] = dict(kind='vane', pivot=[0, 0, 0], axis=[0, 1, 0], amp=40, freq=0.1, box=[-0.5, 1.1, -0.5, 0.5, 1.7, 0.5])
     castle_attachments_meta(add, M)
     market_attachments_meta(add, M)
+    fishery_attachments_meta(add, M)
     return M
 exec(open(os.path.join(HERE, 'castle.py')).read())   # the castle's torches, shields and hoist
 exec(open(os.path.join(HERE, 'market.py')).read())   # the market district's pentice
+exec(open(os.path.join(HERE, 'fishery.py')).read())   # the Strand fishery's tide gauge
 META['pieces'] = meta()
 
 def layer(name, m, lo, hi):
