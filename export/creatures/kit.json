@@ -2874,6 +2874,284 @@
    ],
    "layer": "whole"
   },
+  "spirit_currents_a": {
+   "slot": "creature",
+   "size": [
+    1.29,
+    2.32
+   ],
+   "footprint": [
+    1.29,
+    1.1
+   ],
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "origin": "between its feet (or under its body) on the ground; faces +Z in glTF",
+   "skeleton": "spirit",
+   "side": "currents",
+   "foes": [
+    "spirit-quickwater",
+    "spirit-swiftwater",
+    "spirit-hastewater",
+    "spirit-turning-tide",
+    "spirit-mist",
+    "spirit-wellspring",
+    "spirit-still-water"
+   ],
+   "rooted": true,
+   "corpse": false,
+   "height": 2.32,
+   "radius": 0.62,
+   "note": "never walks; dead sinks it back into its pool and the pool soaks away (nothing is left)",
+   "clips": {
+    "idle": {
+     "dur": 1.6,
+     "loop": true
+    },
+    "fidget": {
+     "dur": 1.0,
+     "loop": false
+    },
+    "spawn": {
+     "dur": 0.9,
+     "loop": false
+    },
+    "unsettled": {
+     "dur": 0.6,
+     "loop": true
+    },
+    "attack": {
+     "dur": 0.46,
+     "loop": false,
+     "beats": {
+      "impact": 0.2
+     }
+    },
+    "cast": {
+     "dur": 0.3,
+     "loop": false
+    },
+    "channel": {
+     "dur": 0.4,
+     "loop": true
+    },
+    "release": {
+     "dur": 0.4,
+     "loop": false,
+     "beats": {
+      "release": 0.08
+     }
+    },
+    "hurt": {
+     "dur": 0.3,
+     "loop": false
+    },
+    "dead": {
+     "dur": 0.9,
+     "loop": false
+    },
+    "corpse": {
+     "dur": 0.5,
+     "loop": true
+    }
+   },
+   "bones": [
+    "root",
+    "pool",
+    "body",
+    "chest",
+    "head",
+    "arm_l",
+    "arm_r"
+   ],
+   "layer": "whole"
+  },
+  "spirit_depths_a": {
+   "slot": "creature",
+   "size": [
+    1.6,
+    2.32
+   ],
+   "footprint": [
+    1.6,
+    1.36
+   ],
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "origin": "between its feet (or under its body) on the ground; faces +Z in glTF",
+   "skeleton": "spirit",
+   "side": "depths",
+   "foes": [
+    "spirit-lash-spirit",
+    "spirit-torrent-spirit",
+    "spirit-dragwater",
+    "spirit-murk",
+    "spirit-cold-water",
+    "spirit-brackwater"
+   ],
+   "rooted": true,
+   "corpse": false,
+   "height": 2.32,
+   "radius": 0.78,
+   "note": "never walks; dead sinks it back into its pool and the pool soaks away (nothing is left)",
+   "clips": {
+    "idle": {
+     "dur": 1.6,
+     "loop": true
+    },
+    "fidget": {
+     "dur": 1.0,
+     "loop": false
+    },
+    "spawn": {
+     "dur": 0.9,
+     "loop": false
+    },
+    "unsettled": {
+     "dur": 0.6,
+     "loop": true
+    },
+    "attack": {
+     "dur": 0.46,
+     "loop": false,
+     "beats": {
+      "impact": 0.2
+     }
+    },
+    "cast": {
+     "dur": 0.3,
+     "loop": false
+    },
+    "channel": {
+     "dur": 0.4,
+     "loop": true
+    },
+    "release": {
+     "dur": 0.4,
+     "loop": false,
+     "beats": {
+      "release": 0.08
+     }
+    },
+    "hurt": {
+     "dur": 0.3,
+     "loop": false
+    },
+    "dead": {
+     "dur": 0.9,
+     "loop": false
+    },
+    "corpse": {
+     "dur": 0.5,
+     "loop": true
+    }
+   },
+   "bones": [
+    "root",
+    "pool",
+    "body",
+    "chest",
+    "head",
+    "arm_l",
+    "arm_r"
+   ],
+   "layer": "whole"
+  },
+  "spirit_maelstrom_a": {
+   "slot": "creature",
+   "size": [
+    2.15,
+    2.78
+   ],
+   "footprint": [
+    2.15,
+    1.83
+   ],
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "origin": "between its feet (or under its body) on the ground; faces +Z in glTF",
+   "skeleton": "spirit",
+   "side": "depths",
+   "foes": [
+    "spirit-maelstrom"
+   ],
+   "rooted": true,
+   "corpse": false,
+   "height": 2.78,
+   "radius": 0.94,
+   "note": "never walks; dead sinks it back into its pool and the pool soaks away (nothing is left)",
+   "clips": {
+    "idle": {
+     "dur": 1.6,
+     "loop": true
+    },
+    "fidget": {
+     "dur": 1.0,
+     "loop": false
+    },
+    "spawn": {
+     "dur": 0.9,
+     "loop": false
+    },
+    "unsettled": {
+     "dur": 0.6,
+     "loop": true
+    },
+    "attack": {
+     "dur": 0.46,
+     "loop": false,
+     "beats": {
+      "impact": 0.2
+     }
+    },
+    "cast": {
+     "dur": 0.3,
+     "loop": false
+    },
+    "channel": {
+     "dur": 0.4,
+     "loop": true
+    },
+    "release": {
+     "dur": 0.4,
+     "loop": false,
+     "beats": {
+      "release": 0.08
+     }
+    },
+    "hurt": {
+     "dur": 0.3,
+     "loop": false
+    },
+    "dead": {
+     "dur": 0.9,
+     "loop": false
+    },
+    "corpse": {
+     "dur": 0.5,
+     "loop": true
+    }
+   },
+   "bones": [
+    "root",
+    "pool",
+    "body",
+    "chest",
+    "head",
+    "arm_l",
+    "arm_r"
+   ],
+   "layer": "whole"
+  },
   "undead_item_rustblade_a": {
    "slot": "figure_item",
    "socket": "socket_main",
@@ -3150,6 +3428,56 @@
    ],
    "note": "boss: a dead lamp-keeper tending her lamp (Spilled Oil, Lamp Swing)",
    "rank": "boss",
+   "layer": "whole"
+  },
+  "bogfolk_archer_a": {
+   "slot": "figure",
+   "kind": "foe",
+   "skeleton": "humanoid",
+   "look": "warden",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_warden"
+   ],
+   "items": [
+    "figure_item_warden_bow"
+   ],
+   "foes": [
+    "bog-archer"
+   ],
+   "tris": 1874,
+   "height": 2.4,
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "note": "ranged (Drawn Shot, Evasive Roll): plays the warden's bow clips",
+   "layer": "whole"
+  },
+  "bogfolk_shaman_a": {
+   "slot": "figure",
+   "kind": "foe",
+   "skeleton": "humanoid",
+   "look": "invoker",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_invoker"
+   ],
+   "items": [
+    "undead_item_skullstaff_a"
+   ],
+   "foes": [
+    "mire-shaman"
+   ],
+   "tris": 1704,
+   "height": 2.4,
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "note": "caster and healer (Mend, Sunlance, Warm Light); an antlered skull mask",
    "layer": "whole"
   }
  },

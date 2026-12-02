@@ -177,6 +177,48 @@ def undead_clips():
             'corpse': {'samples': corpse, 'loop': True, 'dur': 0.5, 'beats': {}},
             'spawn': {'samples': spawn, 'loop': False, 'dur': 0.89, 'beats': {}}}
 
+# ---------------------------------------------------------------- the bog folk (living humanoid foes)
+# new-game's mire shaman and bog archer (its old HD humanoid generator): a hero look's body and garments, re-dressed in
+# the bog's colours (moss skin, grey cloth, leather), so they are figures like the heroes and play their libraries.
+DATA = json.load(open(os.path.join(FIG, 'rig48_clips.json')))['looks']
+GREY = ['stone0', 'stone1', 'stone1', 'stone2']
+BOG_ARCHER = {'skin': ['moss0', 'moss1', 'moss2', 'moss2'], 'hood': GREY, 'shell': GREY, 'band': ['ink1', 'stone0', 'stone0', 'stone0'],
+              'sleeve': ['ink1', 'earth0', 'earth1', 'earth1'], 'jerkin': ['stone1', 'stone2', 'stone2', 'stone3'], 'jerkinSide': GREY,
+              'breech': ['ink0', 'ink1', 'ink1', 'earth0'], 'trap': ['ink1', 'earth0', 'earth1', 'earth1'], 'scarf': ['earth0', 'earth1', 'earth1', 'earth2']}
+MIRE_SHAMAN = {'skin': ['moss0', 'moss1', 'stone2', 'stone2'], 'robe': ['ink1', 'moss0', 'moss1', 'moss1'], 'robeLeg': ['ink1', 'moss0', 'moss1', 'moss2'],
+               'hem': ['ink1', 'ink1', 'moss0', 'moss0'], 'sleeve': ['ink1', 'moss0', 'moss1', 'moss1'], 'linen': ['moss0', 'moss1', 'moss2', 'moss2'],
+               'crack': ['moss3', 'moss4', 'moss4', 'moss4'], 'stone': ['earth0', 'earth1', 'earth1', 'earth2'], 'felt': ['ink1', 'earth0', 'earth1', 'earth1'],
+               'hair': ['ink0', 'ink0', 'ink1', 'ink1']}
+FOLK = {
+    'bogfolk_archer_a': ('warden', BOG_ARCHER, 'moss3', ['figure_item_warden_bow'], ['bog-archer'], 'ranged (Drawn Shot, Evasive Roll): plays the warden\'s bow clips'),
+    'bogfolk_shaman_a': ('invoker', MIRE_SHAMAN, 'flame1', ['undead_item_skullstaff_a'], ['mire-shaman'], 'caster and healer (Mend, Sunlance, Warm Light); an antlered skull mask'),
+}
+
+def skull_mask(M, J, f):
+    """the mire shaman's mask: a skull over the face, flame eyes, antlers branching up and back, a bead necklace"""
+    hx, hy, hz = f['hx'], f['hy'], f['hz']; ax = head_axes(J)
+    ellip(M, hpt(J, 0, 0.1, hz * 0.35), [hx * 0.95, hy * 0.95, hz * 0.8], ax, entry('stone3'), one('head'), lon=8, lat=5, cut=lambda pu: pu[2] > -0.1, shell=0.4)
+    for e in (-1, 1):
+        ellip(M, hpt(J, e * hx * 0.36, 0.2, hz * 1.12), [0.55, 0.5, 0.3], ax, entry('flame1'), one('head'), lon=5, lat=3)
+        b = hpt(J, e * hx * 0.7, hy * 0.75, 0.2); m1 = add(b, [e * 2.0, 3.2, -0.8]); t1 = add(m1, [e * 1.6, 2.4, -1.6]); t2 = add(m1, [e * 0.2, 2.2, 1.0])
+        for p0, p1, r0 in ((b, m1, 0.45), (m1, t1, 0.35), (m1, t2, 0.3)):
+            tube(M, p0, p1, r0, r0 * 0.5, entry('earth3'), one('head'), ref=J['hf'], sides=4)
+    for i in range(7):   # bone beads round the neck
+        a = math.pi * (i / 6) - math.pi / 2
+        c = add(add(J['chestTop'], mul(J['cr'], 2.6 * math.sin(a))), add(mul(J['cf'], 2.0 * math.cos(a) + 0.4), mul(J['cu'], -1.0 - 0.9 * math.cos(a))))
+        ellip(M, c, [0.45, 0.45, 0.45], chest_axes(J), entry('bone'), one('chest'), lon=5, lat=3)
+
+def folk_mesh(fid):
+    base, mats, eyes, items, foes, note = FOLK[fid]
+    L = json.loads(json.dumps(DATA[base])); look = L['look']
+    for n, r in mats.items(): look['geom']['mats'].setdefault(n, {})['ramp'] = r
+    look['face']['eyes'] = eyes
+    if fid == 'bogfolk_shaman_a': look['face'].pop('beard', None)
+    B = L['body']; P = pose(); F, J = frames(B, P)
+    M = garments.figure(J, P, look, {'head': 'light', 'torso': 'light', 'legs': 'light'}, look['loadout']['armor'])
+    if fid == 'bogfolk_shaman_a': skull_mask(M, J, look['face'])
+    return M, F, B
+
 def main(out):
     entries = {}
     C = undead_clips()
@@ -197,6 +239,11 @@ def main(out):
         if 'last-keeper' in foes: e['rank'] = 'boss'
         if 'grave-knight' in foes: e['rank'] = 'elite'
         entries[fid] = e
+    for fid, (base, mats, eyes, items, foes, note) in FOLK.items():
+        M, F, B = folk_mesh(fid)
+        gltf.write_figure(os.path.join(out, fid + '.glb'), fid, M, BONES, F, UNIT, cell_uv, PNG)
+        entries[fid] = {'slot': 'figure', 'kind': 'foe', 'skeleton': 'humanoid', 'look': base, 'clips': ['figure_anims_humanoid', f'figure_anims_{base}'],
+                        'items': items, 'foes': foes, 'tris': sum(len(f) - 2 for f, _ in M.f), 'height': HERO, 'facing': [0, 0, 1], 'note': note}
     print(json.dumps(entries))
 
 if __name__ == '__main__':
