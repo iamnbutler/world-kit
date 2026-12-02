@@ -486,6 +486,10 @@
       "rope_coil_*",
       "fence_bollard_*",
       "crane_derrick_*",
+      "anchor_*",
+      "chain_heap_*",
+      "timber_salvage_*",
+      "figurehead_*",
       "capstan_*",
       "slipway_*"
      ],
@@ -502,7 +506,8 @@
       "boat_*",
       "ship_*",
       "hull_*",
-      "oars_*"
+      "oars_*",
+      "figurehead_*"
      ]
     },
     {

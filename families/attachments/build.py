@@ -986,6 +986,16 @@ def _icons(kind):
             ps.append(icon(TIMBER, [(0.66 + ca * 0.22 - sa * 0.02, -0.42 + sa * 0.22 + ca * 0.02), (0.66 + ca * 0.22 + sa * 0.02, -0.42 + sa * 0.22 - ca * 0.02),
                                     (0.66 - ca * 0.22 + sa * 0.02, -0.42 - sa * 0.22 - ca * 0.02), (0.66 - ca * 0.22 - sa * 0.02, -0.42 - sa * 0.22 + ca * 0.02)], 0.025))
         ps.append(lathe(IRON, [(-0.045, 0.05), (0.045, 0.05)], 8, axis='x', c=(0.0, 0.66, -0.42), grain=0))
+    elif kind == 'anchor':    # chandler and anchor smith: an iron anchor hung by its timber stock, the ring on top
+        ps += hangers(0.48, 0.86) + [icon(TIMBER, [(0.42, -0.17), (0.94, -0.17), (0.92, -0.24), (0.44, -0.24)], 0.045),
+                                     icon(IRON, [(0.65, -0.24), (0.71, -0.24), (0.71, -0.80), (0.65, -0.80)]),
+                                     icon(IRON, [(0.60, -0.78), (0.76, -0.78), (0.68, -0.86)])]
+        ps += ring(IRON, [(-0.03, 0.065), (0.03, 0.065)], 0.035, 8, axis='x', c=(0.0, 0.68, -0.115), grain=0)
+        for s in (-1, 1):   # the arms curving up from the crown, a broad palm at each tip
+            pts = [(0.68 + s * 0.27 * math.sin(math.radians(a)), -0.56 - 0.27 * math.cos(math.radians(a))) for a in (0, 30, 60, 85)]
+            for (y0, z0), (y1, z1) in zip(pts, pts[1:]):
+                ps.append(icon(IRON, [(y0, z0 - 0.03), (y1, z1 - 0.03), (y1, z1 + 0.03), (y0, z0 + 0.03)][::s]))
+            ps.append(icon(IRON, [(0.68 + s * 0.20, -0.66), (0.68 + s * 0.32, -0.64), (0.68 + s * 0.29, -0.48)][::s]))
     elif kind in GUILD_ICONS:   # the guild halls' signs (request sign_trade_flask_a): the banner emblem's outline, cut out in colour
         mats, (h0, h1) = GUILD_ICONS[kind]
         polys = emblem(kind) if kind in GUILD_BANNERS else extra_emblem(kind)
@@ -1016,7 +1026,7 @@ def extra_emblem(kind):
 TRADE_SIGNS = {'boot': 'cobbler', 'pretzel': 'baker', 'anvil': 'smith', 'tankard': 'tavern', 'key': 'locksmith', 'fish': 'fishmonger',
                'cloth': 'draper', 'barrel': 'cooper', 'saw': 'carpenter', 'wheel': 'wheelwright',
                'flask': 'alchemist', 'shears': 'tailor', 'quill': 'scribe', 'swords': 'warriors', 'star': 'mages', 'dagger': 'rogues',
-               'bow': 'bowyer', 'scales': 'moneychanger', 'gem': 'jeweller'}
+               'bow': 'bowyer', 'scales': 'moneychanger', 'gem': 'jeweller', 'anchor': 'chandler'}
 # per sign: each outline's material (in emblem order; the last repeats), with its half-thickness when it lies over another; the hangers' y
 GLINT = 'steel.001'
 GUILD_ICONS = {

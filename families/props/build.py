@@ -4044,6 +4044,7 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'life.py')).r
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'square.py')).read())   # a square's bollards and chain (square.py)
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'capstan.py')).read())   # the harbour capstan (capstan.py)
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'market.py')).read())   # the market district's stalls and clutter (market.py)
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'salvage.py')).read())   # the Strand's anchors, chain, ship timbers, figurehead (salvage.py)
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fishery.py')).read())   # the Strand fishery's salting trough and eel basket (fishery.py)
 
 def build():
@@ -4178,6 +4179,7 @@ def build():
     square_props_build(B)
     capstan_build(B)
     market_build(B)
+    salvage_build(B)
     fishery_build(B)
     return ps
 
@@ -4736,6 +4738,7 @@ def meta():
     square_props_meta(M)
     capstan_meta(M)
     market_meta(M)
+    salvage_meta(add)
     fishery_meta(M, add)
     return M
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'castle.py')).read())   # the castle's yard and siege props
