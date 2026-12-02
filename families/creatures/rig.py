@@ -23,6 +23,10 @@ import kitlib
 from kitlib import MATS, material, orient_out, ROOT
 
 FPS = 24
+# Keys sit on dyadic grids (moves and scales 1/1024, rotations 1/16384) and bone heads on 1/256, so every value the
+# exporter writes is exact in float32; canon_glb snaps them back onto their grid, which removes the last-bit noise
+# one platform's Blender adds and another's doesn't, and the GLB is the same everywhere.
+TG, QG = 1024, 16384
 STEP_RAMPS = ['ink', 'skin', 'wood', 'red', 'cloth', 'blue', 'purple', 'steel', 'stone', 'dirt', 'grass', 'pine', 'gold',
               'bone', 'autumn', 'moss', 'heath', 'shallows', 'sand', 'straw', 'shingle']
 # the family's drawings are numbered .8xx: steps_<ramp> is <ramp>.8NN, NN its place in STEP_RAMPS
@@ -123,9 +127,12 @@ def build_creature(cr):
     bpy.context.view_layer.objects.active = ao
     bpy.ops.object.mode_set(mode='EDIT')
     for name, head, tail, parent in cr.bones:
-        eb = arm.edit_bones.new(name); eb.head = head; eb.tail = tail
-        d = Vector(tail) - Vector(head)
-        eb.align_roll((0, 0, 1) if abs(d.normalized().z) < 0.9 else (0, -1, 0))   # a stable roll; poses don't depend on it
+        # every bone points straight up with no roll, whatever its tail says: poses are given in the armature's
+        # axes, so a bone's direction never shows, and an axis-aligned rest frame keeps the exporter's matrix
+        # products exact (0 and ±1), so the GLB is the same on every platform. tail only sets the length.
+        L = (Vector(tail) - Vector(head)).length
+        head = tuple(round(c * 256) / 256 for c in head)   # dyadic, so float32 sums of heads are exact everywhere
+        eb = arm.edit_bones.new(name); eb.head = head; eb.tail = (head[0], head[1], head[2] + max(L, 0.05)); eb.roll = 0.0
         if parent: eb.parent = arm.edit_bones[parent]
         eb.use_deform = True
     bpy.ops.object.mode_set(mode='OBJECT')
@@ -195,12 +202,12 @@ def build_creature(cr):
                 q = Euler((math.radians(rx), math.radians(ry), math.radians(rz)), 'XYZ').to_matrix()
                 qq = (Ri @ q @ R).to_quaternion()
                 if qq.w < 0: qq.negate()
-                pb.rotation_quaternion = tuple(round(c, 5) for c in qq)
-                pb.location = tuple(round(c, 5) for c in (Ri @ Vector(p.get('t', (0, 0, 0)))))
+                pb.rotation_quaternion = tuple(round(c * QG) / QG for c in qq)
+                pb.location = tuple(round(c * TG) / TG for c in (Ri @ Vector(p.get('t', (0, 0, 0)))))
                 s = p.get('s', 1.0); s = (s, s, s) if not isinstance(s, (tuple, list)) else s
                 # scale in armature axes, onto the bone's own axes by how much each lies along each armature axis
                 # (exact for axis-aligned bones, which is what squashing bones are: a blob's point up)
-                pb.scale = tuple(round(sum(R[j][i] ** 2 * s[j] for j in range(3)), 5) for i in range(3))
+                pb.scale = tuple(round(sum(R[j][i] ** 2 * s[j] for j in range(3)) * TG) / TG for i in range(3))
                 f = 1 + t * FPS
                 pb.keyframe_insert('rotation_quaternion', frame=f); pb.keyframe_insert('location', frame=f); pb.keyframe_insert('scale', frame=f)
         # linear keys, exported as they are (no sampling): the GLB holds exactly the values set here, the same on
@@ -238,9 +245,74 @@ def export_now(ao):
                               export_animations=True, export_animation_mode='ACTIONS', export_force_sampling=False,
                               export_anim_single_armature=True, export_def_bones=False, export_optimize_animation_size=False)
     ao.name = name
+    canon_glb(os.path.join(STAGE, name + '.glb'))
     ao.animation_data.action = None
     for t in list(ao.animation_data.nla_tracks): ao.animation_data.nla_tracks.remove(t)
     for a in acts: bpy.data.actions.remove(a)
+
+def canon_glb(path):
+    """Rewrite a GLB in one canonical order: each animation's channels by bone and path, and the binary chunk laid
+    out as the JSON first names each accessor (meshes, skins, animations, images). The exporter orders a bone's
+    channels differently on different platforms; this makes the bytes depend only on the content."""
+    import struct
+    b = open(path, 'rb').read()
+    jl = struct.unpack('<I', b[12:16])[0]; d = json.loads(b[20:20 + jl])
+    bl = struct.unpack('<I', b[20 + jl:24 + jl])[0]; bin0 = b[28 + jl:28 + jl + bl]
+    PATH = {'translation': 0, 'rotation': 1, 'scale': 2, 'weights': 3}
+    for an in d.get('animations', []):
+        chans = sorted(an['channels'], key=lambda c: (c['target'].get('node', -1), PATH[c['target']['path']]))
+        samplers = []
+        for c in chans:
+            samplers.append(an['samplers'][c['sampler']]); c['sampler'] = len(samplers) - 1
+        an['channels'], an['samplers'] = chans, samplers
+    acc_map, bv_map, new_acc, new_bv, out = {}, {}, [], [], bytearray()
+    def bview(i):
+        if i not in bv_map:
+            v = dict(d['bufferViews'][i]); o = v.get('byteOffset', 0)
+            while len(out) % 4: out.append(0)
+            data = bin0[o:o + v['byteLength']]
+            v['byteOffset'] = len(out); out.extend(data)
+            bv_map[i] = len(new_bv); new_bv.append(v)
+        return bv_map[i]
+    def acc(i):
+        if i not in acc_map:
+            a = dict(d['accessors'][i])
+            if 'bufferView' in a: a['bufferView'] = bview(a['bufferView'])
+            acc_map[i] = len(new_acc); new_acc.append(a)
+        return acc_map[i]
+    for m in d.get('meshes', []):
+        for p in m['primitives']:
+            for k in sorted(p['attributes']): p['attributes'][k] = acc(p['attributes'][k])
+            if 'indices' in p: p['indices'] = acc(p['indices'])
+    for sk in d.get('skins', []):
+        if 'inverseBindMatrices' in sk: sk['inverseBindMatrices'] = acc(sk['inverseBindMatrices'])
+    for an in d.get('animations', []):
+        for s in an['samplers']: s['input'] = acc(s['input']); s['output'] = acc(s['output'])
+    for im in d.get('images', []):
+        if 'bufferView' in im: im['bufferView'] = bview(im['bufferView'])
+    d['accessors'], d['bufferViews'] = new_acc, new_bv
+    import array
+    def snap(ai, g):
+        a = d['accessors'][ai]; v = d['bufferViews'][a['bufferView']]; o = v['byteOffset'] + a.get('byteOffset', 0)
+        n = a['count'] * {'SCALAR': 1, 'VEC3': 3, 'VEC4': 4, 'MAT4': 16}[a['type']]
+        f = array.array('f', bytes(out[o:o + 4 * n])); f = array.array('f', [round(x * g) / g + 0.0 for x in f])
+        out[o:o + 4 * n] = f.tobytes()
+        if 'min' in a:
+            k = len(a['min']); a['min'] = [min(f[i::k]) for i in range(k)]; a['max'] = [max(f[i::k]) for i in range(k)]
+    for an in d.get('animations', []):
+        for c in an['channels']:
+            p = c['target']['path']
+            if p in ('translation', 'scale', 'rotation'): snap(an['samplers'][c['sampler']]['output'], QG if p == 'rotation' else TG)
+    for sk in d.get('skins', []): snap(sk['inverseBindMatrices'], TG)
+    for nd in d.get('nodes', []):
+        for k, g in (('translation', TG), ('scale', TG), ('rotation', QG)):
+            if k in nd: nd[k] = [round(x * g) / g + 0.0 for x in nd[k]]
+    while len(out) % 4: out.append(0)
+    d['buffers'][0]['byteLength'] = len(out)
+    js = json.dumps(d, separators=(',', ':')).encode()
+    js += b' ' * ((4 - len(js) % 4) % 4)
+    glb = struct.pack('<III', 0x46546C67, 2, 28 + len(js) + len(out)) + struct.pack('<II', len(js), 0x4E4F534A) + js + struct.pack('<II', len(out), 0x004E4942) + bytes(out)
+    open(path, 'wb').write(glb)
 
 def export_creatures(objs):
     """kitlib.export for skinned pieces: each was exported when it was built (export_now); move them into place."""
