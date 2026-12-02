@@ -25,7 +25,7 @@ world-kit is a modular 3D building kit for top-down pixel-art games: half-timber
 | attachments | 120 | Lanterns, signs, window boxes, awnings, downpipes, ivy, bunting, roof clutter |
 | landmarks | 72 | Windmill, watermill, chapel and church parts, towers, market hall, ruins, ships |
 | vegetation | 78 | Bushes, ferns, heather, tufts, reeds, rocks, heaps, logs, tub trees, tall pines |
-| creatures | 32 | Skinned foes with their clips: hounds, boars, slimes, mushrooms, a wisp, the Wraith's minions, storm birds, bosses |
+| creatures | 46 | Skinned foes with their clips: hounds, boars, slimes, mushrooms, a wisp, the Wraith's minions, the undead, storm birds, bosses |
 
 1,143 pieces in all. More trees are being rebuilt and will join vegetation.
 
