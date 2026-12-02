@@ -93,7 +93,7 @@ for name in pieces:
     if ao.animation_data:
         for t in list(ao.animation_data.nla_tracks): ao.animation_data.nla_tracks.remove(t)
     else: ao.animation_data_create()
-    w_u, h_u = m['size'][0], m['size'][1]
+    w_u, h_u = m['size'][0], m['size'][1] + (m.get('hover', 0) if any(c.split('@')[0] in ('fly', 'takeoff', 'fly_cast', 'land') for c in cols) else 0)
     span = max(w_u * 1.15, h_u * 1.25 + 0.6, 2.8)
     cw = int(math.ceil(span * PX / 2) * 2); ch = int(math.ceil(max(h_u * 1.2 + 0.8, 2.9) * PX * 0.95 / 2) * 2)
     tgt = (0, 0, min(h_u, 4.0) * 0.48 if h_u < 3.5 else h_u * 0.45)

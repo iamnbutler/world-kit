@@ -130,7 +130,7 @@ Piece names are unique across the kit (`make index` fails on a duplicate). Each 
 - **attachments:** `lantern_`, `sign_`, `awning_`, `windowbox_`, `downpipe_`, `ivy_`, `bunting_`, `street_` (banners over a street), `flag_`, `guild_` ... (the earlier `wall_lantern_a` and `window_box_flowers_a` keep their names, and the roof decals keep `roof_patch_` and `roof_moss_`);
 - **landmarks:** the structure's name (`windmill_`, `tower_`, `spire_`, `hall_`, `barn_`, `hull_`, `shed_`, `cottage_`, `standing_stone_` ...);
 - **vegetation:** `tree_`, `bush_` (hedge clumps are `bush_hedge_*`; `hedge_` belongs to lines), `tuft_`, `rock_`, `heap_`, `grass_`, `gorse_`, `heather_`, `lily_`, `reeds_`.
-- **creatures:** the kind of creature: `hound_`, `boar_`, `slime_`, `wisp_` (and as they come `mushroom_`, `minion_`, `undead_`, `wraith_`, ... ); bosses keep their kind (`slime_bogking_a`).
+- **creatures:** the kind of creature: `hound_`, `boar_`, `slime_`, `wisp_`, `mushroom_`, `minion_` (the Wraith's raised dead), `undead_`, `bird_`, `spirit_`; a boss of a kind keeps it (`slime_bogking_a`, `mushroom_gillmother_a`), a boss of its own is `boss_` (`boss_kelvast_a`).
 
 Within that, `family_part_variant`, lower case: `wall_frame_post_a`, `door_slice_l`, `window_grid_a`. An infill cut for a hole is `infill_<infill>__<hole>` (double underscore). Variants that change the look but not the fit are `_a`, `_b`, `_c`. Slices of a spanning piece end in `_l`, `_r`, `_mid_<v>` and `_key_<v>` (see "Spanning pieces: slices"); an end's own variants put the side last (`gate_arch_lane_piers_l`).
 

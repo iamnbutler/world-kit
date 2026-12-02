@@ -1164,6 +1164,81 @@
    ],
    "layer": "whole"
   },
+  "slime_spumeling_a": {
+   "slot": "creature",
+   "size": [
+    2.03,
+    1.45
+   ],
+   "footprint": [
+    2.03,
+    1.86
+   ],
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "origin": "between its feet (or under its body) on the ground; faces +Z in glTF",
+   "skeleton": "blob",
+   "foes": [
+    "spumeling"
+   ],
+   "height": 1.4,
+   "radius": 0.85,
+   "corpse": false,
+   "note": "a foam clump; dead collapses into foam",
+   "clips": {
+    "idle": {
+     "dur": 1.6,
+     "loop": true
+    },
+    "fidget": {
+     "dur": 1.0,
+     "loop": false
+    },
+    "run": {
+     "dur": 0.48,
+     "loop": true,
+     "speed": 4.08
+    },
+    "walk": {
+     "dur": 0.64,
+     "loop": true,
+     "speed": 1.53
+    },
+    "attack": {
+     "dur": 0.51,
+     "loop": false,
+     "beats": {
+      "impact": 0.25
+     }
+    },
+    "hurt": {
+     "dur": 0.39,
+     "loop": false
+    },
+    "dead": {
+     "dur": 1.06,
+     "loop": false
+    },
+    "spawn": {
+     "dur": 0.55,
+     "loop": false
+    },
+    "corpse": {
+     "dur": 0.5,
+     "loop": true
+    }
+   },
+   "bones": [
+    "root",
+    "body",
+    "mid",
+    "top"
+   ],
+   "layer": "whole"
+  },
   "wisp_cinder_a": {
    "slot": "creature",
    "size": [
@@ -1249,6 +1324,1553 @@
     "flame_l",
     "flame_r",
     "sparks"
+   ],
+   "layer": "whole"
+  },
+  "mushroom_puffcap_a": {
+   "slot": "creature",
+   "size": [
+    1.68,
+    1.48
+   ],
+   "footprint": [
+    1.65,
+    1.68
+   ],
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "origin": "between its feet (or under its body) on the ground; faces +Z in glTF",
+   "skeleton": "stalk",
+   "foes": [
+    "puffcap"
+   ],
+   "height": 1.53,
+   "radius": 0.75,
+   "clips": {
+    "idle": {
+     "dur": 1.76,
+     "loop": true
+    },
+    "fidget": {
+     "dur": 0.96,
+     "loop": false
+    },
+    "walk": {
+     "dur": 0.96,
+     "loop": true,
+     "speed": 0.9
+    },
+    "run": {
+     "dur": 0.48,
+     "loop": true,
+     "speed": 2.6
+    },
+    "attack": {
+     "dur": 0.53,
+     "loop": false,
+     "beats": {
+      "impact": 0.3
+     }
+    },
+    "cast": {
+     "dur": 0.26,
+     "loop": false
+    },
+    "channel": {
+     "dur": 0.24,
+     "loop": true
+    },
+    "release": {
+     "dur": 0.4,
+     "loop": false,
+     "beats": {
+      "release": 0.06
+     }
+    },
+    "hurt": {
+     "dur": 0.39,
+     "loop": false
+    },
+    "dead": {
+     "dur": 1.19,
+     "loop": false
+    },
+    "spawn": {
+     "dur": 0.55,
+     "loop": false
+    },
+    "corpse": {
+     "dur": 0.5,
+     "loop": true
+    }
+   },
+   "bones": [
+    "root",
+    "stem",
+    "stem2",
+    "cap",
+    "foot_l",
+    "foot_r"
+   ],
+   "layer": "whole"
+  },
+  "mushroom_sporeling_a": {
+   "slot": "creature",
+   "size": [
+    0.91,
+    0.8
+   ],
+   "footprint": [
+    0.91,
+    0.89
+   ],
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "origin": "between its feet (or under its body) on the ground; faces +Z in glTF",
+   "skeleton": "stalk",
+   "foes": [
+    "sporeling",
+    "glade-sporeling"
+   ],
+   "height": 0.84,
+   "radius": 0.42,
+   "clips": {
+    "idle": {
+     "dur": 1.76,
+     "loop": true
+    },
+    "fidget": {
+     "dur": 0.96,
+     "loop": false
+    },
+    "walk": {
+     "dur": 0.96,
+     "loop": true,
+     "speed": 0.63
+    },
+    "run": {
+     "dur": 0.48,
+     "loop": true,
+     "speed": 1.82
+    },
+    "attack": {
+     "dur": 0.53,
+     "loop": false,
+     "beats": {
+      "impact": 0.3
+     }
+    },
+    "hurt": {
+     "dur": 0.39,
+     "loop": false
+    },
+    "dead": {
+     "dur": 1.19,
+     "loop": false
+    },
+    "spawn": {
+     "dur": 0.55,
+     "loop": false
+    },
+    "corpse": {
+     "dur": 0.5,
+     "loop": true
+    }
+   },
+   "bones": [
+    "root",
+    "stem",
+    "stem2",
+    "cap",
+    "foot_l",
+    "foot_r"
+   ],
+   "layer": "whole"
+  },
+  "mushroom_rotcap_a": {
+   "slot": "creature",
+   "size": [
+    1.2,
+    1.85
+   ],
+   "footprint": [
+    1.16,
+    1.2
+   ],
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "origin": "between its feet (or under its body) on the ground; faces +Z in glTF",
+   "skeleton": "stalk",
+   "foes": [
+    "rotcap"
+   ],
+   "height": 1.93,
+   "radius": 0.6,
+   "clips": {
+    "idle": {
+     "dur": 1.76,
+     "loop": true
+    },
+    "fidget": {
+     "dur": 0.96,
+     "loop": false
+    },
+    "walk": {
+     "dur": 0.96,
+     "loop": true,
+     "speed": 0.9
+    },
+    "run": {
+     "dur": 0.48,
+     "loop": true,
+     "speed": 2.6
+    },
+    "attack": {
+     "dur": 0.53,
+     "loop": false,
+     "beats": {
+      "impact": 0.3
+     }
+    },
+    "hurt": {
+     "dur": 0.39,
+     "loop": false
+    },
+    "dead": {
+     "dur": 1.19,
+     "loop": false
+    },
+    "spawn": {
+     "dur": 0.55,
+     "loop": false
+    },
+    "corpse": {
+     "dur": 0.5,
+     "loop": true
+    }
+   },
+   "bones": [
+    "root",
+    "stem",
+    "stem2",
+    "cap",
+    "foot_l",
+    "foot_r"
+   ],
+   "layer": "whole"
+  },
+  "mushroom_glowcap_a": {
+   "slot": "creature",
+   "size": [
+    1.62,
+    1.6
+   ],
+   "footprint": [
+    1.5,
+    1.62
+   ],
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "origin": "between its feet (or under its body) on the ground; faces +Z in glTF",
+   "skeleton": "stalk",
+   "foes": [
+    "glowcap"
+   ],
+   "height": 1.65,
+   "radius": 0.6,
+   "clips": {
+    "idle": {
+     "dur": 1.76,
+     "loop": true
+    },
+    "fidget": {
+     "dur": 0.96,
+     "loop": false
+    },
+    "walk": {
+     "dur": 0.96,
+     "loop": true,
+     "speed": 0.9
+    },
+    "run": {
+     "dur": 0.48,
+     "loop": true,
+     "speed": 2.6
+    },
+    "attack": {
+     "dur": 0.53,
+     "loop": false,
+     "beats": {
+      "impact": 0.3
+     }
+    },
+    "cast": {
+     "dur": 0.26,
+     "loop": false
+    },
+    "channel": {
+     "dur": 0.24,
+     "loop": true
+    },
+    "release": {
+     "dur": 0.4,
+     "loop": false,
+     "beats": {
+      "release": 0.06
+     }
+    },
+    "hurt": {
+     "dur": 0.39,
+     "loop": false
+    },
+    "dead": {
+     "dur": 1.19,
+     "loop": false
+    },
+    "spawn": {
+     "dur": 0.55,
+     "loop": false
+    },
+    "corpse": {
+     "dur": 0.5,
+     "loop": true
+    }
+   },
+   "bones": [
+    "root",
+    "stem",
+    "stem2",
+    "cap",
+    "foot_l",
+    "foot_r"
+   ],
+   "layer": "whole"
+  },
+  "mushroom_shelfcap_a": {
+   "slot": "creature",
+   "size": [
+    1.9,
+    2.2
+   ],
+   "footprint": [
+    1.9,
+    1.45
+   ],
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "origin": "between its feet (or under its body) on the ground; faces +Z in glTF",
+   "skeleton": "stalk",
+   "foes": [
+    "shelfcap"
+   ],
+   "height": 2.2,
+   "radius": 0.95,
+   "clips": {
+    "idle": {
+     "dur": 1.76,
+     "loop": true
+    },
+    "fidget": {
+     "dur": 0.96,
+     "loop": false
+    },
+    "walk": {
+     "dur": 0.96,
+     "loop": true,
+     "speed": 0.9
+    },
+    "run": {
+     "dur": 0.48,
+     "loop": true,
+     "speed": 2.6
+    },
+    "attack": {
+     "dur": 0.53,
+     "loop": false,
+     "beats": {
+      "impact": 0.3
+     }
+    },
+    "cast": {
+     "dur": 0.26,
+     "loop": false
+    },
+    "channel": {
+     "dur": 0.24,
+     "loop": true
+    },
+    "release": {
+     "dur": 0.4,
+     "loop": false,
+     "beats": {
+      "release": 0.06
+     }
+    },
+    "hurt": {
+     "dur": 0.39,
+     "loop": false
+    },
+    "dead": {
+     "dur": 1.19,
+     "loop": false
+    },
+    "spawn": {
+     "dur": 0.55,
+     "loop": false
+    },
+    "corpse": {
+     "dur": 0.5,
+     "loop": true
+    }
+   },
+   "bones": [
+    "root",
+    "stem",
+    "stem2",
+    "cap",
+    "foot_l",
+    "foot_r",
+    "shelf1",
+    "shelf2",
+    "shelf3"
+   ],
+   "layer": "whole"
+  },
+  "mushroom_sporemother_a": {
+   "slot": "creature",
+   "size": [
+    2.44,
+    1.97
+   ],
+   "footprint": [
+    2.4,
+    2.44
+   ],
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "origin": "between its feet (or under its body) on the ground; faces +Z in glTF",
+   "skeleton": "stalk",
+   "foes": [
+    "sporemother"
+   ],
+   "height": 2.02,
+   "radius": 1.2,
+   "rank": "elite",
+   "clips": {
+    "idle": {
+     "dur": 1.76,
+     "loop": true
+    },
+    "fidget": {
+     "dur": 0.96,
+     "loop": false
+    },
+    "walk": {
+     "dur": 0.96,
+     "loop": true,
+     "speed": 1.08
+    },
+    "run": {
+     "dur": 0.48,
+     "loop": true,
+     "speed": 3.12
+    },
+    "attack": {
+     "dur": 0.53,
+     "loop": false,
+     "beats": {
+      "impact": 0.3
+     }
+    },
+    "cast": {
+     "dur": 0.26,
+     "loop": false
+    },
+    "channel": {
+     "dur": 0.24,
+     "loop": true
+    },
+    "release": {
+     "dur": 0.4,
+     "loop": false,
+     "beats": {
+      "release": 0.06
+     }
+    },
+    "hurt": {
+     "dur": 0.39,
+     "loop": false
+    },
+    "dead": {
+     "dur": 1.19,
+     "loop": false
+    },
+    "spawn": {
+     "dur": 0.55,
+     "loop": false
+    },
+    "corpse": {
+     "dur": 0.5,
+     "loop": true
+    }
+   },
+   "bones": [
+    "root",
+    "stem",
+    "stem2",
+    "cap",
+    "foot_l",
+    "foot_r"
+   ],
+   "layer": "whole"
+  },
+  "mushroom_gillmother_a": {
+   "slot": "creature",
+   "size": [
+    5.71,
+    5.21
+   ],
+   "footprint": [
+    5.71,
+    5.7
+   ],
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "origin": "between its feet (or under its body) on the ground; faces +Z in glTF",
+   "skeleton": "stalk",
+   "foes": [
+    "gillmother"
+   ],
+   "height": 5.2,
+   "radius": 2.85,
+   "rank": "boss",
+   "clips": {
+    "idle": {
+     "dur": 1.76,
+     "loop": true
+    },
+    "fidget": {
+     "dur": 0.96,
+     "loop": false
+    },
+    "walk": {
+     "dur": 0.96,
+     "loop": true,
+     "speed": 1.8
+    },
+    "run": {
+     "dur": 0.48,
+     "loop": true,
+     "speed": 5.2
+    },
+    "attack": {
+     "dur": 0.53,
+     "loop": false,
+     "beats": {
+      "impact": 0.3
+     }
+    },
+    "cast": {
+     "dur": 0.26,
+     "loop": false
+    },
+    "channel": {
+     "dur": 0.24,
+     "loop": true
+    },
+    "release": {
+     "dur": 0.4,
+     "loop": false,
+     "beats": {
+      "release": 0.06
+     }
+    },
+    "hurt": {
+     "dur": 0.39,
+     "loop": false
+    },
+    "dead": {
+     "dur": 1.19,
+     "loop": false
+    },
+    "spawn": {
+     "dur": 0.55,
+     "loop": false
+    },
+    "slam": {
+     "dur": 1.2,
+     "loop": false,
+     "beats": {
+      "impact": 0.72
+     }
+    },
+    "corpse": {
+     "dur": 0.5,
+     "loop": true
+    }
+   },
+   "bones": [
+    "root",
+    "stem",
+    "stem2",
+    "cap",
+    "foot_l",
+    "foot_r",
+    "sprout1",
+    "sprout2",
+    "sprout3"
+   ],
+   "layer": "whole"
+  },
+  "minion_thrall_a": {
+   "slot": "creature",
+   "size": [
+    1.65,
+    1.9
+   ],
+   "footprint": [
+    1.65,
+    1.49
+   ],
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "origin": "between its feet (or under its body) on the ground; faces +Z in glTF",
+   "skeleton": "brute",
+   "foes": [
+    "grave-thrall"
+   ],
+   "height": 1.86,
+   "radius": 0.7,
+   "corpse": false,
+   "clips": {
+    "idle": {
+     "dur": 1.68,
+     "loop": true
+    },
+    "fidget": {
+     "dur": 1.2,
+     "loop": false
+    },
+    "walk": {
+     "dur": 1.1,
+     "loop": true,
+     "speed": 1.1
+    },
+    "run": {
+     "dur": 0.66,
+     "loop": true,
+     "speed": 2.6
+    },
+    "attack": {
+     "dur": 0.55,
+     "loop": false,
+     "beats": {
+      "impact": 0.32
+     }
+    },
+    "hurt": {
+     "dur": 0.26,
+     "loop": false
+    },
+    "dead": {
+     "dur": 0.95,
+     "loop": false
+    },
+    "spawn": {
+     "dur": 0.76,
+     "loop": false
+    },
+    "corpse": {
+     "dur": 0.5,
+     "loop": true
+    }
+   },
+   "bones": [
+    "root",
+    "hips",
+    "torso",
+    "head",
+    "jaw",
+    "arm_l_up",
+    "arm_l_lo",
+    "leg_l",
+    "arm_r_up",
+    "arm_r_lo",
+    "leg_r"
+   ],
+   "layer": "whole"
+  },
+  "minion_spitter_a": {
+   "slot": "creature",
+   "size": [
+    1.95,
+    1.25
+   ],
+   "footprint": [
+    1.95,
+    1.66
+   ],
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "origin": "between its feet (or under its body) on the ground; faces +Z in glTF",
+   "skeleton": "crawler",
+   "legs": 2,
+   "foes": [
+    "grave-spitter"
+   ],
+   "height": 1.1,
+   "radius": 0.68,
+   "corpse": false,
+   "clips": {
+    "idle": {
+     "dur": 1.2,
+     "loop": true
+    },
+    "fidget": {
+     "dur": 0.9,
+     "loop": false
+    },
+    "walk": {
+     "dur": 0.64,
+     "loop": true,
+     "speed": 1.3
+    },
+    "run": {
+     "dur": 0.4,
+     "loop": true,
+     "speed": 3.2
+    },
+    "attack": {
+     "dur": 0.6,
+     "loop": false,
+     "beats": {
+      "release": 0.36
+     }
+    },
+    "cast": {
+     "dur": 0.26,
+     "loop": false
+    },
+    "channel": {
+     "dur": 0.24,
+     "loop": true
+    },
+    "release": {
+     "dur": 0.4,
+     "loop": false,
+     "beats": {
+      "release": 0.06
+     }
+    },
+    "hurt": {
+     "dur": 0.28,
+     "loop": false
+    },
+    "dead": {
+     "dur": 0.9,
+     "loop": false
+    },
+    "corpse": {
+     "dur": 0.5,
+     "loop": true
+    }
+   },
+   "bones": [
+    "root",
+    "body",
+    "head",
+    "leg_l1_up",
+    "leg_l1_lo",
+    "leg_l2_up",
+    "leg_l2_lo",
+    "leg_r1_up",
+    "leg_r1_lo",
+    "leg_r2_up",
+    "leg_r2_lo"
+   ],
+   "layer": "whole"
+  },
+  "minion_mite_a": {
+   "slot": "creature",
+   "size": [
+    0.98,
+    0.68
+   ],
+   "footprint": [
+    0.98,
+    0.98
+   ],
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "origin": "between its feet (or under its body) on the ground; faces +Z in glTF",
+   "skeleton": "crawler",
+   "legs": 3,
+   "foes": [
+    "grave-mite"
+   ],
+   "height": 0.72,
+   "radius": 0.38,
+   "corpse": false,
+   "clips": {
+    "idle": {
+     "dur": 1.2,
+     "loop": true
+    },
+    "fidget": {
+     "dur": 0.9,
+     "loop": false
+    },
+    "walk": {
+     "dur": 0.64,
+     "loop": true,
+     "speed": 0.65
+    },
+    "run": {
+     "dur": 0.4,
+     "loop": true,
+     "speed": 1.6
+    },
+    "attack": {
+     "dur": 0.45,
+     "loop": false,
+     "beats": {
+      "impact": 0.18
+     }
+    },
+    "hurt": {
+     "dur": 0.28,
+     "loop": false
+    },
+    "dead": {
+     "dur": 0.9,
+     "loop": false
+    },
+    "corpse": {
+     "dur": 0.5,
+     "loop": true
+    }
+   },
+   "bones": [
+    "root",
+    "body",
+    "head",
+    "leg_l1_up",
+    "leg_l1_lo",
+    "leg_l2_up",
+    "leg_l2_lo",
+    "leg_l3_up",
+    "leg_l3_lo",
+    "leg_r1_up",
+    "leg_r1_lo",
+    "leg_r2_up",
+    "leg_r2_lo",
+    "leg_r3_up",
+    "leg_r3_lo"
+   ],
+   "layer": "whole"
+  },
+  "minion_colossus_a": {
+   "slot": "creature",
+   "size": [
+    2.72,
+    3.13
+   ],
+   "footprint": [
+    2.72,
+    2.46
+   ],
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "origin": "between its feet (or under its body) on the ground; faces +Z in glTF",
+   "skeleton": "brute",
+   "foes": [
+    "grave-colossus"
+   ],
+   "height": 3.07,
+   "radius": 1.15,
+   "corpse": false,
+   "rank": "elite",
+   "clips": {
+    "idle": {
+     "dur": 1.68,
+     "loop": true
+    },
+    "fidget": {
+     "dur": 1.2,
+     "loop": false
+    },
+    "walk": {
+     "dur": 1.1,
+     "loop": true,
+     "speed": 1.81
+    },
+    "run": {
+     "dur": 0.66,
+     "loop": true,
+     "speed": 4.29
+    },
+    "attack": {
+     "dur": 0.55,
+     "loop": false,
+     "beats": {
+      "impact": 0.32
+     }
+    },
+    "hurt": {
+     "dur": 0.26,
+     "loop": false
+    },
+    "dead": {
+     "dur": 0.95,
+     "loop": false
+    },
+    "spawn": {
+     "dur": 0.76,
+     "loop": false
+    },
+    "corpse": {
+     "dur": 0.5,
+     "loop": true
+    }
+   },
+   "bones": [
+    "root",
+    "hips",
+    "torso",
+    "head",
+    "jaw",
+    "arm_l_up",
+    "arm_l_lo",
+    "leg_l",
+    "arm_r_up",
+    "arm_r_lo",
+    "leg_r"
+   ],
+   "layer": "whole"
+  },
+  "undead_skull_crawler_a": {
+   "slot": "creature",
+   "size": [
+    0.86,
+    0.66
+   ],
+   "footprint": [
+    0.86,
+    0.63
+   ],
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "origin": "between its feet (or under its body) on the ground; faces +Z in glTF",
+   "skeleton": "crawler",
+   "legs": 3,
+   "foes": [
+    "crawling-skull"
+   ],
+   "height": 0.6,
+   "radius": 0.36,
+   "clips": {
+    "idle": {
+     "dur": 1.2,
+     "loop": true
+    },
+    "fidget": {
+     "dur": 0.9,
+     "loop": false
+    },
+    "walk": {
+     "dur": 0.64,
+     "loop": true,
+     "speed": 0.59
+    },
+    "run": {
+     "dur": 0.4,
+     "loop": true,
+     "speed": 1.44
+    },
+    "attack": {
+     "dur": 0.45,
+     "loop": false,
+     "beats": {
+      "impact": 0.18
+     }
+    },
+    "hurt": {
+     "dur": 0.28,
+     "loop": false
+    },
+    "dead": {
+     "dur": 0.9,
+     "loop": false
+    },
+    "corpse": {
+     "dur": 0.5,
+     "loop": true
+    }
+   },
+   "bones": [
+    "root",
+    "body",
+    "head",
+    "leg_l1_up",
+    "leg_l1_lo",
+    "leg_l2_up",
+    "leg_l2_lo",
+    "leg_l3_up",
+    "leg_l3_lo",
+    "leg_r1_up",
+    "leg_r1_lo",
+    "leg_r2_up",
+    "leg_r2_lo",
+    "leg_r3_up",
+    "leg_r3_lo"
+   ],
+   "layer": "whole"
+  },
+  "boss_kelvast_a": {
+   "slot": "creature",
+   "size": [
+    5.76,
+    5.91
+   ],
+   "footprint": [
+    5.76,
+    4.35
+   ],
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "origin": "between its feet (or under its body) on the ground; faces +Z in glTF",
+   "skeleton": "giant",
+   "foes": [
+    "kelvast"
+   ],
+   "rank": "boss",
+   "rooted": true,
+   "height": 6.1,
+   "radius": 2.5,
+   "note": "stands waist-deep: its origin is the waterline; the barrel runs 1.0 under it",
+   "clips": {
+    "idle": {
+     "dur": 2.0,
+     "loop": true
+    },
+    "fidget": {
+     "dur": 1.5,
+     "loop": false
+    },
+    "attack": {
+     "dur": 1.0,
+     "loop": false,
+     "beats": {
+      "impact": 0.6
+     }
+    },
+    "cast": {
+     "dur": 0.6,
+     "loop": false
+    },
+    "channel": {
+     "dur": 0.8,
+     "loop": true
+    },
+    "release": {
+     "dur": 0.9,
+     "loop": false,
+     "beats": {
+      "release": 0.18
+     }
+    },
+    "roar": {
+     "dur": 1.2,
+     "loop": false,
+     "beats": {
+      "release": 0.3
+     }
+    },
+    "hurt": {
+     "dur": 0.5,
+     "loop": false
+    },
+    "submerge": {
+     "dur": 1.0,
+     "loop": false
+    },
+    "submerged": {
+     "dur": 0.8,
+     "loop": true
+    },
+    "rise": {
+     "dur": 1.0,
+     "loop": false
+    },
+    "dead": {
+     "dur": 1.4,
+     "loop": false
+    },
+    "corpse": {
+     "dur": 0.5,
+     "loop": true
+    }
+   },
+   "bones": [
+    "root",
+    "hips",
+    "chest",
+    "head",
+    "jaw",
+    "arm_l_up",
+    "arm_l_lo",
+    "arm_r_up",
+    "arm_r_lo"
+   ],
+   "layer": "whole"
+  },
+  "boss_haldrask_a": {
+   "slot": "creature",
+   "size": [
+    6.2,
+    5.9
+   ],
+   "footprint": [
+    6.2,
+    3.46
+   ],
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "origin": "between its feet (or under its body) on the ground; faces +Z in glTF",
+   "skeleton": "giant",
+   "foes": [
+    "haldrask"
+   ],
+   "rank": "boss",
+   "height": 5.8,
+   "radius": 2.2,
+   "note": "Growth: new-game swaps in 1.06x and 1.12x at 2 and 4 stacks; scale the piece in whole steps",
+   "clips": {
+    "idle": {
+     "dur": 2.0,
+     "loop": true
+    },
+    "fidget": {
+     "dur": 1.5,
+     "loop": false
+    },
+    "walk": {
+     "dur": 1.5,
+     "loop": true,
+     "speed": 1.2
+    },
+    "run": {
+     "dur": 1.0,
+     "loop": true,
+     "speed": 2.56
+    },
+    "attack": {
+     "dur": 1.0,
+     "loop": false,
+     "beats": {
+      "impact": 0.6
+     }
+    },
+    "cast": {
+     "dur": 0.6,
+     "loop": false
+    },
+    "channel": {
+     "dur": 0.8,
+     "loop": true
+    },
+    "release": {
+     "dur": 0.9,
+     "loop": false,
+     "beats": {
+      "release": 0.18
+     }
+    },
+    "roar": {
+     "dur": 1.2,
+     "loop": false,
+     "beats": {
+      "release": 0.3
+     }
+    },
+    "hurt": {
+     "dur": 0.5,
+     "loop": false
+    },
+    "stomp": {
+     "dur": 1.0,
+     "loop": false,
+     "beats": {
+      "impact": 0.55
+     }
+    },
+    "dead": {
+     "dur": 1.4,
+     "loop": false
+    },
+    "corpse": {
+     "dur": 0.5,
+     "loop": true
+    }
+   },
+   "bones": [
+    "root",
+    "hips",
+    "chest",
+    "head",
+    "jaw",
+    "arm_l_up",
+    "arm_l_lo",
+    "leg_l",
+    "arm_r_up",
+    "arm_r_lo",
+    "leg_r"
+   ],
+   "layer": "whole"
+  },
+  "boss_rime_a": {
+   "slot": "creature",
+   "size": [
+    5.8,
+    7.0
+   ],
+   "footprint": [
+    5.8,
+    4.93
+   ],
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "origin": "between its feet (or under its body) on the ground; faces +Z in glTF",
+   "skeleton": "giant",
+   "foes": [
+    "old-rime"
+   ],
+   "rank": "boss",
+   "rooted": true,
+   "height": 7.0,
+   "radius": 2.5,
+   "clips": {
+    "idle": {
+     "dur": 2.0,
+     "loop": true
+    },
+    "fidget": {
+     "dur": 1.5,
+     "loop": false
+    },
+    "attack": {
+     "dur": 1.0,
+     "loop": false,
+     "beats": {
+      "impact": 0.6
+     }
+    },
+    "cast": {
+     "dur": 0.6,
+     "loop": false
+    },
+    "channel": {
+     "dur": 0.8,
+     "loop": true
+    },
+    "release": {
+     "dur": 0.9,
+     "loop": false,
+     "beats": {
+      "release": 0.18
+     }
+    },
+    "roar": {
+     "dur": 1.2,
+     "loop": false,
+     "beats": {
+      "release": 0.3
+     }
+    },
+    "hurt": {
+     "dur": 0.5,
+     "loop": false
+    },
+    "fling": {
+     "dur": 1.0,
+     "loop": false,
+     "beats": {
+      "release": 0.55
+     }
+    },
+    "dead": {
+     "dur": 1.4,
+     "loop": false
+    },
+    "corpse": {
+     "dur": 0.5,
+     "loop": true
+    }
+   },
+   "bones": [
+    "root",
+    "hips",
+    "chest",
+    "head",
+    "jaw",
+    "arm_l_up",
+    "arm_l_lo",
+    "arm_r_up",
+    "arm_r_lo"
+   ],
+   "layer": "whole"
+  },
+  "bird_squallgull_a": {
+   "slot": "creature",
+   "size": [
+    2.76,
+    1.33
+   ],
+   "footprint": [
+    2.76,
+    1.86
+   ],
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "origin": "between its feet (or under its body) on the ground; faces +Z in glTF",
+   "skeleton": "bird",
+   "foes": [
+    "squall-gull"
+   ],
+   "height": 1.32,
+   "radius": 0.55,
+   "note": "flies to close (run is a flight loop at 0.9 up)",
+   "clips": {
+    "idle": {
+     "dur": 1.4,
+     "loop": true
+    },
+    "fidget": {
+     "dur": 1.0,
+     "loop": false
+    },
+    "walk": {
+     "dur": 0.7,
+     "loop": true,
+     "speed": 0.9
+    },
+    "run": {
+     "dur": 0.5,
+     "loop": true,
+     "speed": 3.6
+    },
+    "attack": {
+     "dur": 0.5,
+     "loop": false,
+     "beats": {
+      "impact": 0.3
+     }
+    },
+    "hurt": {
+     "dur": 0.34,
+     "loop": false
+    },
+    "dead": {
+     "dur": 1.0,
+     "loop": false
+    },
+    "corpse": {
+     "dur": 0.5,
+     "loop": true
+    }
+   },
+   "bones": [
+    "root",
+    "body",
+    "neck",
+    "head",
+    "beak",
+    "tail",
+    "wing_l",
+    "wing_l2",
+    "leg_l",
+    "wing_r",
+    "wing_r2",
+    "leg_r"
+   ],
+   "layer": "whole"
+  },
+  "boss_ungrounded_a": {
+   "slot": "creature",
+   "size": [
+    9.11,
+    4.78
+   ],
+   "footprint": [
+    9.11,
+    6.14
+   ],
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "origin": "between its feet (or under its body) on the ground; faces +Z in glTF",
+   "skeleton": "bird",
+   "foes": [
+    "ungrounded"
+   ],
+   "rank": "boss",
+   "height": 4.78,
+   "radius": 2.2,
+   "hover": 8.58,
+   "note": "aloft phase: takeoff, then fly (loop) and fly_cast, then land; its add is bird_squallgull_a",
+   "clips": {
+    "idle": {
+     "dur": 1.4,
+     "loop": true
+    },
+    "fidget": {
+     "dur": 1.0,
+     "loop": false
+    },
+    "walk": {
+     "dur": 0.7,
+     "loop": true,
+     "speed": 2.97
+    },
+    "run": {
+     "dur": 0.5,
+     "loop": true,
+     "speed": 11.88
+    },
+    "attack": {
+     "dur": 0.5,
+     "loop": false,
+     "beats": {
+      "impact": 0.3
+     }
+    },
+    "hurt": {
+     "dur": 0.34,
+     "loop": false
+    },
+    "dead": {
+     "dur": 1.0,
+     "loop": false
+    },
+    "cast": {
+     "dur": 0.5,
+     "loop": false
+    },
+    "channel": {
+     "dur": 0.5,
+     "loop": true
+    },
+    "release": {
+     "dur": 0.6,
+     "loop": false,
+     "beats": {
+      "release": 0.12
+     }
+    },
+    "lash": {
+     "dur": 1.0,
+     "loop": false,
+     "beats": {
+      "impact": 0.55
+     }
+    },
+    "roar": {
+     "dur": 1.4,
+     "loop": false,
+     "beats": {
+      "release": 0.4
+     }
+    },
+    "takeoff": {
+     "dur": 1.2,
+     "loop": false
+    },
+    "fly": {
+     "dur": 0.8,
+     "loop": true
+    },
+    "fly_cast": {
+     "dur": 0.8,
+     "loop": false,
+     "beats": {
+      "release": 0.4
+     }
+    },
+    "land": {
+     "dur": 1.0,
+     "loop": false,
+     "beats": {
+      "impact": 0.8
+     }
+    },
+    "corpse": {
+     "dur": 0.5,
+     "loop": true
+    }
+   },
+   "bones": [
+    "root",
+    "body",
+    "neck",
+    "head",
+    "beak",
+    "tail",
+    "wing_l",
+    "wing_l2",
+    "leg_l",
+    "wing_r",
+    "wing_r2",
+    "leg_r"
    ],
    "layer": "whole"
   }

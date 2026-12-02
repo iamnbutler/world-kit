@@ -832,7 +832,8 @@
      "id": "beasts",
      "label": "Beasts",
      "match": [
-      "family:creatures skeleton=quad"
+      "family:creatures skeleton=quad",
+      "family:creatures skeleton=bird"
      ]
     },
     {
@@ -840,6 +841,21 @@
      "label": "Slimes",
      "match": [
       "family:creatures skeleton=blob"
+     ]
+    },
+    {
+     "id": "mushrooms",
+     "label": "Mushrooms",
+     "match": [
+      "family:creatures skeleton=stalk"
+     ]
+    },
+    {
+     "id": "minions",
+     "label": "Minions & undead",
+     "match": [
+      "family:creatures skeleton=brute",
+      "family:creatures skeleton=crawler"
      ]
     },
     {
