@@ -801,7 +801,7 @@
     "figure_item_arcanist_deck",
     "figure_item_arcanist_focus"
    ],
-   "tris": 1272,
+   "tris": 1420,
    "layer": "whole"
   },
   "figure_arcanist_medium": {
@@ -819,7 +819,7 @@
     "figure_item_arcanist_deck",
     "figure_item_arcanist_focus"
    ],
-   "tris": 1436,
+   "tris": 1584,
    "layer": "whole"
   },
   "figure_arcanist_heavy": {
@@ -837,7 +837,7 @@
     "figure_item_arcanist_deck",
     "figure_item_arcanist_focus"
    ],
-   "tris": 1660,
+   "tris": 1808,
    "layer": "whole"
   },
   "figure_arcanist_body": {
@@ -958,7 +958,7 @@
    "region": "head",
    "tier": "light",
    "armor": "linen",
-   "tris": 68,
+   "tris": 216,
    "layer": "whole"
   },
   "figure_arcanist_head_medium": {
@@ -973,7 +973,7 @@
    "region": "head",
    "tier": "medium",
    "armor": "silk",
-   "tris": 68,
+   "tris": 216,
    "layer": "whole"
   },
   "figure_arcanist_head_heavy": {
@@ -988,7 +988,7 @@
    "region": "head",
    "tier": "heavy",
    "armor": "starweave",
-   "tris": 68,
+   "tris": 216,
    "layer": "whole"
   },
   "figure_mystic_light": {
@@ -2184,8 +2184,8 @@
    "hand": "main",
    "points": {
     "release": [
-     0.0982,
-     0.6327,
+     0.1244,
+     0.7782,
      0.0
     ]
    },
@@ -2201,8 +2201,8 @@
    "hand": "main",
    "points": {
     "release": [
-     0.0982,
-     0.6327,
+     0.1244,
+     0.7782,
      0.0
     ]
    },
