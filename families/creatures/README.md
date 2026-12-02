@@ -13,6 +13,8 @@ the looks, sizes against the hero and the clip beats. Nothing is imported or tra
 make build FAMILY=creatures                                   # build, index, check
 blender -b -P families/creatures/sheet.py -- renders/c.png all              # a review sheet at the game camera (34 px/unit)
 blender -b -P families/creatures/sheet.py -- renders/far.png --px 7.5 all   # the far zoom: the hero is 18 px
+blender -b -P tools/creatures/undead_sheet.py -- renders/undead.png          # the humanoid undead and bog folk, posed, items on
+blender -b -P tools/creatures/lineup.py -- renders/lineup.png 34 1           # the whole roster idling beside the hero (7.5 3: far)
 ```
 
 ## The frame
