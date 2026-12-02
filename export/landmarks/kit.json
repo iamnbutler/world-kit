@@ -3895,6 +3895,58 @@
    ],
    "layer": "whole",
    "occludes": true
+  },
+  "smokehouse_a": {
+   "slot": "landmark",
+   "landmark": "smokehouse",
+   "front": true,
+   "place": [
+    "fishery",
+    "quay",
+    "strand",
+    "harbour"
+   ],
+   "trade": "fisher",
+   "origin": "the centre of its 3.4 x 4.6 footprint, at the ground; the door faces -Z (glTF), the ridge runs along Z",
+   "decor": [
+    {
+     "name": "smoke",
+     "at": [
+      0,
+      6.166,
+      0.6
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "smoke",
+     "at": [
+      0,
+      6.166,
+      -0.6
+     ],
+     "facing": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "note": "The fishery's smokehouse: a tall narrow rubble house 3.4 across and 4.6 deep, walls to 3.6 under a 40 degree roof with a louvred lantern along the ridge (to about 6.0), smoke rising from it (two smoke points on the lantern). A low door (0.9 x 1.7) in the front gable stands ajar on tiers of gold-brown fish hung in the dark, and a hatch in the +X wall is propped open on more; the walls are blackened under the eaves and up the gables, the roof sooted round the lantern, split oak logs heaped by the -X wall. Drawn in the houses family's roles, so give it the style of the houses round it (own:smokehouse_a#stone_slate). At a fishery's quay end, its door to the yard, with salting_trough_a and drying_rack_a near it.",
+   "size": [
+    4.73,
+    6.59
+   ],
+   "footprint": [
+    4.73,
+    5.64
+   ],
+   "layer": "whole",
+   "occludes": true
   }
  },
  "family": "landmarks"
