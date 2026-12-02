@@ -23,6 +23,8 @@ import gltf
 from palette import cell_uv
 
 DATA = json.load(open(os.path.join(HERE, 'rig48_clips.json')))
+import tuning
+tuning.apply(DATA['looks'])   # the kit's readability changes over rig48's looks
 HERO = kitlib.HERO          # 2.4
 # one rig48 model unit in world units: the reference adult's bare head tops out at HERO
 UNIT = None

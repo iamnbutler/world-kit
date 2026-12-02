@@ -21,6 +21,9 @@ export const params = {
   normalThresh: 0.72, // cos of crease angle
   outlineInk: 0.42,  // silhouette = own colour × this, then quantised (selective outline)
   innerInk: 0.68,
+  // characters keep a solid ink outline up close; below this many px per unit (the game zoomed out) a figure is only
+  // 5-7 px wide and an ink line on each side would be most of it, so its outline is its own colour darkened, as scenery's
+  charInkPpu: 14,
 };
 
 const T0 = rampTable('day');
@@ -39,7 +42,7 @@ const post = new THREE.ShaderMaterial({
     uMist: { value: 0 }, uMistCol: { value: new THREE.Vector3(0.8, 0.75, 0.78) }, uMistNear: { value: 0 }, uMistFar: { value: 1 }, uNear: { value: 0.1 },
     uPalRGB: { value: v3(T0.rgb) }, uPalLab: { value: v3(T0.lab) },
     uWarmRGB: { value: v3(W0.rgb) }, uWarmLab: { value: v3(W0.lab) }, uWarmPen: { value: 0.004 },
-    uOutline: { value: 1 }, uInner: { value: 1 }, uQuant: { value: 1 }, uClean: { value: 1 },
+    uOutline: { value: 1 }, uCharShade: { value: 0 }, uInner: { value: 1 }, uQuant: { value: 1 }, uClean: { value: 1 },
     uDepthT: { value: 0.35 }, uNormT: { value: 0.72 }, uOutInk: { value: 0.42 }, uInInk: { value: 0.68 },
     uBg: { value: new THREE.Vector3(0.05, 0.045, 0.07) },
     uInk: { value: (() => { const c = new THREE.Color().setStyle('#2e1c22'); return new THREE.Vector3(c.r, c.g, c.b); })() }, // deep brown, not black
@@ -55,6 +58,7 @@ uniform float uHaze, uHazeTop; uniform vec3 uHazeCol; uniform mat4 uCamM; unifor
 uniform vec2 uTexel; uniform float uRange; uniform float uMist, uMistNear, uMistFar, uNear; uniform vec3 uMistCol;
 uniform vec3 uPalRGB[${N}]; uniform vec3 uPalLab[${N}];
 uniform vec3 uWarmRGB[3]; uniform vec3 uWarmLab[3]; uniform float uWarmPen;
+uniform float uCharShade;
 uniform float uOutline, uInner, uQuant, uClean, uDepthT, uNormT, uOutInk, uInInk;
 uniform vec3 uBg; uniform vec3 uInk;
 
@@ -131,7 +135,7 @@ vec3 shade(vec2 uv, out float kind, out int ramp){
 vec3 finalColor(vec2 uv, out float kind){
   int r;
   vec3 lin = shade(uv, kind, r);
-  if (kind > 2.5) return uInk;               // characters: ink outline
+  if (kind > 2.5 && uCharShade < 0.5) return uInk;   // characters: ink outline (zoomed out: their own colour darkened)
   if (r < 0) return uBg;
   return uQuant > 0.5 ? quant(lin, r) : toSRGB(lin);
 }
@@ -270,6 +274,7 @@ export class PixelPipeline {
     u.uTexel.value.set(1 / this.w, 1 / this.h);
     u.uRange.value = cam.far - cam.near; u.uNear.value = cam.near;
     if ((cam as THREE.OrthographicCamera).isOrthographicCamera) { const oc = cam as THREE.OrthographicCamera; u.uCamM.value.copy(oc.matrixWorld); u.uOrtho.value.set(oc.left / oc.zoom, oc.right / oc.zoom, oc.bottom / oc.zoom, oc.top / oc.zoom); }
+    { const oc = cam as THREE.OrthographicCamera; const ppu = oc.isOrthographicCamera ? this.h / ((oc.top - oc.bottom) / oc.zoom) : 99; u.uCharShade.value = +(ppu < params.charInkPpu); }
     u.uOutline.value = +params.outline; u.uInner.value = +params.inner; u.uQuant.value = +params.quantize; u.uClean.value = +params.cleanup;
     u.uDepthT.value = params.depthThresh; u.uNormT.value = params.normalThresh; u.uOutInk.value = params.outlineInk; u.uInInk.value = params.innerInk;
     quad.material = post;
