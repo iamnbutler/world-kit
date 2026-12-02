@@ -1,0 +1,140 @@
+"""The motion library: rig48's clips (the snapshot in rig48_clips.json) plus the ones the 3D game needs that rig48's sprites
+didn't (walk, turning on the spot, block, stun, the held corpse), as pose samples at the snapshot's rate (30 a second).
+Each clip -> {samples: [pose], loop, dur, beats, speed?, root_motion?}. build.py bakes them into actions."""
+import math
+import rig
+
+HEROES = ['vanguard', 'lancer', 'warden', 'invoker', 'arcanist', 'mystic', 'lumen', 'bard', 'ebbkeeper']
+FOES = ['wraith']
+FPS = 30
+RENAME = {'x-throw': 'throw', 'x-toss': 'toss'}
+LOOP = {'idle', 'run', 'walk', 'channel', 'sit', 'work', 'hire', 'corpse', 'stun', 'talk'}
+# the order a library lists them in (the rest follow)
+ORDER = ['idle', 'walk', 'run', 'turn_l', 'turn_r', 'attack', 'cast', 'channel', 'release', 'block', 'hurt', 'stagger', 'stun',
+         'knockdown', 'getup', 'dead', 'corpse', 'revive', 'fidget', 'gesture', 'sit', 'work', 'talk', 'startle', 'ponder', 'nod',
+         'hire', 'pull', 'throw', 'toss']
+
+def lerp_pose(a, b, t):
+    out = {}
+    for k in set(a) | set(b):
+        x, y = a.get(k, rig.BASE.get(k)), b.get(k, rig.BASE.get(k))
+        if isinstance(x, (int, float)) and isinstance(y, (int, float)) and not isinstance(x, bool): out[k] = x + (y - x) * t
+        elif isinstance(x, list) and isinstance(y, list) and len(x) == len(y): out[k] = [x[i] + (y[i] - x[i]) * t for i in range(len(x))]
+        else: out[k] = x if t < 0.5 else y
+    return out
+
+def resample(samples, dur, new_dur):
+    """the same motion over new_dur seconds"""
+    n = max(1, round(new_dur * FPS)); out = []
+    for i in range(n + 1):
+        u = (i / n) * (len(samples) - 1); j = min(int(u), len(samples) - 2)
+        out.append(lerp_pose(samples[j], samples[j + 1], u - j) if len(samples) > 1 else dict(samples[0]))
+    return out
+
+def keyed(keys, ease=None):
+    """samples from (seconds, pose) keys, eased in and out between them"""
+    T = keys[-1][0]; n = max(1, round(T * FPS)); out = []
+    for i in range(n + 1):
+        t = i / FPS; j = 0
+        while j < len(keys) - 2 and keys[j + 1][0] <= t: j += 1
+        (t0, a), (t1, b) = keys[j], keys[j + 1]
+        u = max(0.0, min(1.0, (t - t0) / ((t1 - t0) or 1))); u = u * u * (3 - 2 * u)
+        out.append(lerp_pose(a, b, u))
+    return out
+
+def nudge(P, d):
+    Q = dict(P)
+    for k, v in d.items():
+        if isinstance(v, list): Q[k] = [(P.get(k) or [0] * len(v))[i] + v[i] for i in range(len(v))]
+        elif isinstance(v, (int, float)): Q[k] = P.get(k, 0) + v
+        else: Q[k] = v
+    return Q
+
+def stride_speed(samples, dur):
+    """the ground speed (model units a second) at which the planted foot doesn't slide: it travels front to back over half
+    the cycle, so the body moves twice that range per cycle"""
+    zs = [s.get('footL', rig.BASE['footL'])[2] for s in samples]
+    return 2 * (max(zs) - min(zs)) / dur
+
+def clips_for(look_id, L):
+    """every clip of one look: its rig48 clips and the derived ones"""
+    D = rig.DEG; out = {}
+    for name, c in L['clips'].items():
+        if '@' in name: continue   # grip variants: the same frames for another grip; one per look here
+        n = RENAME.get(name, name)
+        samples = [rig.pose(f) for f in c['frames']]
+        dur = c['total'] / 1000
+        beats = {'frames': [s / 1000 for s in c['starts']]}
+        if c.get('impact') is not None: beats['impact'] = c['starts'][c['impact']] / 1000
+        if n == 'attack': beats['release'] = beats['impact']
+        if n == 'release': beats['release'] = c['starts'][1] / 1000 if len(c['starts']) > 1 else 0.0
+        if n in ('throw', 'toss') and 'impact' in beats: beats['release'] = beats['impact']
+        out[n] = {'samples': samples, 'loop': n in LOOP, 'dur': dur, 'beats': beats}
+    run = out['run']; run['speed'] = stride_speed(run['samples'], run['dur'])
+    idle0 = out['idle']['samples'][0]
+    # walk: rig48's run is a quick march; the walk is the same steps 1.45 times slower, upright, with a smaller bob
+    k = 1.45; walk = []
+    for s in resample(run['samples'], run['dur'], run['dur'] * k):
+        w = dict(s); w['chestLean'] = s.get('chestLean', 0) * 0.35
+        w['root'] = [s['root'][0], s['root'][1] * 0.5, s['root'][2]]; w['squash'] = s.get('squash', 0) * 0.5
+        walk.append(w)
+    out['walk'] = {'samples': walk, 'loop': True, 'dur': run['dur'] * k, 'beats': {}, 'speed': run['speed'] / k}
+    # turning on the spot: the body turns a quarter about the feet, stepping the near foot then the far
+    for name, sgn in (('turn_l', -1), ('turn_r', 1)):
+        lead, trail = ('footL', 'footR') if sgn < 0 else ('footR', 'footL')
+        keys = [(0.0, dict(idle0)),
+                (0.15, nudge(dict(idle0, bodyYaw=sgn * 35 * D), {lead: [0, 1.4, 0], 'squash': 0.5})),
+                (0.3, nudge(dict(idle0, bodyYaw=sgn * 70 * D), {trail: [0, 1.4, 0], 'squash': 0.3})),
+                (0.42, dict(idle0, bodyYaw=sgn * 90 * D))]
+        out[name] = {'samples': keyed(keys), 'loop': False, 'dur': 0.42, 'beats': {}, 'root_motion': {'yaw': sgn * -90}}
+    # block: the guard up (a shield turned square in front, or the weapon held across), set in 0.12 s and held
+    has_shield = any(it['family'] == 'shield' for it in L['look']['items'].values())
+    guard = nudge(idle0, {'squash': 0.9, 'chestLean': 5 * D})
+    guard.update({'handR': [4.2, 19.5, 5.2], 'wDir': [-0.85, 0.4, 0.35], 'wRoll': 1.2, 'handL': [-2.2, 17.6, 6.2],
+                  'offYaw': 0, 'offTilt': 0, 'headPitch': -6})
+    if has_shield: guard.update({'handR': [6.6, 13.0, -1.6], 'wDir': [0.35, -0.85, -0.45], 'wRoll': 0.9, 'handL': [-0.8, 17.6, 6.4]})
+    out['block'] = {'samples': keyed([(0.0, dict(idle0)), (0.12, guard), (0.6, nudge(guard, {'squash': 0.2}))]), 'loop': False, 'dur': 0.6,
+                    'beats': {'impact': 0.12}}
+    # stun: dazed, swaying on its feet, the head lolling: a 1.2 s loop
+    st = []
+    for i in range(36 + 1):
+        t = i / FPS; s = math.sin(2 * math.pi * t / 1.2); c2 = math.cos(2 * math.pi * t / 1.2)
+        P = nudge(idle0, {'squash': 1.2, 'chestLean': (12 + 2 * c2) * D, 'chestRoll': 5 * s * D, 'hipRoll': -2 * s * D,
+                          'handR': [0, -2.2, -1.0], 'handL': [0, -2.0, -1.4], 'root': [0.5 * s, 0, 0]})
+        P['headPitch'] = -14 + 4 * c2; P['headRoll'] = 14 * s; P['headYaw'] = 8 * s
+        st.append(P)
+    out['stun'] = {'samples': st, 'loop': True, 'dur': 1.2, 'beats': {}}
+    # the corpse: the fall's last frame, held
+    last = out['dead']['samples'][-1]
+    out['corpse'] = {'samples': [dict(last), dict(last)], 'loop': True, 'dur': 1 / FPS, 'beats': {}}
+    return {k: out[k] for k in sorted(out, key=lambda n: (ORDER.index(n) if n in ORDER else 99, n))}
+
+def humanoid(LOOKS):
+    """the shared library every humanoid can play: the Vanguard's clips as the neutral set, and each weapon family's attack
+    (attack_<family>) from the look that wields it"""
+    base = clips_for('vanguard', LOOKS['vanguard'])
+    out = dict(base)
+    for look_id in HEROES + FOES:
+        L = LOOKS[look_id]; fam = L['look']['items'][L['look']['loadout']['main']]['family']
+        cl = clips_for(look_id, L) if look_id != 'vanguard' else base
+        out['attack_' + fam] = cl['attack']
+    # one-hand blades the roster doesn't author yet ride the axe's chop (same grip, same beats)
+    for fam in ('sword', 'knife', 'wand', 'hammer'):
+        out.setdefault('attack_' + fam, out['attack_axe'])
+    return out
+
+def meta(clips, unit):
+    m = {}
+    for n, c in clips.items():
+        e = {'dur': round(c['dur'], 4), 'loop': c['loop']}
+        b = {k: (round(v, 4) if not isinstance(v, list) else [round(x, 4) for x in v]) for k, v in c['beats'].items()}
+        if b: e['beats'] = b
+        if 'speed' in c: e['speed'] = round(c['speed'] * unit, 4)
+        if 'root_motion' in c: e['root_motion'] = c['root_motion']
+        m[n] = e
+    return m
+
+def skeleton_meta(unit):
+    return {'name': 'humanoid', 'bones': [b for b, _ in rig.BONES if not b.startswith('socket_')],
+            'sockets': rig.SOCKETS, 'parents': {b: p for b, p in rig.BONES}, 'unit': round(unit, 6), 'height': 2.4,
+            'facing': [0, 0, 1], 'armature': 'rig', 'fps': FPS}

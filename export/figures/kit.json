@@ -1,0 +1,4550 @@
+{
+ "pieces": {
+  "figure_vanguard_light": {
+   "slot": "figure",
+   "look": "vanguard",
+   "kind": "hero",
+   "tier": "light",
+   "armor": "ringmail",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_vanguard"
+   ],
+   "tris": 1160,
+   "layer": "whole"
+  },
+  "figure_vanguard_medium": {
+   "slot": "figure",
+   "look": "vanguard",
+   "kind": "hero",
+   "tier": "medium",
+   "armor": "ringmail",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_vanguard"
+   ],
+   "tris": 1428,
+   "layer": "whole"
+  },
+  "figure_vanguard_heavy": {
+   "slot": "figure",
+   "look": "vanguard",
+   "kind": "hero",
+   "tier": "heavy",
+   "armor": "ringmail",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_vanguard"
+   ],
+   "tris": 1928,
+   "layer": "whole"
+  },
+  "figure_lancer_light": {
+   "slot": "figure",
+   "look": "lancer",
+   "kind": "hero",
+   "tier": "light",
+   "armor": "ringmail",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_lancer"
+   ],
+   "tris": 1380,
+   "layer": "whole"
+  },
+  "figure_lancer_medium": {
+   "slot": "figure",
+   "look": "lancer",
+   "kind": "hero",
+   "tier": "medium",
+   "armor": "ringmail",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_lancer"
+   ],
+   "tris": 1352,
+   "layer": "whole"
+  },
+  "figure_lancer_heavy": {
+   "slot": "figure",
+   "look": "lancer",
+   "kind": "hero",
+   "tier": "heavy",
+   "armor": "ringmail",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_lancer"
+   ],
+   "tris": 1452,
+   "layer": "whole"
+  },
+  "figure_warden_light": {
+   "slot": "figure",
+   "look": "warden",
+   "kind": "hero",
+   "tier": "light",
+   "armor": "jerkin",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_warden"
+   ],
+   "tris": 1864,
+   "layer": "whole"
+  },
+  "figure_warden_medium": {
+   "slot": "figure",
+   "look": "warden",
+   "kind": "hero",
+   "tier": "medium",
+   "armor": "jerkin",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_warden"
+   ],
+   "tris": 1808,
+   "layer": "whole"
+  },
+  "figure_warden_heavy": {
+   "slot": "figure",
+   "look": "warden",
+   "kind": "hero",
+   "tier": "heavy",
+   "armor": "jerkin",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_warden"
+   ],
+   "tris": 1892,
+   "layer": "whole"
+  },
+  "figure_invoker_light": {
+   "slot": "figure",
+   "look": "invoker",
+   "kind": "hero",
+   "tier": "light",
+   "armor": "linen",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_invoker"
+   ],
+   "tris": 1466,
+   "layer": "whole"
+  },
+  "figure_invoker_medium": {
+   "slot": "figure",
+   "look": "invoker",
+   "kind": "hero",
+   "tier": "medium",
+   "armor": "linen",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_invoker"
+   ],
+   "tris": 1524,
+   "layer": "whole"
+  },
+  "figure_invoker_heavy": {
+   "slot": "figure",
+   "look": "invoker",
+   "kind": "hero",
+   "tier": "heavy",
+   "armor": "linen",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_invoker"
+   ],
+   "tris": 1646,
+   "layer": "whole"
+  },
+  "figure_arcanist_light": {
+   "slot": "figure",
+   "look": "arcanist",
+   "kind": "hero",
+   "tier": "light",
+   "armor": "linen",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_arcanist"
+   ],
+   "tris": 1272,
+   "layer": "whole"
+  },
+  "figure_arcanist_medium": {
+   "slot": "figure",
+   "look": "arcanist",
+   "kind": "hero",
+   "tier": "medium",
+   "armor": "linen",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_arcanist"
+   ],
+   "tris": 1436,
+   "layer": "whole"
+  },
+  "figure_arcanist_heavy": {
+   "slot": "figure",
+   "look": "arcanist",
+   "kind": "hero",
+   "tier": "heavy",
+   "armor": "linen",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_arcanist"
+   ],
+   "tris": 1660,
+   "layer": "whole"
+  },
+  "figure_mystic_light": {
+   "slot": "figure",
+   "look": "mystic",
+   "kind": "hero",
+   "tier": "light",
+   "armor": "linen",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_mystic"
+   ],
+   "tris": 1376,
+   "layer": "whole"
+  },
+  "figure_mystic_medium": {
+   "slot": "figure",
+   "look": "mystic",
+   "kind": "hero",
+   "tier": "medium",
+   "armor": "linen",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_mystic"
+   ],
+   "tris": 1496,
+   "layer": "whole"
+  },
+  "figure_mystic_heavy": {
+   "slot": "figure",
+   "look": "mystic",
+   "kind": "hero",
+   "tier": "heavy",
+   "armor": "linen",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_mystic"
+   ],
+   "tris": 1496,
+   "layer": "whole"
+  },
+  "figure_lumen_light": {
+   "slot": "figure",
+   "look": "lumen",
+   "kind": "hero",
+   "tier": "light",
+   "armor": "linen",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_lumen"
+   ],
+   "tris": 1268,
+   "layer": "whole"
+  },
+  "figure_lumen_medium": {
+   "slot": "figure",
+   "look": "lumen",
+   "kind": "hero",
+   "tier": "medium",
+   "armor": "linen",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_lumen"
+   ],
+   "tris": 1444,
+   "layer": "whole"
+  },
+  "figure_lumen_heavy": {
+   "slot": "figure",
+   "look": "lumen",
+   "kind": "hero",
+   "tier": "heavy",
+   "armor": "linen",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_lumen"
+   ],
+   "tris": 1448,
+   "layer": "whole"
+  },
+  "figure_bard_light": {
+   "slot": "figure",
+   "look": "bard",
+   "kind": "hero",
+   "tier": "light",
+   "armor": "linen",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_bard"
+   ],
+   "tris": 1464,
+   "layer": "whole"
+  },
+  "figure_bard_medium": {
+   "slot": "figure",
+   "look": "bard",
+   "kind": "hero",
+   "tier": "medium",
+   "armor": "linen",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_bard"
+   ],
+   "tris": 1792,
+   "layer": "whole"
+  },
+  "figure_bard_heavy": {
+   "slot": "figure",
+   "look": "bard",
+   "kind": "hero",
+   "tier": "heavy",
+   "armor": "linen",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_bard"
+   ],
+   "tris": 1576,
+   "layer": "whole"
+  },
+  "figure_ebbkeeper_light": {
+   "slot": "figure",
+   "look": "ebbkeeper",
+   "kind": "hero",
+   "tier": "light",
+   "armor": "linen",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_ebbkeeper"
+   ],
+   "tris": 1722,
+   "layer": "whole"
+  },
+  "figure_ebbkeeper_medium": {
+   "slot": "figure",
+   "look": "ebbkeeper",
+   "kind": "hero",
+   "tier": "medium",
+   "armor": "linen",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_ebbkeeper"
+   ],
+   "tris": 1758,
+   "layer": "whole"
+  },
+  "figure_ebbkeeper_heavy": {
+   "slot": "figure",
+   "look": "ebbkeeper",
+   "kind": "hero",
+   "tier": "heavy",
+   "armor": "linen",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_ebbkeeper"
+   ],
+   "tris": 1918,
+   "layer": "whole"
+  },
+  "figure_wraith_light": {
+   "slot": "figure",
+   "look": "wraith",
+   "kind": "foe",
+   "tier": "light",
+   "armor": "jerkin",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_wraith"
+   ],
+   "tris": 1438,
+   "layer": "whole"
+  },
+  "figure_wraith_medium": {
+   "slot": "figure",
+   "look": "wraith",
+   "kind": "foe",
+   "tier": "medium",
+   "armor": "jerkin",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_wraith"
+   ],
+   "tris": 1338,
+   "layer": "whole"
+  },
+  "figure_wraith_heavy": {
+   "slot": "figure",
+   "look": "wraith",
+   "kind": "foe",
+   "tier": "heavy",
+   "armor": "jerkin",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "figure_anims_wraith"
+   ],
+   "tris": 1534,
+   "layer": "whole"
+  },
+  "figure_item_vanguard_blade": {
+   "slot": "figure_item",
+   "look": "vanguard",
+   "item": "blade",
+   "family": "axe",
+   "socket": "socket_main",
+   "hand": "main",
+   "points": {
+    "release": [
+     0.2836,
+     0.4364,
+     0.0
+    ]
+   },
+   "tris": 84,
+   "layer": "whole"
+  },
+  "figure_item_vanguard_shield": {
+   "slot": "figure_item",
+   "look": "vanguard",
+   "item": "shield",
+   "family": "shield",
+   "socket": "socket_shield",
+   "hand": "off",
+   "points": {
+    "release": [
+     0.0,
+     0.0,
+     0.0364
+    ]
+   },
+   "tris": 178,
+   "layer": "whole"
+  },
+  "figure_item_lancer_spear": {
+   "slot": "figure_item",
+   "look": "lancer",
+   "item": "spear",
+   "family": "spear",
+   "socket": "socket_main",
+   "hand": "main",
+   "points": {
+    "release": [
+     0.0,
+     2.3127,
+     0.0
+    ]
+   },
+   "tris": 90,
+   "layer": "whole"
+  },
+  "figure_item_lancer_shield": {
+   "slot": "figure_item",
+   "look": "lancer",
+   "item": "shield",
+   "family": "shield",
+   "socket": "socket_shield",
+   "hand": "off",
+   "points": {
+    "release": [
+     0.0,
+     0.0,
+     0.0364
+    ]
+   },
+   "tris": 164,
+   "layer": "whole"
+  },
+  "figure_item_warden_bow": {
+   "slot": "figure_item",
+   "look": "warden",
+   "item": "bow",
+   "family": "bow",
+   "socket": "socket_off",
+   "hand": "main",
+   "points": {
+    "release": [
+     0.0,
+     0.0,
+     -0.0368
+    ],
+    "nock": [
+     0.0,
+     0.0,
+     -0.0368
+    ]
+   },
+   "tris": 136,
+   "layer": "whole"
+  },
+  "figure_item_warden_bow_arrow": {
+   "slot": "figure_item",
+   "look": "warden",
+   "item": "bow",
+   "family": "bow",
+   "socket": "socket_main",
+   "hand": "main",
+   "points": {
+    "release": [
+     0.0,
+     0.6909,
+     0.0
+    ]
+   },
+   "tris": 32,
+   "layer": "whole"
+  },
+  "figure_item_warden_bow_knife": {
+   "slot": "figure_item",
+   "look": "warden",
+   "item": "bow",
+   "family": "bow",
+   "socket": "socket_main",
+   "hand": "main",
+   "points": {
+    "release": [
+     0.0,
+     0.4509,
+     0.0
+    ]
+   },
+   "tris": 118,
+   "layer": "whole"
+  },
+  "figure_item_invoker_staff": {
+   "slot": "figure_item",
+   "look": "invoker",
+   "item": "staff",
+   "family": "rod",
+   "socket": "socket_main",
+   "hand": "main",
+   "points": {
+    "release": [
+     0.0,
+     0.5936,
+     0.1336
+    ]
+   },
+   "tris": 92,
+   "layer": "whole"
+  },
+  "figure_item_arcanist_deck": {
+   "slot": "figure_item",
+   "look": "arcanist",
+   "item": "deck",
+   "family": "deck",
+   "socket": "socket_main",
+   "hand": "main",
+   "points": {
+    "release": [
+     0.3008,
+     0.2905,
+     0.0262
+    ]
+   },
+   "tris": 96,
+   "layer": "whole"
+  },
+  "figure_item_arcanist_focus": {
+   "slot": "figure_item",
+   "look": "arcanist",
+   "item": "focus",
+   "family": "focus",
+   "socket": "socket_hip_l",
+   "hand": "off",
+   "points": {
+    "release": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "tris": 12,
+   "layer": "whole"
+  },
+  "figure_item_mystic_blade": {
+   "slot": "figure_item",
+   "look": "mystic",
+   "item": "blade",
+   "family": "twin",
+   "socket": "socket_main",
+   "hand": "main",
+   "points": {
+    "release": [
+     0.0982,
+     0.6327,
+     0.0
+    ]
+   },
+   "tris": 90,
+   "layer": "whole"
+  },
+  "figure_item_mystic_blade_off": {
+   "slot": "figure_item",
+   "look": "mystic",
+   "item": "blade",
+   "family": "twin",
+   "socket": "socket_off",
+   "hand": "main",
+   "points": {
+    "release": [
+     0.0982,
+     0.6327,
+     0.0
+    ]
+   },
+   "tris": 90,
+   "layer": "whole"
+  },
+  "figure_item_lumen_staff": {
+   "slot": "figure_item",
+   "look": "lumen",
+   "item": "staff",
+   "family": "staff",
+   "socket": "socket_main",
+   "hand": "main",
+   "points": {
+    "release": [
+     0.318,
+     1.0687,
+     0.0
+    ]
+   },
+   "tris": 260,
+   "layer": "whole"
+  },
+  "figure_item_bard_rod": {
+   "slot": "figure_item",
+   "look": "bard",
+   "item": "rod",
+   "family": "lute",
+   "socket": "socket_back",
+   "hand": "main",
+   "points": {
+    "release": [
+     0.0891,
+     -0.0546,
+     -0.0873
+    ]
+   },
+   "tris": 144,
+   "layer": "whole"
+  },
+  "figure_item_ebbkeeper_rod": {
+   "slot": "figure_item",
+   "look": "ebbkeeper",
+   "item": "rod",
+   "family": "ribbon",
+   "socket": "socket_main",
+   "hand": "main",
+   "points": {
+    "release": [
+     0.074,
+     1.13,
+     0.0
+    ]
+   },
+   "tris": 212,
+   "layer": "whole"
+  },
+  "figure_item_ebbkeeper_rod_coil": {
+   "slot": "figure_item",
+   "look": "ebbkeeper",
+   "item": "rod",
+   "family": "ribbon",
+   "socket": "socket_main",
+   "hand": "main",
+   "points": {
+    "release": [
+     0.1241,
+     0.2472,
+     -0.1052
+    ]
+   },
+   "tris": 212,
+   "layer": "whole"
+  },
+  "figure_item_wraith_scythe": {
+   "slot": "figure_item",
+   "look": "wraith",
+   "item": "scythe",
+   "family": "scythe",
+   "socket": "socket_main",
+   "hand": "main",
+   "points": {
+    "release": [
+     0.4164,
+     1.158,
+     0.0
+    ]
+   },
+   "tris": 124,
+   "layer": "whole"
+  },
+  "figure_anims_vanguard": {
+   "slot": "figure_anims",
+   "look": "vanguard",
+   "skeleton": "humanoid",
+   "clips": {
+    "idle": {
+     "dur": 1.2,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.15,
+       0.3,
+       0.45,
+       0.6,
+       0.75,
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "walk": {
+     "dur": 1.218,
+     "loop": true,
+     "speed": 0.985
+    },
+    "run": {
+     "dur": 0.84,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.105,
+       0.21,
+       0.315,
+       0.42,
+       0.525,
+       0.63,
+       0.735
+      ]
+     },
+     "speed": 1.4282
+    },
+    "turn_l": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": 90
+     }
+    },
+    "turn_r": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": -90
+     }
+    },
+    "attack": {
+     "dur": 0.61,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.06,
+       0.14,
+       0.25,
+       0.29,
+       0.39,
+       0.48,
+       0.55
+      ],
+      "impact": 0.29,
+      "release": 0.29
+     }
+    },
+    "cast": {
+     "dur": 0.56,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.1,
+       0.22,
+       0.42
+      ]
+     }
+    },
+    "channel": {
+     "dur": 0.72,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.18,
+       0.36,
+       0.54
+      ]
+     }
+    },
+    "release": {
+     "dur": 0.44,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.1,
+       0.26
+      ],
+      "release": 0.1
+     }
+    },
+    "block": {
+     "dur": 0.6,
+     "loop": false,
+     "beats": {
+      "impact": 0.12
+     }
+    },
+    "hurt": {
+     "dur": 0.34,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.08,
+       0.22
+      ]
+     }
+    },
+    "stagger": {
+     "dur": 0.61,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.07,
+       0.17,
+       0.35,
+       0.48
+      ]
+     }
+    },
+    "stun": {
+     "dur": 1.2,
+     "loop": true
+    },
+    "knockdown": {
+     "dur": 0.49,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.07,
+       0.17,
+       0.27
+      ]
+     }
+    },
+    "getup": {
+     "dur": 0.64,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.11,
+       0.24,
+       0.39,
+       0.51
+      ]
+     }
+    },
+    "dead": {
+     "dur": 1.1,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.1,
+       0.23,
+       0.35,
+       0.45,
+       0.54,
+       0.67
+      ]
+     }
+    },
+    "corpse": {
+     "dur": 0.0333,
+     "loop": true
+    },
+    "revive": {
+     "dur": 1.09,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.13,
+       0.32,
+       0.49,
+       0.64,
+       0.8,
+       0.93
+      ]
+     }
+    },
+    "fidget": {
+     "dur": 0.96,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.12,
+       0.24,
+       0.36,
+       0.48,
+       0.6,
+       0.72,
+       0.84
+      ]
+     }
+    },
+    "sit": {
+     "dur": 1.16,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.29,
+       0.58,
+       0.87
+      ]
+     }
+    },
+    "work": {
+     "dur": 1.2,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.2,
+       0.4,
+       0.6,
+       0.8,
+       1.0
+      ]
+     }
+    },
+    "talk": {
+     "dur": 1.24,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.21,
+       0.41,
+       0.63,
+       0.83,
+       1.04
+      ]
+     }
+    },
+    "startle": {
+     "dur": 0.82,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.09,
+       0.23,
+       0.58
+      ]
+     }
+    },
+    "ponder": {
+     "dur": 1.41,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.14,
+       0.38,
+       0.8,
+       1.08,
+       1.27
+      ]
+     }
+    },
+    "nod": {
+     "dur": 0.76,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.14,
+       0.36,
+       0.57
+      ]
+     }
+    },
+    "hire": {
+     "dur": 1.84,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.23,
+       0.46,
+       0.69,
+       0.92,
+       1.15,
+       1.38,
+       1.61
+      ]
+     }
+    }
+   },
+   "layer": "whole"
+  },
+  "figure_anims_lancer": {
+   "slot": "figure_anims",
+   "look": "lancer",
+   "skeleton": "humanoid",
+   "clips": {
+    "idle": {
+     "dur": 1.2,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.15,
+       0.3,
+       0.45,
+       0.6,
+       0.75,
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "walk": {
+     "dur": 1.218,
+     "loop": true,
+     "speed": 1.0954
+    },
+    "run": {
+     "dur": 0.84,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.105,
+       0.21,
+       0.315,
+       0.42,
+       0.525,
+       0.63,
+       0.735
+      ]
+     },
+     "speed": 1.5884
+    },
+    "turn_l": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": 90
+     }
+    },
+    "turn_r": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": -90
+     }
+    },
+    "attack": {
+     "dur": 0.61,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.06,
+       0.14,
+       0.25,
+       0.29,
+       0.39,
+       0.48,
+       0.55
+      ],
+      "impact": 0.29,
+      "release": 0.29
+     }
+    },
+    "cast": {
+     "dur": 0.56,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.1,
+       0.22,
+       0.42
+      ]
+     }
+    },
+    "channel": {
+     "dur": 0.68,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.17,
+       0.34,
+       0.51
+      ]
+     }
+    },
+    "release": {
+     "dur": 0.39,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.09,
+       0.23
+      ],
+      "release": 0.09
+     }
+    },
+    "block": {
+     "dur": 0.6,
+     "loop": false,
+     "beats": {
+      "impact": 0.12
+     }
+    },
+    "hurt": {
+     "dur": 0.34,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.08,
+       0.22
+      ]
+     }
+    },
+    "stagger": {
+     "dur": 0.53,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.06,
+       0.15,
+       0.31,
+       0.42
+      ]
+     }
+    },
+    "stun": {
+     "dur": 1.2,
+     "loop": true
+    },
+    "knockdown": {
+     "dur": 0.44,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.06,
+       0.15,
+       0.24
+      ]
+     }
+    },
+    "getup": {
+     "dur": 0.58,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.1,
+       0.22,
+       0.35,
+       0.46
+      ]
+     }
+    },
+    "dead": {
+     "dur": 0.99,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.09,
+       0.21,
+       0.32,
+       0.41,
+       0.49,
+       0.61
+      ]
+     }
+    },
+    "corpse": {
+     "dur": 0.0333,
+     "loop": true
+    },
+    "revive": {
+     "dur": 0.97,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.12,
+       0.29,
+       0.44,
+       0.57,
+       0.71,
+       0.83
+      ]
+     }
+    },
+    "fidget": {
+     "dur": 0.72,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.12,
+       0.24,
+       0.36,
+       0.48,
+       0.6
+      ]
+     }
+    },
+    "sit": {
+     "dur": 0.96,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.24,
+       0.48,
+       0.72
+      ]
+     }
+    },
+    "work": {
+     "dur": 1.02,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.17,
+       0.34,
+       0.51,
+       0.68,
+       0.85
+      ]
+     }
+    },
+    "talk": {
+     "dur": 1.13,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.19,
+       0.37,
+       0.58,
+       0.76,
+       0.95
+      ]
+     }
+    },
+    "startle": {
+     "dur": 0.76,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.09,
+       0.22,
+       0.54
+      ]
+     }
+    },
+    "ponder": {
+     "dur": 1.3,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.13,
+       0.35,
+       0.74,
+       1.0,
+       1.17
+      ]
+     }
+    },
+    "nod": {
+     "dur": 0.7,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.13,
+       0.34,
+       0.53
+      ]
+     }
+    },
+    "hire": {
+     "dur": 1.52,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.19,
+       0.38,
+       0.57,
+       0.76,
+       0.95,
+       1.14,
+       1.33
+      ]
+     }
+    }
+   },
+   "layer": "whole"
+  },
+  "figure_anims_warden": {
+   "slot": "figure_anims",
+   "look": "warden",
+   "skeleton": "humanoid",
+   "clips": {
+    "idle": {
+     "dur": 1.2,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.15,
+       0.3,
+       0.45,
+       0.6,
+       0.75,
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "walk": {
+     "dur": 1.218,
+     "loop": true,
+     "speed": 1.0954
+    },
+    "run": {
+     "dur": 0.84,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.105,
+       0.21,
+       0.315,
+       0.42,
+       0.525,
+       0.63,
+       0.735
+      ]
+     },
+     "speed": 1.5884
+    },
+    "turn_l": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": 90
+     }
+    },
+    "turn_r": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": -90
+     }
+    },
+    "attack": {
+     "dur": 0.68,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.07,
+       0.16,
+       0.3,
+       0.35,
+       0.46,
+       0.55,
+       0.62
+      ],
+      "impact": 0.35,
+      "release": 0.35
+     }
+    },
+    "cast": {
+     "dur": 0.64,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.1,
+       0.22,
+       0.42,
+       0.54
+      ]
+     }
+    },
+    "channel": {
+     "dur": 0.64,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.16,
+       0.32,
+       0.48
+      ]
+     }
+    },
+    "release": {
+     "dur": 0.36,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.08,
+       0.21
+      ],
+      "release": 0.08
+     }
+    },
+    "block": {
+     "dur": 0.6,
+     "loop": false,
+     "beats": {
+      "impact": 0.12
+     }
+    },
+    "hurt": {
+     "dur": 0.34,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.08,
+       0.22
+      ]
+     }
+    },
+    "stagger": {
+     "dur": 0.49,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.06,
+       0.14,
+       0.29,
+       0.39
+      ]
+     }
+    },
+    "stun": {
+     "dur": 1.2,
+     "loop": true
+    },
+    "knockdown": {
+     "dur": 0.4,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.06,
+       0.14,
+       0.22
+      ]
+     }
+    },
+    "getup": {
+     "dur": 0.53,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.09,
+       0.2,
+       0.32,
+       0.42
+      ]
+     }
+    },
+    "dead": {
+     "dur": 0.9,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.08,
+       0.19,
+       0.29,
+       0.37,
+       0.44,
+       0.55
+      ]
+     }
+    },
+    "corpse": {
+     "dur": 0.0333,
+     "loop": true
+    },
+    "revive": {
+     "dur": 0.9,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.11,
+       0.27,
+       0.41,
+       0.53,
+       0.66,
+       0.77
+      ]
+     }
+    },
+    "fidget": {
+     "dur": 0.72,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.12,
+       0.24,
+       0.36,
+       0.48,
+       0.6
+      ]
+     }
+    },
+    "sit": {
+     "dur": 0.92,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.23,
+       0.46,
+       0.69
+      ]
+     }
+    },
+    "work": {
+     "dur": 0.96,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.16,
+       0.32,
+       0.48,
+       0.64,
+       0.8
+      ]
+     }
+    },
+    "talk": {
+     "dur": 1.06,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.18,
+       0.35,
+       0.54,
+       0.71,
+       0.89
+      ]
+     }
+    },
+    "startle": {
+     "dur": 0.7,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.08,
+       0.2,
+       0.5
+      ]
+     }
+    },
+    "ponder": {
+     "dur": 1.2,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.12,
+       0.32,
+       0.68,
+       0.92,
+       1.08
+      ]
+     }
+    },
+    "nod": {
+     "dur": 0.65,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.12,
+       0.31,
+       0.49
+      ]
+     }
+    },
+    "hire": {
+     "dur": 1.36,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.17,
+       0.34,
+       0.51,
+       0.68,
+       0.85,
+       1.02,
+       1.19
+      ]
+     }
+    },
+    "throw": {
+     "dur": 0.36,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.06,
+       0.14,
+       0.19,
+       0.28
+      ],
+      "impact": 0.14,
+      "release": 0.14
+     }
+    },
+    "toss": {
+     "dur": 0.42,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.08,
+       0.18,
+       0.24,
+       0.34
+      ],
+      "impact": 0.18,
+      "release": 0.18
+     }
+    }
+   },
+   "layer": "whole"
+  },
+  "figure_anims_invoker": {
+   "slot": "figure_anims",
+   "look": "invoker",
+   "skeleton": "humanoid",
+   "clips": {
+    "idle": {
+     "dur": 1.2,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.15,
+       0.3,
+       0.45,
+       0.6,
+       0.75,
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "walk": {
+     "dur": 1.218,
+     "loop": true,
+     "speed": 0.924
+    },
+    "run": {
+     "dur": 0.84,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.105,
+       0.21,
+       0.315,
+       0.42,
+       0.525,
+       0.63,
+       0.735
+      ]
+     },
+     "speed": 1.3397
+    },
+    "turn_l": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": 90
+     }
+    },
+    "turn_r": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": -90
+     }
+    },
+    "attack": {
+     "dur": 0.4,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.06,
+       0.15,
+       0.19,
+       0.3
+      ],
+      "impact": 0.19,
+      "release": 0.19
+     }
+    },
+    "cast": {
+     "dur": 0.52,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.09,
+       0.21,
+       0.41
+      ]
+     }
+    },
+    "channel": {
+     "dur": 0.72,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.18,
+       0.36,
+       0.54
+      ]
+     }
+    },
+    "release": {
+     "dur": 0.44,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.1,
+       0.26
+      ],
+      "release": 0.1
+     }
+    },
+    "block": {
+     "dur": 0.6,
+     "loop": false,
+     "beats": {
+      "impact": 0.12
+     }
+    },
+    "hurt": {
+     "dur": 0.34,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.08,
+       0.22
+      ]
+     }
+    },
+    "stagger": {
+     "dur": 0.61,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.07,
+       0.17,
+       0.35,
+       0.48
+      ]
+     }
+    },
+    "stun": {
+     "dur": 1.2,
+     "loop": true
+    },
+    "knockdown": {
+     "dur": 0.49,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.07,
+       0.17,
+       0.27
+      ]
+     }
+    },
+    "getup": {
+     "dur": 0.64,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.11,
+       0.24,
+       0.39,
+       0.51
+      ]
+     }
+    },
+    "dead": {
+     "dur": 1.1,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.1,
+       0.23,
+       0.35,
+       0.45,
+       0.54,
+       0.67
+      ]
+     }
+    },
+    "corpse": {
+     "dur": 0.0333,
+     "loop": true
+    },
+    "revive": {
+     "dur": 1.09,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.13,
+       0.32,
+       0.49,
+       0.64,
+       0.8,
+       0.93
+      ]
+     }
+    },
+    "fidget": {
+     "dur": 0.8,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.13,
+       0.26,
+       0.39,
+       0.53,
+       0.67
+      ]
+     }
+    },
+    "sit": {
+     "dur": 1.16,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.29,
+       0.58,
+       0.87
+      ]
+     }
+    },
+    "work": {
+     "dur": 1.2,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.2,
+       0.4,
+       0.6,
+       0.8,
+       1.0
+      ]
+     }
+    },
+    "talk": {
+     "dur": 1.24,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.21,
+       0.41,
+       0.63,
+       0.83,
+       1.04
+      ]
+     }
+    },
+    "startle": {
+     "dur": 0.82,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.09,
+       0.23,
+       0.58
+      ]
+     }
+    },
+    "ponder": {
+     "dur": 1.41,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.14,
+       0.38,
+       0.8,
+       1.08,
+       1.27
+      ]
+     }
+    },
+    "nod": {
+     "dur": 0.76,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.14,
+       0.36,
+       0.57
+      ]
+     }
+    },
+    "hire": {
+     "dur": 1.84,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.23,
+       0.46,
+       0.69,
+       0.92,
+       1.15,
+       1.38,
+       1.61
+      ]
+     }
+    }
+   },
+   "layer": "whole"
+  },
+  "figure_anims_arcanist": {
+   "slot": "figure_anims",
+   "look": "arcanist",
+   "skeleton": "humanoid",
+   "clips": {
+    "idle": {
+     "dur": 1.2,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.15,
+       0.3,
+       0.45,
+       0.6,
+       0.75,
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "walk": {
+     "dur": 1.218,
+     "loop": true,
+     "speed": 1.0001
+    },
+    "run": {
+     "dur": 0.84,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.105,
+       0.21,
+       0.315,
+       0.42,
+       0.525,
+       0.63,
+       0.735
+      ]
+     },
+     "speed": 1.4502
+    },
+    "turn_l": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": 90
+     }
+    },
+    "turn_r": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": -90
+     }
+    },
+    "attack": {
+     "dur": 0.4,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.06,
+       0.15,
+       0.19,
+       0.3
+      ],
+      "impact": 0.19,
+      "release": 0.19
+     }
+    },
+    "cast": {
+     "dur": 0.52,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.09,
+       0.21,
+       0.41
+      ]
+     }
+    },
+    "channel": {
+     "dur": 0.64,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.16,
+       0.32,
+       0.48
+      ]
+     }
+    },
+    "release": {
+     "dur": 0.36,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.08,
+       0.21
+      ],
+      "release": 0.08
+     }
+    },
+    "block": {
+     "dur": 0.6,
+     "loop": false,
+     "beats": {
+      "impact": 0.12
+     }
+    },
+    "hurt": {
+     "dur": 0.34,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.08,
+       0.22
+      ]
+     }
+    },
+    "stagger": {
+     "dur": 0.49,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.06,
+       0.14,
+       0.29,
+       0.39
+      ]
+     }
+    },
+    "stun": {
+     "dur": 1.2,
+     "loop": true
+    },
+    "knockdown": {
+     "dur": 0.4,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.06,
+       0.14,
+       0.22
+      ]
+     }
+    },
+    "getup": {
+     "dur": 0.53,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.09,
+       0.2,
+       0.32,
+       0.42
+      ]
+     }
+    },
+    "dead": {
+     "dur": 0.9,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.08,
+       0.19,
+       0.29,
+       0.37,
+       0.44,
+       0.55
+      ]
+     }
+    },
+    "corpse": {
+     "dur": 0.0333,
+     "loop": true
+    },
+    "revive": {
+     "dur": 0.9,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.11,
+       0.27,
+       0.41,
+       0.53,
+       0.66,
+       0.77
+      ]
+     }
+    },
+    "fidget": {
+     "dur": 0.72,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.12,
+       0.24,
+       0.36,
+       0.48,
+       0.6
+      ]
+     }
+    },
+    "gesture": {
+     "dur": 0.72,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.12,
+       0.22,
+       0.48,
+       0.6
+      ]
+     }
+    },
+    "sit": {
+     "dur": 0.92,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.23,
+       0.46,
+       0.69
+      ]
+     }
+    },
+    "work": {
+     "dur": 0.96,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.16,
+       0.32,
+       0.48,
+       0.64,
+       0.8
+      ]
+     }
+    },
+    "talk": {
+     "dur": 1.06,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.18,
+       0.35,
+       0.54,
+       0.71,
+       0.89
+      ]
+     }
+    },
+    "startle": {
+     "dur": 0.7,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.08,
+       0.2,
+       0.5
+      ]
+     }
+    },
+    "ponder": {
+     "dur": 1.2,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.12,
+       0.32,
+       0.68,
+       0.92,
+       1.08
+      ]
+     }
+    },
+    "nod": {
+     "dur": 0.65,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.12,
+       0.31,
+       0.49
+      ]
+     }
+    },
+    "hire": {
+     "dur": 1.36,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.17,
+       0.34,
+       0.51,
+       0.68,
+       0.85,
+       1.02,
+       1.19
+      ]
+     }
+    }
+   },
+   "layer": "whole"
+  },
+  "figure_anims_mystic": {
+   "slot": "figure_anims",
+   "look": "mystic",
+   "skeleton": "humanoid",
+   "clips": {
+    "idle": {
+     "dur": 1.2,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.15,
+       0.3,
+       0.45,
+       0.6,
+       0.75,
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "walk": {
+     "dur": 1.218,
+     "loop": true,
+     "speed": 1.0954
+    },
+    "run": {
+     "dur": 0.84,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.105,
+       0.21,
+       0.315,
+       0.42,
+       0.525,
+       0.63,
+       0.735
+      ]
+     },
+     "speed": 1.5884
+    },
+    "turn_l": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": 90
+     }
+    },
+    "turn_r": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": -90
+     }
+    },
+    "attack": {
+     "dur": 0.4,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.06,
+       0.15,
+       0.19,
+       0.3
+      ],
+      "impact": 0.19,
+      "release": 0.19
+     }
+    },
+    "cast": {
+     "dur": 0.52,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.09,
+       0.21,
+       0.41
+      ]
+     }
+    },
+    "channel": {
+     "dur": 0.64,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.16,
+       0.32,
+       0.48
+      ]
+     }
+    },
+    "release": {
+     "dur": 0.36,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.08,
+       0.21
+      ],
+      "release": 0.08
+     }
+    },
+    "block": {
+     "dur": 0.6,
+     "loop": false,
+     "beats": {
+      "impact": 0.12
+     }
+    },
+    "hurt": {
+     "dur": 0.34,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.08,
+       0.22
+      ]
+     }
+    },
+    "stagger": {
+     "dur": 0.49,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.06,
+       0.14,
+       0.29,
+       0.39
+      ]
+     }
+    },
+    "stun": {
+     "dur": 1.2,
+     "loop": true
+    },
+    "knockdown": {
+     "dur": 0.4,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.06,
+       0.14,
+       0.22
+      ]
+     }
+    },
+    "getup": {
+     "dur": 0.53,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.09,
+       0.2,
+       0.32,
+       0.42
+      ]
+     }
+    },
+    "dead": {
+     "dur": 0.9,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.08,
+       0.19,
+       0.29,
+       0.37,
+       0.44,
+       0.55
+      ]
+     }
+    },
+    "corpse": {
+     "dur": 0.0333,
+     "loop": true
+    },
+    "revive": {
+     "dur": 0.9,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.11,
+       0.27,
+       0.41,
+       0.53,
+       0.66,
+       0.77
+      ]
+     }
+    },
+    "fidget": {
+     "dur": 0.72,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.12,
+       0.24,
+       0.36,
+       0.48,
+       0.6
+      ]
+     }
+    },
+    "sit": {
+     "dur": 0.92,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.23,
+       0.46,
+       0.69
+      ]
+     }
+    },
+    "work": {
+     "dur": 0.96,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.16,
+       0.32,
+       0.48,
+       0.64,
+       0.8
+      ]
+     }
+    },
+    "talk": {
+     "dur": 1.06,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.18,
+       0.35,
+       0.54,
+       0.71,
+       0.89
+      ]
+     }
+    },
+    "startle": {
+     "dur": 0.7,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.08,
+       0.2,
+       0.5
+      ]
+     }
+    },
+    "ponder": {
+     "dur": 1.2,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.12,
+       0.32,
+       0.68,
+       0.92,
+       1.08
+      ]
+     }
+    },
+    "nod": {
+     "dur": 0.65,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.12,
+       0.31,
+       0.49
+      ]
+     }
+    },
+    "hire": {
+     "dur": 1.36,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.17,
+       0.34,
+       0.51,
+       0.68,
+       0.85,
+       1.02,
+       1.19
+      ]
+     }
+    }
+   },
+   "layer": "whole"
+  },
+  "figure_anims_lumen": {
+   "slot": "figure_anims",
+   "look": "lumen",
+   "skeleton": "humanoid",
+   "clips": {
+    "idle": {
+     "dur": 1.2,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.15,
+       0.3,
+       0.45,
+       0.6,
+       0.75,
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "walk": {
+     "dur": 1.218,
+     "loop": true,
+     "speed": 0.6192
+    },
+    "run": {
+     "dur": 0.84,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.105,
+       0.21,
+       0.315,
+       0.42,
+       0.525,
+       0.63,
+       0.735
+      ]
+     },
+     "speed": 0.8978
+    },
+    "turn_l": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": 90
+     }
+    },
+    "turn_r": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": -90
+     }
+    },
+    "attack": {
+     "dur": 0.64,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.07,
+       0.16,
+       0.26,
+       0.3,
+       0.42,
+       0.51,
+       0.58
+      ],
+      "impact": 0.3,
+      "release": 0.3
+     }
+    },
+    "cast": {
+     "dur": 0.52,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.09,
+       0.21,
+       0.41
+      ]
+     }
+    },
+    "channel": {
+     "dur": 0.64,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.16,
+       0.32,
+       0.48
+      ]
+     }
+    },
+    "release": {
+     "dur": 0.36,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.08,
+       0.21
+      ],
+      "release": 0.08
+     }
+    },
+    "block": {
+     "dur": 0.6,
+     "loop": false,
+     "beats": {
+      "impact": 0.12
+     }
+    },
+    "hurt": {
+     "dur": 0.34,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.08,
+       0.22
+      ]
+     }
+    },
+    "stagger": {
+     "dur": 0.49,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.06,
+       0.14,
+       0.29,
+       0.39
+      ]
+     }
+    },
+    "stun": {
+     "dur": 1.2,
+     "loop": true
+    },
+    "knockdown": {
+     "dur": 0.4,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.06,
+       0.14,
+       0.22
+      ]
+     }
+    },
+    "getup": {
+     "dur": 0.53,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.09,
+       0.2,
+       0.32,
+       0.42
+      ]
+     }
+    },
+    "dead": {
+     "dur": 0.9,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.08,
+       0.19,
+       0.29,
+       0.37,
+       0.44,
+       0.55
+      ]
+     }
+    },
+    "corpse": {
+     "dur": 0.0333,
+     "loop": true
+    },
+    "revive": {
+     "dur": 0.9,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.11,
+       0.27,
+       0.41,
+       0.53,
+       0.66,
+       0.77
+      ]
+     }
+    },
+    "fidget": {
+     "dur": 0.84,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.12,
+       0.24,
+       0.36,
+       0.48,
+       0.6,
+       0.72
+      ]
+     }
+    },
+    "sit": {
+     "dur": 0.92,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.23,
+       0.46,
+       0.69
+      ]
+     }
+    },
+    "work": {
+     "dur": 0.96,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.16,
+       0.32,
+       0.48,
+       0.64,
+       0.8
+      ]
+     }
+    },
+    "talk": {
+     "dur": 1.06,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.18,
+       0.35,
+       0.54,
+       0.71,
+       0.89
+      ]
+     }
+    },
+    "startle": {
+     "dur": 0.7,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.08,
+       0.2,
+       0.5
+      ]
+     }
+    },
+    "ponder": {
+     "dur": 1.2,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.12,
+       0.32,
+       0.68,
+       0.92,
+       1.08
+      ]
+     }
+    },
+    "nod": {
+     "dur": 0.65,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.12,
+       0.31,
+       0.49
+      ]
+     }
+    },
+    "hire": {
+     "dur": 1.36,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.17,
+       0.34,
+       0.51,
+       0.68,
+       0.85,
+       1.02,
+       1.19
+      ]
+     }
+    }
+   },
+   "layer": "whole"
+  },
+  "figure_anims_bard": {
+   "slot": "figure_anims",
+   "look": "bard",
+   "skeleton": "humanoid",
+   "clips": {
+    "idle": {
+     "dur": 1.2,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.15,
+       0.3,
+       0.45,
+       0.6,
+       0.75,
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "walk": {
+     "dur": 1.218,
+     "loop": true,
+     "speed": 1.0954
+    },
+    "run": {
+     "dur": 0.84,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.105,
+       0.21,
+       0.315,
+       0.42,
+       0.525,
+       0.63,
+       0.735
+      ]
+     },
+     "speed": 1.5884
+    },
+    "turn_l": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": 90
+     }
+    },
+    "turn_r": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": -90
+     }
+    },
+    "attack": {
+     "dur": 0.39,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.06,
+       0.14,
+       0.18,
+       0.29
+      ],
+      "impact": 0.18,
+      "release": 0.18
+     }
+    },
+    "cast": {
+     "dur": 0.52,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.09,
+       0.21,
+       0.41
+      ]
+     }
+    },
+    "channel": {
+     "dur": 0.64,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.16,
+       0.32,
+       0.48
+      ]
+     }
+    },
+    "release": {
+     "dur": 0.36,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.08,
+       0.21
+      ],
+      "release": 0.08
+     }
+    },
+    "block": {
+     "dur": 0.6,
+     "loop": false,
+     "beats": {
+      "impact": 0.12
+     }
+    },
+    "hurt": {
+     "dur": 0.34,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.08,
+       0.22
+      ]
+     }
+    },
+    "stagger": {
+     "dur": 0.49,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.06,
+       0.14,
+       0.29,
+       0.39
+      ]
+     }
+    },
+    "stun": {
+     "dur": 1.2,
+     "loop": true
+    },
+    "knockdown": {
+     "dur": 0.4,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.06,
+       0.14,
+       0.22
+      ]
+     }
+    },
+    "getup": {
+     "dur": 0.53,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.09,
+       0.2,
+       0.32,
+       0.42
+      ]
+     }
+    },
+    "dead": {
+     "dur": 0.9,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.08,
+       0.19,
+       0.29,
+       0.37,
+       0.44,
+       0.55
+      ]
+     }
+    },
+    "corpse": {
+     "dur": 0.0333,
+     "loop": true
+    },
+    "revive": {
+     "dur": 0.9,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.11,
+       0.27,
+       0.41,
+       0.53,
+       0.66,
+       0.77
+      ]
+     }
+    },
+    "fidget": {
+     "dur": 0.72,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.12,
+       0.24,
+       0.36,
+       0.48,
+       0.6
+      ]
+     }
+    },
+    "sit": {
+     "dur": 0.92,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.23,
+       0.46,
+       0.69
+      ]
+     }
+    },
+    "work": {
+     "dur": 0.96,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.16,
+       0.32,
+       0.48,
+       0.64,
+       0.8
+      ]
+     }
+    },
+    "talk": {
+     "dur": 1.06,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.18,
+       0.35,
+       0.54,
+       0.71,
+       0.89
+      ]
+     }
+    },
+    "startle": {
+     "dur": 0.7,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.08,
+       0.2,
+       0.5
+      ]
+     }
+    },
+    "ponder": {
+     "dur": 1.2,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.12,
+       0.32,
+       0.68,
+       0.92,
+       1.08
+      ]
+     }
+    },
+    "nod": {
+     "dur": 0.65,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.12,
+       0.31,
+       0.49
+      ]
+     }
+    },
+    "hire": {
+     "dur": 1.36,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.17,
+       0.34,
+       0.51,
+       0.68,
+       0.85,
+       1.02,
+       1.19
+      ]
+     }
+    }
+   },
+   "layer": "whole"
+  },
+  "figure_anims_ebbkeeper": {
+   "slot": "figure_anims",
+   "look": "ebbkeeper",
+   "skeleton": "humanoid",
+   "clips": {
+    "idle": {
+     "dur": 1.2,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.15,
+       0.3,
+       0.45,
+       0.6,
+       0.75,
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "walk": {
+     "dur": 1.218,
+     "loop": true,
+     "speed": 1.024
+    },
+    "run": {
+     "dur": 0.84,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.105,
+       0.21,
+       0.315,
+       0.42,
+       0.525,
+       0.63,
+       0.735
+      ]
+     },
+     "speed": 1.4848
+    },
+    "turn_l": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": 90
+     }
+    },
+    "turn_r": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": -90
+     }
+    },
+    "attack": {
+     "dur": 0.4,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.06,
+       0.15,
+       0.19,
+       0.3
+      ],
+      "impact": 0.19,
+      "release": 0.19
+     }
+    },
+    "cast": {
+     "dur": 0.52,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.09,
+       0.21,
+       0.41
+      ]
+     }
+    },
+    "channel": {
+     "dur": 0.64,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.16,
+       0.32,
+       0.48
+      ]
+     }
+    },
+    "release": {
+     "dur": 0.36,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.08,
+       0.21
+      ],
+      "release": 0.08
+     }
+    },
+    "block": {
+     "dur": 0.6,
+     "loop": false,
+     "beats": {
+      "impact": 0.12
+     }
+    },
+    "hurt": {
+     "dur": 0.34,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.08,
+       0.22
+      ]
+     }
+    },
+    "stagger": {
+     "dur": 0.49,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.06,
+       0.14,
+       0.29,
+       0.39
+      ]
+     }
+    },
+    "stun": {
+     "dur": 1.2,
+     "loop": true
+    },
+    "knockdown": {
+     "dur": 0.4,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.06,
+       0.14,
+       0.22
+      ]
+     }
+    },
+    "getup": {
+     "dur": 0.53,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.09,
+       0.2,
+       0.32,
+       0.42
+      ]
+     }
+    },
+    "dead": {
+     "dur": 0.9,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.08,
+       0.19,
+       0.29,
+       0.37,
+       0.44,
+       0.55
+      ]
+     }
+    },
+    "corpse": {
+     "dur": 0.0333,
+     "loop": true
+    },
+    "revive": {
+     "dur": 0.9,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.11,
+       0.27,
+       0.41,
+       0.53,
+       0.66,
+       0.77
+      ]
+     }
+    },
+    "fidget": {
+     "dur": 0.72,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.12,
+       0.24,
+       0.36,
+       0.48,
+       0.6
+      ]
+     }
+    },
+    "sit": {
+     "dur": 0.92,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.23,
+       0.46,
+       0.69
+      ]
+     }
+    },
+    "work": {
+     "dur": 0.96,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.16,
+       0.32,
+       0.48,
+       0.64,
+       0.8
+      ]
+     }
+    },
+    "talk": {
+     "dur": 1.06,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.18,
+       0.35,
+       0.54,
+       0.71,
+       0.89
+      ]
+     }
+    },
+    "startle": {
+     "dur": 0.7,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.08,
+       0.2,
+       0.5
+      ]
+     }
+    },
+    "ponder": {
+     "dur": 1.2,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.12,
+       0.32,
+       0.68,
+       0.92,
+       1.08
+      ]
+     }
+    },
+    "nod": {
+     "dur": 0.65,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.12,
+       0.31,
+       0.49
+      ]
+     }
+    },
+    "hire": {
+     "dur": 1.36,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.17,
+       0.34,
+       0.51,
+       0.68,
+       0.85,
+       1.02,
+       1.19
+      ]
+     }
+    },
+    "pull": {
+     "dur": 0.78,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.08,
+       0.17,
+       0.28,
+       0.43,
+       0.53,
+       0.64
+      ],
+      "impact": 0.28
+     }
+    }
+   },
+   "layer": "whole"
+  },
+  "figure_anims_wraith": {
+   "slot": "figure_anims",
+   "look": "wraith",
+   "skeleton": "humanoid",
+   "clips": {
+    "idle": {
+     "dur": 1.2,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.15,
+       0.3,
+       0.45,
+       0.6,
+       0.75,
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "walk": {
+     "dur": 1.218,
+     "loop": true,
+     "speed": 1.0001
+    },
+    "run": {
+     "dur": 0.84,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.105,
+       0.21,
+       0.315,
+       0.42,
+       0.525,
+       0.63,
+       0.735
+      ]
+     },
+     "speed": 1.4502
+    },
+    "turn_l": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": 90
+     }
+    },
+    "turn_r": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": -90
+     }
+    },
+    "attack": {
+     "dur": 0.61,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.06,
+       0.14,
+       0.25,
+       0.29,
+       0.39,
+       0.48,
+       0.55
+      ],
+      "impact": 0.29,
+      "release": 0.29
+     }
+    },
+    "cast": {
+     "dur": 0.52,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.09,
+       0.21,
+       0.41
+      ]
+     }
+    },
+    "channel": {
+     "dur": 0.68,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.17,
+       0.34,
+       0.51
+      ]
+     }
+    },
+    "release": {
+     "dur": 0.39,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.09,
+       0.23
+      ],
+      "release": 0.09
+     }
+    },
+    "block": {
+     "dur": 0.6,
+     "loop": false,
+     "beats": {
+      "impact": 0.12
+     }
+    },
+    "hurt": {
+     "dur": 0.34,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.08,
+       0.22
+      ]
+     }
+    },
+    "stagger": {
+     "dur": 0.53,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.06,
+       0.15,
+       0.31,
+       0.42
+      ]
+     }
+    },
+    "stun": {
+     "dur": 1.2,
+     "loop": true
+    },
+    "knockdown": {
+     "dur": 0.44,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.06,
+       0.15,
+       0.24
+      ]
+     }
+    },
+    "getup": {
+     "dur": 0.58,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.1,
+       0.22,
+       0.35,
+       0.46
+      ]
+     }
+    },
+    "dead": {
+     "dur": 0.99,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.09,
+       0.21,
+       0.32,
+       0.41,
+       0.49,
+       0.61
+      ]
+     }
+    },
+    "corpse": {
+     "dur": 0.0333,
+     "loop": true
+    },
+    "revive": {
+     "dur": 0.97,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.12,
+       0.29,
+       0.44,
+       0.57,
+       0.71,
+       0.83
+      ]
+     }
+    },
+    "fidget": {
+     "dur": 0.72,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.12,
+       0.24,
+       0.36,
+       0.48,
+       0.6
+      ]
+     }
+    },
+    "sit": {
+     "dur": 0.96,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.24,
+       0.48,
+       0.72
+      ]
+     }
+    },
+    "work": {
+     "dur": 1.02,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.17,
+       0.34,
+       0.51,
+       0.68,
+       0.85
+      ]
+     }
+    },
+    "talk": {
+     "dur": 1.13,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.19,
+       0.37,
+       0.58,
+       0.76,
+       0.95
+      ]
+     }
+    },
+    "startle": {
+     "dur": 0.76,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.09,
+       0.22,
+       0.54
+      ]
+     }
+    },
+    "ponder": {
+     "dur": 1.3,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.13,
+       0.35,
+       0.74,
+       1.0,
+       1.17
+      ]
+     }
+    },
+    "nod": {
+     "dur": 0.7,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.13,
+       0.34,
+       0.53
+      ]
+     }
+    },
+    "hire": {
+     "dur": 1.52,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.19,
+       0.38,
+       0.57,
+       0.76,
+       0.95,
+       1.14,
+       1.33
+      ]
+     }
+    }
+   },
+   "layer": "whole"
+  },
+  "figure_anims_humanoid": {
+   "slot": "figure_anims",
+   "look": "humanoid",
+   "skeleton": "humanoid",
+   "clips": {
+    "idle": {
+     "dur": 1.2,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.15,
+       0.3,
+       0.45,
+       0.6,
+       0.75,
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "walk": {
+     "dur": 1.218,
+     "loop": true,
+     "speed": 0.985
+    },
+    "run": {
+     "dur": 0.84,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.105,
+       0.21,
+       0.315,
+       0.42,
+       0.525,
+       0.63,
+       0.735
+      ]
+     },
+     "speed": 1.4282
+    },
+    "turn_l": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": 90
+     }
+    },
+    "turn_r": {
+     "dur": 0.42,
+     "loop": false,
+     "root_motion": {
+      "yaw": -90
+     }
+    },
+    "attack": {
+     "dur": 0.61,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.06,
+       0.14,
+       0.25,
+       0.29,
+       0.39,
+       0.48,
+       0.55
+      ],
+      "impact": 0.29,
+      "release": 0.29
+     }
+    },
+    "cast": {
+     "dur": 0.56,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.1,
+       0.22,
+       0.42
+      ]
+     }
+    },
+    "channel": {
+     "dur": 0.72,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.18,
+       0.36,
+       0.54
+      ]
+     }
+    },
+    "release": {
+     "dur": 0.44,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.1,
+       0.26
+      ],
+      "release": 0.1
+     }
+    },
+    "block": {
+     "dur": 0.6,
+     "loop": false,
+     "beats": {
+      "impact": 0.12
+     }
+    },
+    "hurt": {
+     "dur": 0.34,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.08,
+       0.22
+      ]
+     }
+    },
+    "stagger": {
+     "dur": 0.61,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.07,
+       0.17,
+       0.35,
+       0.48
+      ]
+     }
+    },
+    "stun": {
+     "dur": 1.2,
+     "loop": true
+    },
+    "knockdown": {
+     "dur": 0.49,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.07,
+       0.17,
+       0.27
+      ]
+     }
+    },
+    "getup": {
+     "dur": 0.64,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.11,
+       0.24,
+       0.39,
+       0.51
+      ]
+     }
+    },
+    "dead": {
+     "dur": 1.1,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.1,
+       0.23,
+       0.35,
+       0.45,
+       0.54,
+       0.67
+      ]
+     }
+    },
+    "corpse": {
+     "dur": 0.0333,
+     "loop": true
+    },
+    "revive": {
+     "dur": 1.09,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.13,
+       0.32,
+       0.49,
+       0.64,
+       0.8,
+       0.93
+      ]
+     }
+    },
+    "fidget": {
+     "dur": 0.96,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.12,
+       0.24,
+       0.36,
+       0.48,
+       0.6,
+       0.72,
+       0.84
+      ]
+     }
+    },
+    "sit": {
+     "dur": 1.16,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.29,
+       0.58,
+       0.87
+      ]
+     }
+    },
+    "work": {
+     "dur": 1.2,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.2,
+       0.4,
+       0.6,
+       0.8,
+       1.0
+      ]
+     }
+    },
+    "talk": {
+     "dur": 1.24,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.21,
+       0.41,
+       0.63,
+       0.83,
+       1.04
+      ]
+     }
+    },
+    "startle": {
+     "dur": 0.82,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.09,
+       0.23,
+       0.58
+      ]
+     }
+    },
+    "ponder": {
+     "dur": 1.41,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.14,
+       0.38,
+       0.8,
+       1.08,
+       1.27
+      ]
+     }
+    },
+    "nod": {
+     "dur": 0.76,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.14,
+       0.36,
+       0.57
+      ]
+     }
+    },
+    "hire": {
+     "dur": 1.84,
+     "loop": true,
+     "beats": {
+      "frames": [
+       0.0,
+       0.23,
+       0.46,
+       0.69,
+       0.92,
+       1.15,
+       1.38,
+       1.61
+      ]
+     }
+    },
+    "attack_axe": {
+     "dur": 0.61,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.06,
+       0.14,
+       0.25,
+       0.29,
+       0.39,
+       0.48,
+       0.55
+      ],
+      "impact": 0.29,
+      "release": 0.29
+     }
+    },
+    "attack_spear": {
+     "dur": 0.61,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.06,
+       0.14,
+       0.25,
+       0.29,
+       0.39,
+       0.48,
+       0.55
+      ],
+      "impact": 0.29,
+      "release": 0.29
+     }
+    },
+    "attack_bow": {
+     "dur": 0.68,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.07,
+       0.16,
+       0.3,
+       0.35,
+       0.46,
+       0.55,
+       0.62
+      ],
+      "impact": 0.35,
+      "release": 0.35
+     }
+    },
+    "attack_rod": {
+     "dur": 0.4,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.06,
+       0.15,
+       0.19,
+       0.3
+      ],
+      "impact": 0.19,
+      "release": 0.19
+     }
+    },
+    "attack_deck": {
+     "dur": 0.4,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.06,
+       0.15,
+       0.19,
+       0.3
+      ],
+      "impact": 0.19,
+      "release": 0.19
+     }
+    },
+    "attack_twin": {
+     "dur": 0.4,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.06,
+       0.15,
+       0.19,
+       0.3
+      ],
+      "impact": 0.19,
+      "release": 0.19
+     }
+    },
+    "attack_staff": {
+     "dur": 0.64,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.07,
+       0.16,
+       0.26,
+       0.3,
+       0.42,
+       0.51,
+       0.58
+      ],
+      "impact": 0.3,
+      "release": 0.3
+     }
+    },
+    "attack_lute": {
+     "dur": 0.39,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.06,
+       0.14,
+       0.18,
+       0.29
+      ],
+      "impact": 0.18,
+      "release": 0.18
+     }
+    },
+    "attack_ribbon": {
+     "dur": 0.4,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.06,
+       0.15,
+       0.19,
+       0.3
+      ],
+      "impact": 0.19,
+      "release": 0.19
+     }
+    },
+    "attack_scythe": {
+     "dur": 0.61,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.06,
+       0.14,
+       0.25,
+       0.29,
+       0.39,
+       0.48,
+       0.55
+      ],
+      "impact": 0.29,
+      "release": 0.29
+     }
+    },
+    "attack_sword": {
+     "dur": 0.61,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.06,
+       0.14,
+       0.25,
+       0.29,
+       0.39,
+       0.48,
+       0.55
+      ],
+      "impact": 0.29,
+      "release": 0.29
+     }
+    },
+    "attack_knife": {
+     "dur": 0.61,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.06,
+       0.14,
+       0.25,
+       0.29,
+       0.39,
+       0.48,
+       0.55
+      ],
+      "impact": 0.29,
+      "release": 0.29
+     }
+    },
+    "attack_wand": {
+     "dur": 0.61,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.06,
+       0.14,
+       0.25,
+       0.29,
+       0.39,
+       0.48,
+       0.55
+      ],
+      "impact": 0.29,
+      "release": 0.29
+     }
+    },
+    "attack_hammer": {
+     "dur": 0.61,
+     "loop": false,
+     "beats": {
+      "frames": [
+       0.0,
+       0.06,
+       0.14,
+       0.25,
+       0.29,
+       0.39,
+       0.48,
+       0.55
+      ],
+      "impact": 0.29,
+      "release": 0.29
+     }
+    }
+   },
+   "layer": "whole"
+  }
+ },
+ "skeleton": {
+  "name": "humanoid",
+  "bones": [
+   "root",
+   "hips",
+   "spine",
+   "chest",
+   "neck",
+   "head",
+   "upperarm_l",
+   "forearm_l",
+   "hand_l",
+   "upperarm_r",
+   "forearm_r",
+   "hand_r",
+   "thigh_l",
+   "shin_l",
+   "foot_l",
+   "thigh_r",
+   "shin_r",
+   "foot_r"
+  ],
+  "sockets": [
+   "socket_main",
+   "socket_off",
+   "socket_shield",
+   "socket_head",
+   "socket_back",
+   "socket_hip_l",
+   "socket_hip_r"
+  ],
+  "parents": {
+   "root": null,
+   "hips": "root",
+   "spine": "hips",
+   "chest": "spine",
+   "neck": "chest",
+   "head": "neck",
+   "upperarm_l": "chest",
+   "forearm_l": "upperarm_l",
+   "hand_l": "forearm_l",
+   "upperarm_r": "chest",
+   "forearm_r": "upperarm_r",
+   "hand_r": "forearm_r",
+   "thigh_l": "hips",
+   "shin_l": "thigh_l",
+   "foot_l": "shin_l",
+   "thigh_r": "hips",
+   "shin_r": "thigh_r",
+   "foot_r": "shin_r",
+   "socket_main": "hand_r",
+   "socket_off": "hand_l",
+   "socket_shield": "forearm_l",
+   "socket_head": "head",
+   "socket_back": "chest",
+   "socket_hip_l": "hips",
+   "socket_hip_r": "hips"
+  },
+  "unit": 0.072727,
+  "height": 2.4,
+  "facing": [
+   0,
+   0,
+   1
+  ],
+  "armature": "rig",
+  "fps": 30
+ },
+ "family": "figures"
+}

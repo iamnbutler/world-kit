@@ -1,0 +1,231 @@
+"""figures: Dawnmere's rigged 3D characters. One humanoid skeleton every humanoid shares, a base body made from parameters,
+gear by region and tier, items as attachments, and the motion library as actions on the skeleton. See README.md and
+docs/figures.md.
+
+The design source is new-game's rig48 (tools/art/rig48): its bodies, looks and clips, snapshot into rig48_clips.json by
+tools/figures/dump_rig48.ts. Everything here is built by this script from parts; nothing is imported.
+
+  make build FAMILY=figures
+"""
+import bpy, os, sys, json, math
+from mathutils import Matrix, Vector, Quaternion
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, '..', '..', 'shared')); sys.path.insert(0, HERE)
+import kitlib
+from kitlib import run
+import rig
+from rig import ADULT, KID, BONES, PARENT, SOCKETS, pose, frames
+from kit import Mesh, entry
+import garments
+import items as itemkit
+import clips as cliplib
+from palette import cell_uv
+
+DATA = json.load(open(os.path.join(HERE, 'rig48_clips.json')))
+HERO = kitlib.HERO          # 2.4
+# one rig48 model unit in world units: the reference adult's bare head tops out at HERO
+UNIT = None
+
+def unit_for():
+    F, J = frames(ADULT, pose())
+    top = J['head'][1] + 4.1   # the Vanguard's head radius hy: the reference adult
+    return HERO / top
+UNIT = unit_for()
+
+# ---------------------------------------------------------------- rig space -> Blender
+def P3(p): return Vector((round(-p[0] * UNIT, 5), round(-p[2] * UNIT, 5), round(p[1] * UNIT, 5)))
+def D3(d): return Vector((-d[0], -d[2], d[1]))
+
+def mat_of(head, axes):
+    """Blender armature-space matrix of a bone: Y along it, Z its roll axis (rig space axes reflected into Blender)"""
+    y = D3(axes[1]).normalized(); z = D3(axes[2]); z = (z - y * z.dot(y)).normalized(); x = y.cross(z)
+    m = Matrix((x, y, z)).transposed().to_4x4(); m.translation = P3(head)
+    return m
+
+# ---------------------------------------------------------------- the palette material
+def palette_material():
+    m = bpy.data.materials.get('palette')
+    if m: return m
+    m = bpy.data.materials.new('palette'); m.use_nodes = True
+    nt = m.node_tree; bsdf = nt.nodes.get('Principled BSDF'); bsdf.inputs['Roughness'].default_value = 1.0
+    img = bpy.data.images.load(os.path.join(kitlib.ROOT, 'textures', 'figures', 'palette.png'), check_existing=True)
+    img.name = 'figures_palette'
+    tex = nt.nodes.new('ShaderNodeTexImage'); tex.image = img; tex.interpolation = 'Closest'
+    nt.links.new(tex.outputs['Color'], bsdf.inputs['Base Color'])
+    return m
+
+def glow_material():
+    m = bpy.data.materials.get('glow')
+    if m: return m
+    m = bpy.data.materials.new('glow'); m.use_nodes = True
+    bsdf = m.node_tree.nodes.get('Principled BSDF'); col = (1.0, 0.62, 0.25, 1)
+    bsdf.inputs['Base Color'].default_value = col; bsdf.inputs['Emission Color'].default_value = col; bsdf.inputs['Emission Strength'].default_value = 1.0
+    return m
+
+# ---------------------------------------------------------------- armature
+def armature(name, B):
+    """the humanoid skeleton at rest (rig48's neutral pose) for body B"""
+    arm = bpy.data.armatures.new(name); ob = bpy.data.objects.new(name, arm)
+    bpy.context.scene.collection.objects.link(ob)
+    bpy.context.view_layer.objects.active = ob
+    for o in bpy.context.selected_objects: o.select_set(False)
+    ob.select_set(True)
+    bpy.ops.object.mode_set(mode='EDIT')
+    F, J = frames(B, pose())
+    for b, parent in BONES:
+        head, tail, axes = F[b]
+        eb = arm.edit_bones.new(b)
+        eb.head = P3(head); eb.tail = P3(tail)
+        eb.align_roll(D3(axes[2]))
+        eb.use_deform = not b.startswith('socket_')
+        if parent: eb.parent = arm.edit_bones[parent]
+    bpy.ops.object.mode_set(mode='OBJECT')
+    for pb in ob.pose.bones: pb.rotation_mode = 'QUATERNION'
+    return ob, F, J
+
+# ---------------------------------------------------------------- meshes
+def mesh_object(name, M, arm_ob=None, glow=(('glow', 0),), reverse=True):
+    """a Mesh (rig space) as a Blender object: palette UVs per face, skinned to arm_ob's bones by vertex groups"""
+    me = bpy.data.meshes.new(name); ob = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(ob)
+    verts = [P3(p) for p in M.v]
+    faces = [f[::-1] if reverse else f for f, _ in M.f]   # P3 is a reflection: the winding turns with it
+    me.from_pydata([tuple(v) for v in verts], [], faces)
+    me.materials.append(palette_material())
+    if any(col in glow for _, col in M.f): me.materials.append(glow_material())
+    uv = me.uv_layers.new(name='UVMap')
+    for poly, (_, col) in zip(me.polygons, M.f):
+        poly.material_index = 1 if col in glow else 0
+        u, v = cell_uv(col)
+        for li in poly.loop_indices: uv.data[li].uv = (u, v)
+    for poly in me.polygons: poly.use_smooth = False
+    me.update()
+    if arm_ob is not None:
+        groups = {}
+        for i, w in enumerate(M.w):
+            for b, x in w.items():
+                if x <= 0: continue
+                g = groups.get(b) or ob.vertex_groups.new(name=b); groups[b] = g
+                g.add([i], round(x, 4), 'REPLACE')
+        ob.parent = arm_ob
+        mod = ob.modifiers.new('rig', 'ARMATURE'); mod.object = arm_ob
+    return ob
+
+# ---------------------------------------------------------------- actions
+def bake_action(arm_ob, name, B, samples, fps, loc_bones=('root', 'hips', 'socket_shield')):
+    """an action on arm_ob from rig48 pose samples: each sample solved on body B into bone frames, keyed as local
+    rotations (and locations for the root, the hips and the shield socket), linearly between samples"""
+    rest = {pb.name: pb.bone.matrix_local.copy() for pb in arm_ob.pose.bones}
+    act = bpy.data.actions.new(name); act.use_fake_user = True
+    slot = act.slots.new(id_type='OBJECT', name=arm_ob.name)
+    from bpy_extras import anim_utils
+    cb = anim_utils.action_ensure_channelbag_for_slot(act, slot)
+    keys = {b: {'q': [], 'l': []} for b, _ in BONES}
+    for i, P in enumerate(samples):
+        F, _ = frames(B, P)
+        M = {b: mat_of(F[b][0], F[b][2]) for b, _ in BONES}
+        prevq = None
+        for b, parent in BONES:
+            if parent: basis = (rest[parent].inverted() @ rest[b]).inverted() @ (M[parent].inverted() @ M[b])
+            else: basis = rest[b].inverted() @ M[b]
+            q = basis.to_quaternion().normalized()
+            ks = keys[b]['q']
+            if ks and Quaternion(ks[-1][1]).dot(q) < 0: q.negate()   # the short way round from the last key
+            ks.append((i, tuple(q)))
+            if b in loc_bones: keys[b]['l'].append((i, tuple(basis.translation)))
+    for b, _ in BONES:
+        for comp, path, n in (('q', 'rotation_quaternion', 4), ('l', 'location', 3)):
+            ks = keys[b][comp]
+            if not ks: continue
+            for k in range(n):
+                fc = cb.fcurves.new(f'pose.bones["{b}"].{path}', index=k, group_name=b)
+                co = []
+                for (fr, val) in ks: co += [float(fr), round(val[k], 5) + 0.0]
+                fc.keyframe_points.add(len(ks)); fc.keyframe_points.foreach_set('co', co)
+                for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
+                fc.update()
+    arm_ob.animation_data_create()
+    arm_ob.animation_data.action = act; arm_ob.animation_data.action_slot = slot
+    return act
+
+# ---------------------------------------------------------------- the build
+LOOKS = DATA['looks']
+TIERS = ('light', 'medium', 'heavy')
+DONE = {}    # piece name -> meta
+
+def clear():
+    for o in list(bpy.data.objects): bpy.data.objects.remove(o)
+    for a in list(bpy.data.actions): bpy.data.actions.remove(a)
+    for d in (bpy.data.meshes, bpy.data.armatures):
+        for x in list(d):
+            if x.users == 0: d.remove(x)
+
+def export(name, obs, meta, anims=False):
+    """one piece: its objects alone in the scene, exported, then cleared (every armature is named `rig`)"""
+    bpy.ops.object.select_all(action='DESELECT')
+    for o in obs: o.select_set(True)
+    bpy.context.view_layer.objects.active = obs[0]
+    bpy.ops.export_scene.gltf(filepath=os.path.join(kitlib.OUT, name + '.glb'), export_format='GLB', use_selection=True,
+                              export_yup=True, export_apply=False, export_materials='EXPORT', export_image_format='AUTO',
+                              export_animations=anims, export_animation_mode='ACTIONS', export_skins=True,
+                              export_force_sampling=False, export_def_bones=False, export_reset_pose_bones=True,
+                              export_anim_slide_to_zero=False, export_bake_animation=False, export_optimize_animation_size=False)
+    DONE[name] = dict(meta, layer='whole')
+    clear()
+
+def figure(name, look_id, tiers, armor, meta):
+    L = LOOKS[look_id]
+    arm, F, J = armature('rig', L['body'])
+    M = garments.figure(J, rig.pose(), L['look'], tiers, armor)
+    ob = mesh_object(name, M, arm)
+    export(name, [arm, ob], dict(meta, tris=tri_count(M)))
+
+def tri_count(M): return sum(len(f) - 2 for f, _ in M.f)
+
+def library(name, B, look, clips, meta):
+    arm, F, J = armature('rig', B)
+    tiers = {'head': 'light', 'torso': 'light', 'legs': 'light'}
+    mann = mesh_object(name, garments.figure(J, rig.pose(), look, tiers, look['loadout']['armor']), arm)
+    for cname, c in clips.items():
+        bake_action(arm, cname, B, c['samples'], DATA['fps'])
+    arm.animation_data.action = None
+    export(name, [arm, mann], dict(meta, clips=cliplib.meta(clips, UNIT)), anims=True)
+
+def build():
+    import palette
+    palette.draw(os.path.join(kitlib.ROOT, 'textures', 'figures', 'palette.png'))
+    bpy.context.scene.render.fps = DATA['fps']
+    looks = cliplib.HEROES + cliplib.FOES
+    for look_id in looks:
+        L = LOOKS[look_id]; armor = L['look']['loadout']['armor']
+        for t in TIERS:
+            figure(f'figure_{look_id}_{t}', look_id, {'head': t, 'torso': t, 'legs': t}, armor,
+                   {'slot': 'figure', 'look': look_id, 'kind': 'foe' if look_id in cliplib.FOES else 'hero', 'tier': t, 'armor': armor,
+                    'skeleton': 'humanoid', 'clips': ['figure_anims_humanoid', f'figure_anims_{look_id}']})
+    for look_id in looks:
+        L = LOOKS[look_id]
+        for iid, it in L['look']['items'].items():
+            for nm, M, socket in itemkit.build(look_id, iid, it, L):
+                M.v = [[-p[0], p[1], p[2]] for p in M.v]    # socket-local (glTF) -> rig space, so P3 lands it in the socket's frame
+                ob = mesh_object(nm, M, None, reverse=False)
+                info = {k: [round(-v[0] * UNIT, 4) + 0.0, round(v[1] * UNIT, 4) + 0.0, round(v[2] * UNIT, 4) + 0.0] for k, v in (M.info or {}).items() if k != 'edge'}
+                export(nm, [ob], {'slot': 'figure_item', 'look': look_id, 'item': iid, 'family': it['family'], 'socket': socket,
+                                  'hand': it['slot'], 'points': {k: [-v[0], v[1], v[2]] for k, v in info.items()}, 'tris': tri_count(M)})
+    for look_id in looks:
+        L = LOOKS[look_id]
+        library(f'figure_anims_{look_id}', L['body'], L['look'], cliplib.clips_for(look_id, L),
+                {'slot': 'figure_anims', 'look': look_id, 'skeleton': 'humanoid'})
+    library('figure_anims_humanoid', ADULT, LOOKS['vanguard']['look'], cliplib.humanoid(LOOKS),
+            {'slot': 'figure_anims', 'look': 'humanoid', 'skeleton': 'humanoid'})
+
+if __name__ == '__main__':
+    kitlib.OUT = os.path.join(kitlib.ROOT, 'export', 'figures')
+    os.makedirs(kitlib.OUT, exist_ok=True)
+    for f in os.listdir(kitlib.OUT):
+        if f.endswith('.glb'): os.remove(os.path.join(kitlib.OUT, f))
+    clear()
+    build()
+    meta = {'pieces': DONE, 'skeleton': cliplib.skeleton_meta(UNIT), 'family': 'figures'}
+    json.dump(kitlib._round(meta), open(os.path.join(kitlib.OUT, 'kit.json'), 'w'), indent=1)
+    print('META missing', [])
+    print('BUILT', 'figures', sorted(DONE))
