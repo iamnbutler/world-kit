@@ -15,7 +15,8 @@ sys.path.insert(0, HERE)
 import kitlib
 from kitlib import *
 import rig
-import beasts, slimes, wisps, mushrooms, minions, giants, birds
+import beasts, slimes, wisps, mushrooms, minions, giants, birds, undead_items
+import subprocess, json
 
 MODULES = [beasts, slimes, wisps, mushrooms, minions, giants, birds]
 META = {'pieces': {}}
@@ -39,6 +40,16 @@ def build():
             m.update(cr.meta)
             META['pieces'][cr.name] = m
             objs.append(ao)
+    for name, (socket, parts, fam, points) in undead_items.build().items():
+        rig.build_item(name, parts)
+        META['pieces'][name] = {'slot': 'figure_item', 'socket': socket, 'family': fam, 'hand': 'off' if socket == 'socket_shield' else 'main',
+                                'points': points, 'look': 'undead'}
+        rig.EXTRA.append(name)
+    # the humanoid undead: figures-family bodies written by its exact glTF writer (undead.py, pure Python; Blender's own
+    # interpreter, so every machine runs the same one)
+    got = subprocess.run([sys.executable, os.path.join(HERE, 'undead.py'), rig.STAGE], check=True, capture_output=True, text=True).stdout
+    for name, m in json.loads(got).items():
+        META['pieces'][name] = m; rig.EXTRA.append(name)
     return objs
 
 def layer(name, m, lo, hi): return 'whole'

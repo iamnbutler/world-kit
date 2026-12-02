@@ -356,8 +356,10 @@ export async function dressFigure(obj: THREE.Object3D, meta: any) {
 }
 /** A figure clip by name from the first of its libraries (look first) that has it. */
 export async function ownClip(libs: string[], name: string): Promise<THREE.AnimationClip | null> {
+  const idx = await kit();
   for (const lib of [...libs].reverse()) {
-    const g = await load(`/own/export/figures/${lib}.glb?v=${Date.now() >> 12}`);
+    // a library may live in any family (the creatures' undead_anims): find it as any piece is found, by the index
+    const g = await load(`/own/export/${idx.pieces?.[lib]?.path ?? `figures/${lib}.glb`}?v=${Date.now() >> 12}`);
     const a = (g.animations as THREE.AnimationClip[]).find((x) => x.name === name);
     if (a) return a;
   }
