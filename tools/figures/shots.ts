@@ -33,12 +33,12 @@ const far = /_far$/.test(process.env.SCENE ?? '');
 if (process.env.SCENE) shots.splice(0, shots.length, { file: `${process.env.SCENE.replace(/[^a-z0-9_-]/gi, '_')}.png`, scene: process.env.SCENE,
   art: far ? '320x180' : '640x360', set: far ? { yaw: 0, elevation: 32, ppu: 7, focus: [0, 0], time: 'day' } : { time: 'day' }, t: Number(process.env.T ?? 0.5), ...(far ? { scale: 4 } : {}) });
 // EXTRA='{"outline":false}': more rig settings for every shot (comparing pixel-pass options)
-const EXTRA = process.env.EXTRA ? JSON.parse(process.env.EXTRA) : {};
+const EXTRA = process.env.EXTRA ? JSON.parse(process.env.EXTRA) : {};   // e.g. {"ppu":90,"focus":[-1.1,-3.6]} to look closer
 if (process.env.ONLY) shots.splice(0, shots.length, ...shots.filter((s) => process.env.ONLY!.split(',').includes(s.file)));
 for (const s of shots) {
   const { browser, page, W, H } = await open({ scene: s.scene, art: s.art, chars: true, scale: 1 });
   await set(page, { ...s.set, ...EXTRA });
-  await advance(page, 1 / 30, Math.round(s.t * 30));
+  await advance(page, 1 / 30, Math.round((process.env.T ? Number(process.env.T) : s.t) * 30));
   await savePng(await grab(page, W, H), W, H, join(OUT, s.file), s.scale ?? 2);
   console.log(join(OUT, s.file));
   await browser.close();

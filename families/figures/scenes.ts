@@ -2,13 +2,15 @@
 // zoom, and one hero playing each clip of its motion library.
 import type { SceneDesc } from '../houses/scenes';
 import type { ActorDesc } from '../../rig/src/actors';
-import { DAY, DUSK } from '../../rig/src/kitscene';
+import { DAY, DUSK, ground } from '../../rig/src/kitscene';
 
 const LOOKS = ['vanguard', 'lancer', 'warden', 'invoker', 'arcanist', 'mystic', 'lumen', 'bard', 'ebbkeeper', 'wraith'];
 const TIERS = ['light', 'medium', 'heavy'];
 
 const base = (name: string, actors: ActorDesc[], camera?: SceneDesc['camera']): SceneDesc => ({
-  name, size: [40, 32], base: 'grass', focus: [0, 0], time: 'day', times: { day: DAY, dusk: DUSK }, regions: [], props: [], lights: [],
+  name, size: [40, 32], base: 'grass', focus: [0, 0], time: 'day', times: { day: DAY, dusk: DUSK }, regions: [], lights: [],
+  // a stool under whoever sits (the sit clip expects a seat 0.45 high, 0.25 behind the figure's origin)
+  props: actors.filter((a) => a.do.type === 'idle' && (a.do as any).action === 'sit').map((a) => ground('stool_a', a.at[0] - 0.25 * Math.sin(((a.face ?? 0) * Math.PI) / 180), a.at[1] - 0.25 * Math.cos(((a.face ?? 0) * Math.PI) / 180), 0)),
   actors, ...(camera ? { camera } : {}),
 });
 

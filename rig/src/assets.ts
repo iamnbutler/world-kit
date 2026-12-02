@@ -347,8 +347,15 @@ export async function dressFigure(obj: THREE.Object3D, meta: any) {
   obj.traverse((o: any) => { if (o.isBone) bones[o.name] = o; });
   const idx = await kit();
   for (const it of meta.items ?? []) {
-    const socket = idx.pieces?.[it]?.socket; if (!socket || !bones[socket]) continue;
-    const w = await ownInstance('own:' + it); w.userData.figureItem = it; bones[socket].add(w);
+    const im = idx.pieces?.[it]; const socket = im?.socket; if (!socket || !bones[socket]) continue;
+    const w = await ownInstance('own:' + it); w.userData.figureItem = it;
+    if (!im.skinned) { bones[socket].add(w); continue; }
+    // a skinned item (the bow, its string on socket_nock): bind its mesh to this figure's own bones, by name
+    const meshes: THREE.SkinnedMesh[] = []; w.traverse((o: any) => { if (o.isSkinnedMesh) meshes.push(o); });
+    for (const m of meshes) {
+      const sk = new THREE.Skeleton(m.skeleton.bones.map((b) => bones[b.name] as THREE.Bone), m.skeleton.boneInverses);
+      m.userData.figureItem = it; m.removeFromParent(); obj.add(m); m.bind(sk, m.bindMatrix);
+    }
   }
   const libs: string[] = meta.clips ?? [];
   const c = await ownClip(libs, 'idle');

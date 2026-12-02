@@ -177,9 +177,16 @@ def bow(M, o, c):
     for i in range(1, N + 1):
         t = -1 + 2 * i / N; q = at(t); r = 0.42 - abs(t) * 0.18
         tube(M, prev, q, r, r, c.col(o.get('tips', o['wood'])) if abs(t) > 0.85 else wood, W0, ref=X, sides=5); prev = q
-    t0, t1 = at(-0.97), at(0.97)
-    tube(M, t0, t1, 0.14, 0.14, c.col(o['string']), W0, ref=X, sides=3)
-    return {'release': lerp(t0, t1, 0.5), 'edge': [[0, 0, 0], at(0.9)], 'nock': lerp(t0, t1, 0.5)}
+    t0, t1 = at(-0.97), at(0.97); mid = lerp(t0, t1, 0.5)
+    # the string in two halves meeting at the nock, which is skinned to socket_nock (the drawing hand, by P.draw)
+    def sw(p):
+        u = 1 - min(length(sub(p, t0)), length(sub(p, t1))) / (length(sub(mid, t0)) or 1)
+        u = max(0.0, min(1.0, u)) ** 2
+        return {'socket': 1 - u, 'nock': u} if u > 0.001 else W0
+    tube(M, t0, mid, 0.14, 0.14, c.col(o['string']), sw, ref=X, sides=3, bands=3)
+    tube(M, mid, t1, 0.14, 0.14, c.col(o['string']), sw, ref=X, sides=3, bands=3)
+    M.skinned = True
+    return {'release': mid, 'edge': [[0, 0, 0], at(0.9)], 'nock': mid}
 
 def arrow(M, A, c):
     L = A.get('L', 9.5); d = Y

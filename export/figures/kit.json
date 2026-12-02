@@ -410,7 +410,7 @@
     "figure_item_warden_bow",
     "figure_item_warden_bow_knife"
    ],
-   "tris": 1864,
+   "tris": 1874,
    "layer": "whole"
   },
   "figure_warden_medium": {
@@ -428,7 +428,7 @@
     "figure_item_warden_bow",
     "figure_item_warden_bow_knife"
    ],
-   "tris": 1808,
+   "tris": 1818,
    "layer": "whole"
   },
   "figure_warden_heavy": {
@@ -446,7 +446,7 @@
     "figure_item_warden_bow",
     "figure_item_warden_bow_knife"
    ],
-   "tris": 1892,
+   "tris": 1902,
    "layer": "whole"
   },
   "figure_warden_body": {
@@ -522,7 +522,7 @@
    "region": "torso",
    "tier": "light",
    "armor": "jerkin",
-   "tris": 584,
+   "tris": 594,
    "layer": "whole"
   },
   "figure_warden_torso_medium": {
@@ -537,7 +537,7 @@
    "region": "torso",
    "tier": "medium",
    "armor": "hunter",
-   "tris": 584,
+   "tris": 594,
    "layer": "whole"
   },
   "figure_warden_torso_heavy": {
@@ -552,7 +552,7 @@
    "region": "torso",
    "tier": "heavy",
    "armor": "thornweave",
-   "tris": 644,
+   "tris": 654,
    "layer": "whole"
   },
   "figure_warden_head_light": {
@@ -631,7 +631,7 @@
    "items": [
     "figure_item_invoker_staff"
    ],
-   "tris": 1612,
+   "tris": 1622,
    "layer": "whole"
   },
   "figure_invoker_heavy": {
@@ -648,7 +648,7 @@
    "items": [
     "figure_item_invoker_staff"
    ],
-   "tris": 1734,
+   "tris": 1744,
    "layer": "whole"
   },
   "figure_invoker_body": {
@@ -738,7 +738,7 @@
    "region": "torso",
    "tier": "medium",
    "armor": "silk",
-   "tris": 600,
+   "tris": 610,
    "layer": "whole"
   },
   "figure_invoker_torso_heavy": {
@@ -753,7 +753,7 @@
    "region": "torso",
    "tier": "heavy",
    "armor": "starweave",
-   "tris": 650,
+   "tris": 660,
    "layer": "whole"
   },
   "figure_invoker_head_medium": {
@@ -1006,7 +1006,7 @@
     "figure_item_mystic_blade",
     "figure_item_mystic_blade_off"
    ],
-   "tris": 1464,
+   "tris": 1474,
    "layer": "whole"
   },
   "figure_mystic_medium": {
@@ -1024,7 +1024,7 @@
     "figure_item_mystic_blade",
     "figure_item_mystic_blade_off"
    ],
-   "tris": 1584,
+   "tris": 1594,
    "layer": "whole"
   },
   "figure_mystic_heavy": {
@@ -1042,7 +1042,7 @@
     "figure_item_mystic_blade",
     "figure_item_mystic_blade_off"
    ],
-   "tris": 1584,
+   "tris": 1594,
    "layer": "whole"
   },
   "figure_mystic_body": {
@@ -1118,7 +1118,7 @@
    "region": "torso",
    "tier": "light",
    "armor": "linen",
-   "tris": 492,
+   "tris": 502,
    "layer": "whole"
   },
   "figure_mystic_torso_medium": {
@@ -1133,7 +1133,7 @@
    "region": "torso",
    "tier": "medium",
    "armor": "silk",
-   "tris": 612,
+   "tris": 622,
    "layer": "whole"
   },
   "figure_mystic_torso_heavy": {
@@ -1148,7 +1148,7 @@
    "region": "torso",
    "tier": "heavy",
    "armor": "starweave",
-   "tris": 612,
+   "tris": 622,
    "layer": "whole"
   },
   "figure_mystic_head_light": {
@@ -1210,7 +1210,7 @@
    "items": [
     "figure_item_lumen_staff"
    ],
-   "tris": 1356,
+   "tris": 1372,
    "layer": "whole"
   },
   "figure_lumen_medium": {
@@ -1227,7 +1227,7 @@
    "items": [
     "figure_item_lumen_staff"
    ],
-   "tris": 1532,
+   "tris": 1548,
    "layer": "whole"
   },
   "figure_lumen_heavy": {
@@ -1244,7 +1244,7 @@
    "items": [
     "figure_item_lumen_staff"
    ],
-   "tris": 1536,
+   "tris": 1552,
    "layer": "whole"
   },
   "figure_lumen_body": {
@@ -1259,7 +1259,7 @@
    "items": [
     "figure_item_lumen_staff"
    ],
-   "tris": 612,
+   "tris": 628,
    "layer": "whole"
   },
   "figure_lumen_legs_light": {
@@ -1612,7 +1612,7 @@
    "items": [
     "figure_item_ebbkeeper_rod_coil"
    ],
-   "tris": 1722,
+   "tris": 1732,
    "layer": "whole"
   },
   "figure_ebbkeeper_medium": {
@@ -1629,7 +1629,7 @@
    "items": [
     "figure_item_ebbkeeper_rod_coil"
    ],
-   "tris": 1758,
+   "tris": 1768,
    "layer": "whole"
   },
   "figure_ebbkeeper_heavy": {
@@ -1646,7 +1646,7 @@
    "items": [
     "figure_item_ebbkeeper_rod_coil"
    ],
-   "tris": 1918,
+   "tris": 1928,
    "layer": "whole"
   },
   "figure_ebbkeeper_body": {
@@ -1721,7 +1721,7 @@
    "region": "torso",
    "tier": "light",
    "armor": "linen",
-   "tris": 708,
+   "tris": 718,
    "layer": "whole"
   },
   "figure_ebbkeeper_torso_medium": {
@@ -1736,7 +1736,7 @@
    "region": "torso",
    "tier": "medium",
    "armor": "silk",
-   "tris": 744,
+   "tris": 754,
    "layer": "whole"
   },
   "figure_ebbkeeper_torso_heavy": {
@@ -1751,7 +1751,7 @@
    "region": "torso",
    "tier": "heavy",
    "armor": "starweave",
-   "tris": 812,
+   "tris": 822,
    "layer": "whole"
   },
   "figure_ebbkeeper_head_light": {
@@ -1830,7 +1830,7 @@
    "items": [
     "figure_item_wraith_scythe"
    ],
-   "tris": 1426,
+   "tris": 1436,
    "layer": "whole"
   },
   "figure_wraith_heavy": {
@@ -1847,7 +1847,7 @@
    "items": [
     "figure_item_wraith_scythe"
    ],
-   "tris": 1622,
+   "tris": 1632,
    "layer": "whole"
   },
   "figure_wraith_body": {
@@ -1937,7 +1937,7 @@
    "region": "torso",
    "tier": "medium",
    "armor": "hunter",
-   "tris": 540,
+   "tris": 550,
    "layer": "whole"
   },
   "figure_wraith_torso_heavy": {
@@ -1952,7 +1952,7 @@
    "region": "torso",
    "tier": "heavy",
    "armor": "thornweave",
-   "tris": 660,
+   "tris": 670,
    "layer": "whole"
   },
   "figure_wraith_head_light": {
@@ -2337,7 +2337,7 @@
    "items": [
     "figure_item_priest_focus"
    ],
-   "tris": 1402,
+   "tris": 1412,
    "layer": "whole"
   },
   "figure_ropemaker": {
@@ -4340,6 +4340,7 @@
    "family": "bow",
    "socket": "socket_off",
    "hand": "main",
+   "skinned": true,
    "points": {
     "release": [
      0.0,
@@ -4352,7 +4353,7 @@
      -0.0368
     ]
    },
-   "tris": 136,
+   "tris": 168,
    "layer": "whole"
   },
   "figure_item_warden_bow_arrow": {
@@ -5094,19 +5095,9 @@
      "speed": 0.985
     },
     "run": {
-     "dur": 0.84,
+     "dur": 0.6333,
      "loop": true,
-     "frames": [
-      0.0,
-      0.105,
-      0.21,
-      0.315,
-      0.42,
-      0.525,
-      0.63,
-      0.735
-     ],
-     "speed": 1.4282
+     "speed": 6.0
     },
     "turn_l": {
      "dur": 0.42,
@@ -5347,6 +5338,21 @@
       1.38,
       1.61
      ]
+    },
+    "jog": {
+     "dur": 0.84,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.105,
+      0.21,
+      0.315,
+      0.42,
+      0.525,
+      0.63,
+      0.735
+     ],
+     "speed": 1.4282
     }
    },
    "layer": "whole"
@@ -5376,19 +5382,9 @@
      "speed": 1.0954
     },
     "run": {
-     "dur": 0.84,
+     "dur": 0.6333,
      "loop": true,
-     "frames": [
-      0.0,
-      0.105,
-      0.21,
-      0.315,
-      0.42,
-      0.525,
-      0.63,
-      0.735
-     ],
-     "speed": 1.5884
+     "speed": 6.0
     },
     "turn_l": {
      "dur": 0.42,
@@ -5627,6 +5623,21 @@
       1.14,
       1.33
      ]
+    },
+    "jog": {
+     "dur": 0.84,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.105,
+      0.21,
+      0.315,
+      0.42,
+      0.525,
+      0.63,
+      0.735
+     ],
+     "speed": 1.5884
     }
    },
    "layer": "whole"
@@ -5664,19 +5675,9 @@
      }
     },
     "run": {
-     "dur": 0.84,
+     "dur": 0.6333,
      "loop": true,
-     "frames": [
-      0.0,
-      0.105,
-      0.21,
-      0.315,
-      0.42,
-      0.525,
-      0.63,
-      0.735
-     ],
-     "speed": 1.5884,
+     "speed": 6.0,
      "items": {
       "arrow": false,
       "knife": true
@@ -6050,6 +6051,25 @@
       "arrow": false,
       "knife": false
      }
+    },
+    "jog": {
+     "dur": 0.84,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.105,
+      0.21,
+      0.315,
+      0.42,
+      0.525,
+      0.63,
+      0.735
+     ],
+     "speed": 1.5884,
+     "items": {
+      "arrow": false,
+      "knife": true
+     }
     }
    },
    "layer": "whole"
@@ -6079,19 +6099,9 @@
      "speed": 0.924
     },
     "run": {
-     "dur": 0.84,
+     "dur": 0.6333,
      "loop": true,
-     "frames": [
-      0.0,
-      0.105,
-      0.21,
-      0.315,
-      0.42,
-      0.525,
-      0.63,
-      0.735
-     ],
-     "speed": 1.3397
+     "speed": 6.0
     },
     "turn_l": {
      "dur": 0.42,
@@ -6327,6 +6337,21 @@
       1.38,
       1.61
      ]
+    },
+    "jog": {
+     "dur": 0.84,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.105,
+      0.21,
+      0.315,
+      0.42,
+      0.525,
+      0.63,
+      0.735
+     ],
+     "speed": 1.3397
     }
    },
    "layer": "whole"
@@ -6356,19 +6381,9 @@
      "speed": 1.0001
     },
     "run": {
-     "dur": 0.84,
+     "dur": 0.6333,
      "loop": true,
-     "frames": [
-      0.0,
-      0.105,
-      0.21,
-      0.315,
-      0.42,
-      0.525,
-      0.63,
-      0.735
-     ],
-     "speed": 1.4502
+     "speed": 6.0
     },
     "turn_l": {
      "dur": 0.42,
@@ -6615,6 +6630,21 @@
       1.02,
       1.19
      ]
+    },
+    "jog": {
+     "dur": 0.84,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.105,
+      0.21,
+      0.315,
+      0.42,
+      0.525,
+      0.63,
+      0.735
+     ],
+     "speed": 1.4502
     }
    },
    "layer": "whole"
@@ -6644,19 +6674,9 @@
      "speed": 1.0954
     },
     "run": {
-     "dur": 0.84,
+     "dur": 0.6333,
      "loop": true,
-     "frames": [
-      0.0,
-      0.105,
-      0.21,
-      0.315,
-      0.42,
-      0.525,
-      0.63,
-      0.735
-     ],
-     "speed": 1.5884
+     "speed": 6.0
     },
     "turn_l": {
      "dur": 0.42,
@@ -6892,6 +6912,21 @@
       1.02,
       1.19
      ]
+    },
+    "jog": {
+     "dur": 0.84,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.105,
+      0.21,
+      0.315,
+      0.42,
+      0.525,
+      0.63,
+      0.735
+     ],
+     "speed": 1.5884
     }
    },
    "layer": "whole"
@@ -6921,19 +6956,9 @@
      "speed": 0.6192
     },
     "run": {
-     "dur": 0.84,
+     "dur": 0.6333,
      "loop": true,
-     "frames": [
-      0.0,
-      0.105,
-      0.21,
-      0.315,
-      0.42,
-      0.525,
-      0.63,
-      0.735
-     ],
-     "speed": 0.8978
+     "speed": 6.0
     },
     "turn_l": {
      "dur": 0.42,
@@ -7173,6 +7198,21 @@
       1.02,
       1.19
      ]
+    },
+    "jog": {
+     "dur": 0.84,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.105,
+      0.21,
+      0.315,
+      0.42,
+      0.525,
+      0.63,
+      0.735
+     ],
+     "speed": 0.8978
     }
    },
    "layer": "whole"
@@ -7208,19 +7248,9 @@
      }
     },
     "run": {
-     "dur": 0.84,
+     "dur": 0.6333,
      "loop": true,
-     "frames": [
-      0.0,
-      0.105,
-      0.21,
-      0.315,
-      0.42,
-      0.525,
-      0.63,
-      0.735
-     ],
-     "speed": 1.5884,
+     "speed": 6.0,
      "items": {
       "lute": "back"
      }
@@ -7528,6 +7558,24 @@
      "items": {
       "lute": "back"
      }
+    },
+    "jog": {
+     "dur": 0.84,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.105,
+      0.21,
+      0.315,
+      0.42,
+      0.525,
+      0.63,
+      0.735
+     ],
+     "speed": 1.5884,
+     "items": {
+      "lute": "back"
+     }
     }
    },
    "layer": "whole"
@@ -7563,19 +7611,9 @@
      }
     },
     "run": {
-     "dur": 0.84,
+     "dur": 0.6333,
      "loop": true,
-     "frames": [
-      0.0,
-      0.105,
-      0.21,
-      0.315,
-      0.42,
-      0.525,
-      0.63,
-      0.735
-     ],
-     "speed": 1.4848,
+     "speed": 6.0,
      "items": {
       "ribbon": "coil"
      }
@@ -7902,6 +7940,24 @@
      "items": {
       "ribbon": "whip"
      }
+    },
+    "jog": {
+     "dur": 0.84,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.105,
+      0.21,
+      0.315,
+      0.42,
+      0.525,
+      0.63,
+      0.735
+     ],
+     "speed": 1.4848,
+     "items": {
+      "ribbon": "coil"
+     }
     }
    },
    "layer": "whole"
@@ -7931,19 +7987,9 @@
      "speed": 1.0001
     },
     "run": {
-     "dur": 0.84,
+     "dur": 0.6333,
      "loop": true,
-     "frames": [
-      0.0,
-      0.105,
-      0.21,
-      0.315,
-      0.42,
-      0.525,
-      0.63,
-      0.735
-     ],
-     "speed": 1.4502
+     "speed": 6.0
     },
     "turn_l": {
      "dur": 0.42,
@@ -8182,6 +8228,21 @@
       1.14,
       1.33
      ]
+    },
+    "jog": {
+     "dur": 0.84,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.105,
+      0.21,
+      0.315,
+      0.42,
+      0.525,
+      0.63,
+      0.735
+     ],
+     "speed": 1.4502
     }
    },
    "layer": "whole"
@@ -8211,19 +8272,9 @@
      "speed": 0.7471
     },
     "run": {
-     "dur": 0.88,
+     "dur": 0.6333,
      "loop": true,
-     "frames": [
-      0.0,
-      0.11,
-      0.22,
-      0.33,
-      0.44,
-      0.55,
-      0.66,
-      0.77
-     ],
-     "speed": 1.0833
+     "speed": 6.0
     },
     "turn_l": {
      "dur": 0.42,
@@ -8366,6 +8417,21 @@
     "wave": {
      "dur": 1.35,
      "loop": false
+    },
+    "jog": {
+     "dur": 0.88,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.11,
+      0.22,
+      0.33,
+      0.44,
+      0.55,
+      0.66,
+      0.77
+     ],
+     "speed": 1.0833
     }
    },
    "layer": "whole"
@@ -8395,19 +8461,9 @@
      "speed": 0.7223
     },
     "run": {
-     "dur": 1.0,
+     "dur": 0.6333,
      "loop": true,
-     "frames": [
-      0.0,
-      0.125,
-      0.25,
-      0.375,
-      0.5,
-      0.625,
-      0.75,
-      0.875
-     ],
-     "speed": 1.0473
+     "speed": 6.0
     },
     "turn_l": {
      "dur": 0.42,
@@ -8549,6 +8605,21 @@
     "wave": {
      "dur": 1.35,
      "loop": false
+    },
+    "jog": {
+     "dur": 1.0,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.125,
+      0.25,
+      0.375,
+      0.5,
+      0.625,
+      0.75,
+      0.875
+     ],
+     "speed": 1.0473
     }
    },
    "layer": "whole"
@@ -8578,19 +8649,9 @@
      "speed": 1.1436
     },
     "run": {
-     "dur": 0.8,
+     "dur": 0.6333,
      "loop": true,
-     "frames": [
-      0.0,
-      0.1,
-      0.2,
-      0.3,
-      0.4,
-      0.5,
-      0.6,
-      0.7
-     ],
-     "speed": 1.6582
+     "speed": 6.0
     },
     "turn_l": {
      "dur": 0.42,
@@ -8732,6 +8793,21 @@
     "wave": {
      "dur": 1.35,
      "loop": false
+    },
+    "jog": {
+     "dur": 0.8,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7
+     ],
+     "speed": 1.6582
     }
    },
    "layer": "whole"
@@ -8761,19 +8837,9 @@
      "speed": 0.8842
     },
     "run": {
-     "dur": 0.88,
+     "dur": 0.6333,
      "loop": true,
-     "frames": [
-      0.0,
-      0.11,
-      0.22,
-      0.33,
-      0.44,
-      0.55,
-      0.66,
-      0.77
-     ],
-     "speed": 1.2821
+     "speed": 6.0
     },
     "turn_l": {
      "dur": 0.42,
@@ -8916,6 +8982,21 @@
     "wave": {
      "dur": 1.35,
      "loop": false
+    },
+    "jog": {
+     "dur": 0.88,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.11,
+      0.22,
+      0.33,
+      0.44,
+      0.55,
+      0.66,
+      0.77
+     ],
+     "speed": 1.2821
     }
    },
    "layer": "whole"
@@ -8945,19 +9026,9 @@
      "speed": 0.9302
     },
     "run": {
-     "dur": 0.92,
+     "dur": 0.6333,
      "loop": true,
-     "frames": [
-      0.0,
-      0.115,
-      0.23,
-      0.345,
-      0.46,
-      0.575,
-      0.69,
-      0.805
-     ],
-     "speed": 1.3488
+     "speed": 6.0
     },
     "turn_l": {
      "dur": 0.42,
@@ -9099,6 +9170,21 @@
     "wave": {
      "dur": 1.35,
      "loop": false
+    },
+    "jog": {
+     "dur": 0.92,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.115,
+      0.23,
+      0.345,
+      0.46,
+      0.575,
+      0.69,
+      0.805
+     ],
+     "speed": 1.3488
     }
    },
    "layer": "whole"
@@ -9128,19 +9214,9 @@
      "speed": 0.4512
     },
     "run": {
-     "dur": 1.12,
+     "dur": 0.6333,
      "loop": true,
-     "frames": [
-      0.0,
-      0.14,
-      0.28,
-      0.42,
-      0.56,
-      0.7,
-      0.84,
-      0.98
-     ],
-     "speed": 0.6543
+     "speed": 6.0
     },
     "turn_l": {
      "dur": 0.42,
@@ -9282,6 +9358,21 @@
     "wave": {
      "dur": 1.35,
      "loop": false
+    },
+    "jog": {
+     "dur": 1.12,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.14,
+      0.28,
+      0.42,
+      0.56,
+      0.7,
+      0.84,
+      0.98
+     ],
+     "speed": 0.6543
     }
    },
    "layer": "whole"
@@ -9311,19 +9402,9 @@
      "speed": 0.9493
     },
     "run": {
-     "dur": 0.704,
+     "dur": 0.6333,
      "loop": true,
-     "frames": [
-      0.0,
-      0.088,
-      0.176,
-      0.264,
-      0.352,
-      0.44,
-      0.528,
-      0.616
-     ],
-     "speed": 1.3764
+     "speed": 6.0
     },
     "turn_l": {
      "dur": 0.42,
@@ -9465,6 +9546,21 @@
     "wave": {
      "dur": 1.35,
      "loop": false
+    },
+    "jog": {
+     "dur": 0.704,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.088,
+      0.176,
+      0.264,
+      0.352,
+      0.44,
+      0.528,
+      0.616
+     ],
+     "speed": 1.3764
     }
    },
    "layer": "whole"
@@ -9494,19 +9590,9 @@
      "speed": 1.0954
     },
     "run": {
-     "dur": 0.84,
+     "dur": 0.6333,
      "loop": true,
-     "frames": [
-      0.0,
-      0.105,
-      0.21,
-      0.315,
-      0.42,
-      0.525,
-      0.63,
-      0.735
-     ],
-     "speed": 1.5884
+     "speed": 6.0
     },
     "turn_l": {
      "dur": 0.42,
@@ -9648,6 +9734,21 @@
     "wave": {
      "dur": 1.35,
      "loop": false
+    },
+    "jog": {
+     "dur": 0.84,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.105,
+      0.21,
+      0.315,
+      0.42,
+      0.525,
+      0.63,
+      0.735
+     ],
+     "speed": 1.5884
     }
    },
    "layer": "whole"
@@ -9677,19 +9778,9 @@
      "speed": 0.329
     },
     "run": {
-     "dur": 1.2,
+     "dur": 0.6333,
      "loop": true,
-     "frames": [
-      0.0,
-      0.15,
-      0.3,
-      0.45,
-      0.6,
-      0.75,
-      0.9,
-      1.05
-     ],
-     "speed": 0.4771
+     "speed": 6.0
     },
     "turn_l": {
      "dur": 0.42,
@@ -9831,6 +9922,21 @@
     "wave": {
      "dur": 1.35,
      "loop": false
+    },
+    "jog": {
+     "dur": 1.2,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.15,
+      0.3,
+      0.45,
+      0.6,
+      0.75,
+      0.9,
+      1.05
+     ],
+     "speed": 0.4771
     }
    },
    "layer": "whole"
@@ -9860,19 +9966,9 @@
      "speed": 1.0059
     },
     "run": {
-     "dur": 0.84,
+     "dur": 0.6333,
      "loop": true,
-     "frames": [
-      0.0,
-      0.105,
-      0.21,
-      0.315,
-      0.42,
-      0.525,
-      0.63,
-      0.735
-     ],
-     "speed": 1.4585
+     "speed": 6.0
     },
     "turn_l": {
      "dur": 0.42,
@@ -10014,6 +10110,21 @@
     "wave": {
      "dur": 1.35,
      "loop": false
+    },
+    "jog": {
+     "dur": 0.84,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.105,
+      0.21,
+      0.315,
+      0.42,
+      0.525,
+      0.63,
+      0.735
+     ],
+     "speed": 1.4585
     }
    },
    "layer": "whole"
@@ -10043,19 +10154,9 @@
      "speed": 1.0379
     },
     "run": {
-     "dur": 0.96,
+     "dur": 0.6333,
      "loop": true,
-     "frames": [
-      0.0,
-      0.12,
-      0.24,
-      0.36,
-      0.48,
-      0.6,
-      0.72,
-      0.84
-     ],
-     "speed": 1.505
+     "speed": 6.0
     },
     "turn_l": {
      "dur": 0.42,
@@ -10198,6 +10299,21 @@
     "wave": {
      "dur": 1.35,
      "loop": false
+    },
+    "jog": {
+     "dur": 0.96,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.12,
+      0.24,
+      0.36,
+      0.48,
+      0.6,
+      0.72,
+      0.84
+     ],
+     "speed": 1.505
     }
    },
    "layer": "whole"
@@ -10227,19 +10343,9 @@
      "speed": 0.8974
     },
     "run": {
-     "dur": 0.72,
+     "dur": 0.6333,
      "loop": true,
-     "frames": [
-      0.0,
-      0.09,
-      0.18,
-      0.27,
-      0.36,
-      0.45,
-      0.54,
-      0.63
-     ],
-     "speed": 1.3012
+     "speed": 6.0
     },
     "turn_l": {
      "dur": 0.42,
@@ -10383,6 +10489,21 @@
     "wave": {
      "dur": 1.35,
      "loop": false
+    },
+    "jog": {
+     "dur": 0.72,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.09,
+      0.18,
+      0.27,
+      0.36,
+      0.45,
+      0.54,
+      0.63
+     ],
+     "speed": 1.3012
     }
    },
    "layer": "whole"
@@ -10412,19 +10533,9 @@
      "speed": 0.8506
     },
     "run": {
-     "dur": 0.84,
+     "dur": 0.6333,
      "loop": true,
-     "frames": [
-      0.0,
-      0.105,
-      0.21,
-      0.315,
-      0.42,
-      0.525,
-      0.63,
-      0.735
-     ],
-     "speed": 1.2334
+     "speed": 6.0
     },
     "turn_l": {
      "dur": 0.42,
@@ -10566,6 +10677,21 @@
     "wave": {
      "dur": 1.35,
      "loop": false
+    },
+    "jog": {
+     "dur": 0.84,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.105,
+      0.21,
+      0.315,
+      0.42,
+      0.525,
+      0.63,
+      0.735
+     ],
+     "speed": 1.2334
     }
    },
    "layer": "whole"
@@ -10595,19 +10721,9 @@
      "speed": 0.8597
     },
     "run": {
-     "dur": 0.84,
+     "dur": 0.6333,
      "loop": true,
-     "frames": [
-      0.0,
-      0.105,
-      0.21,
-      0.315,
-      0.42,
-      0.525,
-      0.63,
-      0.735
-     ],
-     "speed": 1.2466
+     "speed": 6.0
     },
     "turn_l": {
      "dur": 0.42,
@@ -10749,6 +10865,21 @@
     "wave": {
      "dur": 1.35,
      "loop": false
+    },
+    "jog": {
+     "dur": 0.84,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.105,
+      0.21,
+      0.315,
+      0.42,
+      0.525,
+      0.63,
+      0.735
+     ],
+     "speed": 1.2466
     }
    },
    "layer": "whole"
@@ -10778,19 +10909,9 @@
      "speed": 0.8974
     },
     "run": {
-     "dur": 0.72,
+     "dur": 0.6333,
      "loop": true,
-     "frames": [
-      0.0,
-      0.09,
-      0.18,
-      0.27,
-      0.36,
-      0.45,
-      0.54,
-      0.63
-     ],
-     "speed": 1.3012
+     "speed": 6.0
     },
     "turn_l": {
      "dur": 0.42,
@@ -10933,6 +11054,21 @@
     "wave": {
      "dur": 1.35,
      "loop": false
+    },
+    "jog": {
+     "dur": 0.72,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.09,
+      0.18,
+      0.27,
+      0.36,
+      0.45,
+      0.54,
+      0.63
+     ],
+     "speed": 1.3012
     }
    },
    "layer": "whole"
@@ -10962,19 +11098,9 @@
      "speed": 0.963
     },
     "run": {
-     "dur": 0.8,
+     "dur": 0.6333,
      "loop": true,
-     "frames": [
-      0.0,
-      0.1,
-      0.2,
-      0.3,
-      0.4,
-      0.5,
-      0.6,
-      0.7
-     ],
-     "speed": 1.3964
+     "speed": 6.0
     },
     "turn_l": {
      "dur": 0.42,
@@ -11116,6 +11242,21 @@
     "wave": {
      "dur": 1.35,
      "loop": false
+    },
+    "jog": {
+     "dur": 0.8,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7
+     ],
+     "speed": 1.3964
     }
    },
    "layer": "whole"
@@ -11145,19 +11286,9 @@
      "speed": 0.7288
     },
     "run": {
-     "dur": 0.92,
+     "dur": 0.6333,
      "loop": true,
-     "frames": [
-      0.0,
-      0.115,
-      0.23,
-      0.345,
-      0.46,
-      0.575,
-      0.69,
-      0.805
-     ],
-     "speed": 1.0568
+     "speed": 6.0
     },
     "turn_l": {
      "dur": 0.42,
@@ -11298,6 +11429,21 @@
     "wave": {
      "dur": 1.35,
      "loop": false
+    },
+    "jog": {
+     "dur": 0.92,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.115,
+      0.23,
+      0.345,
+      0.46,
+      0.575,
+      0.69,
+      0.805
+     ],
+     "speed": 1.0568
     }
    },
    "layer": "whole"
@@ -11327,19 +11473,9 @@
      "speed": 0.3144
     },
     "run": {
-     "dur": 1.28,
+     "dur": 0.6333,
      "loop": true,
-     "frames": [
-      0.0,
-      0.16,
-      0.32,
-      0.48,
-      0.64,
-      0.8,
-      0.96,
-      1.12
-     ],
-     "speed": 0.4559
+     "speed": 6.0
     },
     "turn_l": {
      "dur": 0.42,
@@ -11481,6 +11617,21 @@
     "wave": {
      "dur": 1.35,
      "loop": false
+    },
+    "jog": {
+     "dur": 1.28,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.16,
+      0.32,
+      0.48,
+      0.64,
+      0.8,
+      0.96,
+      1.12
+     ],
+     "speed": 0.4559
     }
    },
    "layer": "whole"
@@ -11510,19 +11661,9 @@
      "speed": 1.1313
     },
     "run": {
-     "dur": 0.76,
+     "dur": 0.6333,
      "loop": true,
-     "frames": [
-      0.0,
-      0.095,
-      0.19,
-      0.285,
-      0.38,
-      0.475,
-      0.57,
-      0.665
-     ],
-     "speed": 1.6404
+     "speed": 6.0
     },
     "turn_l": {
      "dur": 0.42,
@@ -11664,6 +11805,21 @@
     "wave": {
      "dur": 1.35,
      "loop": false
+    },
+    "jog": {
+     "dur": 0.76,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.095,
+      0.19,
+      0.285,
+      0.38,
+      0.475,
+      0.57,
+      0.665
+     ],
+     "speed": 1.6404
     }
    },
    "layer": "whole"
@@ -11693,19 +11849,9 @@
      "speed": 0.8687
     },
     "run": {
-     "dur": 0.84,
+     "dur": 0.6333,
      "loop": true,
-     "frames": [
-      0.0,
-      0.105,
-      0.21,
-      0.315,
-      0.42,
-      0.525,
-      0.63,
-      0.735
-     ],
-     "speed": 1.2596
+     "speed": 6.0
     },
     "turn_l": {
      "dur": 0.42,
@@ -11847,6 +11993,21 @@
     "wave": {
      "dur": 1.35,
      "loop": false
+    },
+    "jog": {
+     "dur": 0.84,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.105,
+      0.21,
+      0.315,
+      0.42,
+      0.525,
+      0.63,
+      0.735
+     ],
+     "speed": 1.2596
     }
    },
    "layer": "whole"
@@ -11876,19 +12037,9 @@
      "speed": 1.0812
     },
     "run": {
-     "dur": 0.96,
+     "dur": 0.6333,
      "loop": true,
-     "frames": [
-      0.0,
-      0.12,
-      0.24,
-      0.36,
-      0.48,
-      0.6,
-      0.72,
-      0.84
-     ],
-     "speed": 1.5677
+     "speed": 6.0
     },
     "turn_l": {
      "dur": 0.42,
@@ -12030,6 +12181,21 @@
     "wave": {
      "dur": 1.35,
      "loop": false
+    },
+    "jog": {
+     "dur": 0.96,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.12,
+      0.24,
+      0.36,
+      0.48,
+      0.6,
+      0.72,
+      0.84
+     ],
+     "speed": 1.5677
     }
    },
    "layer": "whole"
@@ -12059,19 +12225,9 @@
      "speed": 0.7471
     },
     "run": {
-     "dur": 1.0,
+     "dur": 0.6333,
      "loop": true,
-     "frames": [
-      0.0,
-      0.125,
-      0.25,
-      0.375,
-      0.5,
-      0.625,
-      0.75,
-      0.875
-     ],
-     "speed": 1.0833
+     "speed": 6.0
     },
     "turn_l": {
      "dur": 0.42,
@@ -12213,6 +12369,21 @@
     "wave": {
      "dur": 1.35,
      "loop": false
+    },
+    "jog": {
+     "dur": 1.0,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.125,
+      0.25,
+      0.375,
+      0.5,
+      0.625,
+      0.75,
+      0.875
+     ],
+     "speed": 1.0833
     }
    },
    "layer": "whole"
@@ -12242,19 +12413,9 @@
      "speed": 1.0516
     },
     "run": {
-     "dur": 0.84,
+     "dur": 0.6333,
      "loop": true,
-     "frames": [
-      0.0,
-      0.105,
-      0.21,
-      0.315,
-      0.42,
-      0.525,
-      0.63,
-      0.735
-     ],
-     "speed": 1.5248
+     "speed": 6.0
     },
     "turn_l": {
      "dur": 0.42,
@@ -12396,6 +12557,21 @@
     "wave": {
      "dur": 1.35,
      "loop": false
+    },
+    "jog": {
+     "dur": 0.84,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.105,
+      0.21,
+      0.315,
+      0.42,
+      0.525,
+      0.63,
+      0.735
+     ],
+     "speed": 1.5248
     }
    },
    "layer": "whole"
@@ -12425,19 +12601,9 @@
      "speed": 0.6931
     },
     "run": {
-     "dur": 1.04,
+     "dur": 0.6333,
      "loop": true,
-     "frames": [
-      0.0,
-      0.13,
-      0.26,
-      0.39,
-      0.52,
-      0.65,
-      0.78,
-      0.91
-     ],
-     "speed": 1.005
+     "speed": 6.0
     },
     "turn_l": {
      "dur": 0.42,
@@ -12579,6 +12745,21 @@
     "wave": {
      "dur": 1.35,
      "loop": false
+    },
+    "jog": {
+     "dur": 1.04,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.13,
+      0.26,
+      0.39,
+      0.52,
+      0.65,
+      0.78,
+      0.91
+     ],
+     "speed": 1.005
     }
    },
    "layer": "whole"
@@ -12608,19 +12789,9 @@
      "speed": 1.0059
     },
     "run": {
-     "dur": 0.84,
+     "dur": 0.6333,
      "loop": true,
-     "frames": [
-      0.0,
-      0.105,
-      0.21,
-      0.315,
-      0.42,
-      0.525,
-      0.63,
-      0.735
-     ],
-     "speed": 1.4585
+     "speed": 6.0
     },
     "turn_l": {
      "dur": 0.42,
@@ -12762,6 +12933,21 @@
     "wave": {
      "dur": 1.35,
      "loop": false
+    },
+    "jog": {
+     "dur": 0.84,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.105,
+      0.21,
+      0.315,
+      0.42,
+      0.525,
+      0.63,
+      0.735
+     ],
+     "speed": 1.4585
     }
    },
    "layer": "whole"
@@ -12791,19 +12977,9 @@
      "speed": 0.985
     },
     "run": {
-     "dur": 0.84,
+     "dur": 0.6333,
      "loop": true,
-     "frames": [
-      0.0,
-      0.105,
-      0.21,
-      0.315,
-      0.42,
-      0.525,
-      0.63,
-      0.735
-     ],
-     "speed": 1.4282
+     "speed": 6.0
     },
     "turn_l": {
      "dur": 0.42,
@@ -13334,6 +13510,21 @@
       0.21,
       0.31
      ]
+    },
+    "jog": {
+     "dur": 0.84,
+     "loop": true,
+     "frames": [
+      0.0,
+      0.105,
+      0.21,
+      0.315,
+      0.42,
+      0.525,
+      0.63,
+      0.735
+     ],
+     "speed": 1.4282
     }
    },
    "layer": "whole"
@@ -13359,7 +13550,9 @@
    "foot_l",
    "thigh_r",
    "shin_r",
-   "foot_r"
+   "foot_r",
+   "cloth",
+   "hair"
   ],
   "sockets": [
    "socket_main",
@@ -13368,7 +13561,8 @@
    "socket_head",
    "socket_back",
    "socket_hip_l",
-   "socket_hip_r"
+   "socket_hip_r",
+   "socket_nock"
   ],
   "parents": {
    "root": null,
@@ -13395,7 +13589,10 @@
    "socket_head": "head",
    "socket_back": "chest",
    "socket_hip_l": "hips",
-   "socket_hip_r": "hips"
+   "socket_hip_r": "hips",
+   "cloth": "hips",
+   "hair": "head",
+   "socket_nock": "hand_l"
   },
   "unit": 0.072727,
   "height": 2.4,

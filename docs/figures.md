@@ -16,7 +16,7 @@ This page is the contract other work builds on: the townsfolk, the humanoid foes
 
 ## The skeleton (`humanoid`)
 
-18 deform bones and 7 sockets. Every humanoid has exactly these names (`kit.json` `skeleton.bones`, `skeleton.parents`).
+18 deform bones, 7 sockets and 3 motion helpers (`cloth`, `hair`, `socket_nock`, appended last so every other joint keeps its index). Every humanoid has exactly these names (`kit.json` `skeleton.bones`, `skeleton.parents`).
 
 | Bone | Parent | From → to (rest) | Notes |
 |---|---|---|---|
@@ -33,6 +33,10 @@ This page is the contract other work builds on: the townsfolk, the humanoid foes
 | `shin_l`, `_r` | `thigh_*` | knee → ankle | |
 | `foot_l`, `_r` | `shin_*` | ankle → toe | Z up |
 
+| `cloth` | `hips` | the hips' frame, moved by rig48's secondary lag (`P.sec`) | Hems, robe skirts, panels, sash tails and knots take part of their weight from it, so they trail in a run and swing after a slash. Keyed with location |
+| `hair` | `head` | the head's frame, moved by rig48's `P.hair` | Crests, plumes and feathers, long hair, hood tips. Keyed with location |
+| `socket_nock` | `hand_l` | from the bow hand (rest) to the drawing hand by rig48's `P.draw` | The bow's string is skinned to it. Keyed with location |
+
 `_l` is the figure's own left (+X). Bones point along +Y (Blender's convention, kept in the GLB's joint nodes).
 
 ### Sockets (attachment points)
@@ -47,6 +51,8 @@ Sockets are bones with no skin. Parent an item's GLB to the socket's joint node 
 | `socket_head` | `head` | on the crown, +Y up, +Z forward | hats, crests, a halo (none yet) |
 | `socket_back` | `chest` | between the shoulder blades, +Y up the back, +Z forward, +X the figure's right | the slung lute, quivers, packs |
 | `socket_hip_l`, `_r` | `hips` | at the belt, +Y down, +Z forward | sheaths, the Arcanist's card case |
+
+**The bow is skinned** (`skinned: true` in kit.json): it's written on the humanoid skeleton like a gear piece, its stave on `socket_off` and its string's middle on `socket_nock`, so the string draws back to the hand. Merge it into the figure as you merge gear (bind it to the figure's bones by name) rather than parenting it to a socket.
 
 Items carry `points` in kit.json (in the item's frame): `release`, where effects fire from (a staff's head, a blade's tip, the bow's nock).
 
@@ -82,6 +88,7 @@ Each library's kit.json entry has `clips`: `{name: {dur, loop, beats: {impact, r
 - `frames`: rig48's authored frame starts (its beats: guard, coil, strike, impact, follow-through ...), for a game that wants to step a clip like the sprites.
 - `speed`: the ground speed (units a second) at which the feet don't slide (`walk`, `run`). Scale playback by actual speed / `speed`.
 - `root_motion`: `{yaw: degrees}` the clip turns the body by (about +Y, counter-clockwise from above); apply it to the node when the clip ends.
+- Location tracks: `root`, `hips`, `socket_shield`, `cloth`, `hair` and `socket_nock`; rotations on every joint.
 - `items`: the state the held items should be in through the clip (items are rigid, so a state is another piece): `ribbon` `coil` (`figure_item_ebbkeeper_rod_coil`) or `whip` (`figure_item_ebbkeeper_rod`); `arrow` true while one is nocked (`figure_item_warden_bow_arrow` on `socket_main`); `knife` false while the Warden's right hand draws or throws (`figure_item_warden_bow_knife`); `lute` `back` (`figure_item_bard_rod` on `socket_back`) or `played` (`figure_item_bard_rod_played` in the hand). A figure's `items` list is the idle's state.
 
 All clips are in place: the root moves only within a clip (an attack's step in, a fall), and comes back except in `dead` and `knockdown`, whose last pose lies where the body fell (rig48 lays a corpse about where the unit stood).
@@ -90,7 +97,8 @@ All clips are in place: the root moves only within a clip (an attack's step in, 
 |---|---|---|---|
 | `idle` | rig48 | ✓ | breathing in the look's stance |
 | `walk` | derived | ✓ | rig48's march, 1.45× slower and upright |
-| `run` | rig48 | ✓ | rig48's quick march (contact, down, passing, up), carrying the item |
+| `run` | new | ✓ | a run for the game's speed (6 units a second, `clips.RUN_SPEED`): each foot down a quarter of the 0.63 s cycle, both off the ground between, the knee driving through, the trunk leant in; the arms and item keep the look's carry |
+| `jog` | rig48 | ✓ | rig48's run, a quick march (contact, down, passing, up) at about 1.4 units a second |
 | `turn_l`, `turn_r` | new | | a quarter turn on the spot, stepping; `root_motion.yaw` ±90 |
 | `attack` | rig48 | | the look's own attack: guard, coil, hold, strike, impact, follow-through, recover (5 beats light, 8 heavy) |
 | `attack_<family>` | rig48 (humanoid lib) | | `axe` and `sword` (the Vanguard's chop, keyed for the sword), `spear` (Lancer), `bow` (Warden), `rod` (Invoker), `deck` (Arcanist), `twin` (Mystic), `staff` (Lumen), `lute` (Bard), `ribbon` (Ebbkeeper), `scythe` (Wraith) |
@@ -107,7 +115,8 @@ All clips are in place: the root moves only within a clip (an attack's step in, 
 | `corpse` | derived | ✓ | `dead`'s last pose, held |
 | `revive` | rig48 | | up from the corpse |
 | `fidget` | rig48 | | the idle's occasional break |
-| `sit`, `work` | rig48 | ✓ | town life at a seat or a station |
+| `sit` | rig48, reworked | ✓ | seated so it reads from the game camera: hips on a seat **0.45 high, 0.25 behind the figure's origin** (put a stool or bench there), thighs level, knees forward, hands on the knees, a shield set down beside the left leg |
+| `work` | rig48 | ✓ | town life at a station |
 | `talk`, `startle`, `ponder`, `nod` | rig48 | | chats and scene emotes (`!` startle, `?` ponder, `heart` nod ...) |
 | `hire` | rig48 | ✓ | a henchman waiting to be hired |
 | `pull` | rig48 | | the Ebbkeeper's tether haul |
