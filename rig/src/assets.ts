@@ -348,7 +348,7 @@ export async function dressFigure(obj: THREE.Object3D, meta: any) {
   const idx = await kit();
   for (const it of meta.items ?? []) {
     const socket = idx.pieces?.[it]?.socket; if (!socket || !bones[socket]) continue;
-    const w = await ownInstance('own:' + it); bones[socket].add(w);
+    const w = await ownInstance('own:' + it); w.userData.figureItem = it; bones[socket].add(w);
   }
   const libs: string[] = meta.clips ?? [];
   const c = await ownClip(libs, 'idle');
