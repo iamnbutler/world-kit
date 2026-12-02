@@ -195,13 +195,16 @@ def build():
     import palette
     palette.draw(os.path.join(kitlib.ROOT, 'textures', 'figures', 'palette.png'))
     bpy.context.scene.render.fps = DATA['fps']
-    looks = cliplib.HEROES + cliplib.FOES
+    looks = [lk for lk in LOOKS]   # every look in the snapshot: heroes and foes in three tiers, townsfolk as they are
     for look_id in looks:
         L = LOOKS[look_id]; armor = L['look']['loadout']['armor']
-        for t in TIERS:
-            figure(f'figure_{look_id}_{t}', look_id, {'head': t, 'torso': t, 'legs': t}, armor,
-                   {'slot': 'figure', 'look': look_id, 'kind': 'foe' if look_id in cliplib.FOES else 'hero', 'tier': t, 'armor': armor,
-                    'skeleton': 'humanoid', 'clips': ['figure_anims_humanoid', f'figure_anims_{look_id}']})
+        kind = 'foe' if look_id in cliplib.FOES else L['kind']
+        held = [nm for iid, it in L['look']['items'].items() for nm, _, _ in itemkit.build(look_id, iid, it, L)
+                if not nm.endswith(('_arrow', '_coil'))]   # what it holds by default: the nocked arrow and the coiled water are states
+        for t in (TIERS if kind != 'townsfolk' else ('medium',)):
+            figure(f'figure_{look_id}_{t}' if kind != 'townsfolk' else f'figure_{look_id}', look_id, {'head': t, 'torso': t, 'legs': t}, armor,
+                   {'slot': 'figure', 'look': look_id, 'kind': kind, 'tier': t, 'armor': armor,
+                    'skeleton': 'humanoid', 'clips': ['figure_anims_humanoid', f'figure_anims_{look_id}'], 'items': held})
     for look_id in looks:
         L = LOOKS[look_id]
         for iid, it in L['look']['items'].items():

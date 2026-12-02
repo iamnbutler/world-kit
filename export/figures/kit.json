@@ -11,6 +11,10 @@
     "figure_anims_humanoid",
     "figure_anims_vanguard"
    ],
+   "items": [
+    "figure_item_vanguard_blade",
+    "figure_item_vanguard_shield"
+   ],
    "tris": 1160,
    "layer": "whole"
   },
@@ -24,6 +28,10 @@
    "clips": [
     "figure_anims_humanoid",
     "figure_anims_vanguard"
+   ],
+   "items": [
+    "figure_item_vanguard_blade",
+    "figure_item_vanguard_shield"
    ],
    "tris": 1428,
    "layer": "whole"
@@ -39,6 +47,10 @@
     "figure_anims_humanoid",
     "figure_anims_vanguard"
    ],
+   "items": [
+    "figure_item_vanguard_blade",
+    "figure_item_vanguard_shield"
+   ],
    "tris": 1928,
    "layer": "whole"
   },
@@ -52,6 +64,10 @@
    "clips": [
     "figure_anims_humanoid",
     "figure_anims_lancer"
+   ],
+   "items": [
+    "figure_item_lancer_spear",
+    "figure_item_lancer_shield"
    ],
    "tris": 1380,
    "layer": "whole"
@@ -67,6 +83,10 @@
     "figure_anims_humanoid",
     "figure_anims_lancer"
    ],
+   "items": [
+    "figure_item_lancer_spear",
+    "figure_item_lancer_shield"
+   ],
    "tris": 1352,
    "layer": "whole"
   },
@@ -80,6 +100,10 @@
    "clips": [
     "figure_anims_humanoid",
     "figure_anims_lancer"
+   ],
+   "items": [
+    "figure_item_lancer_spear",
+    "figure_item_lancer_shield"
    ],
    "tris": 1452,
    "layer": "whole"
@@ -95,6 +119,10 @@
     "figure_anims_humanoid",
     "figure_anims_warden"
    ],
+   "items": [
+    "figure_item_warden_bow",
+    "figure_item_warden_bow_knife"
+   ],
    "tris": 1864,
    "layer": "whole"
   },
@@ -108,6 +136,10 @@
    "clips": [
     "figure_anims_humanoid",
     "figure_anims_warden"
+   ],
+   "items": [
+    "figure_item_warden_bow",
+    "figure_item_warden_bow_knife"
    ],
    "tris": 1808,
    "layer": "whole"
@@ -123,6 +155,10 @@
     "figure_anims_humanoid",
     "figure_anims_warden"
    ],
+   "items": [
+    "figure_item_warden_bow",
+    "figure_item_warden_bow_knife"
+   ],
    "tris": 1892,
    "layer": "whole"
   },
@@ -136,6 +172,9 @@
    "clips": [
     "figure_anims_humanoid",
     "figure_anims_invoker"
+   ],
+   "items": [
+    "figure_item_invoker_staff"
    ],
    "tris": 1466,
    "layer": "whole"
@@ -151,6 +190,9 @@
     "figure_anims_humanoid",
     "figure_anims_invoker"
    ],
+   "items": [
+    "figure_item_invoker_staff"
+   ],
    "tris": 1524,
    "layer": "whole"
   },
@@ -164,6 +206,9 @@
    "clips": [
     "figure_anims_humanoid",
     "figure_anims_invoker"
+   ],
+   "items": [
+    "figure_item_invoker_staff"
    ],
    "tris": 1646,
    "layer": "whole"
@@ -179,6 +224,10 @@
     "figure_anims_humanoid",
     "figure_anims_arcanist"
    ],
+   "items": [
+    "figure_item_arcanist_deck",
+    "figure_item_arcanist_focus"
+   ],
    "tris": 1272,
    "layer": "whole"
   },
@@ -192,6 +241,10 @@
    "clips": [
     "figure_anims_humanoid",
     "figure_anims_arcanist"
+   ],
+   "items": [
+    "figure_item_arcanist_deck",
+    "figure_item_arcanist_focus"
    ],
    "tris": 1436,
    "layer": "whole"
@@ -207,6 +260,10 @@
     "figure_anims_humanoid",
     "figure_anims_arcanist"
    ],
+   "items": [
+    "figure_item_arcanist_deck",
+    "figure_item_arcanist_focus"
+   ],
    "tris": 1660,
    "layer": "whole"
   },
@@ -220,6 +277,10 @@
    "clips": [
     "figure_anims_humanoid",
     "figure_anims_mystic"
+   ],
+   "items": [
+    "figure_item_mystic_blade",
+    "figure_item_mystic_blade_off"
    ],
    "tris": 1376,
    "layer": "whole"
@@ -235,6 +296,10 @@
     "figure_anims_humanoid",
     "figure_anims_mystic"
    ],
+   "items": [
+    "figure_item_mystic_blade",
+    "figure_item_mystic_blade_off"
+   ],
    "tris": 1496,
    "layer": "whole"
   },
@@ -248,6 +313,10 @@
    "clips": [
     "figure_anims_humanoid",
     "figure_anims_mystic"
+   ],
+   "items": [
+    "figure_item_mystic_blade",
+    "figure_item_mystic_blade_off"
    ],
    "tris": 1496,
    "layer": "whole"
@@ -263,6 +332,9 @@
     "figure_anims_humanoid",
     "figure_anims_lumen"
    ],
+   "items": [
+    "figure_item_lumen_staff"
+   ],
    "tris": 1268,
    "layer": "whole"
   },
@@ -276,6 +348,9 @@
    "clips": [
     "figure_anims_humanoid",
     "figure_anims_lumen"
+   ],
+   "items": [
+    "figure_item_lumen_staff"
    ],
    "tris": 1444,
    "layer": "whole"
@@ -291,6 +366,9 @@
     "figure_anims_humanoid",
     "figure_anims_lumen"
    ],
+   "items": [
+    "figure_item_lumen_staff"
+   ],
    "tris": 1448,
    "layer": "whole"
   },
@@ -304,6 +382,9 @@
    "clips": [
     "figure_anims_humanoid",
     "figure_anims_bard"
+   ],
+   "items": [
+    "figure_item_bard_rod"
    ],
    "tris": 1464,
    "layer": "whole"
@@ -319,6 +400,9 @@
     "figure_anims_humanoid",
     "figure_anims_bard"
    ],
+   "items": [
+    "figure_item_bard_rod"
+   ],
    "tris": 1792,
    "layer": "whole"
   },
@@ -332,6 +416,9 @@
    "clips": [
     "figure_anims_humanoid",
     "figure_anims_bard"
+   ],
+   "items": [
+    "figure_item_bard_rod"
    ],
    "tris": 1576,
    "layer": "whole"
@@ -347,6 +434,9 @@
     "figure_anims_humanoid",
     "figure_anims_ebbkeeper"
    ],
+   "items": [
+    "figure_item_ebbkeeper_rod"
+   ],
    "tris": 1722,
    "layer": "whole"
   },
@@ -360,6 +450,9 @@
    "clips": [
     "figure_anims_humanoid",
     "figure_anims_ebbkeeper"
+   ],
+   "items": [
+    "figure_item_ebbkeeper_rod"
    ],
    "tris": 1758,
    "layer": "whole"
@@ -375,6 +468,9 @@
     "figure_anims_humanoid",
     "figure_anims_ebbkeeper"
    ],
+   "items": [
+    "figure_item_ebbkeeper_rod"
+   ],
    "tris": 1918,
    "layer": "whole"
   },
@@ -388,6 +484,9 @@
    "clips": [
     "figure_anims_humanoid",
     "figure_anims_wraith"
+   ],
+   "items": [
+    "figure_item_wraith_scythe"
    ],
    "tris": 1438,
    "layer": "whole"
@@ -403,6 +502,9 @@
     "figure_anims_humanoid",
     "figure_anims_wraith"
    ],
+   "items": [
+    "figure_item_wraith_scythe"
+   ],
    "tris": 1338,
    "layer": "whole"
   },
@@ -416,6 +518,9 @@
    "clips": [
     "figure_anims_humanoid",
     "figure_anims_wraith"
+   ],
+   "items": [
+    "figure_item_wraith_scythe"
    ],
    "tris": 1534,
    "layer": "whole"
@@ -722,18 +827,16 @@
     "idle": {
      "dur": 1.2,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.15,
-       0.3,
-       0.45,
-       0.6,
-       0.75,
-       0.9,
-       1.05
-      ]
-     }
+     "frames": [
+      0.0,
+      0.15,
+      0.3,
+      0.45,
+      0.6,
+      0.75,
+      0.9,
+      1.05
+     ]
     },
     "walk": {
      "dur": 1.218,
@@ -743,18 +846,16 @@
     "run": {
      "dur": 0.84,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.105,
-       0.21,
-       0.315,
-       0.42,
-       0.525,
-       0.63,
-       0.735
-      ]
-     },
+     "frames": [
+      0.0,
+      0.105,
+      0.21,
+      0.315,
+      0.42,
+      0.525,
+      0.63,
+      0.735
+     ],
      "speed": 1.4282
     },
     "turn_l": {
@@ -775,55 +876,51 @@
      "dur": 0.61,
      "loop": false,
      "beats": {
-      "frames": [
-       0.0,
-       0.06,
-       0.14,
-       0.25,
-       0.29,
-       0.39,
-       0.48,
-       0.55
-      ],
       "impact": 0.29,
       "release": 0.29
-     }
+     },
+     "frames": [
+      0.0,
+      0.06,
+      0.14,
+      0.25,
+      0.29,
+      0.39,
+      0.48,
+      0.55
+     ]
     },
     "cast": {
      "dur": 0.56,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.1,
-       0.22,
-       0.42
-      ]
-     }
+     "frames": [
+      0.0,
+      0.1,
+      0.22,
+      0.42
+     ]
     },
     "channel": {
      "dur": 0.72,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.18,
-       0.36,
-       0.54
-      ]
-     }
+     "frames": [
+      0.0,
+      0.18,
+      0.36,
+      0.54
+     ]
     },
     "release": {
      "dur": 0.44,
      "loop": false,
      "beats": {
-      "frames": [
-       0.0,
-       0.1,
-       0.26
-      ],
       "release": 0.1
-     }
+     },
+     "frames": [
+      0.0,
+      0.1,
+      0.26
+     ]
     },
     "block": {
      "dur": 0.6,
@@ -835,26 +932,22 @@
     "hurt": {
      "dur": 0.34,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.08,
-       0.22
-      ]
-     }
+     "frames": [
+      0.0,
+      0.08,
+      0.22
+     ]
     },
     "stagger": {
      "dur": 0.61,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.07,
-       0.17,
-       0.35,
-       0.48
-      ]
-     }
+     "frames": [
+      0.0,
+      0.07,
+      0.17,
+      0.35,
+      0.48
+     ]
     },
     "stun": {
      "dur": 1.2,
@@ -863,42 +956,36 @@
     "knockdown": {
      "dur": 0.49,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.07,
-       0.17,
-       0.27
-      ]
-     }
+     "frames": [
+      0.0,
+      0.07,
+      0.17,
+      0.27
+     ]
     },
     "getup": {
      "dur": 0.64,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.11,
-       0.24,
-       0.39,
-       0.51
-      ]
-     }
+     "frames": [
+      0.0,
+      0.11,
+      0.24,
+      0.39,
+      0.51
+     ]
     },
     "dead": {
      "dur": 1.1,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.1,
-       0.23,
-       0.35,
-       0.45,
-       0.54,
-       0.67
-      ]
-     }
+     "frames": [
+      0.0,
+      0.1,
+      0.23,
+      0.35,
+      0.45,
+      0.54,
+      0.67
+     ]
     },
     "corpse": {
      "dur": 0.0333,
@@ -907,127 +994,109 @@
     "revive": {
      "dur": 1.09,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.13,
-       0.32,
-       0.49,
-       0.64,
-       0.8,
-       0.93
-      ]
-     }
+     "frames": [
+      0.0,
+      0.13,
+      0.32,
+      0.49,
+      0.64,
+      0.8,
+      0.93
+     ]
     },
     "fidget": {
      "dur": 0.96,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.12,
-       0.24,
-       0.36,
-       0.48,
-       0.6,
-       0.72,
-       0.84
-      ]
-     }
+     "frames": [
+      0.0,
+      0.12,
+      0.24,
+      0.36,
+      0.48,
+      0.6,
+      0.72,
+      0.84
+     ]
     },
     "sit": {
      "dur": 1.16,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.29,
-       0.58,
-       0.87
-      ]
-     }
+     "frames": [
+      0.0,
+      0.29,
+      0.58,
+      0.87
+     ]
     },
     "work": {
      "dur": 1.2,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.2,
-       0.4,
-       0.6,
-       0.8,
-       1.0
-      ]
-     }
+     "frames": [
+      0.0,
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      1.0
+     ]
     },
     "talk": {
      "dur": 1.24,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.21,
-       0.41,
-       0.63,
-       0.83,
-       1.04
-      ]
-     }
+     "frames": [
+      0.0,
+      0.21,
+      0.41,
+      0.63,
+      0.83,
+      1.04
+     ]
     },
     "startle": {
      "dur": 0.82,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.09,
-       0.23,
-       0.58
-      ]
-     }
+     "frames": [
+      0.0,
+      0.09,
+      0.23,
+      0.58
+     ]
     },
     "ponder": {
      "dur": 1.41,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.14,
-       0.38,
-       0.8,
-       1.08,
-       1.27
-      ]
-     }
+     "frames": [
+      0.0,
+      0.14,
+      0.38,
+      0.8,
+      1.08,
+      1.27
+     ]
     },
     "nod": {
      "dur": 0.76,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.14,
-       0.36,
-       0.57
-      ]
-     }
+     "frames": [
+      0.0,
+      0.14,
+      0.36,
+      0.57
+     ]
     },
     "hire": {
      "dur": 1.84,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.23,
-       0.46,
-       0.69,
-       0.92,
-       1.15,
-       1.38,
-       1.61
-      ]
-     }
+     "frames": [
+      0.0,
+      0.23,
+      0.46,
+      0.69,
+      0.92,
+      1.15,
+      1.38,
+      1.61
+     ]
     }
    },
    "layer": "whole"
@@ -1040,18 +1109,16 @@
     "idle": {
      "dur": 1.2,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.15,
-       0.3,
-       0.45,
-       0.6,
-       0.75,
-       0.9,
-       1.05
-      ]
-     }
+     "frames": [
+      0.0,
+      0.15,
+      0.3,
+      0.45,
+      0.6,
+      0.75,
+      0.9,
+      1.05
+     ]
     },
     "walk": {
      "dur": 1.218,
@@ -1061,18 +1128,16 @@
     "run": {
      "dur": 0.84,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.105,
-       0.21,
-       0.315,
-       0.42,
-       0.525,
-       0.63,
-       0.735
-      ]
-     },
+     "frames": [
+      0.0,
+      0.105,
+      0.21,
+      0.315,
+      0.42,
+      0.525,
+      0.63,
+      0.735
+     ],
      "speed": 1.5884
     },
     "turn_l": {
@@ -1093,55 +1158,51 @@
      "dur": 0.61,
      "loop": false,
      "beats": {
-      "frames": [
-       0.0,
-       0.06,
-       0.14,
-       0.25,
-       0.29,
-       0.39,
-       0.48,
-       0.55
-      ],
       "impact": 0.29,
       "release": 0.29
-     }
+     },
+     "frames": [
+      0.0,
+      0.06,
+      0.14,
+      0.25,
+      0.29,
+      0.39,
+      0.48,
+      0.55
+     ]
     },
     "cast": {
      "dur": 0.56,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.1,
-       0.22,
-       0.42
-      ]
-     }
+     "frames": [
+      0.0,
+      0.1,
+      0.22,
+      0.42
+     ]
     },
     "channel": {
      "dur": 0.68,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.17,
-       0.34,
-       0.51
-      ]
-     }
+     "frames": [
+      0.0,
+      0.17,
+      0.34,
+      0.51
+     ]
     },
     "release": {
      "dur": 0.39,
      "loop": false,
      "beats": {
-      "frames": [
-       0.0,
-       0.09,
-       0.23
-      ],
       "release": 0.09
-     }
+     },
+     "frames": [
+      0.0,
+      0.09,
+      0.23
+     ]
     },
     "block": {
      "dur": 0.6,
@@ -1153,26 +1214,22 @@
     "hurt": {
      "dur": 0.34,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.08,
-       0.22
-      ]
-     }
+     "frames": [
+      0.0,
+      0.08,
+      0.22
+     ]
     },
     "stagger": {
      "dur": 0.53,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.06,
-       0.15,
-       0.31,
-       0.42
-      ]
-     }
+     "frames": [
+      0.0,
+      0.06,
+      0.15,
+      0.31,
+      0.42
+     ]
     },
     "stun": {
      "dur": 1.2,
@@ -1181,42 +1238,36 @@
     "knockdown": {
      "dur": 0.44,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.06,
-       0.15,
-       0.24
-      ]
-     }
+     "frames": [
+      0.0,
+      0.06,
+      0.15,
+      0.24
+     ]
     },
     "getup": {
      "dur": 0.58,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.1,
-       0.22,
-       0.35,
-       0.46
-      ]
-     }
+     "frames": [
+      0.0,
+      0.1,
+      0.22,
+      0.35,
+      0.46
+     ]
     },
     "dead": {
      "dur": 0.99,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.09,
-       0.21,
-       0.32,
-       0.41,
-       0.49,
-       0.61
-      ]
-     }
+     "frames": [
+      0.0,
+      0.09,
+      0.21,
+      0.32,
+      0.41,
+      0.49,
+      0.61
+     ]
     },
     "corpse": {
      "dur": 0.0333,
@@ -1225,125 +1276,107 @@
     "revive": {
      "dur": 0.97,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.12,
-       0.29,
-       0.44,
-       0.57,
-       0.71,
-       0.83
-      ]
-     }
+     "frames": [
+      0.0,
+      0.12,
+      0.29,
+      0.44,
+      0.57,
+      0.71,
+      0.83
+     ]
     },
     "fidget": {
      "dur": 0.72,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.12,
-       0.24,
-       0.36,
-       0.48,
-       0.6
-      ]
-     }
+     "frames": [
+      0.0,
+      0.12,
+      0.24,
+      0.36,
+      0.48,
+      0.6
+     ]
     },
     "sit": {
      "dur": 0.96,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.24,
-       0.48,
-       0.72
-      ]
-     }
+     "frames": [
+      0.0,
+      0.24,
+      0.48,
+      0.72
+     ]
     },
     "work": {
      "dur": 1.02,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.17,
-       0.34,
-       0.51,
-       0.68,
-       0.85
-      ]
-     }
+     "frames": [
+      0.0,
+      0.17,
+      0.34,
+      0.51,
+      0.68,
+      0.85
+     ]
     },
     "talk": {
      "dur": 1.13,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.19,
-       0.37,
-       0.58,
-       0.76,
-       0.95
-      ]
-     }
+     "frames": [
+      0.0,
+      0.19,
+      0.37,
+      0.58,
+      0.76,
+      0.95
+     ]
     },
     "startle": {
      "dur": 0.76,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.09,
-       0.22,
-       0.54
-      ]
-     }
+     "frames": [
+      0.0,
+      0.09,
+      0.22,
+      0.54
+     ]
     },
     "ponder": {
      "dur": 1.3,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.13,
-       0.35,
-       0.74,
-       1.0,
-       1.17
-      ]
-     }
+     "frames": [
+      0.0,
+      0.13,
+      0.35,
+      0.74,
+      1.0,
+      1.17
+     ]
     },
     "nod": {
      "dur": 0.7,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.13,
-       0.34,
-       0.53
-      ]
-     }
+     "frames": [
+      0.0,
+      0.13,
+      0.34,
+      0.53
+     ]
     },
     "hire": {
      "dur": 1.52,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.19,
-       0.38,
-       0.57,
-       0.76,
-       0.95,
-       1.14,
-       1.33
-      ]
-     }
+     "frames": [
+      0.0,
+      0.19,
+      0.38,
+      0.57,
+      0.76,
+      0.95,
+      1.14,
+      1.33
+     ]
     }
    },
    "layer": "whole"
@@ -1356,18 +1389,16 @@
     "idle": {
      "dur": 1.2,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.15,
-       0.3,
-       0.45,
-       0.6,
-       0.75,
-       0.9,
-       1.05
-      ]
-     }
+     "frames": [
+      0.0,
+      0.15,
+      0.3,
+      0.45,
+      0.6,
+      0.75,
+      0.9,
+      1.05
+     ]
     },
     "walk": {
      "dur": 1.218,
@@ -1377,18 +1408,16 @@
     "run": {
      "dur": 0.84,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.105,
-       0.21,
-       0.315,
-       0.42,
-       0.525,
-       0.63,
-       0.735
-      ]
-     },
+     "frames": [
+      0.0,
+      0.105,
+      0.21,
+      0.315,
+      0.42,
+      0.525,
+      0.63,
+      0.735
+     ],
      "speed": 1.5884
     },
     "turn_l": {
@@ -1409,56 +1438,52 @@
      "dur": 0.68,
      "loop": false,
      "beats": {
-      "frames": [
-       0.0,
-       0.07,
-       0.16,
-       0.3,
-       0.35,
-       0.46,
-       0.55,
-       0.62
-      ],
       "impact": 0.35,
       "release": 0.35
-     }
+     },
+     "frames": [
+      0.0,
+      0.07,
+      0.16,
+      0.3,
+      0.35,
+      0.46,
+      0.55,
+      0.62
+     ]
     },
     "cast": {
      "dur": 0.64,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.1,
-       0.22,
-       0.42,
-       0.54
-      ]
-     }
+     "frames": [
+      0.0,
+      0.1,
+      0.22,
+      0.42,
+      0.54
+     ]
     },
     "channel": {
      "dur": 0.64,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.16,
-       0.32,
-       0.48
-      ]
-     }
+     "frames": [
+      0.0,
+      0.16,
+      0.32,
+      0.48
+     ]
     },
     "release": {
      "dur": 0.36,
      "loop": false,
      "beats": {
-      "frames": [
-       0.0,
-       0.08,
-       0.21
-      ],
       "release": 0.08
-     }
+     },
+     "frames": [
+      0.0,
+      0.08,
+      0.21
+     ]
     },
     "block": {
      "dur": 0.6,
@@ -1470,26 +1495,22 @@
     "hurt": {
      "dur": 0.34,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.08,
-       0.22
-      ]
-     }
+     "frames": [
+      0.0,
+      0.08,
+      0.22
+     ]
     },
     "stagger": {
      "dur": 0.49,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.06,
-       0.14,
-       0.29,
-       0.39
-      ]
-     }
+     "frames": [
+      0.0,
+      0.06,
+      0.14,
+      0.29,
+      0.39
+     ]
     },
     "stun": {
      "dur": 1.2,
@@ -1498,42 +1519,36 @@
     "knockdown": {
      "dur": 0.4,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.06,
-       0.14,
-       0.22
-      ]
-     }
+     "frames": [
+      0.0,
+      0.06,
+      0.14,
+      0.22
+     ]
     },
     "getup": {
      "dur": 0.53,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.09,
-       0.2,
-       0.32,
-       0.42
-      ]
-     }
+     "frames": [
+      0.0,
+      0.09,
+      0.2,
+      0.32,
+      0.42
+     ]
     },
     "dead": {
      "dur": 0.9,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.08,
-       0.19,
-       0.29,
-       0.37,
-       0.44,
-       0.55
-      ]
-     }
+     "frames": [
+      0.0,
+      0.08,
+      0.19,
+      0.29,
+      0.37,
+      0.44,
+      0.55
+     ]
     },
     "corpse": {
      "dur": 0.0333,
@@ -1542,155 +1557,137 @@
     "revive": {
      "dur": 0.9,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.11,
-       0.27,
-       0.41,
-       0.53,
-       0.66,
-       0.77
-      ]
-     }
+     "frames": [
+      0.0,
+      0.11,
+      0.27,
+      0.41,
+      0.53,
+      0.66,
+      0.77
+     ]
     },
     "fidget": {
      "dur": 0.72,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.12,
-       0.24,
-       0.36,
-       0.48,
-       0.6
-      ]
-     }
+     "frames": [
+      0.0,
+      0.12,
+      0.24,
+      0.36,
+      0.48,
+      0.6
+     ]
     },
     "sit": {
      "dur": 0.92,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.23,
-       0.46,
-       0.69
-      ]
-     }
+     "frames": [
+      0.0,
+      0.23,
+      0.46,
+      0.69
+     ]
     },
     "work": {
      "dur": 0.96,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.16,
-       0.32,
-       0.48,
-       0.64,
-       0.8
-      ]
-     }
+     "frames": [
+      0.0,
+      0.16,
+      0.32,
+      0.48,
+      0.64,
+      0.8
+     ]
     },
     "talk": {
      "dur": 1.06,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.18,
-       0.35,
-       0.54,
-       0.71,
-       0.89
-      ]
-     }
+     "frames": [
+      0.0,
+      0.18,
+      0.35,
+      0.54,
+      0.71,
+      0.89
+     ]
     },
     "startle": {
      "dur": 0.7,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.08,
-       0.2,
-       0.5
-      ]
-     }
+     "frames": [
+      0.0,
+      0.08,
+      0.2,
+      0.5
+     ]
     },
     "ponder": {
      "dur": 1.2,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.12,
-       0.32,
-       0.68,
-       0.92,
-       1.08
-      ]
-     }
+     "frames": [
+      0.0,
+      0.12,
+      0.32,
+      0.68,
+      0.92,
+      1.08
+     ]
     },
     "nod": {
      "dur": 0.65,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.12,
-       0.31,
-       0.49
-      ]
-     }
+     "frames": [
+      0.0,
+      0.12,
+      0.31,
+      0.49
+     ]
     },
     "hire": {
      "dur": 1.36,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.17,
-       0.34,
-       0.51,
-       0.68,
-       0.85,
-       1.02,
-       1.19
-      ]
-     }
+     "frames": [
+      0.0,
+      0.17,
+      0.34,
+      0.51,
+      0.68,
+      0.85,
+      1.02,
+      1.19
+     ]
     },
     "throw": {
      "dur": 0.36,
      "loop": false,
      "beats": {
-      "frames": [
-       0.0,
-       0.06,
-       0.14,
-       0.19,
-       0.28
-      ],
       "impact": 0.14,
       "release": 0.14
-     }
+     },
+     "frames": [
+      0.0,
+      0.06,
+      0.14,
+      0.19,
+      0.28
+     ]
     },
     "toss": {
      "dur": 0.42,
      "loop": false,
      "beats": {
-      "frames": [
-       0.0,
-       0.08,
-       0.18,
-       0.24,
-       0.34
-      ],
       "impact": 0.18,
       "release": 0.18
-     }
+     },
+     "frames": [
+      0.0,
+      0.08,
+      0.18,
+      0.24,
+      0.34
+     ]
     }
    },
    "layer": "whole"
@@ -1703,18 +1700,16 @@
     "idle": {
      "dur": 1.2,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.15,
-       0.3,
-       0.45,
-       0.6,
-       0.75,
-       0.9,
-       1.05
-      ]
-     }
+     "frames": [
+      0.0,
+      0.15,
+      0.3,
+      0.45,
+      0.6,
+      0.75,
+      0.9,
+      1.05
+     ]
     },
     "walk": {
      "dur": 1.218,
@@ -1724,18 +1719,16 @@
     "run": {
      "dur": 0.84,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.105,
-       0.21,
-       0.315,
-       0.42,
-       0.525,
-       0.63,
-       0.735
-      ]
-     },
+     "frames": [
+      0.0,
+      0.105,
+      0.21,
+      0.315,
+      0.42,
+      0.525,
+      0.63,
+      0.735
+     ],
      "speed": 1.3397
     },
     "turn_l": {
@@ -1756,52 +1749,48 @@
      "dur": 0.4,
      "loop": false,
      "beats": {
-      "frames": [
-       0.0,
-       0.06,
-       0.15,
-       0.19,
-       0.3
-      ],
       "impact": 0.19,
       "release": 0.19
-     }
+     },
+     "frames": [
+      0.0,
+      0.06,
+      0.15,
+      0.19,
+      0.3
+     ]
     },
     "cast": {
      "dur": 0.52,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.09,
-       0.21,
-       0.41
-      ]
-     }
+     "frames": [
+      0.0,
+      0.09,
+      0.21,
+      0.41
+     ]
     },
     "channel": {
      "dur": 0.72,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.18,
-       0.36,
-       0.54
-      ]
-     }
+     "frames": [
+      0.0,
+      0.18,
+      0.36,
+      0.54
+     ]
     },
     "release": {
      "dur": 0.44,
      "loop": false,
      "beats": {
-      "frames": [
-       0.0,
-       0.1,
-       0.26
-      ],
       "release": 0.1
-     }
+     },
+     "frames": [
+      0.0,
+      0.1,
+      0.26
+     ]
     },
     "block": {
      "dur": 0.6,
@@ -1813,26 +1802,22 @@
     "hurt": {
      "dur": 0.34,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.08,
-       0.22
-      ]
-     }
+     "frames": [
+      0.0,
+      0.08,
+      0.22
+     ]
     },
     "stagger": {
      "dur": 0.61,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.07,
-       0.17,
-       0.35,
-       0.48
-      ]
-     }
+     "frames": [
+      0.0,
+      0.07,
+      0.17,
+      0.35,
+      0.48
+     ]
     },
     "stun": {
      "dur": 1.2,
@@ -1841,42 +1826,36 @@
     "knockdown": {
      "dur": 0.49,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.07,
-       0.17,
-       0.27
-      ]
-     }
+     "frames": [
+      0.0,
+      0.07,
+      0.17,
+      0.27
+     ]
     },
     "getup": {
      "dur": 0.64,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.11,
-       0.24,
-       0.39,
-       0.51
-      ]
-     }
+     "frames": [
+      0.0,
+      0.11,
+      0.24,
+      0.39,
+      0.51
+     ]
     },
     "dead": {
      "dur": 1.1,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.1,
-       0.23,
-       0.35,
-       0.45,
-       0.54,
-       0.67
-      ]
-     }
+     "frames": [
+      0.0,
+      0.1,
+      0.23,
+      0.35,
+      0.45,
+      0.54,
+      0.67
+     ]
     },
     "corpse": {
      "dur": 0.0333,
@@ -1885,125 +1864,107 @@
     "revive": {
      "dur": 1.09,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.13,
-       0.32,
-       0.49,
-       0.64,
-       0.8,
-       0.93
-      ]
-     }
+     "frames": [
+      0.0,
+      0.13,
+      0.32,
+      0.49,
+      0.64,
+      0.8,
+      0.93
+     ]
     },
     "fidget": {
      "dur": 0.8,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.13,
-       0.26,
-       0.39,
-       0.53,
-       0.67
-      ]
-     }
+     "frames": [
+      0.0,
+      0.13,
+      0.26,
+      0.39,
+      0.53,
+      0.67
+     ]
     },
     "sit": {
      "dur": 1.16,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.29,
-       0.58,
-       0.87
-      ]
-     }
+     "frames": [
+      0.0,
+      0.29,
+      0.58,
+      0.87
+     ]
     },
     "work": {
      "dur": 1.2,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.2,
-       0.4,
-       0.6,
-       0.8,
-       1.0
-      ]
-     }
+     "frames": [
+      0.0,
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      1.0
+     ]
     },
     "talk": {
      "dur": 1.24,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.21,
-       0.41,
-       0.63,
-       0.83,
-       1.04
-      ]
-     }
+     "frames": [
+      0.0,
+      0.21,
+      0.41,
+      0.63,
+      0.83,
+      1.04
+     ]
     },
     "startle": {
      "dur": 0.82,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.09,
-       0.23,
-       0.58
-      ]
-     }
+     "frames": [
+      0.0,
+      0.09,
+      0.23,
+      0.58
+     ]
     },
     "ponder": {
      "dur": 1.41,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.14,
-       0.38,
-       0.8,
-       1.08,
-       1.27
-      ]
-     }
+     "frames": [
+      0.0,
+      0.14,
+      0.38,
+      0.8,
+      1.08,
+      1.27
+     ]
     },
     "nod": {
      "dur": 0.76,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.14,
-       0.36,
-       0.57
-      ]
-     }
+     "frames": [
+      0.0,
+      0.14,
+      0.36,
+      0.57
+     ]
     },
     "hire": {
      "dur": 1.84,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.23,
-       0.46,
-       0.69,
-       0.92,
-       1.15,
-       1.38,
-       1.61
-      ]
-     }
+     "frames": [
+      0.0,
+      0.23,
+      0.46,
+      0.69,
+      0.92,
+      1.15,
+      1.38,
+      1.61
+     ]
     }
    },
    "layer": "whole"
@@ -2016,18 +1977,16 @@
     "idle": {
      "dur": 1.2,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.15,
-       0.3,
-       0.45,
-       0.6,
-       0.75,
-       0.9,
-       1.05
-      ]
-     }
+     "frames": [
+      0.0,
+      0.15,
+      0.3,
+      0.45,
+      0.6,
+      0.75,
+      0.9,
+      1.05
+     ]
     },
     "walk": {
      "dur": 1.218,
@@ -2037,18 +1996,16 @@
     "run": {
      "dur": 0.84,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.105,
-       0.21,
-       0.315,
-       0.42,
-       0.525,
-       0.63,
-       0.735
-      ]
-     },
+     "frames": [
+      0.0,
+      0.105,
+      0.21,
+      0.315,
+      0.42,
+      0.525,
+      0.63,
+      0.735
+     ],
      "speed": 1.4502
     },
     "turn_l": {
@@ -2069,52 +2026,48 @@
      "dur": 0.4,
      "loop": false,
      "beats": {
-      "frames": [
-       0.0,
-       0.06,
-       0.15,
-       0.19,
-       0.3
-      ],
       "impact": 0.19,
       "release": 0.19
-     }
+     },
+     "frames": [
+      0.0,
+      0.06,
+      0.15,
+      0.19,
+      0.3
+     ]
     },
     "cast": {
      "dur": 0.52,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.09,
-       0.21,
-       0.41
-      ]
-     }
+     "frames": [
+      0.0,
+      0.09,
+      0.21,
+      0.41
+     ]
     },
     "channel": {
      "dur": 0.64,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.16,
-       0.32,
-       0.48
-      ]
-     }
+     "frames": [
+      0.0,
+      0.16,
+      0.32,
+      0.48
+     ]
     },
     "release": {
      "dur": 0.36,
      "loop": false,
      "beats": {
-      "frames": [
-       0.0,
-       0.08,
-       0.21
-      ],
       "release": 0.08
-     }
+     },
+     "frames": [
+      0.0,
+      0.08,
+      0.21
+     ]
     },
     "block": {
      "dur": 0.6,
@@ -2126,26 +2079,22 @@
     "hurt": {
      "dur": 0.34,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.08,
-       0.22
-      ]
-     }
+     "frames": [
+      0.0,
+      0.08,
+      0.22
+     ]
     },
     "stagger": {
      "dur": 0.49,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.06,
-       0.14,
-       0.29,
-       0.39
-      ]
-     }
+     "frames": [
+      0.0,
+      0.06,
+      0.14,
+      0.29,
+      0.39
+     ]
     },
     "stun": {
      "dur": 1.2,
@@ -2154,42 +2103,36 @@
     "knockdown": {
      "dur": 0.4,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.06,
-       0.14,
-       0.22
-      ]
-     }
+     "frames": [
+      0.0,
+      0.06,
+      0.14,
+      0.22
+     ]
     },
     "getup": {
      "dur": 0.53,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.09,
-       0.2,
-       0.32,
-       0.42
-      ]
-     }
+     "frames": [
+      0.0,
+      0.09,
+      0.2,
+      0.32,
+      0.42
+     ]
     },
     "dead": {
      "dur": 0.9,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.08,
-       0.19,
-       0.29,
-       0.37,
-       0.44,
-       0.55
-      ]
-     }
+     "frames": [
+      0.0,
+      0.08,
+      0.19,
+      0.29,
+      0.37,
+      0.44,
+      0.55
+     ]
     },
     "corpse": {
      "dur": 0.0333,
@@ -2198,138 +2141,118 @@
     "revive": {
      "dur": 0.9,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.11,
-       0.27,
-       0.41,
-       0.53,
-       0.66,
-       0.77
-      ]
-     }
+     "frames": [
+      0.0,
+      0.11,
+      0.27,
+      0.41,
+      0.53,
+      0.66,
+      0.77
+     ]
     },
     "fidget": {
      "dur": 0.72,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.12,
-       0.24,
-       0.36,
-       0.48,
-       0.6
-      ]
-     }
+     "frames": [
+      0.0,
+      0.12,
+      0.24,
+      0.36,
+      0.48,
+      0.6
+     ]
     },
     "gesture": {
      "dur": 0.72,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.12,
-       0.22,
-       0.48,
-       0.6
-      ]
-     }
+     "frames": [
+      0.0,
+      0.12,
+      0.22,
+      0.48,
+      0.6
+     ]
     },
     "sit": {
      "dur": 0.92,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.23,
-       0.46,
-       0.69
-      ]
-     }
+     "frames": [
+      0.0,
+      0.23,
+      0.46,
+      0.69
+     ]
     },
     "work": {
      "dur": 0.96,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.16,
-       0.32,
-       0.48,
-       0.64,
-       0.8
-      ]
-     }
+     "frames": [
+      0.0,
+      0.16,
+      0.32,
+      0.48,
+      0.64,
+      0.8
+     ]
     },
     "talk": {
      "dur": 1.06,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.18,
-       0.35,
-       0.54,
-       0.71,
-       0.89
-      ]
-     }
+     "frames": [
+      0.0,
+      0.18,
+      0.35,
+      0.54,
+      0.71,
+      0.89
+     ]
     },
     "startle": {
      "dur": 0.7,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.08,
-       0.2,
-       0.5
-      ]
-     }
+     "frames": [
+      0.0,
+      0.08,
+      0.2,
+      0.5
+     ]
     },
     "ponder": {
      "dur": 1.2,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.12,
-       0.32,
-       0.68,
-       0.92,
-       1.08
-      ]
-     }
+     "frames": [
+      0.0,
+      0.12,
+      0.32,
+      0.68,
+      0.92,
+      1.08
+     ]
     },
     "nod": {
      "dur": 0.65,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.12,
-       0.31,
-       0.49
-      ]
-     }
+     "frames": [
+      0.0,
+      0.12,
+      0.31,
+      0.49
+     ]
     },
     "hire": {
      "dur": 1.36,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.17,
-       0.34,
-       0.51,
-       0.68,
-       0.85,
-       1.02,
-       1.19
-      ]
-     }
+     "frames": [
+      0.0,
+      0.17,
+      0.34,
+      0.51,
+      0.68,
+      0.85,
+      1.02,
+      1.19
+     ]
     }
    },
    "layer": "whole"
@@ -2342,18 +2265,16 @@
     "idle": {
      "dur": 1.2,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.15,
-       0.3,
-       0.45,
-       0.6,
-       0.75,
-       0.9,
-       1.05
-      ]
-     }
+     "frames": [
+      0.0,
+      0.15,
+      0.3,
+      0.45,
+      0.6,
+      0.75,
+      0.9,
+      1.05
+     ]
     },
     "walk": {
      "dur": 1.218,
@@ -2363,18 +2284,16 @@
     "run": {
      "dur": 0.84,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.105,
-       0.21,
-       0.315,
-       0.42,
-       0.525,
-       0.63,
-       0.735
-      ]
-     },
+     "frames": [
+      0.0,
+      0.105,
+      0.21,
+      0.315,
+      0.42,
+      0.525,
+      0.63,
+      0.735
+     ],
      "speed": 1.5884
     },
     "turn_l": {
@@ -2395,52 +2314,48 @@
      "dur": 0.4,
      "loop": false,
      "beats": {
-      "frames": [
-       0.0,
-       0.06,
-       0.15,
-       0.19,
-       0.3
-      ],
       "impact": 0.19,
       "release": 0.19
-     }
+     },
+     "frames": [
+      0.0,
+      0.06,
+      0.15,
+      0.19,
+      0.3
+     ]
     },
     "cast": {
      "dur": 0.52,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.09,
-       0.21,
-       0.41
-      ]
-     }
+     "frames": [
+      0.0,
+      0.09,
+      0.21,
+      0.41
+     ]
     },
     "channel": {
      "dur": 0.64,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.16,
-       0.32,
-       0.48
-      ]
-     }
+     "frames": [
+      0.0,
+      0.16,
+      0.32,
+      0.48
+     ]
     },
     "release": {
      "dur": 0.36,
      "loop": false,
      "beats": {
-      "frames": [
-       0.0,
-       0.08,
-       0.21
-      ],
       "release": 0.08
-     }
+     },
+     "frames": [
+      0.0,
+      0.08,
+      0.21
+     ]
     },
     "block": {
      "dur": 0.6,
@@ -2452,26 +2367,22 @@
     "hurt": {
      "dur": 0.34,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.08,
-       0.22
-      ]
-     }
+     "frames": [
+      0.0,
+      0.08,
+      0.22
+     ]
     },
     "stagger": {
      "dur": 0.49,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.06,
-       0.14,
-       0.29,
-       0.39
-      ]
-     }
+     "frames": [
+      0.0,
+      0.06,
+      0.14,
+      0.29,
+      0.39
+     ]
     },
     "stun": {
      "dur": 1.2,
@@ -2480,42 +2391,36 @@
     "knockdown": {
      "dur": 0.4,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.06,
-       0.14,
-       0.22
-      ]
-     }
+     "frames": [
+      0.0,
+      0.06,
+      0.14,
+      0.22
+     ]
     },
     "getup": {
      "dur": 0.53,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.09,
-       0.2,
-       0.32,
-       0.42
-      ]
-     }
+     "frames": [
+      0.0,
+      0.09,
+      0.2,
+      0.32,
+      0.42
+     ]
     },
     "dead": {
      "dur": 0.9,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.08,
-       0.19,
-       0.29,
-       0.37,
-       0.44,
-       0.55
-      ]
-     }
+     "frames": [
+      0.0,
+      0.08,
+      0.19,
+      0.29,
+      0.37,
+      0.44,
+      0.55
+     ]
     },
     "corpse": {
      "dur": 0.0333,
@@ -2524,125 +2429,107 @@
     "revive": {
      "dur": 0.9,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.11,
-       0.27,
-       0.41,
-       0.53,
-       0.66,
-       0.77
-      ]
-     }
+     "frames": [
+      0.0,
+      0.11,
+      0.27,
+      0.41,
+      0.53,
+      0.66,
+      0.77
+     ]
     },
     "fidget": {
      "dur": 0.72,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.12,
-       0.24,
-       0.36,
-       0.48,
-       0.6
-      ]
-     }
+     "frames": [
+      0.0,
+      0.12,
+      0.24,
+      0.36,
+      0.48,
+      0.6
+     ]
     },
     "sit": {
      "dur": 0.92,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.23,
-       0.46,
-       0.69
-      ]
-     }
+     "frames": [
+      0.0,
+      0.23,
+      0.46,
+      0.69
+     ]
     },
     "work": {
      "dur": 0.96,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.16,
-       0.32,
-       0.48,
-       0.64,
-       0.8
-      ]
-     }
+     "frames": [
+      0.0,
+      0.16,
+      0.32,
+      0.48,
+      0.64,
+      0.8
+     ]
     },
     "talk": {
      "dur": 1.06,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.18,
-       0.35,
-       0.54,
-       0.71,
-       0.89
-      ]
-     }
+     "frames": [
+      0.0,
+      0.18,
+      0.35,
+      0.54,
+      0.71,
+      0.89
+     ]
     },
     "startle": {
      "dur": 0.7,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.08,
-       0.2,
-       0.5
-      ]
-     }
+     "frames": [
+      0.0,
+      0.08,
+      0.2,
+      0.5
+     ]
     },
     "ponder": {
      "dur": 1.2,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.12,
-       0.32,
-       0.68,
-       0.92,
-       1.08
-      ]
-     }
+     "frames": [
+      0.0,
+      0.12,
+      0.32,
+      0.68,
+      0.92,
+      1.08
+     ]
     },
     "nod": {
      "dur": 0.65,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.12,
-       0.31,
-       0.49
-      ]
-     }
+     "frames": [
+      0.0,
+      0.12,
+      0.31,
+      0.49
+     ]
     },
     "hire": {
      "dur": 1.36,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.17,
-       0.34,
-       0.51,
-       0.68,
-       0.85,
-       1.02,
-       1.19
-      ]
-     }
+     "frames": [
+      0.0,
+      0.17,
+      0.34,
+      0.51,
+      0.68,
+      0.85,
+      1.02,
+      1.19
+     ]
     }
    },
    "layer": "whole"
@@ -2655,18 +2542,16 @@
     "idle": {
      "dur": 1.2,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.15,
-       0.3,
-       0.45,
-       0.6,
-       0.75,
-       0.9,
-       1.05
-      ]
-     }
+     "frames": [
+      0.0,
+      0.15,
+      0.3,
+      0.45,
+      0.6,
+      0.75,
+      0.9,
+      1.05
+     ]
     },
     "walk": {
      "dur": 1.218,
@@ -2676,18 +2561,16 @@
     "run": {
      "dur": 0.84,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.105,
-       0.21,
-       0.315,
-       0.42,
-       0.525,
-       0.63,
-       0.735
-      ]
-     },
+     "frames": [
+      0.0,
+      0.105,
+      0.21,
+      0.315,
+      0.42,
+      0.525,
+      0.63,
+      0.735
+     ],
      "speed": 0.8978
     },
     "turn_l": {
@@ -2708,55 +2591,51 @@
      "dur": 0.64,
      "loop": false,
      "beats": {
-      "frames": [
-       0.0,
-       0.07,
-       0.16,
-       0.26,
-       0.3,
-       0.42,
-       0.51,
-       0.58
-      ],
       "impact": 0.3,
       "release": 0.3
-     }
+     },
+     "frames": [
+      0.0,
+      0.07,
+      0.16,
+      0.26,
+      0.3,
+      0.42,
+      0.51,
+      0.58
+     ]
     },
     "cast": {
      "dur": 0.52,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.09,
-       0.21,
-       0.41
-      ]
-     }
+     "frames": [
+      0.0,
+      0.09,
+      0.21,
+      0.41
+     ]
     },
     "channel": {
      "dur": 0.64,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.16,
-       0.32,
-       0.48
-      ]
-     }
+     "frames": [
+      0.0,
+      0.16,
+      0.32,
+      0.48
+     ]
     },
     "release": {
      "dur": 0.36,
      "loop": false,
      "beats": {
-      "frames": [
-       0.0,
-       0.08,
-       0.21
-      ],
       "release": 0.08
-     }
+     },
+     "frames": [
+      0.0,
+      0.08,
+      0.21
+     ]
     },
     "block": {
      "dur": 0.6,
@@ -2768,26 +2647,22 @@
     "hurt": {
      "dur": 0.34,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.08,
-       0.22
-      ]
-     }
+     "frames": [
+      0.0,
+      0.08,
+      0.22
+     ]
     },
     "stagger": {
      "dur": 0.49,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.06,
-       0.14,
-       0.29,
-       0.39
-      ]
-     }
+     "frames": [
+      0.0,
+      0.06,
+      0.14,
+      0.29,
+      0.39
+     ]
     },
     "stun": {
      "dur": 1.2,
@@ -2796,42 +2671,36 @@
     "knockdown": {
      "dur": 0.4,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.06,
-       0.14,
-       0.22
-      ]
-     }
+     "frames": [
+      0.0,
+      0.06,
+      0.14,
+      0.22
+     ]
     },
     "getup": {
      "dur": 0.53,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.09,
-       0.2,
-       0.32,
-       0.42
-      ]
-     }
+     "frames": [
+      0.0,
+      0.09,
+      0.2,
+      0.32,
+      0.42
+     ]
     },
     "dead": {
      "dur": 0.9,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.08,
-       0.19,
-       0.29,
-       0.37,
-       0.44,
-       0.55
-      ]
-     }
+     "frames": [
+      0.0,
+      0.08,
+      0.19,
+      0.29,
+      0.37,
+      0.44,
+      0.55
+     ]
     },
     "corpse": {
      "dur": 0.0333,
@@ -2840,126 +2709,108 @@
     "revive": {
      "dur": 0.9,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.11,
-       0.27,
-       0.41,
-       0.53,
-       0.66,
-       0.77
-      ]
-     }
+     "frames": [
+      0.0,
+      0.11,
+      0.27,
+      0.41,
+      0.53,
+      0.66,
+      0.77
+     ]
     },
     "fidget": {
      "dur": 0.84,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.12,
-       0.24,
-       0.36,
-       0.48,
-       0.6,
-       0.72
-      ]
-     }
+     "frames": [
+      0.0,
+      0.12,
+      0.24,
+      0.36,
+      0.48,
+      0.6,
+      0.72
+     ]
     },
     "sit": {
      "dur": 0.92,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.23,
-       0.46,
-       0.69
-      ]
-     }
+     "frames": [
+      0.0,
+      0.23,
+      0.46,
+      0.69
+     ]
     },
     "work": {
      "dur": 0.96,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.16,
-       0.32,
-       0.48,
-       0.64,
-       0.8
-      ]
-     }
+     "frames": [
+      0.0,
+      0.16,
+      0.32,
+      0.48,
+      0.64,
+      0.8
+     ]
     },
     "talk": {
      "dur": 1.06,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.18,
-       0.35,
-       0.54,
-       0.71,
-       0.89
-      ]
-     }
+     "frames": [
+      0.0,
+      0.18,
+      0.35,
+      0.54,
+      0.71,
+      0.89
+     ]
     },
     "startle": {
      "dur": 0.7,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.08,
-       0.2,
-       0.5
-      ]
-     }
+     "frames": [
+      0.0,
+      0.08,
+      0.2,
+      0.5
+     ]
     },
     "ponder": {
      "dur": 1.2,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.12,
-       0.32,
-       0.68,
-       0.92,
-       1.08
-      ]
-     }
+     "frames": [
+      0.0,
+      0.12,
+      0.32,
+      0.68,
+      0.92,
+      1.08
+     ]
     },
     "nod": {
      "dur": 0.65,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.12,
-       0.31,
-       0.49
-      ]
-     }
+     "frames": [
+      0.0,
+      0.12,
+      0.31,
+      0.49
+     ]
     },
     "hire": {
      "dur": 1.36,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.17,
-       0.34,
-       0.51,
-       0.68,
-       0.85,
-       1.02,
-       1.19
-      ]
-     }
+     "frames": [
+      0.0,
+      0.17,
+      0.34,
+      0.51,
+      0.68,
+      0.85,
+      1.02,
+      1.19
+     ]
     }
    },
    "layer": "whole"
@@ -2972,18 +2823,16 @@
     "idle": {
      "dur": 1.2,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.15,
-       0.3,
-       0.45,
-       0.6,
-       0.75,
-       0.9,
-       1.05
-      ]
-     }
+     "frames": [
+      0.0,
+      0.15,
+      0.3,
+      0.45,
+      0.6,
+      0.75,
+      0.9,
+      1.05
+     ]
     },
     "walk": {
      "dur": 1.218,
@@ -2993,18 +2842,16 @@
     "run": {
      "dur": 0.84,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.105,
-       0.21,
-       0.315,
-       0.42,
-       0.525,
-       0.63,
-       0.735
-      ]
-     },
+     "frames": [
+      0.0,
+      0.105,
+      0.21,
+      0.315,
+      0.42,
+      0.525,
+      0.63,
+      0.735
+     ],
      "speed": 1.5884
     },
     "turn_l": {
@@ -3025,52 +2872,48 @@
      "dur": 0.39,
      "loop": false,
      "beats": {
-      "frames": [
-       0.0,
-       0.06,
-       0.14,
-       0.18,
-       0.29
-      ],
       "impact": 0.18,
       "release": 0.18
-     }
+     },
+     "frames": [
+      0.0,
+      0.06,
+      0.14,
+      0.18,
+      0.29
+     ]
     },
     "cast": {
      "dur": 0.52,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.09,
-       0.21,
-       0.41
-      ]
-     }
+     "frames": [
+      0.0,
+      0.09,
+      0.21,
+      0.41
+     ]
     },
     "channel": {
      "dur": 0.64,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.16,
-       0.32,
-       0.48
-      ]
-     }
+     "frames": [
+      0.0,
+      0.16,
+      0.32,
+      0.48
+     ]
     },
     "release": {
      "dur": 0.36,
      "loop": false,
      "beats": {
-      "frames": [
-       0.0,
-       0.08,
-       0.21
-      ],
       "release": 0.08
-     }
+     },
+     "frames": [
+      0.0,
+      0.08,
+      0.21
+     ]
     },
     "block": {
      "dur": 0.6,
@@ -3082,26 +2925,22 @@
     "hurt": {
      "dur": 0.34,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.08,
-       0.22
-      ]
-     }
+     "frames": [
+      0.0,
+      0.08,
+      0.22
+     ]
     },
     "stagger": {
      "dur": 0.49,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.06,
-       0.14,
-       0.29,
-       0.39
-      ]
-     }
+     "frames": [
+      0.0,
+      0.06,
+      0.14,
+      0.29,
+      0.39
+     ]
     },
     "stun": {
      "dur": 1.2,
@@ -3110,42 +2949,36 @@
     "knockdown": {
      "dur": 0.4,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.06,
-       0.14,
-       0.22
-      ]
-     }
+     "frames": [
+      0.0,
+      0.06,
+      0.14,
+      0.22
+     ]
     },
     "getup": {
      "dur": 0.53,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.09,
-       0.2,
-       0.32,
-       0.42
-      ]
-     }
+     "frames": [
+      0.0,
+      0.09,
+      0.2,
+      0.32,
+      0.42
+     ]
     },
     "dead": {
      "dur": 0.9,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.08,
-       0.19,
-       0.29,
-       0.37,
-       0.44,
-       0.55
-      ]
-     }
+     "frames": [
+      0.0,
+      0.08,
+      0.19,
+      0.29,
+      0.37,
+      0.44,
+      0.55
+     ]
     },
     "corpse": {
      "dur": 0.0333,
@@ -3154,125 +2987,107 @@
     "revive": {
      "dur": 0.9,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.11,
-       0.27,
-       0.41,
-       0.53,
-       0.66,
-       0.77
-      ]
-     }
+     "frames": [
+      0.0,
+      0.11,
+      0.27,
+      0.41,
+      0.53,
+      0.66,
+      0.77
+     ]
     },
     "fidget": {
      "dur": 0.72,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.12,
-       0.24,
-       0.36,
-       0.48,
-       0.6
-      ]
-     }
+     "frames": [
+      0.0,
+      0.12,
+      0.24,
+      0.36,
+      0.48,
+      0.6
+     ]
     },
     "sit": {
      "dur": 0.92,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.23,
-       0.46,
-       0.69
-      ]
-     }
+     "frames": [
+      0.0,
+      0.23,
+      0.46,
+      0.69
+     ]
     },
     "work": {
      "dur": 0.96,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.16,
-       0.32,
-       0.48,
-       0.64,
-       0.8
-      ]
-     }
+     "frames": [
+      0.0,
+      0.16,
+      0.32,
+      0.48,
+      0.64,
+      0.8
+     ]
     },
     "talk": {
      "dur": 1.06,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.18,
-       0.35,
-       0.54,
-       0.71,
-       0.89
-      ]
-     }
+     "frames": [
+      0.0,
+      0.18,
+      0.35,
+      0.54,
+      0.71,
+      0.89
+     ]
     },
     "startle": {
      "dur": 0.7,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.08,
-       0.2,
-       0.5
-      ]
-     }
+     "frames": [
+      0.0,
+      0.08,
+      0.2,
+      0.5
+     ]
     },
     "ponder": {
      "dur": 1.2,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.12,
-       0.32,
-       0.68,
-       0.92,
-       1.08
-      ]
-     }
+     "frames": [
+      0.0,
+      0.12,
+      0.32,
+      0.68,
+      0.92,
+      1.08
+     ]
     },
     "nod": {
      "dur": 0.65,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.12,
-       0.31,
-       0.49
-      ]
-     }
+     "frames": [
+      0.0,
+      0.12,
+      0.31,
+      0.49
+     ]
     },
     "hire": {
      "dur": 1.36,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.17,
-       0.34,
-       0.51,
-       0.68,
-       0.85,
-       1.02,
-       1.19
-      ]
-     }
+     "frames": [
+      0.0,
+      0.17,
+      0.34,
+      0.51,
+      0.68,
+      0.85,
+      1.02,
+      1.19
+     ]
     }
    },
    "layer": "whole"
@@ -3285,18 +3100,16 @@
     "idle": {
      "dur": 1.2,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.15,
-       0.3,
-       0.45,
-       0.6,
-       0.75,
-       0.9,
-       1.05
-      ]
-     }
+     "frames": [
+      0.0,
+      0.15,
+      0.3,
+      0.45,
+      0.6,
+      0.75,
+      0.9,
+      1.05
+     ]
     },
     "walk": {
      "dur": 1.218,
@@ -3306,18 +3119,16 @@
     "run": {
      "dur": 0.84,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.105,
-       0.21,
-       0.315,
-       0.42,
-       0.525,
-       0.63,
-       0.735
-      ]
-     },
+     "frames": [
+      0.0,
+      0.105,
+      0.21,
+      0.315,
+      0.42,
+      0.525,
+      0.63,
+      0.735
+     ],
      "speed": 1.4848
     },
     "turn_l": {
@@ -3338,52 +3149,48 @@
      "dur": 0.4,
      "loop": false,
      "beats": {
-      "frames": [
-       0.0,
-       0.06,
-       0.15,
-       0.19,
-       0.3
-      ],
       "impact": 0.19,
       "release": 0.19
-     }
+     },
+     "frames": [
+      0.0,
+      0.06,
+      0.15,
+      0.19,
+      0.3
+     ]
     },
     "cast": {
      "dur": 0.52,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.09,
-       0.21,
-       0.41
-      ]
-     }
+     "frames": [
+      0.0,
+      0.09,
+      0.21,
+      0.41
+     ]
     },
     "channel": {
      "dur": 0.64,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.16,
-       0.32,
-       0.48
-      ]
-     }
+     "frames": [
+      0.0,
+      0.16,
+      0.32,
+      0.48
+     ]
     },
     "release": {
      "dur": 0.36,
      "loop": false,
      "beats": {
-      "frames": [
-       0.0,
-       0.08,
-       0.21
-      ],
       "release": 0.08
-     }
+     },
+     "frames": [
+      0.0,
+      0.08,
+      0.21
+     ]
     },
     "block": {
      "dur": 0.6,
@@ -3395,26 +3202,22 @@
     "hurt": {
      "dur": 0.34,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.08,
-       0.22
-      ]
-     }
+     "frames": [
+      0.0,
+      0.08,
+      0.22
+     ]
     },
     "stagger": {
      "dur": 0.49,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.06,
-       0.14,
-       0.29,
-       0.39
-      ]
-     }
+     "frames": [
+      0.0,
+      0.06,
+      0.14,
+      0.29,
+      0.39
+     ]
     },
     "stun": {
      "dur": 1.2,
@@ -3423,42 +3226,36 @@
     "knockdown": {
      "dur": 0.4,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.06,
-       0.14,
-       0.22
-      ]
-     }
+     "frames": [
+      0.0,
+      0.06,
+      0.14,
+      0.22
+     ]
     },
     "getup": {
      "dur": 0.53,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.09,
-       0.2,
-       0.32,
-       0.42
-      ]
-     }
+     "frames": [
+      0.0,
+      0.09,
+      0.2,
+      0.32,
+      0.42
+     ]
     },
     "dead": {
      "dur": 0.9,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.08,
-       0.19,
-       0.29,
-       0.37,
-       0.44,
-       0.55
-      ]
-     }
+     "frames": [
+      0.0,
+      0.08,
+      0.19,
+      0.29,
+      0.37,
+      0.44,
+      0.55
+     ]
     },
     "corpse": {
      "dur": 0.0333,
@@ -3467,141 +3264,123 @@
     "revive": {
      "dur": 0.9,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.11,
-       0.27,
-       0.41,
-       0.53,
-       0.66,
-       0.77
-      ]
-     }
+     "frames": [
+      0.0,
+      0.11,
+      0.27,
+      0.41,
+      0.53,
+      0.66,
+      0.77
+     ]
     },
     "fidget": {
      "dur": 0.72,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.12,
-       0.24,
-       0.36,
-       0.48,
-       0.6
-      ]
-     }
+     "frames": [
+      0.0,
+      0.12,
+      0.24,
+      0.36,
+      0.48,
+      0.6
+     ]
     },
     "sit": {
      "dur": 0.92,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.23,
-       0.46,
-       0.69
-      ]
-     }
+     "frames": [
+      0.0,
+      0.23,
+      0.46,
+      0.69
+     ]
     },
     "work": {
      "dur": 0.96,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.16,
-       0.32,
-       0.48,
-       0.64,
-       0.8
-      ]
-     }
+     "frames": [
+      0.0,
+      0.16,
+      0.32,
+      0.48,
+      0.64,
+      0.8
+     ]
     },
     "talk": {
      "dur": 1.06,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.18,
-       0.35,
-       0.54,
-       0.71,
-       0.89
-      ]
-     }
+     "frames": [
+      0.0,
+      0.18,
+      0.35,
+      0.54,
+      0.71,
+      0.89
+     ]
     },
     "startle": {
      "dur": 0.7,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.08,
-       0.2,
-       0.5
-      ]
-     }
+     "frames": [
+      0.0,
+      0.08,
+      0.2,
+      0.5
+     ]
     },
     "ponder": {
      "dur": 1.2,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.12,
-       0.32,
-       0.68,
-       0.92,
-       1.08
-      ]
-     }
+     "frames": [
+      0.0,
+      0.12,
+      0.32,
+      0.68,
+      0.92,
+      1.08
+     ]
     },
     "nod": {
      "dur": 0.65,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.12,
-       0.31,
-       0.49
-      ]
-     }
+     "frames": [
+      0.0,
+      0.12,
+      0.31,
+      0.49
+     ]
     },
     "hire": {
      "dur": 1.36,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.17,
-       0.34,
-       0.51,
-       0.68,
-       0.85,
-       1.02,
-       1.19
-      ]
-     }
+     "frames": [
+      0.0,
+      0.17,
+      0.34,
+      0.51,
+      0.68,
+      0.85,
+      1.02,
+      1.19
+     ]
     },
     "pull": {
      "dur": 0.78,
      "loop": false,
      "beats": {
-      "frames": [
-       0.0,
-       0.08,
-       0.17,
-       0.28,
-       0.43,
-       0.53,
-       0.64
-      ],
       "impact": 0.28
-     }
+     },
+     "frames": [
+      0.0,
+      0.08,
+      0.17,
+      0.28,
+      0.43,
+      0.53,
+      0.64
+     ]
     }
    },
    "layer": "whole"
@@ -3614,18 +3393,16 @@
     "idle": {
      "dur": 1.2,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.15,
-       0.3,
-       0.45,
-       0.6,
-       0.75,
-       0.9,
-       1.05
-      ]
-     }
+     "frames": [
+      0.0,
+      0.15,
+      0.3,
+      0.45,
+      0.6,
+      0.75,
+      0.9,
+      1.05
+     ]
     },
     "walk": {
      "dur": 1.218,
@@ -3635,18 +3412,16 @@
     "run": {
      "dur": 0.84,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.105,
-       0.21,
-       0.315,
-       0.42,
-       0.525,
-       0.63,
-       0.735
-      ]
-     },
+     "frames": [
+      0.0,
+      0.105,
+      0.21,
+      0.315,
+      0.42,
+      0.525,
+      0.63,
+      0.735
+     ],
      "speed": 1.4502
     },
     "turn_l": {
@@ -3667,55 +3442,51 @@
      "dur": 0.61,
      "loop": false,
      "beats": {
-      "frames": [
-       0.0,
-       0.06,
-       0.14,
-       0.25,
-       0.29,
-       0.39,
-       0.48,
-       0.55
-      ],
       "impact": 0.29,
       "release": 0.29
-     }
+     },
+     "frames": [
+      0.0,
+      0.06,
+      0.14,
+      0.25,
+      0.29,
+      0.39,
+      0.48,
+      0.55
+     ]
     },
     "cast": {
      "dur": 0.52,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.09,
-       0.21,
-       0.41
-      ]
-     }
+     "frames": [
+      0.0,
+      0.09,
+      0.21,
+      0.41
+     ]
     },
     "channel": {
      "dur": 0.68,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.17,
-       0.34,
-       0.51
-      ]
-     }
+     "frames": [
+      0.0,
+      0.17,
+      0.34,
+      0.51
+     ]
     },
     "release": {
      "dur": 0.39,
      "loop": false,
      "beats": {
-      "frames": [
-       0.0,
-       0.09,
-       0.23
-      ],
       "release": 0.09
-     }
+     },
+     "frames": [
+      0.0,
+      0.09,
+      0.23
+     ]
     },
     "block": {
      "dur": 0.6,
@@ -3727,26 +3498,22 @@
     "hurt": {
      "dur": 0.34,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.08,
-       0.22
-      ]
-     }
+     "frames": [
+      0.0,
+      0.08,
+      0.22
+     ]
     },
     "stagger": {
      "dur": 0.53,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.06,
-       0.15,
-       0.31,
-       0.42
-      ]
-     }
+     "frames": [
+      0.0,
+      0.06,
+      0.15,
+      0.31,
+      0.42
+     ]
     },
     "stun": {
      "dur": 1.2,
@@ -3755,42 +3522,36 @@
     "knockdown": {
      "dur": 0.44,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.06,
-       0.15,
-       0.24
-      ]
-     }
+     "frames": [
+      0.0,
+      0.06,
+      0.15,
+      0.24
+     ]
     },
     "getup": {
      "dur": 0.58,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.1,
-       0.22,
-       0.35,
-       0.46
-      ]
-     }
+     "frames": [
+      0.0,
+      0.1,
+      0.22,
+      0.35,
+      0.46
+     ]
     },
     "dead": {
      "dur": 0.99,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.09,
-       0.21,
-       0.32,
-       0.41,
-       0.49,
-       0.61
-      ]
-     }
+     "frames": [
+      0.0,
+      0.09,
+      0.21,
+      0.32,
+      0.41,
+      0.49,
+      0.61
+     ]
     },
     "corpse": {
      "dur": 0.0333,
@@ -3799,125 +3560,107 @@
     "revive": {
      "dur": 0.97,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.12,
-       0.29,
-       0.44,
-       0.57,
-       0.71,
-       0.83
-      ]
-     }
+     "frames": [
+      0.0,
+      0.12,
+      0.29,
+      0.44,
+      0.57,
+      0.71,
+      0.83
+     ]
     },
     "fidget": {
      "dur": 0.72,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.12,
-       0.24,
-       0.36,
-       0.48,
-       0.6
-      ]
-     }
+     "frames": [
+      0.0,
+      0.12,
+      0.24,
+      0.36,
+      0.48,
+      0.6
+     ]
     },
     "sit": {
      "dur": 0.96,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.24,
-       0.48,
-       0.72
-      ]
-     }
+     "frames": [
+      0.0,
+      0.24,
+      0.48,
+      0.72
+     ]
     },
     "work": {
      "dur": 1.02,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.17,
-       0.34,
-       0.51,
-       0.68,
-       0.85
-      ]
-     }
+     "frames": [
+      0.0,
+      0.17,
+      0.34,
+      0.51,
+      0.68,
+      0.85
+     ]
     },
     "talk": {
      "dur": 1.13,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.19,
-       0.37,
-       0.58,
-       0.76,
-       0.95
-      ]
-     }
+     "frames": [
+      0.0,
+      0.19,
+      0.37,
+      0.58,
+      0.76,
+      0.95
+     ]
     },
     "startle": {
      "dur": 0.76,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.09,
-       0.22,
-       0.54
-      ]
-     }
+     "frames": [
+      0.0,
+      0.09,
+      0.22,
+      0.54
+     ]
     },
     "ponder": {
      "dur": 1.3,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.13,
-       0.35,
-       0.74,
-       1.0,
-       1.17
-      ]
-     }
+     "frames": [
+      0.0,
+      0.13,
+      0.35,
+      0.74,
+      1.0,
+      1.17
+     ]
     },
     "nod": {
      "dur": 0.7,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.13,
-       0.34,
-       0.53
-      ]
-     }
+     "frames": [
+      0.0,
+      0.13,
+      0.34,
+      0.53
+     ]
     },
     "hire": {
      "dur": 1.52,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.19,
-       0.38,
-       0.57,
-       0.76,
-       0.95,
-       1.14,
-       1.33
-      ]
-     }
+     "frames": [
+      0.0,
+      0.19,
+      0.38,
+      0.57,
+      0.76,
+      0.95,
+      1.14,
+      1.33
+     ]
     }
    },
    "layer": "whole"
@@ -3930,18 +3673,16 @@
     "idle": {
      "dur": 1.2,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.15,
-       0.3,
-       0.45,
-       0.6,
-       0.75,
-       0.9,
-       1.05
-      ]
-     }
+     "frames": [
+      0.0,
+      0.15,
+      0.3,
+      0.45,
+      0.6,
+      0.75,
+      0.9,
+      1.05
+     ]
     },
     "walk": {
      "dur": 1.218,
@@ -3951,18 +3692,16 @@
     "run": {
      "dur": 0.84,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.105,
-       0.21,
-       0.315,
-       0.42,
-       0.525,
-       0.63,
-       0.735
-      ]
-     },
+     "frames": [
+      0.0,
+      0.105,
+      0.21,
+      0.315,
+      0.42,
+      0.525,
+      0.63,
+      0.735
+     ],
      "speed": 1.4282
     },
     "turn_l": {
@@ -3983,55 +3722,51 @@
      "dur": 0.61,
      "loop": false,
      "beats": {
-      "frames": [
-       0.0,
-       0.06,
-       0.14,
-       0.25,
-       0.29,
-       0.39,
-       0.48,
-       0.55
-      ],
       "impact": 0.29,
       "release": 0.29
-     }
+     },
+     "frames": [
+      0.0,
+      0.06,
+      0.14,
+      0.25,
+      0.29,
+      0.39,
+      0.48,
+      0.55
+     ]
     },
     "cast": {
      "dur": 0.56,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.1,
-       0.22,
-       0.42
-      ]
-     }
+     "frames": [
+      0.0,
+      0.1,
+      0.22,
+      0.42
+     ]
     },
     "channel": {
      "dur": 0.72,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.18,
-       0.36,
-       0.54
-      ]
-     }
+     "frames": [
+      0.0,
+      0.18,
+      0.36,
+      0.54
+     ]
     },
     "release": {
      "dur": 0.44,
      "loop": false,
      "beats": {
-      "frames": [
-       0.0,
-       0.1,
-       0.26
-      ],
       "release": 0.1
-     }
+     },
+     "frames": [
+      0.0,
+      0.1,
+      0.26
+     ]
     },
     "block": {
      "dur": 0.6,
@@ -4043,26 +3778,22 @@
     "hurt": {
      "dur": 0.34,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.08,
-       0.22
-      ]
-     }
+     "frames": [
+      0.0,
+      0.08,
+      0.22
+     ]
     },
     "stagger": {
      "dur": 0.61,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.07,
-       0.17,
-       0.35,
-       0.48
-      ]
-     }
+     "frames": [
+      0.0,
+      0.07,
+      0.17,
+      0.35,
+      0.48
+     ]
     },
     "stun": {
      "dur": 1.2,
@@ -4071,42 +3802,36 @@
     "knockdown": {
      "dur": 0.49,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.07,
-       0.17,
-       0.27
-      ]
-     }
+     "frames": [
+      0.0,
+      0.07,
+      0.17,
+      0.27
+     ]
     },
     "getup": {
      "dur": 0.64,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.11,
-       0.24,
-       0.39,
-       0.51
-      ]
-     }
+     "frames": [
+      0.0,
+      0.11,
+      0.24,
+      0.39,
+      0.51
+     ]
     },
     "dead": {
      "dur": 1.1,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.1,
-       0.23,
-       0.35,
-       0.45,
-       0.54,
-       0.67
-      ]
-     }
+     "frames": [
+      0.0,
+      0.1,
+      0.23,
+      0.35,
+      0.45,
+      0.54,
+      0.67
+     ]
     },
     "corpse": {
      "dur": 0.0333,
@@ -4115,364 +3840,346 @@
     "revive": {
      "dur": 1.09,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.13,
-       0.32,
-       0.49,
-       0.64,
-       0.8,
-       0.93
-      ]
-     }
+     "frames": [
+      0.0,
+      0.13,
+      0.32,
+      0.49,
+      0.64,
+      0.8,
+      0.93
+     ]
     },
     "fidget": {
      "dur": 0.96,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.12,
-       0.24,
-       0.36,
-       0.48,
-       0.6,
-       0.72,
-       0.84
-      ]
-     }
+     "frames": [
+      0.0,
+      0.12,
+      0.24,
+      0.36,
+      0.48,
+      0.6,
+      0.72,
+      0.84
+     ]
     },
     "sit": {
      "dur": 1.16,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.29,
-       0.58,
-       0.87
-      ]
-     }
+     "frames": [
+      0.0,
+      0.29,
+      0.58,
+      0.87
+     ]
     },
     "work": {
      "dur": 1.2,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.2,
-       0.4,
-       0.6,
-       0.8,
-       1.0
-      ]
-     }
+     "frames": [
+      0.0,
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      1.0
+     ]
     },
     "talk": {
      "dur": 1.24,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.21,
-       0.41,
-       0.63,
-       0.83,
-       1.04
-      ]
-     }
+     "frames": [
+      0.0,
+      0.21,
+      0.41,
+      0.63,
+      0.83,
+      1.04
+     ]
     },
     "startle": {
      "dur": 0.82,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.09,
-       0.23,
-       0.58
-      ]
-     }
+     "frames": [
+      0.0,
+      0.09,
+      0.23,
+      0.58
+     ]
     },
     "ponder": {
      "dur": 1.41,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.14,
-       0.38,
-       0.8,
-       1.08,
-       1.27
-      ]
-     }
+     "frames": [
+      0.0,
+      0.14,
+      0.38,
+      0.8,
+      1.08,
+      1.27
+     ]
     },
     "nod": {
      "dur": 0.76,
      "loop": false,
-     "beats": {
-      "frames": [
-       0.0,
-       0.14,
-       0.36,
-       0.57
-      ]
-     }
+     "frames": [
+      0.0,
+      0.14,
+      0.36,
+      0.57
+     ]
     },
     "hire": {
      "dur": 1.84,
      "loop": true,
-     "beats": {
-      "frames": [
-       0.0,
-       0.23,
-       0.46,
-       0.69,
-       0.92,
-       1.15,
-       1.38,
-       1.61
-      ]
-     }
+     "frames": [
+      0.0,
+      0.23,
+      0.46,
+      0.69,
+      0.92,
+      1.15,
+      1.38,
+      1.61
+     ]
     },
     "attack_axe": {
      "dur": 0.61,
      "loop": false,
      "beats": {
-      "frames": [
-       0.0,
-       0.06,
-       0.14,
-       0.25,
-       0.29,
-       0.39,
-       0.48,
-       0.55
-      ],
       "impact": 0.29,
       "release": 0.29
-     }
+     },
+     "frames": [
+      0.0,
+      0.06,
+      0.14,
+      0.25,
+      0.29,
+      0.39,
+      0.48,
+      0.55
+     ]
     },
     "attack_spear": {
      "dur": 0.61,
      "loop": false,
      "beats": {
-      "frames": [
-       0.0,
-       0.06,
-       0.14,
-       0.25,
-       0.29,
-       0.39,
-       0.48,
-       0.55
-      ],
       "impact": 0.29,
       "release": 0.29
-     }
+     },
+     "frames": [
+      0.0,
+      0.06,
+      0.14,
+      0.25,
+      0.29,
+      0.39,
+      0.48,
+      0.55
+     ]
     },
     "attack_bow": {
      "dur": 0.68,
      "loop": false,
      "beats": {
-      "frames": [
-       0.0,
-       0.07,
-       0.16,
-       0.3,
-       0.35,
-       0.46,
-       0.55,
-       0.62
-      ],
       "impact": 0.35,
       "release": 0.35
-     }
+     },
+     "frames": [
+      0.0,
+      0.07,
+      0.16,
+      0.3,
+      0.35,
+      0.46,
+      0.55,
+      0.62
+     ]
     },
     "attack_rod": {
      "dur": 0.4,
      "loop": false,
      "beats": {
-      "frames": [
-       0.0,
-       0.06,
-       0.15,
-       0.19,
-       0.3
-      ],
       "impact": 0.19,
       "release": 0.19
-     }
+     },
+     "frames": [
+      0.0,
+      0.06,
+      0.15,
+      0.19,
+      0.3
+     ]
     },
     "attack_deck": {
      "dur": 0.4,
      "loop": false,
      "beats": {
-      "frames": [
-       0.0,
-       0.06,
-       0.15,
-       0.19,
-       0.3
-      ],
       "impact": 0.19,
       "release": 0.19
-     }
+     },
+     "frames": [
+      0.0,
+      0.06,
+      0.15,
+      0.19,
+      0.3
+     ]
     },
     "attack_twin": {
      "dur": 0.4,
      "loop": false,
      "beats": {
-      "frames": [
-       0.0,
-       0.06,
-       0.15,
-       0.19,
-       0.3
-      ],
       "impact": 0.19,
       "release": 0.19
-     }
+     },
+     "frames": [
+      0.0,
+      0.06,
+      0.15,
+      0.19,
+      0.3
+     ]
     },
     "attack_staff": {
      "dur": 0.64,
      "loop": false,
      "beats": {
-      "frames": [
-       0.0,
-       0.07,
-       0.16,
-       0.26,
-       0.3,
-       0.42,
-       0.51,
-       0.58
-      ],
       "impact": 0.3,
       "release": 0.3
-     }
+     },
+     "frames": [
+      0.0,
+      0.07,
+      0.16,
+      0.26,
+      0.3,
+      0.42,
+      0.51,
+      0.58
+     ]
     },
     "attack_lute": {
      "dur": 0.39,
      "loop": false,
      "beats": {
-      "frames": [
-       0.0,
-       0.06,
-       0.14,
-       0.18,
-       0.29
-      ],
       "impact": 0.18,
       "release": 0.18
-     }
+     },
+     "frames": [
+      0.0,
+      0.06,
+      0.14,
+      0.18,
+      0.29
+     ]
     },
     "attack_ribbon": {
      "dur": 0.4,
      "loop": false,
      "beats": {
-      "frames": [
-       0.0,
-       0.06,
-       0.15,
-       0.19,
-       0.3
-      ],
       "impact": 0.19,
       "release": 0.19
-     }
+     },
+     "frames": [
+      0.0,
+      0.06,
+      0.15,
+      0.19,
+      0.3
+     ]
     },
     "attack_scythe": {
      "dur": 0.61,
      "loop": false,
      "beats": {
-      "frames": [
-       0.0,
-       0.06,
-       0.14,
-       0.25,
-       0.29,
-       0.39,
-       0.48,
-       0.55
-      ],
       "impact": 0.29,
       "release": 0.29
-     }
+     },
+     "frames": [
+      0.0,
+      0.06,
+      0.14,
+      0.25,
+      0.29,
+      0.39,
+      0.48,
+      0.55
+     ]
     },
     "attack_sword": {
      "dur": 0.61,
      "loop": false,
      "beats": {
-      "frames": [
-       0.0,
-       0.06,
-       0.14,
-       0.25,
-       0.29,
-       0.39,
-       0.48,
-       0.55
-      ],
       "impact": 0.29,
       "release": 0.29
-     }
+     },
+     "frames": [
+      0.0,
+      0.06,
+      0.14,
+      0.25,
+      0.29,
+      0.39,
+      0.48,
+      0.55
+     ]
     },
     "attack_knife": {
      "dur": 0.61,
      "loop": false,
      "beats": {
-      "frames": [
-       0.0,
-       0.06,
-       0.14,
-       0.25,
-       0.29,
-       0.39,
-       0.48,
-       0.55
-      ],
       "impact": 0.29,
       "release": 0.29
-     }
+     },
+     "frames": [
+      0.0,
+      0.06,
+      0.14,
+      0.25,
+      0.29,
+      0.39,
+      0.48,
+      0.55
+     ]
     },
     "attack_wand": {
      "dur": 0.61,
      "loop": false,
      "beats": {
-      "frames": [
-       0.0,
-       0.06,
-       0.14,
-       0.25,
-       0.29,
-       0.39,
-       0.48,
-       0.55
-      ],
       "impact": 0.29,
       "release": 0.29
-     }
+     },
+     "frames": [
+      0.0,
+      0.06,
+      0.14,
+      0.25,
+      0.29,
+      0.39,
+      0.48,
+      0.55
+     ]
     },
     "attack_hammer": {
      "dur": 0.61,
      "loop": false,
      "beats": {
-      "frames": [
-       0.0,
-       0.06,
-       0.14,
-       0.25,
-       0.29,
-       0.39,
-       0.48,
-       0.55
-      ],
       "impact": 0.29,
       "release": 0.29
-     }
+     },
+     "frames": [
+      0.0,
+      0.06,
+      0.14,
+      0.25,
+      0.29,
+      0.39,
+      0.48,
+      0.55
+     ]
     }
    },
    "layer": "whole"

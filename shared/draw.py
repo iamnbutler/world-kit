@@ -719,7 +719,7 @@ RAMPS['shallows'] = ['#1a3040', '#1e5561', '#317f81', '#5da7a2', '#96cec4']
 RAMPS['straw'] = ['#2a311a', '#575129', '#86723b', '#ae965a', '#cfbd85']
 # heath: heather's mat, dull brown-purple (steps 0-3, chroma <= 0.046); step 4 the bloom, mauve, for sparse flecks
 RAMPS['heath'] = ['#211c2b', '#473345', '#6b4e5e', '#8e6c79', '#b984ad']
-# figure ramps (rig/src/palette.ts, kit 1.9): Dawnmere's class colours (new-game tools/art/palette.mjs), one per hero
+# figure ramps (rig/src/palette.ts): Dawnmere's class colours (new-game tools/art/palette.mjs), one per hero
 # profession, for the figures family's people; kit albedo never snaps to them
 RAMPS.update({
     'vanguard': ['#420106', '#913a32', '#bc7163', '#e7a999', '#ffe9e2'], 'lancer': ['#361304', '#764831', '#bb8464', '#e2b597', '#ffeadc'],

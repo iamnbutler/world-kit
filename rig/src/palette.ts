@@ -47,7 +47,7 @@ export const RAMPS: Record<string, string[]> = {
   // heath (kit 1.7): heather's mat, dull brown-purple on steps 0-3 (chroma <= 0.046); step 4
   // is the bloom (mauve, chroma 0.085), for sparse flecks only. Vegetation pieces reach it by colourway or by name.
   heath:    ['#211c2b', '#473345', '#6b4e5e', '#8e6c79', '#b984ad'],
-  // Figure ramps (kit 1.9, families/figures): Dawnmere's class colours (new-game tools/art/palette.mjs), one per hero
+  // Figure ramps (families/figures): Dawnmere's class colours (new-game tools/art/palette.mjs), one per hero
   // profession, carried by the figures' palette atlas. Never snapped to; kept last so every older id stays put.
   vanguard:  ['#420106', '#913a32', '#bc7163', '#e7a999', '#ffe9e2'],
   lancer:    ['#361304', '#764831', '#bb8464', '#e2b597', '#ffeadc'],
@@ -87,6 +87,14 @@ export function oklab([r, g, b]: [number, number, number]): [number, number, num
 export const ENTRIES: Entry[] = [];
 for (const [ramp, steps] of Object.entries(RAMPS)) steps.forEach((hex, step) => { const rgb = hexRgb(hex); ENTRIES.push({ hex, ramp, step, rgb, lab: oklab(rgb) }); });
 for (const hex of GLOW) { const rgb = hexRgb(hex); ENTRIES.push({ hex, ramp: 'glow', step: 4, rgb, lab: oklab(rgb) }); }
+
+/** The palette entry with exactly this colour (sRGB 0..1), or null: the figures' atlas carries exact palette colours,
+ *  the class ramps among them, which nearestAlbedo() never picks. */
+const EXACT = new Map(ENTRIES.filter((e) => e.ramp !== 'glow').map((e) => [e.hex.toLowerCase(), e]));
+export function exactEntry(rgb: [number, number, number]): Entry | null {
+  const h = '#' + rgb.map((c) => Math.round(c * 255).toString(16).padStart(2, '0')).join('');
+  return EXACT.get(h) ?? null;
+}
 
 // Ramps that kit albedo may snap to. Ink is reserved for outlines; glow for emissives; clay and terra for roofs.
 const ALBEDO = ENTRIES.filter((e) => e.ramp !== 'ink' && e.ramp !== 'glow' && !ROLE_ONLY.includes(e.ramp));

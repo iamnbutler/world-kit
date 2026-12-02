@@ -71,9 +71,14 @@ def clips_for(look_id, L):
         if n in ('throw', 'toss') and 'impact' in beats: beats['release'] = beats['impact']
         out[n] = {'samples': samples, 'loop': n in LOOP, 'dur': dur, 'beats': beats}
     run = out['run']; run['speed'] = stride_speed(run['samples'], run['dur'])
+    if L['kind'] == 'townsfolk':   # townsfolk walk and turn; they don't fight or fall
+        derive = ('walk', 'turn')
+    else:
+        derive = ('walk', 'turn', 'block', 'stun', 'corpse')
     idle0 = out['idle']['samples'][0]
     # walk: rig48's run is a quick march; the walk is the same steps 1.45 times slower, upright, with a smaller bob
     k = 1.45; walk = []
+    if 'walk' not in derive: return out
     for s in resample(run['samples'], run['dur'], run['dur'] * k):
         w = dict(s); w['chestLean'] = s.get('chestLean', 0) * 0.35
         w['root'] = [s['root'][0], s['root'][1] * 0.5, s['root'][2]]; w['squash'] = s.get('squash', 0) * 0.5
@@ -87,6 +92,7 @@ def clips_for(look_id, L):
                 (0.3, nudge(dict(idle0, bodyYaw=sgn * 70 * D), {trail: [0, 1.4, 0], 'squash': 0.3})),
                 (0.42, dict(idle0, bodyYaw=sgn * 90 * D))]
         out[name] = {'samples': keyed(keys), 'loop': False, 'dur': 0.42, 'beats': {}, 'root_motion': {'yaw': sgn * -90}}
+    if 'block' not in derive: return {k2: out[k2] for k2 in sorted(out, key=lambda n: (ORDER.index(n) if n in ORDER else 99, n))}
     # block: the guard up (a shield turned square in front, or the weapon held across), set in 0.12 s and held
     has_shield = any(it['family'] == 'shield' for it in L['look']['items'].values())
     guard = nudge(idle0, {'squash': 0.9, 'chestLean': 5 * D})
@@ -127,8 +133,9 @@ def meta(clips, unit):
     m = {}
     for n, c in clips.items():
         e = {'dur': round(c['dur'], 4), 'loop': c['loop']}
-        b = {k: (round(v, 4) if not isinstance(v, list) else [round(x, 4) for x in v]) for k, v in c['beats'].items()}
+        b = {k: round(v, 4) for k, v in c['beats'].items() if k != 'frames'}
         if b: e['beats'] = b
+        if c['beats'].get('frames'): e['frames'] = [round(x, 4) for x in c['beats']['frames']]   # rig48's authored frame starts
         if 'speed' in c: e['speed'] = round(c['speed'] * unit, 4)
         if 'root_motion' in c: e['root_motion'] = c['root_motion']
         m[n] = e

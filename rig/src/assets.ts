@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js';
-import { nearestAlbedo, entry, GLOW, rampId, GLOW_ID, RAMP_NAMES, type Entry } from './palette';
+import { nearestAlbedo, exactEntry, entry, GLOW, rampId, GLOW_ID, RAMP_NAMES, type Entry } from './palette';
 import { litMaterial, glowMaterial, shingleMaterial } from './materials';
 
 export type Manifest = {
@@ -132,7 +132,8 @@ function remapMesh(mesh: THREE.Mesh, key: string, remap: Remap, textured = false
         continue;
       }
       const authored = /^ramp_([a-z]+)_(\d)$/.exec(src.name ?? '');
-      e = authored ? entry(authored[1], +authored[2]) : nearestAlbedo(rgb, remap.only);
+      // the figures' atlas (`palette`) holds exact palette colours, class ramps included
+      e = authored ? entry(authored[1], +authored[2]) : (src.name === 'palette' && exactEntry(rgb)) || nearestAlbedo(rgb, remap.only);
       const to = remap.ramps?.[e.ramp];
       if (to) e = entry(to, e.step);
       tally[e.ramp] = (tally[e.ramp] ?? 0) + 1;
@@ -277,7 +278,9 @@ export async function ownInstance(key: string): Promise<THREE.Object3D> {
     gltf.scene.traverse((o: any) => { if (o.isMesh && o.material.map?.name) names.add(o.material.map.name); });
     await Promise.all([...names].map(async (n) => swaps.set(n, await textureFromSet(set, n))));
   }
-  const obj = gltf.scene.clone(true) as THREE.Object3D;
+  const meta = idx.pieces?.[name] ?? {};
+  // a figure (families/figures) is skinned: clone its skeleton with it
+  const obj = (gltf.parser?.json?.skins?.length ? SkeletonUtils.clone(gltf.scene) : gltf.scene.clone(true)) as THREE.Object3D;
   obj.traverse((o: any) => {
     if (!o.isMesh) return;
     const src = o.material as THREE.MeshStandardMaterial;
@@ -311,6 +314,7 @@ export async function ownInstance(key: string): Promise<THREE.Object3D> {
     ((remapLog['own'] ??= {})[ramp] = (remapLog['own'][ramp] ?? 0) + 1);
   });
   const wrap = new THREE.Group(); wrap.add(obj); wrap.userData.key = cwName ? `${key}!${cwName}` : key; wrap.userData.kind = 'own';
+  if (meta.slot === 'figure') await dressFigure(obj, meta);
   return wrap;
 }
 
@@ -333,6 +337,31 @@ export async function instance(key: string, remap: Remap = {}): Promise<THREE.Ob
   wrap.userData.key = key;
   wrap.userData.kind = m.kind;
   return wrap;
+}
+
+// Figures (families/figures, docs/figures.md): a skinned body with its items hung on the socket bones, standing in its
+// look's idle until an Actor plays something else. meta: the figure's kit.json entry (`clips`: its libraries, the
+// look's last; `items`: the pieces it holds).
+export async function dressFigure(obj: THREE.Object3D, meta: any) {
+  const bones: Record<string, THREE.Object3D> = {};
+  obj.traverse((o: any) => { if (o.isBone) bones[o.name] = o; });
+  const idx = await kit();
+  for (const it of meta.items ?? []) {
+    const socket = idx.pieces?.[it]?.socket; if (!socket || !bones[socket]) continue;
+    const w = await ownInstance('own:' + it); bones[socket].add(w);
+  }
+  const libs: string[] = meta.clips ?? [];
+  const c = await ownClip(libs, 'idle');
+  if (c) { const mx = new THREE.AnimationMixer(obj); mx.clipAction(c).play(); mx.update(0); }
+}
+/** A figure clip by name from the first of its libraries (look first) that has it. */
+export async function ownClip(libs: string[], name: string): Promise<THREE.AnimationClip | null> {
+  for (const lib of [...libs].reverse()) {
+    const g = await load(`/own/export/figures/${lib}.glb?v=${Date.now() >> 12}`);
+    const a = (g.animations as THREE.AnimationClip[]).find((x) => x.name === name);
+    if (a) return a;
+  }
+  return null;
 }
 
 // Clip library: one AnimationClip per name, bound by bone name onto any medium-rig body.

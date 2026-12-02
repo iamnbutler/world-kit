@@ -40,6 +40,7 @@ chromium: node_modules   # the headless browser render and look drive (once; qui
 # each family's sheet scene, for make preview
 SHEET_houses = kit
 SHEET_attachments = attachments
+SHEET_figures = figures
 SHEET = $(or $(SHEET_$(FAMILY)),$(FAMILY))
 preview: node_modules index   ## look through the pixel pass at the game camera: PIECE=cart_a, FAMILY=props (its sheet) or SCENE=corner&seed=7
 	bun rig/scripts/ingest.ts
@@ -71,4 +72,8 @@ release:          ## after bumping shared/VERSION: rebuild everything (with the 
 	mkdir -p releases && cp export/kit.json releases/kit-$(VERSION).json
 	@echo "now commit export/ textures/ blend/ releases/, tag v$(VERSION) and push with --tags"
 
-.PHONY: build build-all textures index check chromium preview serve render recipes look qa release
+figures: node_modules index   ## the figures through the rig's pixel pass (renders/figures/: lineup, far zoom, dusk, moves) and Blender clip sheets: make figures LOOKS=vanguard,lancer
+	URL=http://127.0.0.1:$(PORT)/ LOOKS=$(or $(LOOKS),vanguard) bun tools/figures/shots.ts renders/figures
+	for lk in $$(echo $(or $(LOOKS),vanguard) | tr , ' '); do $(BLENDER) -b --factory-startup -P tools/figures/look.py -- clips renders/figures/clips_$$lk.png $$lk medium >/dev/null 2>&1 && echo renders/figures/clips_$$lk.png; done
+
+.PHONY: figures build build-all textures index check chromium preview serve render recipes look qa release

@@ -8,7 +8,8 @@ const NG = process.argv[2] ?? `${process.env.HOME}/code/new-game`;
 const R = `${NG}/tools/art/rig48`;
 const { BASE, scalePose, sample } = await import(`${R}/skel.mjs`);
 const { bodyOf } = await import(`${R}/props.mjs`);
-const LOOKS = ['vanguard', 'lancer', 'warden', 'invoker', 'arcanist', 'mystic', 'lumen', 'bard', 'ebbkeeper', 'wraith'];
+// the looks to snapshot: rig48/looks/<file>.mjs; LOOKS=a,b overrides (the townsfolk join the same way)
+const LOOKS = process.env.LOOKS ? process.env.LOOKS.split(',') : ['vanguard', 'lancer', 'warden', 'invoker', 'arcanist', 'mystic', 'lumen', 'bard', 'ebbkeeper', 'wraith'];
 const FPS = 30;
 const r3 = (x: any): any => (Array.isArray(x) ? x.map(r3) : typeof x === 'number' ? Math.round(x * 1000) / 1000 + 0 : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, r3(v)])) : x);
 // a sample keeps only what differs from BASE (the solver starts from BASE)
@@ -16,7 +17,7 @@ const lean = (o: any) => Object.fromEntries(Object.entries(r3(o)).filter(([k, v]
 const out: any = { source: 'new-game tools/art/rig48', fps: FPS, base: r3(BASE), looks: {} };
 for (const id of LOOKS) {
   const mod = await import(`${R}/looks/${id}.mjs`);
-  const look = Object.values(mod).find((v: any) => v && v.id === id && v.regions) as any;
+  const look = (Object.values(mod).find((v: any) => v && v.id === id && v.regions) ?? Object.values(mod).find((v: any) => v && v.regions && v.face)) as any;   // a townsperson's id is tf-<file>
   const clips: any = {};
   for (const c of mod.CLIPS as any[]) {
     const name = c.grip ? `${c.name}@${c.grip}` : c.name;

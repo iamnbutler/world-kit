@@ -23,7 +23,8 @@ const one = (name: string, cw = '') => (): SceneDesc => ({
   name: `piece:${name}${cw ? '!' + cw : ''}`, size: [24, 24], base: 'grass', noGround: true, focus: [0, 0], time: 'day',
   times: { day: { ...DAY, bg: BG }, dusk: { ...DUSK, bg: BG } },
   regions: [], lights: [], actors: [],
-  props: [{ m: `own:${name}`, p: [0, 0], r: 180, y: 0, ...(cw ? { c: cw } : {}) }], ...sea(name),
+  // figures (and creatures) face +Z already, toward the default camera; the kit's other pieces face -Z
+  props: [{ m: `own:${name}`, p: [0, 0], r: /^figure/.test(kit.pieces[name]?.slot ?? '') || kit.pieces[name]?.facing ? 0 : 180, y: 0, ...(cw ? { c: cw } : {}) }], ...sea(name),
 });
 registerScenes(Object.fromEntries(Object.entries(kit.pieces as Record<string, any>).flatMap(([n, pc]) => [
   [`piece:${n}`, one(n)],

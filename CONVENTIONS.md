@@ -15,6 +15,7 @@ The kit is split into families. Each family has its own build script, `.blend`, 
 | `attachments` | Things fixed to a building at a decoration point: lanterns, signs, window boxes, awnings, downpipes, ivy |
 | `landmarks` | One-off structures off the bay grid: windmill, bell-cote, water wheel, barn doors, market hall parts. Walls and roofs come from `houses` |
 | `vegetation` | Bushes, grass tufts, rocks, heaps (sacks, hay, logs), shrubs and trees, built from scripted shapes on our ramps |
+| `figures` | People: the humanoid skeleton, heroes, foes and townsfolk in gear tiers, their held items, and the motion library ([docs/figures.md](docs/figures.md)) |
 
 ### What a family's build writes
 
@@ -128,6 +129,7 @@ Piece names are unique across the kit (`make index` fails on a duplicate). Each 
 - **props:** the object's name (`barrel_`, `crate_`, `sack_`, `cart_`, `stall_`, `well_` ...);
 - **attachments:** `lantern_`, `sign_`, `awning_`, `windowbox_`, `downpipe_`, `ivy_`, `bunting_`, `street_` (banners over a street), `flag_`, `guild_` ... (the earlier `wall_lantern_a` and `window_box_flowers_a` keep their names, and the roof decals keep `roof_patch_` and `roof_moss_`);
 - **landmarks:** the structure's name (`windmill_`, `tower_`, `spire_`, `hall_`, `barn_`, `hull_`, `shed_`, `cottage_`, `standing_stone_` ...);
+- **figures:** `figure_` (`figure_<look>_<tier>`, `figure_item_<look>_<item>`, `figure_anims_<look>`);
 - **vegetation:** `tree_`, `bush_` (hedge clumps are `bush_hedge_*`; `hedge_` belongs to lines), `tuft_`, `rock_`, `heap_`, `grass_`, `gorse_`, `heather_`, `lily_`, `reeds_`.
 
 Within that, `family_part_variant`, lower case: `wall_frame_post_a`, `door_slice_l`, `window_grid_a`. An infill cut for a hole is `infill_<infill>__<hole>` (double underscore). Variants that change the look but not the fit are `_a`, `_b`, `_c`. Slices of a spanning piece end in `_l`, `_r`, `_mid_<v>` and `_key_<v>` (see "Spanning pieces: slices"); an end's own variants put the side last (`gate_arch_lane_piers_l`).
@@ -321,6 +323,15 @@ Inland cliffs (`cliff_rock_*`, `cliff_earth_*`), slopes (`hill_slope_*`), hills 
 - **`lawn_cut`:** a list of regions `{ poly: [[x, z], …], y }` in the piece's glTF frame, `y` over its origin. A piece's own turf top sits 0.11 under the level's height, just under the lawn (at -0.08 over a level); where its crest swings back behind the edge line the level's lawn would hang over the drop, so a renderer cuts `lawn_cut` out of whichever lawn lies at that height (the ground's, or a level's), as it cuts water (`rig/src/water.ts`, `pieceLawnCuts`).
 - **Hills** stand on any lawn or level and take its height (place them at the level's `y`). Their heightfield dips under the lawn toward the footprint's edge, so the lawn draws the hill's outline where the two cross: a soft contour, never the footprint. kit.json `size[1]` is the summit's height.
 - **Details:** a cave mouth (dark inside, no interior), a shelf along an h36 face, a seam of ivy and cart ramps are cliff pieces of their own, joining as the rest.
+
+## Figures: skinned and animated pieces
+
+The figures family ([docs/figures.md](docs/figures.md)) is the kit's one family of skinned pieces. What differs from the rest:
+- **Frame:** feet at the origin, facing **+Z** in glTF, Y up; a hero 2.4 tall. Every armature object is named `rig`, and its joints are the humanoid skeleton's bones by name (`kit.json` top level `skeleton`). The joint nodes, and the armature node over them, carry the rest pose; every other node still exports in its own frame.
+- **One material:** `palette`, an atlas with a 4 × 4 px cell per ramp step (`textures/figures/palette.png`), so a figure is one draw; `glow` for what shines. `make check` allows `palette` on `figure*` slots only. The class ramps (`vanguard` … `ebbkeeper`) are figure ramps: carried by name, never snapped to.
+- **Items** are separate pieces built in the frame of the socket they hang from, parented to its joint with no offset.
+- **Motion** is actions on the skeleton in `figure_anims_*` pieces (not `sway`/`loop`): rotations on every bone, locations on `root`, `hips` and `socket_shield`, so any humanoid plays any clip. A library's kit.json `clips` gives each clip's `dur`, `loop`, `beats` (`impact`, `release`), `frames`, `speed` and `root_motion`.
+- **Designs** come from new-game's rig48 through a committed snapshot (`families/figures/rig48_clips.json`, `tools/figures/dump_rig48.ts`); the build reads only the snapshot.
 
 ## Versioning
 
