@@ -489,7 +489,9 @@
       "anchor_*",
       "chain_heap_*",
       "timber_salvage_*",
-      "figurehead_*"
+      "figurehead_*",
+      "capstan_*",
+      "slipway_*"
      ],
      "except": [
       "dock_boat_*",

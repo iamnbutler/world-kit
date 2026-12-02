@@ -954,6 +954,36 @@ export const RECIPES: Recipe[] = [
     },
   },
   {
+    name: 'boatyard',
+    title: 'A boatyard under the quay',
+    blurb: 'Three slips at the foot of a tall quay, a boat cradle on the ways, a capstan on the quay and a ropewalk behind it.',
+    about: 'A boatyard on the harbour mud: a slipway run laid along the foot of the tall granite quay, a cradle on one slip, the capstan that hauls it up and a covered ropewalk along the quay top.',
+    notes: [
+      'The quay (edge_quay_h18_mid_*) stands on its edge line with its paving on a 1.50 level behind it',
+      'The slipway shares the quay\'s origin line: slipway_l + mids + slipway_r laid along it, each slip running out 7.5 over the mud',
+      'Each slip\'s centre line is a seam; slipway_cradle_a goes on one at the same origin line, and the capstan stands on the quay above it',
+      'The ropewalk is one bay per slice, ropewalk_l + mids + ropewalk_r, on the quay top',
+    ],
+    size: [17.5, 17.5],
+    build: () => {
+      const Q = 1.5;
+      const quay = cells(-7.5, 7.5).map((x, i) => own(i % 3 === 2 ? 'edge_quay_h18_mid_b' : 'edge_quay_h18_mid_a', x, 0, 0));
+      const paving = tiles(cells(-7.5, 7.5), cells(-6.25, -1.25), () => 'ground_flag_tile_a').map((p) => ({ ...p, y: Q }));
+      const slip = [own('slipway_l', -3.125, 0), own('slipway_mid_a', -1.25, 0), own('slipway_mid_b', 1.25, 0), own('slipway_r', 3.125, 0)];
+      const walk = [own('ropewalk_l', -5.0, -5.0, 0, Q), own('ropewalk_mid_a', -2.5, -5.0, 0, Q), own('ropewalk_mid_b', 0, -5.0, 0, Q),
+                    own('ropewalk_mid_a', 2.5, -5.0, 0, Q), own('ropewalk_r', 5.0, -5.0, 0, Q)];
+      return {
+        props: [
+          ...quay, ...paving, ...slip, ...walk,
+          own('slipway_cradle_a', 0, 0), own('capstan_a', 0.4, -2.0, 0, Q), own('bollard_a', -5.6, -0.6, 0, Q),
+          own('plank_stack_a', 6.4, 3.2, 80), own('sawhorse_b', 5.8, 5.4, 20), own('barrel_a', -5.4, 1.6), own('rope_coil_a', -6.4, 2.6),
+        ],
+        levels: [{ rect: [-8.75, -8.75, 8.75, 0], y: Q }],
+        regions: [{ mat: 'dirt', rect: [-8.75, 0, 8.75, 8.75], jitter: 0.3 }],
+      };
+    },
+  },
+  {
     name: 'field-plot',
     title: 'A field with a scarecrow',
     blurb: 'Furrow tiles with crops on them, a turf margin, a rail fence with a field gate, and the harvest at the edge.',

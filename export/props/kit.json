@@ -11145,6 +11145,55 @@
    ],
    "layer": "ground"
   },
+  "capstan_a": {
+   "slot": "prop_ground",
+   "origin": "bottom centre (the spindle's axis)",
+   "prop": "capstan",
+   "state": "bars shipped",
+   "states": [
+    "capstan_a"
+   ],
+   "attach": [
+    "quay",
+    "yard"
+   ],
+   "cluster": [
+    "quay"
+   ],
+   "place": [
+    "quay",
+    "harbour",
+    "slipway_head",
+    "dock"
+   ],
+   "walkable": false,
+   "top": 1.0,
+   "decor": [
+    {
+     "name": "rope",
+     "at": [
+      0.2,
+      0.04,
+      0.8
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "note": "A harbour capstan, 1.6 across its bars and 1.1 tall: a waisted timber barrel with whelps on an iron-bound octagonal step, an iron pawl ring at its foot, a broad drumhead with four square sockets. Three bars are shipped level (at 0.90); the fourth lies out, leant against the barrel under its empty socket. Three turns of rope round the waist, the hauling part running off along +Z (glTF) to the `rope` point. Stand it 1.5-2.5 back from a quay edge with that side to the water, or at the head of a slipway (slipway_*) to haul boats up the ways.",
+   "size": [
+    1.53,
+    1.13
+   ],
+   "footprint": [
+    1.53,
+    1.77
+   ],
+   "layer": "ground"
+  },
   "stall_shambles_l": {
    "slice": "l",
    "slice_set": "stall_shambles",

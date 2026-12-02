@@ -334,6 +334,7 @@ def build():
     P += water()
     P += pier()
     P += quay_h18()
+    P += slipway()
     P += gangways()
     P += curved_banks()
     P += shore()
@@ -4625,6 +4626,7 @@ def iw_meta():
 
 exec(open(os.path.join(HERE, 'land.py')).read())     # inland cliffs, hills, scree
 exec(open(os.path.join(HERE, 'square.py')).read())   # a city square's patterned paving, dais, steps and sunken court
+exec(open(os.path.join(HERE, 'slipway.py')).read())  # the boatyard's slipway and cradle (slipway.py)
 
 # ================================================================ metadata
 UP = [0, 1, 0]
@@ -5238,6 +5240,7 @@ for n_ in ('pier_pile_l', 'pier_pile_mid_a', 'pier_pile_r', 'pier_pile_a', 'dock
     _P[n_]['in_water'] = True
 
 crops_meta(_P)
+slipway_meta(_P)
 
 def layer(name, m, lo, hi):
     """kit.json `layer`: everything is `ground` but the covered bridge, which carries its own roof."""
