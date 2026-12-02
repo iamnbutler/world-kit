@@ -227,6 +227,7 @@ def build_creature(cr):
 
 import tempfile, shutil
 STAGE = tempfile.mkdtemp(prefix='creatures-')
+EXTRA = []   # pieces written straight to STAGE (items, the humanoid undead), not armature objects
 
 def export_now(ao):
     """Export one creature as soon as it is built, its actions as they are (no sampling, so the GLB holds exactly
@@ -329,10 +330,39 @@ def canon_glb(path):
     glb = struct.pack('<III', 0x46546C67, 2, 28 + len(js) + len(out)) + struct.pack('<II', len(js), 0x4E4F534A) + js + struct.pack('<II', len(out), 0x004E4942) + bytes(out)
     open(path, 'wb').write(glb)
 
+def build_item(name, parts):
+    """A held item (no skeleton): its parts in its socket's frame (docs/figures.md, Sockets; in Blender the item runs
+    along +Z and its flat faces -Y), exported at once like a creature."""
+    me = bpy.data.meshes.new(name); ob = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(ob)
+    mats = []
+    for p in parts:
+        mn = mat_of(p[1].split(':')[0])
+        if mn not in mats: mats.append(mn)
+    for mn in mats: me.materials.append(material(mn))
+    bm = bmesh.new(); uvl = bm.loops.layers.uv.verify()
+    for _, m, pts in parts:
+        ramp, step = (m.split(':') + ['2'])[:2]
+        tb = bmesh.new()
+        bmesh.ops.convex_hull(tb, input=[tb.verts.new(tuple(round(c, 4) for c in p)) for p in pts])
+        for v in [v for v in tb.verts if not v.link_faces]: tb.verts.remove(v)
+        bmesh.ops.dissolve_limit(tb, angle_limit=0.001, verts=tb.verts[:], edges=tb.edges[:])
+        if len(tb.faces) < 4: tb.free(); continue
+        vm = {v: bm.verts.new(v.co) for v in tb.verts}; made = []
+        for f in tb.faces:
+            nf = bm.faces.new([vm[v] for v in f.verts]); nf.material_index = mats.index(mat_of(ramp)); made.append(nf)
+            for l in nf.loops: l[uvl].uv = ((int(step) + 0.5) / 5.0 if ramp != 'glow' else 0.5, 0.5)
+        tb.free(); orient_out(made)
+    bm.normal_update(); bm.to_mesh(me); bm.free()
+    bpy.ops.object.select_all(action='DESELECT'); ob.select_set(True); bpy.context.view_layer.objects.active = ob
+    bpy.ops.export_scene.gltf(filepath=os.path.join(STAGE, name + '.glb'), export_format='GLB', use_selection=True, export_yup=True,
+                              export_apply=False, export_materials='EXPORT', export_image_format='AUTO', export_animations=False)
+    canon_glb(os.path.join(STAGE, name + '.glb'))
+    return ob
+
 def export_creatures(objs):
     """kitlib.export for skinned pieces: each was exported when it was built (export_now); move them into place."""
     os.makedirs(kitlib.OUT, exist_ok=True)
-    for ao in objs: shutil.move(os.path.join(STAGE, ao.name + '.glb'), os.path.join(kitlib.OUT, ao.name + '.glb'))
+    for n in [ao.name for ao in objs] + EXTRA: shutil.move(os.path.join(STAGE, n + '.glb'), os.path.join(kitlib.OUT, n + '.glb'))
 
 # ---------------------------------------------------------------- the step strips
 def draw_steps(ramps):
