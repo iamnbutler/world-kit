@@ -32,6 +32,11 @@ Pieces of one `skeleton` share its bone names, so a game can treat them alike (a
 | `quad` | `root`, `body` (the torso's pivot), `chest`, `hips`, `neck`, `head`, `jaw`, `tail`, `tail2`, `leg_{fl,fr,rl,rr}_{up,lo}` | hounds, boars |
 | `blob` | `root`, `body` (at the ground; scale it to squash), `mid`, `top`; the gel's weights blend up them | slimes |
 | `wisp` | `root`, `core` (hovers at `hover`), `flame_b`, `flame_l`, `flame_r`, `sparks` | the cinder wisp |
+| `stalk` | `root`, `stem`, `stem2` (soft), `cap`, `foot_l`, `foot_r` (+ `shelf1..3`, `sprout1..3`) | mushrooms |
+| `brute` | `root`, `hips`, `torso`, `head`, `jaw`, `arm_{l,r}_{up,lo}`, `leg_{l,r}` | the thrall, the colossus |
+| `crawler` | `root`, `body`, `head`, `leg_{l,r}{1..n}_{up,lo}` (`legs`: n) | the spitter, the mite, the crawling skull |
+| `giant` | `root`, `hips`, `chest`, `head`, `jaw`, `arm_{l,r}_{up,lo}` (+ `leg_{l,r}`) | Kelvast, Haldrask, Old Rime |
+| `bird` | `root`, `body`, `neck`, `head`, `beak`, `tail`, `wing_{l,r}`, `wing_{l,r}2`, `leg_{l,r}` | the squall-gull, the Ungrounded |
 
 Parts are skinned rigidly to one bone (a hound is a puppet of hulls, which reads at the camera and keeps the mesh low),
 except soft bodies, whose weights are a function of height.
@@ -51,7 +56,10 @@ The names are the figures family's (rig48's), so the game asks every character t
 | `dead`, `corpse` | once; loop (dead's last pose, held) | all (a wisp's corpse is a cinder at the ground, and it carries `corpse: false`: the game leaves nothing) |
 | `spawn` | once | slimes (up from a puddle) |
 | `split` | once | the brood slime and the Bog King (they burst; the game spawns the small ones) |
-| `slam`, `submerge`, `submerged`, `rise` | | the Bog King's Royal Slam and sinking phase |
+| `slam`, `submerge`, `submerged`, `rise` | | the Bog King (Royal Slam, sinking); the Gillmother's Cap Slam; Kelvast's sink |
+| `roar` | once, `beats.release` | giants (Bellow, Brinesong), the Ungrounded (Gale Call) |
+| `stomp`, `fling`, `lash` | once | Haldrask (Cave In), Old Rime (Frozen Blows), the Ungrounded (Tail Lash) |
+| `takeoff`, `fly`, `fly_cast`, `land` | once, loop, once, once | the Ungrounded's aloft phase |
 
 Clip metadata in kit.json: `clips: {name: {dur, loop, beats?: {impact | release: seconds}, speed?}}`. Clips are in
 place: no root motion. The game turns and moves the piece.
@@ -87,3 +95,19 @@ glow; bosses take a third for a crown or a sword.
 | `slime_blight_a` | blight-slime | toxic heart, drips down its flanks |
 | `slime_bogking_a` | king-slime | 2 H, gold crown, heavy brow, a swallowed sword and skull |
 | `wisp_cinder_a` | cinder-wisp | a glowing core under three flame tongues |
+| `slime_spumeling_a` | spumeling | foam lobes curling forward like a breaking wave |
+| `mushroom_puffcap_a`, `_sporeling_a` | puffcap; sporeling, glade-sporeling | ember cap, bone spots |
+| `mushroom_rotcap_a`, `_glowcap_a`, `_shelfcap_a` | rotcap, glowcap, shelfcap | warted dark cap; moss cap with bright spots; three bracket shelves |
+| `mushroom_sporemother_a` | sporemother | elite: stone cap with gold spots over gills, bark stem |
+| `mushroom_gillmother_a` | gillmother | boss, 2 H: lichen, glowing spots, three sproutlings on the cap |
+| `minion_thrall_a`, `_colossus_a` | grave-thrall, grave-colossus | hunched peat with bolted bone plates and the master's half-mask; the colossus 1.65× with ribs |
+| `minion_spitter_a`, `_mite_a` | grave-spitter, grave-mite | a crawler with a bone maw; a stitched bone shell |
+| `undead_skull_crawler_a` | crawling-skull | a skull on three finger-bone legs a side |
+| `boss_kelvast_a` | kelvast | wreck-barrel hull, stone shoulders and fists, kelp, a caged lantern-eye; stands waist-deep (origin at the waterline) |
+| `boss_haldrask_a` | haldrask | stacked boulders, moss caps, a glowing chest crack |
+| `boss_rime_a` | old-rime | a hooded snow giant on a drift, icicle beard, ice claws |
+| `bird_squallgull_a` | squall-gull | grey storm gull; flies to close |
+| `boss_ungrounded_a` | ungrounded | storm-bird, blue with a bright crest; take-off, flight and landing |
+
+Still to come: the humanoid skeletons (rattlebones, bone archer, shieldbearer, bonecaller, grave knight, the Marrowlord,
+the Last Keeper) on the figures family's humanoid skeleton, and the Ebbkeeper's spirits.

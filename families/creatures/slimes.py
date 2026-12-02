@@ -153,6 +153,19 @@ def build():
               ell('grass:4', surf(2.1, 1.55, -100, 0.9, -0.04), (0.1, 0.08, 0.1), n=5, rings=1), ell('grass:4', surf(2.1, 1.55, 160, 1.0, -0.04), (0.12, 0.09, 0.12), n=5, rings=1)] + drips + mouth('pine', 2.1, 1.55)
     out.append(slime('slime_blight_a', 'pine', 1.55, 2.1, blight, foes=['blight-slime']))
     out.append(bog_king())
+    # the spumeling (Kelvast's add): a clump of foam lobes, low and wide, heaped on top and curling forward like a breaking wave
+    h, w = 1.3, 1.7
+    lobes = [ell('shallows:3' if i % 3 else 'shallows:4', (r * math.cos(math.radians(a)), r * math.sin(math.radians(a)), z), (rr, rr, rr * 0.85), n=6, rings=2)
+             for i, (a, r, z, rr) in enumerate(((0, 0.75, 0.25, 0.3), (60, 0.78, 0.22, 0.28), (120, 0.75, 0.25, 0.3), (180, 0.78, 0.22, 0.28), (240, 0.75, 0.25, 0.3), (300, 0.8, 0.2, 0.28),
+                                                (30, 0.5, 0.75, 0.32), (150, 0.5, 0.7, 0.3), (270, 0.45, 0.78, 0.32), (90, 0.3, 1.05, 0.3), (210, 0.25, 1.02, 0.28)))]
+    curl = [ell('shallows:4', (0, -0.35, 1.25), (0.42, 0.3, 0.2), n=7, rings=2), ell('shallows:3', (0, -0.6, 1.12), (0.32, 0.22, 0.17), n=6, rings=2),
+            ell('shallows:4', (0, -0.78, 0.95), (0.2, 0.16, 0.14), n=6, rings=1)]
+    eyes = [ell('glow', (x * 0.2, -0.7, 0.72), (0.06, 0.04, 0.07), n=5, rings=1) for x in (1, -1)]
+    cr = Creature('slime_spumeling_a', blob_bones(h))
+    cr.add(blob_weights(h), [dome('shallows:2', w * 0.9, h * 0.85)] + lobes + curl + eyes)
+    slime_clips(cr, h, w, caster=False)
+    cr.meta.update(skeleton='blob', foes=['spumeling'], height=round(h + 0.1, 2), radius=0.85, corpse=False, note='a foam clump; dead collapses into foam')
+    out.append(cr)
     return out
 
 def bog_king():

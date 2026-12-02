@@ -265,7 +265,32 @@ def canon_glb(path):
         for c in chans:
             samplers.append(an['samplers'][c['sampler']]); c['sampler'] = len(samplers) - 1
         an['channels'], an['samplers'] = chans, samplers
+    import array
+    # key times onto the frame grid (one platform's exporter leaves them an ulp off, and then shares a time accessor
+    # between channels where the other doesn't), before anything is laid out
+    tbin = bytearray(bin0)
+    for an in d.get('animations', []):
+        for s_ in an['samplers']:
+            a = d['accessors'][s_['input']]; v = d['bufferViews'][a['bufferView']]; o = v.get('byteOffset', 0) + a.get('byteOffset', 0)
+            f = array.array('f', bytes(tbin[o:o + 4 * a['count']])); f = array.array('f', [round(x * FPS) / FPS for x in f])
+            tbin[o:o + 4 * a['count']] = f.tobytes(); a['min'] = [min(f)]; a['max'] = [max(f)]
+    def snap(ai, g):
+        a = d['accessors'][ai]; v = d['bufferViews'][a['bufferView']]; o = v.get('byteOffset', 0) + a.get('byteOffset', 0)
+        n = a['count'] * {'SCALAR': 1, 'VEC3': 3, 'VEC4': 4, 'MAT4': 16}[a['type']]
+        f = array.array('f', bytes(tbin[o:o + 4 * n])); f = array.array('f', [round(x * g) / g + 0.0 for x in f])
+        tbin[o:o + 4 * n] = f.tobytes()
+        if 'min' in a:
+            k = len(a['min']); a['min'] = [min(f[i::k]) for i in range(k)]; a['max'] = [max(f[i::k]) for i in range(k)]
+    done = set()
+    for an in d.get('animations', []):
+        for c in an['channels']:
+            p = c['target']['path']; ai = an['samplers'][c['sampler']]['output']
+            if p in ('translation', 'scale', 'rotation') and ai not in done: done.add(ai); snap(ai, QG if p == 'rotation' else TG)
+    for sk in d.get('skins', []):
+        if sk['inverseBindMatrices'] not in done: done.add(sk['inverseBindMatrices']); snap(sk['inverseBindMatrices'], TG)
+    bin0 = bytes(tbin)
     acc_map, bv_map, new_acc, new_bv, out = {}, {}, [], [], bytearray()
+    by_content = {}
     def bview(i):
         if i not in bv_map:
             v = dict(d['bufferViews'][i]); o = v.get('byteOffset', 0)
@@ -277,8 +302,11 @@ def canon_glb(path):
     def acc(i):
         if i not in acc_map:
             a = dict(d['accessors'][i])
-            if 'bufferView' in a: a['bufferView'] = bview(a['bufferView'])
-            acc_map[i] = len(new_acc); new_acc.append(a)
+            v = d['bufferViews'][a['bufferView']]; o = v.get('byteOffset', 0) + a.get('byteOffset', 0)
+            key = (a['type'], a['componentType'], a['count'], bin0[o:o + v['byteLength'] - a.get('byteOffset', 0)])
+            if key in by_content: acc_map[i] = by_content[key]; return acc_map[i]   # identical data: one accessor, whoever exported it
+            a['bufferView'] = bview(a['bufferView'])
+            acc_map[i] = by_content[key] = len(new_acc); new_acc.append(a)
         return acc_map[i]
     for m in d.get('meshes', []):
         for p in m['primitives']:
@@ -291,19 +319,6 @@ def canon_glb(path):
     for im in d.get('images', []):
         if 'bufferView' in im: im['bufferView'] = bview(im['bufferView'])
     d['accessors'], d['bufferViews'] = new_acc, new_bv
-    import array
-    def snap(ai, g):
-        a = d['accessors'][ai]; v = d['bufferViews'][a['bufferView']]; o = v['byteOffset'] + a.get('byteOffset', 0)
-        n = a['count'] * {'SCALAR': 1, 'VEC3': 3, 'VEC4': 4, 'MAT4': 16}[a['type']]
-        f = array.array('f', bytes(out[o:o + 4 * n])); f = array.array('f', [round(x * g) / g + 0.0 for x in f])
-        out[o:o + 4 * n] = f.tobytes()
-        if 'min' in a:
-            k = len(a['min']); a['min'] = [min(f[i::k]) for i in range(k)]; a['max'] = [max(f[i::k]) for i in range(k)]
-    for an in d.get('animations', []):
-        for c in an['channels']:
-            p = c['target']['path']
-            if p in ('translation', 'scale', 'rotation'): snap(an['samplers'][c['sampler']]['output'], QG if p == 'rotation' else TG)
-    for sk in d.get('skins', []): snap(sk['inverseBindMatrices'], TG)
     for nd in d.get('nodes', []):
         for k, g in (('translation', TG), ('scale', TG), ('rotation', QG)):
             if k in nd: nd[k] = [round(x * g) / g + 0.0 for x in nd[k]]
