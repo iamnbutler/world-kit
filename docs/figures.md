@@ -145,6 +145,12 @@ make build FAMILY=figures
 
 Every look in the snapshot is built: heroes and foes in three tiers, townsfolk once. A foe that isn't in rig48 can be written straight into the JSON's schema, or built in Python with `garments.figure()` on a `Ctx` of your own.
 
+## At the farthest zoom
+
+The game zooms out until a hero is about 17 px tall, five to seven pixels wide. Two things keep the ten professions apart there:
+- **The pixel pass keeps characters' fills.** Up close a character's silhouette is a solid ink line; below 14 px per unit (`params.charInkPpu` in `rig/src/pixel.ts`) it is the figure's own colour darkened, as scenery's is, because an ink line each side would be most of a figure that narrow and every hero turned into the same black stick. A game drawing its own pixel pass should do the same.
+- **Each look differs by value and silhouette, not only hue** (`families/figures/tuning.py`, the kit's changes over rig48's looks): the Ebbkeeper's coral shawl over a dark robe against the Mystic's light teal and long bright blades; the Arcanist's peaked violet hood and light mantle against the Bard's pale wide beret and pink doublet.
+
 ## Looking at them
 
 ```sh

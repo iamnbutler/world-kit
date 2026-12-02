@@ -29,9 +29,12 @@ const shots: { file: string; scene: string; art: string; set: Record<string, unk
 ];
 // SCENE=<name>: one shot of any scene (a family sheet with its stand-in hero, the town) instead
 if (process.env.SCENE) shots.splice(0, shots.length, { file: `${process.env.SCENE.replace(/[^a-z0-9_-]/gi, '_')}.png`, scene: process.env.SCENE, art: '640x360', set: { time: 'day' }, t: 0.5 });
+// EXTRA='{"outline":false}': more rig settings for every shot (comparing pixel-pass options)
+const EXTRA = process.env.EXTRA ? JSON.parse(process.env.EXTRA) : {};
+if (process.env.ONLY) shots.splice(0, shots.length, ...shots.filter((s) => process.env.ONLY!.split(',').includes(s.file)));
 for (const s of shots) {
   const { browser, page, W, H } = await open({ scene: s.scene, art: s.art, chars: true, scale: 1 });
-  await set(page, s.set);
+  await set(page, { ...s.set, ...EXTRA });
   await advance(page, 1 / 30, Math.round(s.t * 30));
   await savePng(await grab(page, W, H), W, H, join(OUT, s.file), s.scale ?? 2);
   console.log(join(OUT, s.file));
