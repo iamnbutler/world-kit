@@ -5179,6 +5179,34 @@
     2.5
    ],
    "layer": "crown"
+  },
+  "tide_gauge_a": {
+   "slot": "prop_attached",
+   "kind": "tide_gauge",
+   "attach": [
+    "quay_face",
+    "wall"
+   ],
+   "variants": [
+    "tide_gauge_a"
+   ],
+   "place": [
+    "quay",
+    "harbour",
+    "strand",
+    "fishery"
+   ],
+   "origin": "on the quay's face line at its ground (edge_quay_h18_* origin: the still water 0.30 under it, the paving 1.50 over it); faces out of the face",
+   "note": "The harbourmaster's tide board: 0.32 wide and 3.2 tall, its foot in the mud at -0.70 and its head 0.94 over the coping, stayed back to the paving. Marked in feet (a black bar every foot, block numerals 0 to 8 on the even feet), the paint bleached grey above the old high-water line at 1.0, a red pointer frozen at low water, weed and mud at the foot. Put it on an edge_quay_h18_mid_* face, at its origin turned to face the water (+Z in the quay's glTF frame), clear of the bollard on mid_b.",
+   "size": [
+    0.72,
+    3.3
+   ],
+   "footprint": [
+    0.72,
+    0.88
+   ],
+   "layer": "ground"
   }
  },
  "family": "attachments"

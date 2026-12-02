@@ -2934,6 +2934,7 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'trades.py'))
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fountains.py')).read())   # a square's big fountains (fountains.py)
 exec(open(os.path.join(HERE, 'market.py')).read())   # the market district's hall, turret and weighhouse (market.py)
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cottages.py')).read())   # the village cottages' privies (cottages.py)
+exec(open(os.path.join(HERE, 'fishery.py')).read())   # the Strand fishery's smokehouse (fishery.py)
 
 def build():
     ps = []
@@ -2971,6 +2972,7 @@ def build():
     fountains_build(B)
     market_build(B)
     cottage_land_build(B)
+    fishery_land_build(B)
     return ps
 
 def meta():
@@ -3207,6 +3209,7 @@ fountains_meta(META['pieces'])
 market_meta(META['pieces'])
 weighhouse_meta(META['pieces'])
 cottage_land_meta(META['pieces'])
+fishery_land_meta(META['pieces'])
 
 LAYER = {
     # on a roof: the bell-cote and cross on a ridge, the church's spire or cap on its tower, the windmill's cap and sails
@@ -3229,7 +3232,7 @@ LAYER = {
 LAYER.update(CASTLE_LAYER)
 LAYER.update(FOUNTAIN_LAYER)
 LAYER.update(MARKET_LAYER)
-LAYER.update({'privy_a': 'whole', 'privy_b': 'whole'})
+LAYER.update({'privy_a': 'whole', 'privy_b': 'whole', 'smokehouse_a': 'whole'})
 def layer(name, m, lo, hi):
     """kit.json `layer`: doors, the market hall's posts and plates (the ground storey's frame), the wheel, stones: `ground`."""
     return LAYER.get(name, 'ground')
