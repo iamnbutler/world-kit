@@ -129,6 +129,19 @@ def humanoid(LOOKS):
         out.setdefault('attack_' + fam, out['attack_axe'])
     return out
 
+def item_state(samples):
+    """what the held items should look like through a clip, from rig48's pose keys (items are rigid, so a state is another
+    piece): ribbon 'coil' (figure_item_ebbkeeper_rod_coil) or 'whip'; arrow true while one is nocked (_arrow on socket_main);
+    knife false while the Warden's right hand draws or the knife is away; lute 'back' (slung) or 'played'"""
+    out = {}
+    rb = [s.get('ribbon') for s in samples if s.get('ribbon')]
+    if rb: out['ribbon'] = 'coil' if rb.count('coil') * 2 >= len(rb) else 'whip'
+    if any('arrow' in s for s in samples): out['arrow'] = any((s.get('arrow', 1) or 0) > 0 and (s.get('draw', 0) or 0) > 0 for s in samples)
+    if any('knife' in s for s in samples): out['knife'] = all((s.get('knife', 1) or 0) > 0 and not (s.get('draw', 0) or 0) > 0 for s in samples)
+    lt = [s.get('lute') for s in samples if 'lute' in s]
+    if lt: out['lute'] = 'back' if lt.count('back') * 2 >= len(lt) else 'played'
+    return out
+
 def meta(clips, unit):
     m = {}
     for n, c in clips.items():
@@ -138,6 +151,8 @@ def meta(clips, unit):
         if c['beats'].get('frames'): e['frames'] = [round(x, 4) for x in c['beats']['frames']]   # rig48's authored frame starts
         if 'speed' in c: e['speed'] = round(c['speed'] * unit, 4)
         if 'root_motion' in c: e['root_motion'] = c['root_motion']
+        st = item_state(c['samples'])
+        if st: e['items'] = st
         m[n] = e
     return m
 

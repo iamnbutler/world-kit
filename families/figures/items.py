@@ -220,18 +220,23 @@ def focus(M, o, c):
     if o.get('glow'): ellip(M, add(cc, [0, 0.1, 0.35]), [0.4, 0.5, 0.4], AX, c.col(o['glow']), W0, lon=5, lat=3)
     return {'release': cc}
 
-def lute(M, o, c):
-    """slung on the back (rig48's P.lute = "back"), in socket_back's frame (+X the figure's right, +Y up, +Z forward)"""
+def lute(M, o, c, played=None):
+    """slung on the back (rig48's P.lute = "back"), in socket_back's frame (+X the figure's right, +Y up, +Z forward); or
+    played (played = (up, face) in socket_main's frame: the neck toward the fretting hand, the board out)"""
     k = o.get('scale', 1); bowl, board, hole = c.col(o['bowl']), c.col(o['board']), c.col(o['hole'])
     neckM, peg = c.col(o.get('neck', o['bowl'])), c.col(o.get('peg', o.get('neck', o['bowl'])))
-    cc = [1.4, -1.1, -0.9]; up = norm([-0.5, 1, 0]); face = [0, 0, -1]; side = norm(cross(up, face)); R = 2.6 * k
+    if played:
+        up, face = played; cc = add(mul(up, -1.6 * k), mul(face, 0.6))
+    else:
+        cc = [1.4, -1.1, -0.9]; up = norm([-0.5, 1, 0]); face = [0, 0, -1]
+    side = norm(cross(up, face)); R = 2.6 * k
     ellip(M, add(cc, mul(face, -0.9 * k)), [R, R * 1.25, 1.3 * k], (side, up, face), bowl, W0, lon=8, lat=5)
     def fn(x, y):
         e = (x / R) ** 2 + (y / (R * 1.25)) ** 2
         if e > 1: return None
         return hole if x * x + (y - R * 0.15) ** 2 < (0.75 * k) ** 2 else board
     plate(M, add(cc, mul(face, 0.15)), side, up, face, R + 0.2, R * 1.25 + 0.2, fn, bowl, W0, thick=0.35, rows=6)
-    n0 = add(cc, mul(up, R * 1.1)); n1 = add(n0, mul(up, o.get('neckBack', 10.5) * k))
+    n0 = add(cc, mul(up, R * 1.1)); n1 = add(n0, mul(up, (o.get('neckLen', 6.2) if played else o.get('neckBack', 10.5)) * k))
     tube(M, n0, n1, 0.5 * k, 0.42 * k, neckM, W0, ref=face, sides=4)
     pb = add(n1, add(mul(up, 1.0 * k), mul(face, -0.9 * k))); tube(M, n1, pb, 0.45 * k, 0.4 * k, peg, W0, ref=face, sides=4)
     return {'release': add(cc, add(mul(up, R * 0.15), mul(face, 0.3)))}
@@ -248,6 +253,17 @@ def glow_cols(look): return {('glow', 0)}
 def stance(L, key, default):
     f = (L['clips'].get('idle') or {}).get('frames') or [{}]
     return f[0].get(key, default)
+
+def played_frame(L, clip):
+    """the lute's neck and face in socket_main's frame at the middle of a played clip: the neck toward the left hand"""
+    import rig
+    f = L['clips'][clip]['frames']; P = rig.pose(f[len(f) // 2])
+    F, J = rig.frames(L['body'], P)
+    h, (x, y, z) = F['hand_r'][0], F['hand_r'][2]
+    def loc(v): return [-dot(v, x), dot(v, y), dot(v, z)]   # the bone's X turns over with the reflection into the GLB's frame
+    up = norm(sub(J['arms']['L']['hand'], h)); face = norm(cross(up, cross(J['cf'], up)))
+    if dot(face, J['cf']) < 0: face = mul(face, -1)
+    return norm(loc(up)), norm(loc(face))
 
 def build(look_id, iid, it, L):
     """-> [(piece name, Mesh in socket-local coords, socket)]"""
@@ -276,6 +292,8 @@ def build(look_id, iid, it, L):
     elif kit == 'heater': one(base, 'socket_shield', heater, o, c)
     elif kit == 'round': one(base, 'socket_shield', round_shield, o, c)
     elif kit == 'focus': one(base, 'socket_hip_l' if o.get('style') == 'case' else 'socket_off', focus, o, c)
-    elif kit == 'lute': one(base, 'socket_back', lute, o, c)
+    elif kit == 'lute':
+        one(base, 'socket_back', lute, o, c)
+        one(base + '_played', 'socket_main', lute, o, c, played_frame(L, 'attack'))
     else: raise KeyError(f'{look_id}: no item kit {kit!r}')
     return out

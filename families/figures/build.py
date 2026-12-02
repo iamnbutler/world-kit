@@ -19,6 +19,7 @@ from kit import Mesh, entry
 import garments
 import items as itemkit
 import clips as cliplib
+import gltf
 from palette import cell_uv
 
 DATA = json.load(open(os.path.join(HERE, 'rig48_clips.json')))
@@ -173,23 +174,41 @@ def export(name, obs, meta, anims=False):
     DONE[name] = dict(meta, layer='whole')
     clear()
 
+def held_items(look_id, L):
+    """the item pieces a figure holds as it idles: each item's base piece, or the state its idle asks for (clips.item_state)"""
+    st = cliplib.item_state([rig.pose(f) for f in L['clips']['idle']['frames']])
+    out = []
+    for iid, it in L['look']['items'].items():
+        for nm, _, _ in itemkit.build(look_id, iid, it, L):
+            base = f'figure_item_{look_id}_{iid}'
+            if nm == base and (st.get('ribbon') == 'coil' or st.get('lute') == 'played'): continue
+            if nm.endswith('_coil') and st.get('ribbon') != 'coil': continue
+            if nm.endswith('_played') and st.get('lute') != 'played': continue
+            if nm.endswith('_arrow') and not st.get('arrow'): continue
+            if nm.endswith('_knife') and st.get('knife') is False: continue
+            out.append(nm)
+    return out
+
+def png_bytes():
+    return open(os.path.join(kitlib.ROOT, 'textures', 'figures', 'palette.png'), 'rb').read()
+
 def figure(name, look_id, tiers, armor, meta):
-    L = LOOKS[look_id]
-    arm, F, J = armature('rig', L['body'])
+    """a whole figure: the skeleton at rest and the skinned mesh, written by gltf.py (exact on every machine)"""
+    L = LOOKS[look_id]; F, J = frames(L['body'], rig.pose())
     M = garments.figure(J, rig.pose(), L['look'], tiers, armor)
-    ob = mesh_object(name, M, arm)
-    export(name, [arm, ob], dict(meta, tris=tri_count(M)))
+    gltf.write_figure(os.path.join(kitlib.OUT, name + '.glb'), name, M, BONES, F, UNIT, cell_uv, png_bytes())
+    DONE[name] = dict(meta, tris=tri_count(M), layer='whole')
 
 def tri_count(M): return sum(len(f) - 2 for f, _ in M.f)
 
 def library(name, B, look, clips, meta):
-    arm, F, J = armature('rig', B)
+    """a motion library: the actions on the skeleton, with the look's light-tier body to play them on"""
+    F, J = frames(B, rig.pose())
     tiers = {'head': 'light', 'torso': 'light', 'legs': 'light'}
-    mann = mesh_object(name, garments.figure(J, rig.pose(), look, tiers, look['loadout']['armor']), arm)
-    for cname, c in clips.items():
-        bake_action(arm, cname, B, c['samples'], DATA['fps'])
-    arm.animation_data.action = None
-    export(name, [arm, mann], dict(meta, clips=cliplib.meta(clips, UNIT)), anims=True)
+    M = garments.figure(J, rig.pose(), look, tiers, look['loadout']['armor'])
+    acts = {cname: [frames(B, P)[0] for P in c['samples']] for cname, c in clips.items()}
+    gltf.write_figure(os.path.join(kitlib.OUT, name + '.glb'), name, M, BONES, F, UNIT, cell_uv, png_bytes(), clips=acts)
+    DONE[name] = dict(meta, clips=cliplib.meta(clips, UNIT), layer='whole')
 
 def build():
     import palette
@@ -199,8 +218,7 @@ def build():
     for look_id in looks:
         L = LOOKS[look_id]; armor = L['look']['loadout']['armor']
         kind = 'foe' if look_id in cliplib.FOES else L['kind']
-        held = [nm for iid, it in L['look']['items'].items() for nm, _, _ in itemkit.build(look_id, iid, it, L)
-                if not nm.endswith(('_arrow', '_coil'))]   # what it holds by default: the nocked arrow and the coiled water are states
+        held = held_items(look_id, L)
         for t in (TIERS if kind != 'townsfolk' else ('medium',)):
             figure(f'figure_{look_id}_{t}' if kind != 'townsfolk' else f'figure_{look_id}', look_id, {'head': t, 'torso': t, 'legs': t}, armor,
                    {'slot': 'figure', 'look': look_id, 'kind': kind, 'tier': t, 'armor': armor,

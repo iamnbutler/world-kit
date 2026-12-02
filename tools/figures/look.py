@@ -49,8 +49,9 @@ def place_figure(look_id, tier, at=(0, 0, 0), armor=None, name=None):
     M = garments.figure(J, rig.pose(), L['look'], {'head': tier, 'torso': tier, 'legs': tier}, armor)
     ob = B.mesh_object(f'mesh_{arm.name}', M, arm)
     for iid, it in L['look']['items'].items():
+        held = B.held_items(look_id, L)
         for nm, IM, socket in itemkit.build(look_id, iid, it, L):
-            if nm.endswith('_arrow') or nm.endswith('_coil'): continue
+            if nm not in held: continue
             IM.v = [[-p[0], p[1], p[2]] for p in IM.v]
             io = B.mesh_object(f'{nm}_{arm.name}', IM, None, reverse=False)
             io.parent = arm; io.parent_type = 'BONE'; io.parent_bone = socket
