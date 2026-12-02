@@ -115,10 +115,11 @@ jobs:
         if: github.event_name == 'pull_request' && (steps.changed.outputs.after != '' || steps.changed.outputs.before != '')
         run: |
           if [ -n "${{ steps.changed.outputs.after }}" ]; then bun rig/render/render.ts ${{ steps.changed.outputs.after }} --out renders/after; fi
-          # colourways.json and categories.json go back with the models: a group or a rule naming a piece the base doesn't have would fail the index
-          git checkout ${{ github.event.pull_request.base.sha }} -- export textures 'families/*/colourways.json' shared/categories.json && make index
+          # colourways.json and categories.json go back with the models: a group or a rule naming a piece the base doesn't have would fail the index;
+          # export/ and textures/ are cleared first, so a family the base doesn't have (its GLBs are new) goes too
+          rm -rf export textures && git checkout ${{ github.event.pull_request.base.sha }} -- export textures 'families/*/colourways.json' shared/categories.json && make index
           if [ -n "${{ steps.changed.outputs.before }}" ]; then bun rig/render/render.ts ${{ steps.changed.outputs.before }} --out renders/before || true; fi
-          git checkout HEAD -- export textures 'families/*/colourways.json' shared/categories.json && make index
+          rm -rf export textures && git checkout HEAD -- export textures 'families/*/colourways.json' shared/categories.json && make index
       - name: Keep the renders (pull request)
         if: github.event_name == 'pull_request' && (steps.changed.outputs.after != '' || steps.changed.outputs.before != '')
         uses: actions/upload-artifact@v4
