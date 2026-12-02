@@ -1,0 +1,65 @@
+{
+ "groups": [
+  {
+   "pieces": [
+    "spirit_currents_a"
+   ],
+   "colourways": [
+    {
+     "name": "tide",
+     "ramps": {}
+    },
+    {
+     "name": "mist",
+     "ramps": {
+      "shallows": "stone"
+     },
+     "note": "Mist"
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "spirit_depths_a"
+   ],
+   "colourways": [
+    {
+     "name": "deep",
+     "ramps": {}
+    },
+    {
+     "name": "murk",
+     "ramps": {
+      "shallows": "dirt"
+     },
+     "note": "Murk"
+    },
+    {
+     "name": "brackwater",
+     "ramps": {
+      "shallows": "pine"
+     },
+     "note": "Brackwater"
+    }
+   ]
+  },
+  {
+   "pieces": [
+    "slime_bog_a"
+   ],
+   "colourways": [
+    {
+     "name": "bog",
+     "ramps": {}
+    },
+    {
+     "name": "shore",
+     "ramps": {
+      "grass": "shallows"
+     },
+     "note": "a shore slime"
+    }
+   ]
+  }
+ ]
+}
