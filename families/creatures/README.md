@@ -109,5 +109,27 @@ glow; bosses take a third for a crown or a sword.
 | `bird_squallgull_a` | squall-gull | grey storm gull; flies to close |
 | `boss_ungrounded_a` | ungrounded | storm-bird, blue with a bright crest; take-off, flight and landing |
 
-Still to come: the humanoid skeletons (rattlebones, bone archer, shieldbearer, bonecaller, grave knight, the Marrowlord,
-the Last Keeper) on the figures family's humanoid skeleton, and the Ebbkeeper's spirits.
+## The humanoid undead
+
+The bestiary's skeletons and the Last Keeper are humanoids, so they are built on the figures family's `humanoid`
+skeleton (docs/figures.md) by `undead.py`: a bone body (skull, jaw, spine, rib hoops, two-segment limbs; thin, grey,
+flame eyes) plus gear from figures' garment kits (`helm`, `cowl`, `robe`, `trunk`, `pauldrons`, `panel`), written by
+figures' exact glTF writer. They are `slot: figure` pieces: the game plays `figure_anims_humanoid` on them, then
+`undead_anims` (their own `dead`, a collapse into a bone pile, `corpse`, and `spawn`, the reassembly; `rise` after the
+Marrowlord's collapse is `spawn` too), and hangs their `items` on the sockets. The grave knight (1.15×) and the
+Marrowlord (2.1×) are built big and carry `motion_scale`: play the libraries' root and hips moves that many times over.
+
+| Piece | Foes | Items | Notes |
+|---|---|---|---|
+| `undead_rattlebones_a` | rattlebones | `undead_item_rustblade_a` | a loin rag; reassembles once |
+| `undead_bonearcher_a` | bone-archer | `figure_item_warden_bow` | a grey hood |
+| `undead_shieldbearer_a` | shieldbearer | rust blade, `undead_item_roundshield_a` | a helm with a nasal |
+| `undead_bonecaller_a` | bonecaller | `undead_item_skullstaff_a` | dark hood and robe, moss eyes; the staff's skull eyes are its tell |
+| `undead_graveknight_a` | grave-knight | `undead_item_greatsword_a` | elite, 1.15×: breastplate, pauldrons, a horned helm |
+| `undead_marrowlord_a` | marrowlord | `undead_item_femur_a` | boss, 2.1×: bone crown, five ribs, an ember heart, rib pauldrons, a tattered cloak |
+| `undead_lastkeeper_a` | last-keeper | `undead_item_lamp_a` | boss: the bonecaller's robe and hood with a lit lamp |
+
+Items are in their socket's frame like figures' (`slot: figure_item`, `socket`, `family`, `points.release`).
+`tools/creatures/undead_sheet.py` renders them posed through both libraries with their items on.
+
+Still to come: the Ebbkeeper's spirits.

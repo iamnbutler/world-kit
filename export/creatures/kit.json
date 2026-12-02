@@ -2873,6 +2873,284 @@
     "leg_r"
    ],
    "layer": "whole"
+  },
+  "undead_item_rustblade_a": {
+   "slot": "figure_item",
+   "socket": "socket_main",
+   "family": "sword",
+   "hand": "main",
+   "points": {
+    "release": [
+     0,
+     1.05,
+     0
+    ]
+   },
+   "look": "undead",
+   "layer": "whole"
+  },
+  "undead_item_greatsword_a": {
+   "slot": "figure_item",
+   "socket": "socket_main",
+   "family": "sword",
+   "hand": "main",
+   "points": {
+    "release": [
+     0,
+     1.75,
+     0
+    ]
+   },
+   "look": "undead",
+   "layer": "whole"
+  },
+  "undead_item_femur_a": {
+   "slot": "figure_item",
+   "socket": "socket_main",
+   "family": "hammer",
+   "hand": "main",
+   "points": {
+    "release": [
+     0,
+     2.45,
+     0
+    ]
+   },
+   "look": "undead",
+   "layer": "whole"
+  },
+  "undead_item_skullstaff_a": {
+   "slot": "figure_item",
+   "socket": "socket_main",
+   "family": "staff",
+   "hand": "main",
+   "points": {
+    "release": [
+     0,
+     1.42,
+     0.12
+    ]
+   },
+   "look": "undead",
+   "layer": "whole"
+  },
+  "undead_item_lamp_a": {
+   "slot": "figure_item",
+   "socket": "socket_main",
+   "family": "staff",
+   "hand": "main",
+   "points": {
+    "release": [
+     0,
+     1.16,
+     0.25
+    ]
+   },
+   "look": "undead",
+   "layer": "whole"
+  },
+  "undead_item_roundshield_a": {
+   "slot": "figure_item",
+   "socket": "socket_shield",
+   "family": "round",
+   "hand": "off",
+   "points": {},
+   "look": "undead",
+   "layer": "whole"
+  },
+  "undead_anims": {
+   "slot": "figure_anims",
+   "look": "undead",
+   "skeleton": "humanoid",
+   "clips": {
+    "dead": {
+     "dur": 1.08,
+     "loop": false
+    },
+    "corpse": {
+     "dur": 0.5,
+     "loop": true
+    },
+    "spawn": {
+     "dur": 0.89,
+     "loop": false
+    }
+   },
+   "note": "the skeletons' own clips over figure_anims_humanoid: dead collapses into a bone pile, spawn reassembles out of it",
+   "layer": "whole"
+  },
+  "undead_rattlebones_a": {
+   "slot": "figure",
+   "kind": "foe",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "undead_anims"
+   ],
+   "items": [
+    "undead_item_rustblade_a"
+   ],
+   "foes": [
+    "rattlebones"
+   ],
+   "tris": 1004,
+   "height": 2.4,
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "note": "reassembles once: play spawn where it fell",
+   "layer": "whole"
+  },
+  "undead_bonearcher_a": {
+   "slot": "figure",
+   "kind": "foe",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "undead_anims"
+   ],
+   "items": [
+    "figure_item_warden_bow"
+   ],
+   "foes": [
+    "bone-archer"
+   ],
+   "tris": 1142,
+   "height": 2.4,
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "note": "reassembles once",
+   "layer": "whole"
+  },
+  "undead_shieldbearer_a": {
+   "slot": "figure",
+   "kind": "foe",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "undead_anims"
+   ],
+   "items": [
+    "undead_item_rustblade_a",
+    "undead_item_roundshield_a"
+   ],
+   "foes": [
+    "shieldbearer"
+   ],
+   "tris": 1072,
+   "height": 2.4,
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "layer": "whole"
+  },
+  "undead_bonecaller_a": {
+   "slot": "figure",
+   "kind": "foe",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "undead_anims"
+   ],
+   "items": [
+    "undead_item_skullstaff_a"
+   ],
+   "foes": [
+    "bonecaller"
+   ],
+   "tris": 1186,
+   "height": 2.4,
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "note": "never reassembles; its staff's skull eyes are the cast tell",
+   "layer": "whole"
+  },
+  "undead_graveknight_a": {
+   "slot": "figure",
+   "kind": "foe",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "undead_anims"
+   ],
+   "items": [
+    "undead_item_greatsword_a"
+   ],
+   "foes": [
+    "grave-knight"
+   ],
+   "tris": 1336,
+   "height": 2.76,
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "motion_scale": 1.15,
+   "note": "elite, 1.15x: motion_scale 1.15; reassembles twice",
+   "rank": "elite",
+   "layer": "whole"
+  },
+  "undead_marrowlord_a": {
+   "slot": "figure",
+   "kind": "foe",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "undead_anims"
+   ],
+   "items": [
+    "undead_item_femur_a"
+   ],
+   "foes": [
+    "marrowlord"
+   ],
+   "tris": 1480,
+   "height": 5.04,
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "motion_scale": 2.1,
+   "note": "boss, 2.1x: motion_scale 2.1; at 0 HP plays dead (the collapse), then spawn (the rise) 6 s later",
+   "rank": "boss",
+   "layer": "whole"
+  },
+  "undead_lastkeeper_a": {
+   "slot": "figure",
+   "kind": "foe",
+   "skeleton": "humanoid",
+   "clips": [
+    "figure_anims_humanoid",
+    "undead_anims"
+   ],
+   "items": [
+    "undead_item_lamp_a"
+   ],
+   "foes": [
+    "last-keeper"
+   ],
+   "tris": 1186,
+   "height": 2.4,
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "note": "boss: a dead lamp-keeper tending her lamp (Spilled Oil, Lamp Swing)",
+   "rank": "boss",
+   "layer": "whole"
   }
  },
  "family": "creatures"
