@@ -47,11 +47,25 @@ export const RAMPS: Record<string, string[]> = {
   // heath (kit 1.7): heather's mat, dull brown-purple on steps 0-3 (chroma <= 0.046); step 4
   // is the bloom (mauve, chroma 0.085), for sparse flecks only. Vegetation pieces reach it by colourway or by name.
   heath:    ['#211c2b', '#473345', '#6b4e5e', '#8e6c79', '#b984ad'],
+  // Figure ramps (families/figures): Dawnmere's class colours (new-game tools/art/palette.mjs), one per hero
+  // profession, carried by the figures' palette atlas. Never snapped to; kept last so every older id stays put.
+  vanguard:  ['#420106', '#913a32', '#bc7163', '#e7a999', '#ffe9e2'],
+  lancer:    ['#361304', '#764831', '#bb8464', '#e2b597', '#ffeadc'],
+  wraith:    ['#102321', '#3c5550', '#6e8c85', '#a5c8bd', '#daf6eb'],
+  mystic:    ['#0a222d', '#2d4e5b', '#547f8e', '#7db3c3', '#a9ebfa'],
+  warden:    ['#132501', '#355003', '#627d1f', '#a4b86e', '#eaf6bb'],
+  bard:      ['#2f1132', '#70366c', '#ae5f9d', '#eb9ecf', '#fee7f2'],
+  arcanist:  ['#201544', '#5d4e8a', '#8d7eb2', '#c0b2dc', '#f3eaff'],
+  lumen:     ['#291d02', '#584b26', '#8b7e4f', '#c0b67b', '#f8f1ab'],
+  invoker:   ['#011a4e', '#204e8f', '#4588d4', '#81befd', '#e1f1ff'],
+  ebbkeeper: ['#370f18', '#6c373d', '#a66264', '#e3918e', '#fee9e6'],
 };
 // Ramps only a style's roof role uses: kit albedo never snaps onto them.
 // Terrain ramps: picked by name (natural ground, or a kit material named after one), never by nearest colour.
 export const TERRAIN = ['sand', 'wetsand', 'moss', 'shingle', 'shallows', 'straw', 'heath'];
-export const ROLE_ONLY = ['clay', 'terra', 'ochre', 'woad', 'sage', 'rose', ...TERRAIN];
+// Figure ramps: the class colours, carried by name in the figures' palette atlas (exact colours), never by nearest colour.
+export const FIGURE = ['vanguard', 'lancer', 'wraith', 'mystic', 'warden', 'bard', 'arcanist', 'lumen', 'invoker', 'ebbkeeper'];
+export const ROLE_ONLY = ['clay', 'terra', 'ochre', 'woad', 'sage', 'rose', ...TERRAIN, ...FIGURE];
 // Emissive entries: flames, lantern glass, eye glow. Never lit, never banded.
 export const GLOW = ['#ffd27a', '#ff9a3a', '#fff2c4', '#ff6a2a', '#7af0ff'];
 
@@ -73,6 +87,14 @@ export function oklab([r, g, b]: [number, number, number]): [number, number, num
 export const ENTRIES: Entry[] = [];
 for (const [ramp, steps] of Object.entries(RAMPS)) steps.forEach((hex, step) => { const rgb = hexRgb(hex); ENTRIES.push({ hex, ramp, step, rgb, lab: oklab(rgb) }); });
 for (const hex of GLOW) { const rgb = hexRgb(hex); ENTRIES.push({ hex, ramp: 'glow', step: 4, rgb, lab: oklab(rgb) }); }
+
+/** The palette entry with exactly this colour (sRGB 0..1), or null: the figures' atlas carries exact palette colours,
+ *  the class ramps among them, which nearestAlbedo() never picks. */
+const EXACT = new Map(ENTRIES.filter((e) => e.ramp !== 'glow').map((e) => [e.hex.toLowerCase(), e]));
+export function exactEntry(rgb: [number, number, number]): Entry | null {
+  const h = '#' + rgb.map((c) => Math.round(c * 255).toString(16).padStart(2, '0')).join('');
+  return EXACT.get(h) ?? null;
+}
 
 // Ramps that kit albedo may snap to. Ink is reserved for outlines; glow for emissives; clay and terra for roofs.
 const ALBEDO = ENTRIES.filter((e) => e.ramp !== 'ink' && e.ramp !== 'glow' && !ROLE_ONLY.includes(e.ramp));

@@ -91,3 +91,12 @@ Bushes, hedge clumps, ferns, brambles, bracken, gorse and heather, grass tufts a
 - **Seasons:** seasonal pieces are their own builds, named `<piece>_autumn`, `_spring`, `_winter`.
 - **Fields:** `slot: prop_ground`, `attach`, `cluster`, `place`, `variants` or `variant_of`, `season`, `sway` (`lean` for crowns), `fade_box` on trees, `in_water`.
 - **Ramps:** `grass` (leaves), `pine` (body foliage, moss), `wood` and `bone` (bark), `stone`, `dirt`, `autumn` and `gold` (autumn), the terrain ramps (`moss`, `heath`, `straw`) and quiet colourways for bright clumps that repeat across open ground.
+
+## figures
+
+People: one humanoid skeleton, bodies from parameters, gear by region and tier, held items, and the motion library. The contract (bones, sockets, clips, scale, how to make a new figure) is [docs/figures.md](../figures.md).
+
+- **Origin:** the feet, at y = 0, facing **+Z** (unlike the kit's walls). A hero is 2.4 tall.
+- **Pieces:** `figure_<look>_<tier>` (skinned), `figure_item_<look>_<item>` (in its socket's frame), `figure_anims_<look>` and `figure_anims_humanoid` (actions, with a light-tier body to play them on).
+- **Fields:** `slot` (`figure`, `figure_item`, `figure_anims`), `look`, `kind` (`hero`, `foe`, `townsfolk`), `tier`, `armor`, `skeleton`, `clips` (libraries, or a library's clips), `items`, `socket`, `family`, `hand`, `points`, `tris`. The top level carries `skeleton`.
+- **Material:** one, `palette` (an atlas of every ramp's steps), plus `glow`.

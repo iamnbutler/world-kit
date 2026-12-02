@@ -63,18 +63,18 @@ const wildwoodProps = [
 export const scenes: Record<string, SceneDesc> = {
   wildwood: {
     name: 'wildwood', size: [32, 24], base: 'grass', focus: [0, 0], time: 'day', times: { day: DAY, dusk: DUSK }, regions: [], lights: [], props: wildwoodProps,
-    actors: [{ id: 'hero', model: 'Adventurers:Knight', at: [-1.0, 2.2], face: 160, do: { type: 'idle' as const } }],
+    actors: [{ id: 'hero', model: 'own:figure_vanguard_medium', at: [-1.0, 2.2], face: 160, do: { type: 'idle' as const } }],
   },
   seasons: seasonsSheet,
   zone1: {
     name: 'zone1', size: [36, 30], base: 'grass', focus: [0, -1], time: 'day', times: { day: DAY, dusk: DUSK }, regions: [], lights: [], props: zone1Props,
     water: [{ rect: [-18, SEA_Z, 18, 15] }, inland({ rect: [8, -11.5, 15.5, -6.5] }, 0.7)],
-    actors: [{ id: 'hero', model: 'Adventurers:Knight', at: [-0.5, -5.5], face: 160, do: { type: 'idle' as const } }],
+    actors: [{ id: 'hero', model: 'own:figure_vanguard_medium', at: [-0.5, -5.5], face: 160, do: { type: 'idle' as const } }],
   },
   species: speciesSheet,
   trees: {
     name: 'trees', size: [56, 24], base: 'grass', focus: [0, 0], time: 'day', times: { day: DAY, dusk: DUSK }, regions: [], props: treeRow, lights: [],
-    actors: [{ id: 'hero', model: 'Adventurers:Knight', at: [7.4, 2.0], face: 15, do: { type: 'idle' as const } }],
+    actors: [{ id: 'hero', model: 'own:figure_vanguard_medium', at: [7.4, 2.0], face: 15, do: { type: 'idle' as const } }],
   },
   vegetation: {
     name: 'vegetation', size: [40, 36], base: 'grass', focus: [0, 1], time: 'day', times: { day: DAY, dusk: DUSK }, regions: [],
@@ -84,6 +84,6 @@ export const scenes: Record<string, SceneDesc> = {
       ground('rock_a', 9.0, 6.0, 150), ground('heap_logs_a', 7.6, -0.5, 90), ground('heap_hay_a', -9.5, 6.5, 200), ground('heap_sacks_a', 4.4, 5.4, 170),
       ground('tuft_grass_a', -3.2, 5.6), ground('tuft_grass_a', 2.6, 6.2, 60), ground('tuft_flowers_a', -4.4, 5.2, 20), ground('tuft_flowers_a', 3.5, 5.0, 140),
       ground('tuft_grass_a', 6.0, 7.0, 200), ground('tuft_flowers_a', -7.8, 7.2)],
-    lights: [], actors: [{ id: 'hero', model: 'Adventurers:Knight', at: [1.2, 6.2], face: 15, do: { type: 'idle' as const } }],
+    lights: [], actors: [{ id: 'hero', model: 'own:figure_vanguard_medium', at: [1.2, 6.2], face: 15, do: { type: 'idle' as const } }],
   },
 };

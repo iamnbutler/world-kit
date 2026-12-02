@@ -19,7 +19,7 @@ export const HOUSE2: SceneDesc = {
     back: ['window', 'solid', 'window'], left: ['window+open', 'solid'],
   }),
   lights: [],
-  actors: [{ id: 'hero', model: 'Adventurers:Knight', at: [-2.0, 5.6], face: 15, do: { type: 'idle' as const } }],
+  actors: [{ id: 'hero', model: 'own:figure_vanguard_medium', at: [-2.0, 5.6], face: 15, do: { type: 'idle' as const } }],
 };
 // A prop on a wall face: wall plane z = wz facing +Z (r 180) or -Z (r 0); at x, height y.
 
@@ -50,8 +50,8 @@ export const STREET: SceneDesc = {
   ],
   lights: [],
   actors: [
-    { id: 'hero', model: 'Adventurers:Knight', at: [-1.0, 0.6], face: 15, do: { type: 'idle' as const } },
-    { id: 'ranger', model: 'Adventurers:Ranger', at: [-6.0, -1.2], face: 200, do: { type: 'idle' as const } },
+    { id: 'hero', model: 'own:figure_vanguard_medium', at: [-1.0, 0.6], face: 15, do: { type: 'idle' as const } },
+    { id: 'ranger', model: 'own:figure_warden_medium', at: [-6.0, -1.2], face: 200, do: { type: 'idle' as const } },
   ],
 };
 // ---------- styles ----------
@@ -144,8 +144,8 @@ export const STREET2: SceneDesc = {
   ]; },
   lights: [],
   actors: [
-    { id: 'hero', model: 'Adventurers:Knight', at: [-3.0, 1.2], face: 15, do: { type: 'idle' as const } },
-    { id: 'ranger', model: 'Adventurers:Ranger', at: [-7.0, 2.4], face: 200, do: { type: 'idle' as const } },
+    { id: 'hero', model: 'own:figure_vanguard_medium', at: [-3.0, 1.2], face: 15, do: { type: 'idle' as const } },
+    { id: 'ranger', model: 'own:figure_warden_medium', at: [-7.0, 2.4], face: 200, do: { type: 'idle' as const } },
   ],
 };
 // Street v3: street v2's houses, each broken out of its box by an extension.
@@ -177,7 +177,7 @@ export const HOUSE3: SceneDesc = {
     back: ['solid', 'window', 'solid'], left: ['solid', 'window+closed'],
   }, true, { vary: 0, cross: -1.25, chimney: 2.5, lit: true }),
   lights: [],
-  actors: [{ id: 'hero', model: 'Adventurers:Knight', at: [-2.0, 5.4], face: 15, do: { type: 'idle' as const } }],
+  actors: [{ id: 'hero', model: 'own:figure_vanguard_medium', at: [-2.0, 5.4], face: 15, do: { type: 'idle' as const } }],
 };
 export const HOUSE: SceneDesc = {
   name: 'house', size: [36, 36], base: 'grass', focus: [0, 0], time: 'day', times: { day: DAY, dusk: DUSK },
@@ -189,7 +189,7 @@ export const HOUSE: SceneDesc = {
     left: ['solid', 'window+open'],
   }),
   lights: [],
-  actors: [{ id: 'hero', model: 'Adventurers:Knight', at: [-2.0, 5.4], face: 15, do: { type: 'idle' as const } }],
+  actors: [{ id: 'hero', model: 'own:figure_vanguard_medium', at: [-2.0, 5.4], face: 15, do: { type: 'idle' as const } }],
 };
 const RUNS: [number, string[]][] = [
   [6, ['solid', 'window+open', 'solid']],
@@ -201,7 +201,7 @@ export const KIT: SceneDesc = {
   regions: RUNS.map(([z]) => ({ mat: 'dirt' as const, rect: [-11, z + 0.6, 11, z + 3.0] as [number, number, number, number], jitter: 0.3 })),
   props: RUNS.flatMap(([z, segs]) => { const w = segs.reduce((a, s) => a + (s[0] === 'd' && s.length === 2 ? 1.25 : 2.5), 0); return wallRun(-w / 2, z, segs); }),
   lights: [],
-  actors: RUNS.map(([z], i) => ({ id: 'hero' + i, model: 'Adventurers:Knight', at: [-4.2, z + 1.6] as [number, number], face: 15, do: { type: 'idle' as const } })),
+  actors: RUNS.map(([z], i) => ({ id: 'hero' + i, model: 'own:figure_vanguard_medium', at: [-4.2, z + 1.6] as [number, number], face: 15, do: { type: 'idle' as const } })),
 };
 // Roof shapes: hipped ends (one, both), a hipped two-storey, a pyramid, an L house with a
 // valley and a hipped outer corner, a 10-wide barn span.
@@ -218,7 +218,7 @@ export const ROOFS: SceneDesc = {
     ...houseL(1.25, 3.75, { back: RW(4), left: RW(2), front: ['dl', 'dr'], wingLeft: RW(1), wingFront: ['window+open', 'solid'], right: RW(4) }, { vary: 2, chimney: -3.75, lit: true, style: 'boarded_shingle' }),
     ...house4(18.75, 5, { front: ['window', 'dl', 'dm', 'dm', 'dr', 'window'], right: RW(3), back: RW(4), left: RW(3) }, true, { vary: 0, lit: true, style: 'boarded_shingle' }),
   ],
-  actors: [{ id: 'hero', model: 'Adventurers:Knight', at: [-6, 0], face: 15, do: { type: 'idle' as const } }],
+  actors: [{ id: 'hero', model: 'own:figure_vanguard_medium', at: [-6, 0], face: 15, do: { type: 'idle' as const } }],
 };
 // Holes for the landmarks family: an arched door and lancets in a stone wall, a barn doorway in a
 // boarded wall, a lean-to with a stable door.
@@ -234,7 +234,7 @@ export const HOLES: SceneDesc = {
     HB('plinth_rubble_a', 10, 'oak_limewash'), HB('wall_frame_post_a', 10, 'oak_limewash'), HB('infill_rubble_plaster__solid', 10, 'oak_limewash'), HB('wall_end_l', 8.75, 'oak_limewash'), HB('wall_end_r', 11.25, 'oak_limewash'),
     HB('leanto_bay_door_a', 10, 'oak_limewash'), { m: `core:2.20x${(STOREY.ground - 0.1).toFixed(2)}x3.00`, p: [10, -1.8], g: 'holes-oak_limewash' },
   ],
-  actors: [{ id: 'hero', model: 'Adventurers:Knight', at: [-8.75, 2.4], face: 15, do: { type: 'idle' as const } }],
+  actors: [{ id: 'hero', model: 'own:figure_vanguard_medium', at: [-8.75, 2.4], face: 15, do: { type: 'idle' as const } }],
 };
 
 // The 32° roof test (visibility.md rule 8, request roof_gable32_s100_strip): a two-storey hall 10 deep between two

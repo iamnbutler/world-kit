@@ -195,7 +195,7 @@ const tradeWall: SceneDesc = {
   name: 'trade_signs', size: [40, 20], base: 'grass', focus: [0, 1], time: 'day', times: { day: DAY, dusk: DUSK }, regions: [],
   props: [...[-6.25, -3.75, -1.25, 1.25, 3.75, 6.25].flatMap((x) => bay(x, false)), ground('wall_end_l', -7.5, 0, 180), ground('wall_end_r', 7.5, 0, 180),
     ...TRADES.map((k, i) => onWall(`sign_trade_${k}_a`, -6.75 + i * 1.5, 0, 3.0, 1))],
-  lights: [], actors: [{ id: 'hero', model: 'Adventurers:Knight', at: [0.2, 2.2], face: 15, do: { type: 'idle' as const } }],
+  lights: [], actors: [{ id: 'hero', model: 'own:figure_vanguard_medium', at: [0.2, 2.2], face: 15, do: { type: 'idle' as const } }],
 };
 
 export const scenes: Record<string, SceneDesc> = {
@@ -218,7 +218,7 @@ export const scenes: Record<string, SceneDesc> = {
       // downpipes at the wall ends' feet (normally the corner_base of an outside corner)
       ground('downpipe_a', -10.5, 0.3, 180), ground('downpipe_barrel_a', 15.6, 0.3, 180), ground('downpipe_jetty_a', 17.1, 0.3, 180),
     ],
-    lights: [], actors: [{ id: 'hero', model: 'Adventurers:Knight', at: [-0.2, 2.2], face: 15, do: { type: 'idle' as const } }],
+    lights: [], actors: [{ id: 'hero', model: 'own:figure_vanguard_medium', at: [-0.2, 2.2], face: 15, do: { type: 'idle' as const } }],
   },
   attachments_house: {
     name: 'attachments_house', size: [44, 32], base: 'grass', focus: [0.5, 0], time: 'day', times: { day: DAY, dusk: DUSK },
@@ -226,6 +226,6 @@ export const scenes: Record<string, SceneDesc> = {
     props: [...decorate(TWO, { seed: 0 }), ...decorate(ONE, { seed: 2 }),
       // across the lane between the houses: ONE's left wall (x 2.0) to TWO's right wall (x -0.5)
       { m: 'own:laundry_line_a', p: [2.0, -1.4], y: 3.2, r: 90 }, { m: 'own:bunting_a', p: [2.0, 1.6], y: 3.4, r: 90 }],
-    lights: [], actors: [{ id: 'hero', model: 'Adventurers:Knight', at: [1.0, 6.2], face: 15, do: { type: 'idle' as const } }],
+    lights: [], actors: [{ id: 'hero', model: 'own:figure_vanguard_medium', at: [1.0, 6.2], face: 15, do: { type: 'idle' as const } }],
   },
 };

@@ -873,6 +873,48 @@
      ]
     }
    ]
+  },
+  {
+   "id": "people",
+   "label": "People",
+   "categories": [
+    {
+     "id": "heroes",
+     "label": "Heroes",
+     "match": [
+      "slot:figure kind=hero"
+     ]
+    },
+    {
+     "id": "foes",
+     "label": "Humanoid foes",
+     "match": [
+      "slot:figure kind=foe"
+     ]
+    },
+    {
+     "id": "gear",
+     "label": "Bodies & gear by region",
+     "match": [
+      "slot:figure_body",
+      "slot:figure_gear"
+     ]
+    },
+    {
+     "id": "held-items",
+     "label": "Weapons & held items",
+     "match": [
+      "slot:figure_item"
+     ]
+    },
+    {
+     "id": "motion",
+     "label": "Motion libraries",
+     "match": [
+      "slot:figure_anims"
+     ]
+    }
+   ]
   }
  ]
 }
