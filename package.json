@@ -13,12 +13,17 @@
     "@gltf-transform/extensions": "^4.5.1",
     "playwright": "^1.65.1",
     "polygon-clipping": "^0.15.7",
-    "sharp": "^0.35.5",
+    "sharp": "0.35.5",
     "three": "^0.187.0",
-    "vite": "^8.4.0"
+    "vite": "8.3.8"
   },
   "devDependencies": {
     "@types/three": "^0.187.0",
     "typescript": "^7.0.2"
+  },
+  "overrides": {
+    "postcss": "8.5.33",
+    "rolldown": "1.2.19",
+    "@oxc-project/types": "0.156.0"
   }
 }
