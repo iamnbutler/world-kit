@@ -43,6 +43,8 @@ for (const yaw of yaws) {
       o.material = Array.isArray(o.material) ? ids.map(mk) : mk(ids[0]);
     });
     const r = (window as any).__censusR ??= new THREE.WebGLRenderer({ antialias: false });
+    // flat-colour basic materials only: skip the synchronous getProgramInfoLog() round trip per program
+    r.debug.checkShaderErrors = false;
     r.outputColorSpace = THREE.SRGBColorSpace; r.setSize(W, H, false); r.setClearColor(0x000000, 1);
     const rt = new THREE.WebGLRenderTarget(W, H); r.setRenderTarget(rt);
     const bg = scene.background; const fog = scene.fog; scene.background = null; scene.fog = null;

@@ -25,6 +25,8 @@ let haze = { on: 0, top: 0 };
 const qs = new URLSearchParams(location.search);
 const canvas = document.getElementById('view') as HTMLCanvasElement;
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+// getProgramInfoLog() after each link is a synchronous GPU round trip; only pay it while developing
+renderer.debug.checkShaderErrors = !import.meta.env.PROD;
 renderer.setPixelRatio(1);
 renderer.info.autoReset = false;
 renderer.shadowMap.enabled = true;
