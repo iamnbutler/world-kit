@@ -2,13 +2,13 @@
 
 Common compositions of kit pieces: a house, a shop front, a terrace, a market corner, a yard, a square, a chapel, a bridge, a town gate, a castle, houses on walls and slopes and a few small scenes. Each is a small plot built the way a generator or a level editor should build it, with the same builders (`families/houses/builders.ts`, `families/houses/slopes.ts`, `lineRun()` in `families/lines/scenes.ts`, the landmarks in `gen/landmarks.ts`), and each says in a few short points which slots, holes and decoration points it uses. They are the quickest way to see how pieces are meant to go together.
 
-Every recipe is a scene you can open locally, but the piece gallery's Recipes tab shows only the few in `recipes/gallery.ts`, in that order: today `smithy`, `crossroads` and `campsite`. Everything else is an internal demo: CI doesn't render or publish it, and the gallery has no page for it. A new recipe starts as a demo; see [Promoting a recipe to the gallery](#promoting-a-recipe-to-the-gallery).
+Every recipe is a scene you can open locally, but the piece gallery's Recipes tab shows only the ones in `recipes/gallery.ts`, in that order (seventeen today, bold in the table below). Everything else is an internal demo: CI doesn't render or publish it, and the gallery has no page for it. A new recipe starts as a demo; see [Promoting a recipe to the gallery](#promoting-a-recipe-to-the-gallery).
 
 The table lists every recipe, demos included. The ones on the gallery are in **bold**.
 
 | Recipe | What |
 |---|---|
-| `timber-house` | A half-timbered house |
+| **`timber-house`** | A half-timbered house |
 | `shop-front` | A shop front on a cobbled street |
 | `terrace-row` | A row of terraced houses |
 | `market-corner` | A market stall corner |
@@ -17,38 +17,38 @@ The table lists every recipe, demos included. The ones on the gallery are in **b
 | `terraced-square` | Houses on a terrace over a square, a broad flight down, a sunken court and a horse trough fountain |
 | `fountain-court` | Two houses round a little square of fan setts with a lion-mask fountain |
 | `well-square` | A well in a small square |
-| `chapel` | A small chapel and its yard |
+| **`chapel`** | A small chapel and its yard |
 | `stream-bridge` | A bridge over a stream |
-| `hill-brook` | A brook from a spring on a rise to a bog, past a ruined croft |
-| `river-gorge` | A river over a waterfall, under an arch bridge, past a mill |
-| `valley-falls` | A brook off a two-level crag into a valley of hills, past a cave and a cart ramp |
+| **`hill-brook`** | A brook from a spring on a rise to a bog, past a ruined croft |
+| **`river-gorge`** | A river over a waterfall, under an arch bridge, past a mill |
+| **`valley-falls`** | A brook off a two-level crag into a valley of hills, past a cave and a cart ramp |
 | `hillside-street` | A hillside street on four levels of the cell grid: a terrace under a 2.40 wall, a cart ramp, a house on a brink |
 | `level-edges` | Where level edges meet: a slope turning to rock, a cliff stopping at a wall, a ramp along the wall, a flight up two levels |
 | `town-gate` | A gate in the town wall |
 | **`smithy`** | A smith's house with an open forge on its gable |
-| `lumbermill` | A sawyer's house, drying shed and saw pit |
-| `mine` | A mine entrance and its yard |
-| `tavern` | An inn with its beer garden |
+| **`lumbermill`** | A sawyer's house, drying shed and saw pit |
+| **`mine`** | A mine entrance and its yard |
+| **`tavern`** | An inn with its beer garden |
 | `tithe-barn` | A tithe barn |
 | `granary` | A granary on staddle stones |
-| `harbour-quay` | A quay with a jetty |
+| **`harbour-quay`** | A quay with a jetty |
 | `boatyard` | Slips at the foot of a tall quay, a boat cradle, a capstan and a ropewalk |
 | `field-plot` | A field with a scarecrow |
-| `smallholding` | A cottage, its kitchen garden, field and threshing floor |
-| `cob-cottage` | A dairywoman's cob cottage: an L with a low dairy wing, a sagging thatch, an eyebrow loft, a bake oven, a bench porch and a flower garden |
+| **`smallholding`** | A cottage, its kitchen garden, field and threshing floor |
+| **`cob-cottage`** | A dairywoman's cob cottage: an L with a low dairy wing, a sagging thatch, an eyebrow loft, a bake oven, a bench porch and a flower garden |
 | `rubble-cottage` | A shepherd's stone cottage with a timber lean-to and a hurdle sheep pen |
 | `catslide-cottage` | A carter's cob cottage whose thatch sweeps down over a back outshot |
 | `longhouse` | A cruck longhouse: a dwelling and a lower byre under one line of thatch |
 | `crosswing-cottage` | A beekeeper's L of two builds: a rubble range and a cob cross wing gable-on to the lane |
 | `board-cottage` | A wheelwright's tarred weatherboard T-plan with a lean-to workshop |
 | `hamlet` | Five households along a bending lane |
-| `village-green` | Four households round a green with a pond, a well, an oak and the stocks |
+| **`village-green`** | Four households round a green with a pond, a well, an oak and the stocks |
 | `crop-sampler` | The newer crops in their three stages |
 | **`campsite`** | A camp in a clearing |
-| `windmill` | A windmill on its rise |
+| **`windmill`** | A windmill on its rise |
 | `castle` | A castle yard: curtain, towers, barbican, barracks and stable |
 | **`crossroads`** | Two country roads meet past the last cottage: a cross, a signpost, a toll bar and a pond |
-| `market-hall` | A stone-arcaded market hall, a weighhouse and stalls of every trade round the square |
+| **`market-hall`** | A stone-arcaded market hall, a weighhouse and stalls of every trade round the square |
 | `market-street` | A main street of shops on both sides, a pentice, stalls and a shambles down the middle |
 | `wall-houses` | Houses built into the town wall (along it and end-on), a tower with a timber room, half-gable lean-tos against a taller wall |
 | `stepped-lane` | A stair street down a steep slope: roofs stepping down, an arch over the stair, houses hanging over the hillside on struts |
@@ -88,6 +88,6 @@ make recipes                                 # check them all, and render every 
 The gallery's Recipes tab is a showcase, so a recipe goes on it only once someone has judged it finished by eye:
 
 1. Look at it from every side, by day and at dusk: `make look PIECES=recipe:<name>`, and walk round it in `make preview SCENE=recipe:<name>`. Nothing floats, clips, z-fights or overlaps; roofs, walls and props meet cleanly; the plot reads at the game camera.
-2. Hold it against the ones already listed (`smithy`, `crossroads`, `campsite`): as finished, as alive, no weaker spots.
+2. Hold it against the ones already listed in `recipes/gallery.ts`: as finished, as alive, no weaker spots.
 3. Add its name to `recipes/gallery.ts`, where it should appear, and attach the look sheet to the change for whoever reviews it. Passing checks isn't enough: they say it builds, not that it looks good.
 4. Once it lands, main's CI renders it and the gallery picks it up within half an hour. To take one off the gallery, remove it from the list; its page goes at the gallery's next publish.
