@@ -574,38 +574,39 @@ export const RECIPES: Recipe[] = [
   {
     name: 'fountain-court',
     title: 'A small square with a wall fountain',
-    blurb: 'A corner of two houses round a little square of fan setts, a lion-mask fountain on a blank bay, benches, a chained entry and moss in the angle.',
-    about: 'A small square in the angle of two houses: fan setts in a banded border, a wall fountain on a blank bay, a chained entry.',
+    blurb: 'A row of two houses and a detached house frame a court of fan setts with a wall fountain, benches and a chained entry.',
+    about: 'A paved passage separates the side house from the row. The fountain stands on the blank bay between two windows.',
     notes: [
       'fountain_wall_a stands on a blank bay of a front at the bay\'s origin and turn, like a wall piece; its water is a kit.json region',
       'Body tiles are ground_square_fan_*, the worn ones before the fountain and the doors; ground_square_band_* runs along the open sides',
       'bollard_square_* stand 2.5 apart and bollard_square_chain_a hangs between them at the midpoint, turned with the line',
       'ground_square_moss_corner_a goes in the angle where nobody walks',
     ],
-    size: [22.5, 20],
+    size: [27, 22],
     build: () => {
-      const back = houseRow(0, -10, [
+      const FZ = -2.5, fountainX = 6.25;
+      const back = houseRow(fountainX - 5, FZ - 3.75, [
         { front: ['window', 'dl', 'dr', 'window'], back: ['window', 'solid', 'window'], suf: '#oak_limewash~p=sage:plaster2,s=red', g: 'fc-a', vary: 0 },
         { front: ['window', 'solid', 'window'], back: ['solid', 'window', 'window'], suf: '#stone_slate', g: 'fc-b', vary: 2, gable: true },
       ], { left: ['window', 'solid'], right: ['solid', 'window'] }, { storeys: 2, stacks: [0] }).flat();
-      const bd = back.filter((p) => /^own:door_slice_l/.test(p.m));
-      const FZ = Math.max(...bd.map((p) => p.p[1])), RF = bd[0].r ?? 0;
       const side = placeProps(house4(0, 0, { front: ['window', 'dl', 'dr', 'window'], right: ['window', 'solid'], back: ['solid', 'window', 'window'], left: ['window', 'solid'] },
-        true, { storeys: 2, chimney: -2.5, style: 'oak_limewash~p=rose:plaster2,s=blue', vary: 1 }), -10, FZ + 5, 90).map((p) => ({ ...p, g: 'fc-c' }));
-      const xs = cells(-6.25, 6.25), zs = cells(FZ + 1.25, FZ + 8.75);
-      const worn = (x: number, z: number) => (Math.abs(x - 3.75) < 1.3 && z < FZ + 4) || (x === -6.25 && Math.abs(z - FZ - 5) < 1.3) || (z === FZ + 1.25 && x === -3.75);
+        true, { storeys: 2, chimney: -2.5, style: 'oak_limewash~p=rose:plaster2,s=blue', vary: 1 }), -8.75, FZ + 7.5, 90).map((p) => ({ ...p, g: 'fc-c' }));
+      // Leave a bay between the walls and pave the passage up to the side gable.
+      const xs = cells(-3.75, 8.75), zs = cells(FZ + 1.25, FZ + 11.25);
+      const worn = (x: number, z: number) => (x === fountainX && z < FZ + 4) || (x === -3.75 && (z === FZ + 1.25 || Math.abs(z - FZ - 7.5) < 1.3));
       const body = xs.flatMap((x) => zs.map((z) => own(worn(x, z) ? 'ground_square_fan_worn_a' : 'ground_square_fan_a', x, z)));
-      const band = [...xs.map((x, i) => own(i === 2 ? 'ground_square_band_b' : 'ground_square_band_a', x, FZ + 10, 180)), ...zs.map((z) => own('ground_square_band_a', 7.5, z, 90)),
-        own('ground_square_band_corner_a', 7.5, FZ + 10, -90)];
-      const posts = [[6.9, FZ + 3.75, 'bollard_square_a'], [6.9, FZ + 6.25, 'bollard_square_b'], [6.9, FZ + 8.75, 'bollard_square_a']] as const;
+      const band = [...xs.map((x, i) => own(i === 2 ? 'ground_square_band_b' : 'ground_square_band_a', x, FZ + 12.5)), ...zs.map((z) => own('ground_square_band_a', 10, z, 90)),
+        own('ground_square_band_corner_a', 10, FZ + 12.5, 90)];
+      const posts = ['bollard_square_a', 'bollard_square_b', 'bollard_square_a'];
       return {
         props: [
           ...back, ...side, ...aprons(back, 'flag'), ...aprons(side, 'flag'), ...body, ...band,
-          own('fountain_wall_a', 3.75, FZ, RF),
-          ...posts.map(([x, z, m]) => own(m, x, z, 90)), own('bollard_square_chain_a', 6.9, FZ + 5, 90), own('bollard_square_chain_a', 6.9, FZ + 7.5, 90),
-          own('ground_square_moss_corner_a', -7.5, FZ, 90), own('ground_square_moss_a', -6.0, FZ + 0.05, 0),
-          own('bench_free_a', 3.75, FZ + 5.2, 180), own('bench_free_a', 0.2, FZ + 4.2, 150), own('tree_tub_clipped_a', -1.2, FZ + 1.0), own('urn_planted_a', 6.4, FZ + 0.8),
-          own('bucket_water_a', 2.7, FZ + 1.7), own('pigeons_a', 1.6, FZ + 7.4, 60), own('lamppost_a', 6.8, FZ + 1.6), own('cat_sitting_a', -5.6, FZ + 8.2, 120),
+          own('ground_square_fan_a', -6.25, FZ + 1.25), own('fountain_wall_a', fountainX, FZ, 180),
+          ...posts.map((m, i) => own(m, 9.4, FZ + 6.25 + i * 2.5, 90)),
+          own('bollard_square_chain_a', 9.4, FZ + 7.5, 90), own('bollard_square_chain_a', 9.4, FZ + 10, 90),
+          own('ground_square_moss_corner_a', -7.5, 0, 180), own('ground_square_moss_a', 0, FZ + 0.05),
+          own('bench_free_a', fountainX, 4, 180), own('bench_free_a', 2, 3, 150), own('tree_tub_clipped_a', 0, FZ + 1), own('urn_planted_a', 9, FZ + 0.9),
+          own('bucket_water_a', 5.2, FZ + 2.1), own('pigeons_a', 3.6, 7.4, 60), own('lamppost_a', 9.4, FZ + 3.75), own('cat_sitting_a', -4.2, 8.2, 120),
         ],
       };
     },
@@ -1414,53 +1415,58 @@ export const RECIPES: Recipe[] = [
   {
     name: 'stepped-lane',
     title: 'A stepped lane down a steep slope',
-    blurb: 'A lane of steps down a steep hillside, houses stepping down on either side with their roofs overlapping, an arch over the stair, and houses hanging out over the drop on long struts.',
-    about: 'A steep street of steps: every band of houses a level below the last, the roofs along the lane stepping down one over the next, the outer row hanging over the hillside on timber struts.',
+    blurb: 'Four flights of steps link five hillside terraces. An arch crosses the lane and timber struts support the houses above the drop.',
+    about: 'One- and two-storey houses step down both sides of the lane. A gap between gables leaves the end windows open to daylight.',
     notes: [
       'Five bands a level (1.20) apart; step_flight8_in_a takes the lane down each edge, the lawn cut where a flight climbs into its cell (a level\'s holes)',
-      'onGround() stands each house on its band, the downhill side on plinth_found_h12_*; splitLevel() makes one house of two blocks a band apart',
-      'The east row hangs 1.25 past its terrace\'s edge: onGround(..., { overhang: [1, 0] }) puts those walls on plinth_overhang_* (joists, planks and long struts down to the retaining wall)',
-      'gate_arch_lane_a spans the stair between the house walls',
+      'Each 7.5-deep band holds a 5-unit house with space for its gable ends and a level landing outside the door',
+      'The top three east houses hang 1.25 past its terrace\'s edge: onGround(..., { overhang: [1, 0] }) puts those walls on plinth_overhang_* (joists, planks and long struts down to the retaining wall)',
+      'gate_arch_lane_a spans the second landing between the house walls',
     ],
-    size: [25, 25],
+    size: [27, 37.5],
     build: () => {
-      const Y = [4.8, 3.6, 2.4, 1.2, 0];          // the bands, north to south, each 5.0 deep from z -12.5
-      const band = (z: number) => Math.min(4, Math.max(0, Math.floor((z + 12.5) / 5)));
-      const EDGE = 6.25;                            // the east terrace's edge; the hillside below it lies at 0
-      const holes: [number, number][][] = [-8.75, -3.75, 1.25, 6.25].map((z) => [[-2.5, z - 1.25], [2.5, z - 1.25], [2.5, z + 1.25], [-2.5, z + 1.25]]);
-      const levels: Level[] = Y.slice(0, 4).map((y, i) => ({ rect: [-12.5, -12.5, EDGE, -12.5 + 5 * (i + 1)] as [number, number, number, number], y, holes: holes.filter((h) => band(h[0][1] + 1.25) <= i) }));
-      const ground = (x: number, z: number) => (x > EDGE + 1e-6 ? 0 : Y[band(Math.min(12.49, Math.max(-12.49, z)))]);
+      const Y = [4.8, 3.6, 2.4, 1.2, 0];
+      const centres = [-15, -7.5, 0, 7.5, 15];
+      const drops = centres.slice(0, -1).map((z) => z + 3.75);
+      const band = (z: number) => drops.filter((edge) => z >= edge).length;
+      const EDGE = 6.25;
+      const holes: V2[][] = drops.map((z) => [[-2.5, z - 2.5], [2.5, z - 2.5], [2.5, z], [-2.5, z]]);
+      const levels: Level[] = drops.map((z, i) => ({ rect: [-12.5, -18.75, EDGE, z], y: Y[i], holes: holes.slice(0, i + 1) }));
+      const ground = (x: number, z: number) => (x > EDGE + 1e-6 ? 0 : Y[band(z)]);
       const west = (zc: number, walls: Parameters<typeof house4>[2], o: Parameters<typeof house4>[4]) => onGround(placeProps(house4(0, 0, walls, true, { lit: true, ...o }), -5, zc, 90), Y[band(zc)], ground, { style: o?.style });
       const east = (zc: number, walls: Parameters<typeof house4>[2], o: Parameters<typeof house4>[4], hang = true) =>
         onGround(placeProps(house4(0, 0, walls, true, { lit: true, ...o }), 5, zc, -90), Y[band(zc)], ground, { style: o?.style, ...(hang ? { overhang: [1, 0] as V2 } : {}) });
       const one = { front: ['dl', 'dr'], right: ['window'], back: ['window'], left: ['window'] };
       const houses = [
-        ...west(-10, { ...one, left: ['solid'] }, { vary: 0, storeys: 2, style: 'oak_limewash' }),
-        ...splitLevel([-5, -2.5], 90, Y[2], ground,
-          { walls: { front: ['window+open'], right: ['solid'], back: ['window'], left: ['window'] }, opt: { vary: 1, style: 'redtile_ochre', chimney: 0 } },
-          { walls: { front: ['dl', 'dr'], right: ['window'], back: ['solid'], left: ['solid'] }, opt: { vary: 2, storeys: 2, style: 'redtile_ochre' } }),
-        ...west(5, one, { vary: 2, style: 'thatch_pink', chimney: 1.25 }),
-        ...west(10, { ...one, right: ['solid'] }, { vary: 1, storeys: 2, style: 'brick_tar' }),
-        ...east(-10, one, { vary: 1, storeys: 2, style: 'boarded_shingle' }),
-        ...east(-5, { ...one, front: ['window+closed'] }, { vary: 0, chimney: -1.25, style: 'oak_limewash' }),
-        ...east(0, one, { vary: 2, storeys: 2, style: 'stone_slate' }),
-        ...east(5, { ...one, right: ['solid'] }, { vary: 1, style: 'redtile_ochre', chimney: 1.25 }, false),
-        ...east(10, one, { vary: 0, storeys: 2, style: 'oak_limewash' }, false),
+        ...west(centres[0], one, { vary: 0, storeys: 2, style: 'oak_limewash' }),
+        ...west(centres[1], one, { vary: 2, storeys: 2, style: 'redtile_ochre' }),
+        ...west(centres[2], { ...one, front: ['window+open'] }, { vary: 1, style: 'redtile_ochre', chimney: 0 }),
+        ...west(centres[3], one, { vary: 2, style: 'thatch_pink', chimney: 1.25 }),
+        ...west(centres[4], one, { vary: 1, storeys: 2, style: 'brick_tar' }),
+        ...east(centres[0], one, { vary: 1, storeys: 2, style: 'boarded_shingle' }),
+        ...east(centres[1], { ...one, front: ['window+closed'] }, { vary: 0, chimney: -1.25, style: 'oak_limewash' }),
+        ...east(centres[2], one, { vary: 2, storeys: 2, style: 'stone_slate' }),
+        ...east(centres[3], one, { vary: 1, style: 'redtile_ochre', chimney: 1.25 }, false),
+        ...east(centres[4], one, { vary: 0, storeys: 2, style: 'oak_limewash' }, false),
       ];
-      const flights = [-7.5, -2.5, 2.5, 7.5].flatMap((z) => [-1.25, 1.25].map((x) => own('step_flight8_in_a', x, z, 180, Y[band(z + 0.1)])));
-      const lane = [-11.25, -6.25, -1.25, 3.75, 8.75, 11.25].flatMap((z, i) => [-1.25, 1.25].map((x, j) => own(`cobble_tile_${'abca'[(i + j) % 4]}`, x, z, 0, Y[band(z)])));
-      // the east terrace's edge, its height the band's; the west yards' edges between the bands
-      const retain = [-11.25, -8.75, -6.25, -3.75, -1.25, 1.25].flatMap((z, k) => Array.from({ length: Math.round(Y[band(z)] / 1.2) }, (_, j) => own(`edge_retain_h12_${'abc'[(k + j) % 3]}`, EDGE, z, -90, j * 1.2)));
-      const yards = [-7.5, -2.5, 2.5, 7.5].flatMap((z, k) => [-11.25, -8.75].map((x, j) => own(`edge_retain_h12_${'cab'[(k + j) % 3]}`, x, z, 180, Y[band(z + 0.1)])));
+      const flights = drops.flatMap((z, i) => [-1.25, 1.25].map((x) => own('step_flight8_in_a', x, z, 180, Y[i + 1])));
+      const landings = cells(-17.5, 17.5).filter((z) => !drops.includes(z + 1.25));
+      const lane = landings.flatMap((z, i) => [-1.25, 1.25].map((x, j) => own(`cobble_tile_${'abca'[(i + j) % 4]}`, x, z, 0, Y[band(z)])));
+      const retain = cells(-17.5, 10).flatMap((z, k) => Array.from({ length: Math.round(Y[band(z)] / 1.2) }, (_, j) => own(`edge_retain_h12_${'abc'[(k + j) % 3]}`, EDGE, z, -90, j * 1.2)));
+      // The gables stand back from the drop, so carry the retaining walls up to both sides of the stairs.
+      const yards = drops.flatMap((z, k) => [
+        ...[-11.25, -8.75, -6.25, -3.75, 3.75].map((x, j) => own(`edge_retain_h12_${'cab'[(k + j) % 3]}`, x, z, 180, Y[k + 1])),
+        own('edge_retain_h12_short_a', 5.625, z, 180, Y[k + 1]),
+      ]);
       const on = (m: string, x: number, z: number, r = 0) => own(m, x, z, r, ground(x, z));
       return {
         props: [
           ...houses, ...flights, ...lane, ...retain, ...yards,
-          own('gate_arch_lane_a', 0, -5.0, 0, Y[1]), own('lamppost_a', -2.0, 4.6, 0, Y[3]), own('barrel_a', 2.0, -0.6, 0, Y[2]), own('cart_barrow_a', -1.6, 9.6, 200, Y[4]),
-          on('tree_oak_a', 10.4, -8.6), on('bush_round_a', 9.4, -3.0), on('tree_birch_a', 11.2, 1.4), on('heap_logs_a', 9.6, 6.4), on('bush_round_c', 11.4, 10.4),
-          on('bush_round_b', -10.8, -10.4), on('barrel_a', -9.8, -4.8), on('fence_span_a', -10.0, 6.2, 90), on('tree_apple_a', -10.2, 9.4), on('crate_a', 0.6, 9.8, 20),
+          own('gate_arch_lane_a', 0, -9.9, 0, Y[1]), own('lamppost_a', -2.0, 5.6, 0, Y[3]), own('barrel_a', 1.8, -2, 0, Y[2]), own('cart_barrow_a', -1.1, 17, 200, Y[4]),
+          on('tree_oak_a', 10.4, -14), on('bush_round_a', 9.4, -6), on('tree_birch_a', 11.2, 1.4), on('heap_logs_a', 9.6, 8), on('bush_round_c', 11.4, 15),
+          on('bush_round_b', -10.8, -15), on('barrel_a', -9.8, -7), on('fence_span_a', -10.0, 7.5, 90), on('tree_apple_a', -10.2, 14), on('crate_a', 1.5, 13, 20),
         ],
-        regions: [{ mat: 'path', line: [[8.0, -12.5], [9.0, -4.0], [8.6, 4.0], [9.6, 12.5]], width: 1.0, jitter: 0.3 }],
+        regions: [{ mat: 'path', line: [[8.0, -18.75], [9.0, -4.0], [8.6, 4.0], [9.6, 18.75]], width: 1.0, jitter: 0.3 }],
         levels,
       };
     },
