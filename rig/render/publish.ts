@@ -9,7 +9,9 @@
 //   ... --dir <dir>                                          where render.ts wrote (default renders/)
 //
 // With --index, the recipes render.ts --recipes wrote (<dir>/recipes/) go in the same index under `recipes`: each
-// one's text, pieces and scene, and its images, uploaded the same way.
+// one's text, pieces and scene, and its images, uploaded the same way. Only the public gallery's recipes
+// (recipes/gallery.ts), in its order: any other in the folder (a local `make recipes` renders them all) or in the
+// previous index is an internal demo, and is neither uploaded nor listed.
 //
 //   ... --inputs <plan>/inputs.json --carry <plan>/prev.json
 //                                                            a partial render (plan.ts): every piece and recipe the kit has
@@ -23,6 +25,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { GALLERY } from '../../recipes/gallery';
 
 const argv = process.argv.slice(2);
 const arg = (k: string) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : undefined; };
@@ -70,8 +73,10 @@ for (const [piece, e] of Object.entries(rendered)) {
 // the recipes (render.ts --recipes), in the order they're listed in; with --index only
 const recipesFile = join(DIR, 'recipes', 'index.json');
 const recipes: Record<string, any> = {};
+const demos: string[] = [];
 if (kitSha && existsSync(recipesFile)) {
   for (const [name, e] of Object.entries(JSON.parse(readFileSync(recipesFile, 'utf8')) as Record<string, any>)) {
+    if (!GALLERY.includes(name)) { demos.push(name); continue; }
     const views: Record<string, { sha256: string; w: number; h: number }> = {};
     for (const [view, [w, h]] of Object.entries(e.views as Record<string, [number, number]>)) {
       const file = join(DIR, 'recipes', name, `${view}.png`);
@@ -87,6 +92,8 @@ if (kitSha && existsSync(recipesFile)) {
 const inputsFile = arg('--inputs'), carryFile = arg('--carry');
 if (!inputsFile !== !carryFile || (inputsFile && !kitSha)) { console.error('--inputs and --carry go together, with --index'); process.exit(1); }
 const inputs = inputsFile ? JSON.parse(readFileSync(inputsFile, 'utf8')) as { pieces: Record<string, string>; recipes: Record<string, string> } : null;
+// an inputs.json from before the gallery fingerprints demos too: they go, so the next plan doesn't count them
+if (inputs) inputs.recipes = Object.fromEntries(GALLERY.filter((n) => inputs.recipes[n]).map((n) => [n, inputs.recipes[n]]));
 let carried = 0;
 if (inputs) {
   const prev = JSON.parse(readFileSync(carryFile!, 'utf8')) as { pieces?: Record<string, any>; recipes?: Record<string, any> };
@@ -94,12 +101,13 @@ if (inputs) {
   for (const n of Object.keys(inputs.pieces)) if (!out[n]) { if (prev.pieces?.[n]) { out[n] = prev.pieces[n]; carried++; } else missing.push(n); }
   for (const n of Object.keys(inputs.recipes)) if (!recipes[n]) { if (prev.recipes?.[n]) { recipes[n] = prev.recipes[n]; carried++; } else missing.push(`recipe ${n}`); }
   if (missing.length) { console.error(`neither rendered nor in the previous index, so the index would be incomplete: ${missing.join(', ')}`); process.exit(1); }
-  // what the kit no longer has goes; pieces by name, recipes in the order recipes.ts lists them
+  // what the kit no longer has goes, and the old index's demos with it; pieces by name
   for (const n of Object.keys(out)) if (!inputs.pieces[n]) delete out[n];
   for (const n of Object.keys(recipes)) if (!inputs.recipes[n]) delete recipes[n];
 }
 const piecesOut = Object.fromEntries(Object.entries(out).sort(([a], [b]) => a.localeCompare(b)));
-const recipesOut = inputs ? Object.fromEntries(Object.keys(inputs.recipes).map((n) => [n, recipes[n]])) : recipes;
+const recipesOut = Object.fromEntries(GALLERY.filter((n) => recipes[n]).map((n) => [n, recipes[n]]));
+if (demos.length) console.log(`internal demos, not in the gallery (recipes/gallery.ts), left out: ${demos.join(', ')}`);
 
 const queue = [...jobs];
 await Promise.all(Array.from({ length: 8 }, async () => { for (let j = queue.shift(); j; j = queue.shift()) await j(); }));

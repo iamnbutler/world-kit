@@ -1,8 +1,8 @@
 // Recipes: common compositions of kit pieces, each a small plot that shows how the pieces are meant to go
 // together (which slots, holes and decoration points a composition uses), built with the same builders a
 // generator or a level editor would use. Every recipe is a rig scene, `recipe:<name>` (recipes/scenes.ts), so
-// `make preview SCENE=recipe:<name>` opens it, `make look PIECES=recipe:<name>` reviews it, and CI renders a
-// thumbnail of each for the piece gallery (rig/render/render.ts --recipes).
+// `make preview SCENE=recipe:<name>` opens it and `make look PIECES=recipe:<name>` reviews it. A recipe is an
+// internal demo until it is promoted to the public gallery (recipes/gallery.ts); CI renders and publishes those only.
 //
 // A recipe's build() is pure: it gets the kit index (export/kit.json) and returns placed pieces, so the same
 // code runs in the browser and in Bun (recipes/check.ts, render.ts), and its scene can be sent as data.

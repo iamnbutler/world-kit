@@ -5,6 +5,8 @@
 # Main renders only what changed (rig/render/plan.ts): the pieces and recipes whose inputs differ from the
 # published index (renders/index/main.json), not from the previous commit, so a cancelled or failed run is caught
 # up by the next. Everything else is carried over from that index, so the new one still lists the whole kit.
+# Of the recipes, only the public gallery's (recipes/gallery.ts) are rendered and published; the rest are internal
+# demos, and an old index's demos aren't carried over.
 name: kit
 on:
   push:
@@ -70,6 +72,8 @@ jobs:
       - run: make qa SEEDS=1-20
       - name: Every recipe uses only pieces in the kit
         run: bun recipes/check.ts
+      - name: The published index lists only the gallery's recipes (recipes/gallery.ts)
+        run: bun recipes/gallery-check.ts
 
   render:
     needs: build

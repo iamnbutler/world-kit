@@ -53,7 +53,7 @@ serve: node_modules index     ## the rig without opening a browser: make serve P
 render: chromium index    ## thumbnails into renders/: make render PIECES="barrel_a cart_a" (or ALL=1)
 	bun rig/render/render.ts $(if $(ALL),--all,$(PIECES))
 
-recipes: chromium index  ## check the recipes (recipes/recipes.ts) and render their thumbnails into renders/recipes/: make recipes (or NAMES="chapel")
+recipes: chromium index  ## check the recipes (recipes/recipes.ts) and render every one's thumbnail, demos too, into renders/recipes/ (local; CI publishes only recipes/gallery.ts): make recipes (or NAMES="chapel")
 	bun recipes/check.ts
 	bun rig/render/render.ts --recipes $(NAMES)
 
